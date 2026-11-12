@@ -37,3 +37,19 @@ paper.zip
 *.tmp
 *.swp
 *.swo
+
+# --- Informe final ZeroFraudE (zerofraude-informes/) ---
+# Artefactos de compilacion LaTeX
+zerofraude-informes/informe/*.aux
+zerofraude-informes/informe/*.bbl
+zerofraude-informes/informe/*.blg
+zerofraude-informes/informe/*.out
+zerofraude-informes/informe/*.synctex.gz
+zerofraude-informes/informe/*.toc
+
+# PDF compilado (regenerable; el numero de paginas se reporta en cada tarea)
+zerofraude-informes/informe/*.pdf
+
+# Basura del sistema
+desktop.ini
+Thumbs.db
