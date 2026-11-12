@@ -1,19 +1,9 @@
-% Referencias del proyecto ZeroFraudE — SOLO referencias verificadas.
+% Referencias del proyecto ZeroFraudE — SOLO referencias verificadas y citadas.
 % Verificación: 2026-11-12. Método y registro de descartes en notas/22_estado_del_arte.md;
 % síntesis, aportes y matriz de posicionamiento en notas/30_estado_arte.md.
-% Cada entrada lleva su ID de trazabilidad [SOTA-xxx] y la marca [VERIFICADO].
-% Fuentes industriales abiertas (no revisadas por pares): aws2022sagemaker, drapeau2023radar.
+% Cada entrada lleva su ID de trazabilidad [SOTA-xxx].
+% Fuentes industriales abiertas (no revisadas por pares): aws2022sagemaker.
 % regla: si una referencia no se puede verificar, marcarse [[NO VERIFICADA]] o eliminarse.
-
-% [SOTA-007] [VERIFICADO] doi.org -> ACM DL (KDD '16, 785-794)
-@inproceedings{chen2016xgboost,
-  author    = {Chen, Tianqi and Guestrin, Carlos},
-  title     = {{XGBoost}: A Scalable Tree Boosting System},
-  booktitle = {Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining (KDD '16)},
-  pages     = {785--794},
-  year      = {2016},
-  doi       = {10.1145/2939672.2939785}
-}
 
 % [SOTA-008] [VERIFICADO] proceedings.neurips.cc (hash 6449f44a..., NIPS 2017, 3149-3157)
 @inproceedings{ke2017lightgbm,
@@ -23,16 +13,6 @@
   pages     = {3149--3157},
   year      = {2017},
   url       = {https://proceedings.neurips.cc/paper\_files/paper/2017/hash/6449f44a102fde848669bdd9eb6b76fa-Abstract.html}
-}
-
-% [SOTA-009] [VERIFICADO] proceedings.neurips.cc (hash 14491b75..., NeurIPS 2018, 6639-6649)
-@inproceedings{prokhorenkova2018catboost,
-  author    = {Prokhorenkova, Liudmila and Gusev, Gleb and Vorobev, Aleksandr and Dorogush, Anna Veronika and Gulin, Andrey},
-  title     = {{CatBoost}: unbiased boosting with categorical features},
-  booktitle = {Advances in Neural Information Processing Systems 31 (NeurIPS 2018)},
-  pages     = {6639--6649},
-  year      = {2018},
-  url       = {https://proceedings.neurips.cc/paper/2018/hash/14491b756b3a51daac41c24863285549-Abstract.html}
 }
 
 % [SOTA-010] [VERIFICADO] doi.org (NeurIPS 35, Datasets and Benchmarks Track, 507-520); preprint arXiv:2207.08815
@@ -46,18 +26,6 @@
   url       = {https://arxiv.org/abs/2207.08815}
 }
 
-% [SOTA-001] [VERIFICADO] doi.org -> ACM DL (ACM TOIS 40(3), 1-29). Semilla del anteproyecto.
-@article{zhang2022efraudcom,
-  author  = {Zhang, Guanghua and Li, Zijian and Huang, Jianming and Wu, Jia and Zhou, Chuan and Yang, Jian and Gao, Jing},
-  title   = {{eFraudCom}: An E-commerce Fraud Detection System via Competitive Graph Neural Networks},
-  journal = {ACM Transactions on Information Systems},
-  volume  = {40},
-  number  = {3},
-  pages   = {1--29},
-  year    = {2022},
-  doi     = {10.1145/3474379}
-}
-
 % [SOTA-002] [VERIFICADO] doi.org -> ScienceDirect (Emerging Markets Review 66, 101277). Semilla del anteproyecto.
 @article{rao2025ebay,
   author  = {Rao, S. Ramesh and Han, Zhengwei and Yin, Hongzhi and Jiang, Jieming and Zhang, Zhiwei and Zhao, Yitao and Shan, Yinan},
@@ -69,28 +37,6 @@
   doi     = {10.1016/j.ememar.2025.101277}
 }
 
-% [SOTA-003] [VERIFICADO] arXiv:2011.12193 (título, autores, "Related DOI" = DOI PVLDB 15(3))
-@article{rao2022xfraud,
-  author  = {Rao, S. X. and Zhang, S. and Han, Z. and Zhang, Z. and Min, W. and Chen, Z. and Shan, Y. and Zhao, Y. and Zhang, C.},
-  title   = {{xFraud}: Explainable Fraud Transaction Detection},
-  journal = {Proceedings of the VLDB Endowment},
-  volume  = {15},
-  number  = {3},
-  year    = {2022},
-  doi     = {10.14778/3494124.3494128},
-  url     = {https://arxiv.org/abs/2011.12193}
-}
-
-% [SOTA-004] [VERIFICADO] arXiv:2205.13084 (título, 9 autores, comentario "Accepted by CIKM 2022").
-% Se cita por la URL abierta de arXiv; el DOI de ACM DL no se abrió en la verificación.
-@inproceedings{lu2022bright,
-  author    = {Lu, M. and Han, Z. and Rao, S. X. and Zhang, Z. and Zhao, Y. and Shan, Y. and Raghunathan, R. and Zhang, C. and Jiang, J.},
-  title     = {{BRIGHT} -- Graph Neural Networks in Real-Time Fraud Detection},
-  booktitle = {Proceedings of the 31st ACM International Conference on Information and Knowledge Management (CIKM '22)},
-  year      = {2022},
-  url       = {https://arxiv.org/abs/2205.13084}
-}
-
 % [SOTA-011] [VERIFICADO] doi.org -> IEEE (ICDM 2008, 413-422)
 @inproceedings{liu2008isolationforest,
   author    = {Liu, Fei Tony and Ting, Kai Ming and Zhou, Zhi-Hua},
@@ -99,41 +45,6 @@
   pages     = {413--422},
   year      = {2008},
   doi       = {10.1109/ICDM.2008.17}
-}
-
-% [SOTA-012] [VERIFICADO] proceedings.mlr.press/v48/guha16.html (ICML 2016, PMLR 48:2712-2721).
-% Ojo: el DOI 10.1109/ICDM.2016.0067 NO corresponde a este trabajo (ver notas/22 §5).
-@inproceedings{guha2016rcf,
-  author    = {Guha, Sudipto and Mishra, Nina and Roy, Gourav and Schrijvers, Okke},
-  title     = {Robust Random Cut Forest Based Anomaly Detection on Streams},
-  booktitle = {Proceedings of the 33rd International Conference on Machine Learning (ICML 2016)},
-  series    = {PMLR},
-  volume    = {48},
-  pages     = {2712--2721},
-  year      = {2016},
-  url       = {https://proceedings.mlr.press/v48/guha16.html}
-}
-
-% [SOTA-013] [VERIFICADO] Crossref (registro completo: WWW '23 Companion, 1365-1372)
-@inproceedings{ling2023temporalaggregations,
-  author    = {Ling, Xiao and Yan, David and Alsallakh, Bilal and Pandey, Ashutosh and Bakshi, Manan and Bhattacharya, Pamela},
-  title     = {Learned Temporal Aggregations for Fraud Classification on E-Commerce Platforms},
-  booktitle = {Companion Proceedings of the ACM Web Conference 2023 (WWW '23 Companion)},
-  pages     = {1365--1372},
-  year      = {2023},
-  doi       = {10.1145/3543873.3587632}
-}
-
-% [SOTA-014] [VERIFICADO] doi.org (Information Sciences 557, 317-331).
-% Ojo: el DOI 10.1016/j.ins.2018.07.015 que circula NO es este trabajo (ver notas/22 §5).
-@article{carcillo2021combining,
-  author  = {Carcillo, F. and Le Borgne, Y.-A. and Caelen, O. and Kessaci, Y. and Obl{\'e}, F. and Bontempi, G.},
-  title   = {Combining unsupervised and supervised learning in credit card fraud detection},
-  journal = {Information Sciences},
-  volume  = {557},
-  pages   = {317--331},
-  year    = {2021},
-  doi     = {10.1016/j.ins.2019.05.042}
 }
 
 % [SOTA-015] [VERIFICADO] doi.org (EJOR 297(1), 291-300)
@@ -148,38 +59,6 @@
   doi     = {10.1016/j.ejor.2021.05.028}
 }
 
-% [SOTA-016] [VERIFICADO] doi.org (Information Sciences 657, artículo 119956)
-@article{rella2024costsensitive,
-  author  = {Rella, J. C. and Cao, R. and Vilar, J. M.},
-  title   = {Cost-sensitive thresholding over a two-dimensional decision region for fraud detection},
-  journal = {Information Sciences},
-  volume  = {657},
-  pages   = {119956},
-  year    = {2024},
-  doi     = {10.1016/j.ins.2023.119956}
-}
-
-% [SOTA-017] [VERIFICADO] doi.org -> ACM DL (ICML '05, 625-632)
-@inproceedings{niculescumizil2005predicting,
-  author    = {Niculescu-Mizil, Alexandru and Caruana, Rich},
-  title     = {Predicting good probabilities with supervised learning},
-  booktitle = {Proceedings of the 22nd International Conference on Machine Learning (ICML '05)},
-  pages     = {625--632},
-  year      = {2005},
-  doi       = {10.1145/1102351.1102430}
-}
-
-% [SOTA-018] [VERIFICADO] doi.org (Expert Systems with Applications 100, 234-245)
-@article{jurgovsky2018sequence,
-  author  = {Jurgovsky, J. and Granitzer, M. and Ziegler, K. and Calabretto, S. and Portier, P.-E. and He-Guelton, L. and Caelen, O.},
-  title   = {Sequence classification for credit-card fraud detection},
-  journal = {Expert Systems with Applications},
-  volume  = {100},
-  pages   = {234--245},
-  year    = {2018},
-  doi     = {10.1016/j.eswa.2018.01.037}
-}
-
 % [SOTA-019] [VERIFICADO] doi.org (Mathematics 13(16), 2563)
 @article{hayat2025leakage,
   author  = {Hayat, Khushnood and Magnier, Bruno},
@@ -190,6 +69,16 @@
   pages   = {2563},
   year    = {2025},
   doi     = {10.3390/math13162563}
+}
+
+% [SOTA-017] [VERIFICADO] doi.org -> ACM DL (ICML '05, 625-632)
+@inproceedings{niculescumizil2005predicting,
+  author    = {Niculescu-Mizil, Alexandru and Caruana, Rich},
+  title     = {Predicting good probabilities with supervised learning},
+  booktitle = {Proceedings of the 22nd International Conference on Machine Learning (ICML '05)},
+  pages     = {625--632},
+  year      = {2005},
+  doi       = {10.1145/1102351.1102430}
 }
 
 % [SOTA-020] [VERIFICADO] arXiv:1705.07874 (título, autores, comentario "To appear in NIPS 2017")
@@ -208,13 +97,4 @@
   year         = {2022},
   howpublished = {AWS Machine Learning Blog},
   url          = {https://aws.amazon.com/blogs/machine-learning/detect-fraudulent-transactions-using-machine-learning-with-amazon-sagemaker/}
-}
-
-% [SOTA-006] [VERIFICADO] URL abierta (título, autor, fecha 29-03-2023). Fuente industrial abierta.
-@misc{drapeau2023radar,
-  author       = {Drapeau, Ryan},
-  title        = {How we built it: {Stripe} {Radar}},
-  year         = {2023},
-  howpublished = {Stripe Engineering Blog},
-  url          = {https://stripe.dev/blog/how-we-built-it-stripe-radar}
 }
