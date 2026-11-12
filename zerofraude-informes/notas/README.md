@@ -10,3 +10,17 @@ Carpeta para las notas que respalden cada cifra o afirmación del informe
 - Origen de los IDs: documentos de `fuentes/` (solo lectura) y archivos de notas creados aquí.
 
 Las fuentes de origen están en `fuentes/` y son de solo lectura.
+
+## Notas actuales
+
+- `01.md`–`07.md`: fichas de auditorías #1–#6 (verificación, estadística,
+  variables, arquitectura, coste, viabilidad productiva).
+- `08.md`: roadmap de remediación RM-01…RM-25 (fuente de las tarjetas).
+- `09.md`: anteproyecto y revisión bibliográfica (motivación y stack).
+- `20_genealogia.md`: genealogía de decisiones del proyecto, del baseline `e01`
+  a la arquitectura final, con las respuestas del autor `[AUTOR-01]`–`[AUTOR-08]`
+  y las decisiones editoriales `[AUTOR-DEC-A]`/`[AUTOR-DEC-B]`.
+- `21_matriz_remediacion.md`: las 25 tarjetas RM reescritas como narración de la
+  arquitectura final (`s08@e18`), con clases A/B/C y `[[FALTA: re-medir RM-xx]]`.
+- `22_registro_afirmaciones.md`: registro de afirmaciones `C-001`–`C-073` por
+  estado (respaldadas, diseño adoptado, pendientes de re-medición, no usar).

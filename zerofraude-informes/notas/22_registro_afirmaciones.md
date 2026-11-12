@@ -1,0 +1,157 @@
+# Nota 22 — Registro de afirmaciones para el artículo (C-001…C-073)
+
+**Fuente base:** `notas/02`–`notas/08` (auditorías #1–#6 y roadmap), con las
+decisiones editoriales del autor del 2026-11-12 (`[AUTOR-DEC-B]` arquitectura
+final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
+`notas/20_genealogia.md` y `notas/21_matriz_remediacion.md`.
+
+**Reglas de uso del registro:**
+
+1. **Ninguna cifra se atribuye a la "versión final"**: cada cifra se atribuye al
+   artefacto y partición donde se midió (`e01`, `e18`, `s08@e18`, release
+   3.0.0, etc.). Las afirmaciones de laboratorio se etiquetan "(laboratorio)"
+   cuando su contexto es `val_select`/`val_confirm` del estudio.
+2. Los estados son: **RESPALDADA** (verificada por auditoría o medición
+   directa), **DISEÑO ADOPTADO** (decisión de arquitectura/política narrable
+   sin cifra nueva), **PENDIENTE DE RE-MEDICIÓN** (requiere cifra nueva, se
+   escribe con `[[FALTA: re-medir ...]]`) y **NO USAR** (refutada; se da la
+   reformulación defendible).
+3. Los IDs son estables desde la sesión de trabajo del 2026-11-12; las
+   secciones agrupan por estado, de modo que los IDs nuevos (C-064 en adelante)
+   aparecen al final aunque su estado sea distinto.
+4. En el `.tex` se cita como `% [C-xxx]` junto al ID de la nota de origen.
+
+---
+
+## 1. RESPALDADAS (C-001…C-025, C-064…C-067, C-072)
+
+| ID | Texto sugerido para el artículo | Fuente (nota y §) | Estado |
+|---|---|---|---|
+| C-001 | "Frente al baseline, e18 reduce el coste de $4.560 a $3.195 y el FPR de 0,1279 a 0,0444 (−65,3 %), con precision 0,2706→0,5187." | Nota 02 R-05/R-06; nota 01 H-01 | RESPALDADA |
+| C-002 | "La mejora de coste de e18 es robusta al esquema de remuestreo: filas [$250,$2.360], jackknife por usuario [$71,$2.659], bloques diarios [$30,$3.050]; positiva en 10/10 días ($775–$1.690)." | Nota 03 D-11/§5 | RESPALDADA |
+| C-003 | "La mejora de PR-AUC (+0,0353; IC por filas [+0,0094,+0,0669]) es positiva en 10/10 días, pero deja de excluir el cero con jackknife por usuario ([−0,0096,+0,0802])." | Nota 03 D-11 | RESPALDADA (condicional) |
+| C-004 | "Al menos una de las 34 arquitecturas mejora al baseline: IC del máximo [+0,0168,+0,0714] en PR-AUC y [$725,$2.777] en coste." | Nota 03 D-06 | RESPALDADA |
+| C-005 | "Con control de multiplicidad (max-T) ninguna de las 33 comparaciones individuales conserva significación; sin corrección sobreviven 8/33 en PR-AUC y 7/33 en coste." | Nota 03 D-07 | RESPALDADA |
+| C-006 | "Los tres candidatos finales son estadísticamente indistinguibles: 6/6 intervalos pareados incluyen el cero." | Nota 03 D-14; nota 05 §12.3 | RESPALDADA |
+| C-007 | "e18 gana 7 fraudes y pierde 6 frente a e01, con 20 FP nuevos y 263 FP evitados; el efecto neto es +1 TP." | Nota 02 R-07; nota 05 §12.1 | RESPALDADA |
+| C-008 | "s06@e18 tiene el PR-AUC máximo (0,8588); s08@e18 el coste mínimo ($2.975); e18 es el mejor supervisado de una sola etapa." | Nota 02 R-14/D-01 | RESPALDADA |
+| C-009 | "El test permaneció sellado en 34/34 corridas, con 0 filas materializadas; las particiones se reconstruyen exactamente (51.058 filas, 2.808 fraudes; `val_confirm` 3.064/156)." | Nota 02 R-09/R-11; nota 03 D-01/D-02 | RESPALDADA |
+| C-010 | "El bootstrap pareado se reproduce bit a bit (semilla 42) y es estable frente a 20 semillas." | Nota 02 R-04; nota 03 D-10 | RESPALDADA |
+| C-011 | "e05 (sin reweighting) es peor que `sqrt`/`auto`: ΔPR-AUC −0,0204, Δcoste +$1.050." | Nota 01 H-02; nota 03 D-13 | RESPALDADA |
+| C-012 | "La regresión logística es peor (ΔPR-AUC −0,1245; IC [−0,1691,−0,0792]), con la salvedad de que e07 se entrenó con 17,6 % más filas." | Nota 03 D-03/§5 | RESPALDADA (con salvedad) |
+| C-013 | "La fusión por rangos ECDF destruye el score (ΔPR-AUC −0,1422/−0,1543)." | Nota 03 §5 | RESPALDADA |
+| C-014 | "Las señales auxiliares aisladas son débiles: `anomaly_score` PR-AUC 0,5461/ROC 0,8465; `behavioral_deviation` 0,4274/0,7096." | Nota 02 R-15 | RESPALDADA |
+| C-015 | "Los target encodings son estructuralmente inestables: el 100 % de las filas cambia de valor entre OOF y full-fit; el OOF barajado introduce información futura en el 81,2 %." | Nota 04 D-04/D-06 | RESPALDADA |
+| C-016 | "Las features de velocity son constantes cero en la validación (10 de 15.318 filas no nulas), por el hueco de 15,77 días; con semántica online, `tx_count_5min` alcanza PR-AUC 0,4012." | Nota 04 D-09; nota 06 §B.2.5 | RESPALDADA |
+| C-017 | "El perfil de comportamiento se persiste y recarga: 4.995 usuarios, el 100 % con historial reciente (media 7,16 tx)." | Nota 04 D-10 | RESPALDADA |
+| C-018 | "El cold start concentra el 66,5 % del coste de e18 ($2.125 de $3.195), con PR-AUC 0,6420 frente a 0,9400 en warm y lift 0,856." | Nota 04 D-14; nota 05 A-18 | RESPALDADA |
+| C-019 | "El reweighting cambia el ranking (18,05 % de pares discordantes), desplaza el umbral ×17 y empeora la calibración; e05 es el mejor calibrado (Brier 0,0189)." | Nota 04 D-16/D-17/D-18 | RESPALDADA |
+| C-020 | "s08 no está calibrado (Brier 0,04294; pendiente 0,339); un Platt ajustado en `val_select` lo llevaría a 0,01704 sin alterar el ranking (diagnóstico, no aplicado)." | Nota 05 A-13/A-14 | RESPALDADA (diagnóstico) |
+| C-021 | "s08 presenta un shift OOF↔servicio: KS D 0,7846; 84,9 % de las puntuaciones fuera del rango de entrenamiento." | Nota 05 A-11 | RESPALDADA |
+| C-022 | "s06 evaluó pesos retirados (0,70/0,30 frente a 0,85/0,15 vigentes); su igualdad de coste con e18 es aritmética (+90 FP/+3 TP = 30 FP por fraude)." | Nota 05 A-01/A-02/A-07 | RESPALDADA |
+| C-023 | "El estado vivo ocupa el 86,8 % del release; con cuatro escritores concurrentes, 231 de 240 lecturas fallaron." | Nota 06 AR-01/AR-02 | RESPALDADA |
+| C-024 | "La latencia de decisión es de 121–173 ms de mediana (p95 178–252 ms); el 61,8 % del tiempo es `pandas.to_datetime` y la capacidad es de 5–8 decisiones/s." | Nota 06 AR-07/AR-08 | RESPALDADA |
+| C-025 | "El historial de serving excluye el 6,79 % de las transacciones y borra el 78,57 % de las ráfagas, que son el 96,43 % del fraude." | Nota 06 AR-05 | RESPALDADA |
+
+## 2. DISEÑO ADOPTADO (C-026…C-035, C-068…C-071, C-073)
+
+| ID | Texto sugerido para el artículo | Fuente (nota y §) | Estado |
+|---|---|---|---|
+| C-026 | "La arquitectura final separa artefactos inmutables de estado vivo (`var/state/<version>`) y escribe el estado de forma atómica y sincronizada." | Nota 08 RM-07/RM-08 | DISEÑO ADOPTADO |
+| C-027 | "El contrato versionado cubre las dos etapas: 19 features del base, entradas del meta-modelo, scaler, umbral y hash; un único `feature_contract.json` por release, validado al arrancar." | Nota 08 RM-13 | DISEÑO ADOPTADO |
+| C-028 | "Política de arranque: fallo duro si falta el modelo base; degradación declarada y fallback explícito para las entradas del meta-modelo." | Nota 08 RM-10; nota 05 A-19 | DISEÑO ADOPTADO |
+| C-029 | "Una sola regla de decisión: umbral del meta-modelo (0,4802 en el `s08` de laboratorio) reconciliado con la banda crítica 0,50; las cuatro bandas tienen acción definida." | Nota 05 A-15; nota 08 RM-04 | DISEÑO ADOPTADO (cifra: laboratorio) |
+| C-030 | "La ventana de velocity comparte semántica entre batch y serving; el filtro anti-envenenamiento se limita al perfil agregado." | Nota 08 RM-01 | DISEÑO ADOPTADO |
+| C-031 | "Canal de etiquetas con maduración y muestreo aleatorio de LOW/MEDIUM." | Nota 08 RM-02/RM-23 | DISEÑO ADOPTADO |
+| C-032 | "Observabilidad de las dos etapas: score base, score meta, calibración, shift, cold start, cobertura de señales, prevalencia y drift." | Nota 08 RM-22/RM-24/RM-25 | DISEÑO ADOPTADO |
+| C-033 | "Estado compartido entre réplicas mediante registro de eventos *append-only*." | Nota 08 RM-16 | DISEÑO ADOPTADO |
+| C-034 | "Se adopta `s08@e18` por compatibilidad con la política de umbrales y coste mínimo del estudio, no por superioridad estadística: los tres candidatos son indistinguibles (6/6 IC incluyen 0)." | Nota 05 A-15/§14.E; nota 03 D-14; nota 08 RM-05 | DISEÑO ADOPTADO |
+| C-035 | "`is_cold_start` entra al vector del modelo base; el meta-modelo no lo vuelve a ponderar para evitar doble conteo; contrato y umbrales se re-derivan." | Nota 08 RM-14; nota 05 A-04/A-06 | DISEÑO ADOPTADO |
+| C-036 | "La evidencia del laboratorio se versiona (config, hash, métricas, contrato, puntos de operación); la reproducibilidad es verificable, no solo reejecutable." | Nota 08 RM-11 | DISEÑO ADOPTADO |
+| C-068 | "El `s08` de laboratorio no persiste el meta-modelo; la arquitectura final persiste scaler, logística, IF, umbral y contrato." | Nota 06 PR-40; nota 08 RM-05 | DISEÑO ADOPTADO |
+| C-069 | "SHAP explica el modelo base; la arquitectura final declara la explicación de la cascada o etiqueta la explicación como 'modelo base'." | Nota 05 A-20 | DISEÑO ADOPTADO |
+| C-070 | "El laboratorio no define degradación ante señal auxiliar ausente; la arquitectura final define un fallback explícito." | Nota 05 A-19 | DISEÑO ADOPTADO |
+| C-071 | "El `s08` de laboratorio tiene colinealidad cold/behavioral: cold coeficiente 1,844, behavioral 1,159, y behavioral=0 en las 964 filas cold. El diseño final trata el cold una sola vez." | Nota 05 A-04/A-06 | DISEÑO ADOPTADO |
+| C-073 | "`s06` no se promueve con los números publicados: pesos retirados y FPR +70 % relativo." | Nota 05 A-01/A-07/§14.E | DISEÑO ADOPTADO |
+
+## 3. PENDIENTE DE RE-MEDICIÓN (C-038…C-045)
+
+| ID | Texto sugerido (con hueco declarado) | Fuente (nota y §) | Estado |
+|---|---|---|---|
+| C-038 | "La paridad de semántica de velocity mejora el PR-AUC y el coste en `[[FALTA: re-medir RM-01]]`." | Nota 08 RM-01 | PENDIENTE DE RE-MEDICIÓN |
+| C-039 | "Con costes derivados de medición, el ranking de candidatos es `[[FALTA: re-medir RM-03]]`." | Nota 08 RM-03; nota 07 CR-07 | PENDIENTE DE RE-MEDICIÓN |
+| C-040 | "Bajo la regla única de decisión, el punto de operación y el coste son `[[FALTA: re-medir RM-04]]`." | Nota 08 RM-04 | PENDIENTE DE RE-MEDICIÓN |
+| C-041 | "El Brier/ECE del `s08` final, tras Platt y sobre el `e18'`, es `[[FALTA: re-medir RM-05]]`." | Nota 08 RM-05; nota 05 A-14 | PENDIENTE DE RE-MEDICIÓN |
+| C-042 | "La latencia p50/p95 de la cascada completa es `[[FALTA: re-medir RM-18/RM-20]]`." | Nota 08 RM-18/RM-20 | PENDIENTE DE RE-MEDICIÓN |
+| C-043 | "La capacidad (decisiones/s) tras desacoplar el trabajo bloqueante es `[[FALTA: re-medir RM-21]]`." | Nota 08 RM-21 | PENDIENTE DE RE-MEDICIÓN |
+| C-044 | "El efecto de `is_cold_start` como entrada del base sobre PR-AUC y coste del `e18'` es `[[FALTA: re-medir RM-14]]`." | Nota 08 RM-14 | PENDIENTE DE RE-MEDICIÓN |
+| C-045 | "Los valores de referencia de drift, ratio FP y cold start en operación son `[[FALTA: re-medir RM-22/24/25]]`." | Nota 08 RM-22/RM-24/RM-25 | PENDIENTE DE RE-MEDICIÓN |
+
+## 4. NO USAR (C-046…C-063): afirmaciones del informe v3.2 refutadas y su reformulación
+
+| ID | Afirmación que NO debe repetirse | Reformulación defendible | Fuente |
+|---|---|---|---|
+| C-046 | "e18 domina todos los rangos operativos." | "e18 es el mejor supervisado de una sola etapa; en recall ≥0,90 `s08@e18` alcanza mayor precision (0,5018 vs 0,4505) y las diferencias entre candidatos no son separables." | Nota 02 AUD-I04; nota 03 D-14 |
+| C-047 | "Mismo recall (0,891)." | "Prácticamente idéntico: un fraude de diferencia (139 vs 138 TP), con +7 ganados y −6 perdidos." | Nota 02 AUD-I05 |
+| C-048 | "P = 0,997" como p-valor. | "299/300 remuestreos a favor (proporción bootstrap, no p-valor); el IC por filas excluye 0; error de Monte Carlo 0,0032." | Nota 02 AUD-I03; nota 03 D-09 |
+| C-049 | "Única opción que mejora significativamente PR-AUC y coste." | "La familia de arquitecturas mejora al baseline; con max-T ninguna comparación individual sobrevive; la identidad del ganador no está establecida." | Nota 03 D-07; nota 02 AUD-D09 |
+| C-050 | "e18 es el mejor resultado del estudio." | "Mejor supervisado de una sola etapa; `s06@e18` tiene el PR-AUC máximo y `s08@e18` el coste mínimo." | Nota 02 AUD-D01 |
+| C-051 | "e18 usa 21 features." | "19 features (25 − 7 + 1); el 21 corresponde a e13." | Nota 02 AUD-I07; nota 04 D-19 |
+| C-052 | "Las tres piezas son necesarias." | "El efecto es compuesto, no aditivo; la contribución de velocity es −0,0007 de PR-AUC y ≈2 % del ahorro." | Nota 02 AUD-D02 |
+| C-053 | "e18 es un pipeline más simple." | "Modelo más simple (19 features), pero el contrato de serving (25) debe ampliarse con `is_cold_start`." | Nota 02 AUD-D03; nota 06 AR-12 |
+| C-054 | "Los target encodings se correlacionan con el artefacto `D_NEW_*`." | "La inestabilidad es estructural: el 100 % de las filas cambia entre OOF y full-fit; el 81,2 % recibe soporte futuro." | Nota 02 AUD-I09; nota 04 D-04/D-06 |
+| C-055 | "La velocity no es reproducible en serving." | "La semántica del historial no está alineada: el filtro anti-envenenamiento borra el 78,57 % de las ráfagas." | Nota 04 D-10; nota 06 AR-05 |
+| C-056 | "El cold start identifica usuarios más arriesgados." | "Es un marcador de fiabilidad del perfil (lift ≈ 0,86–1,00) y concentra el 66,5 % del coste." | Nota 04 D-13; nota 05 A-18 |
+| C-057 | "s06 es e18 con más detección en cold start." | "s06 reordena el segmento cold y desplaza el umbral global; evaluó pesos retirados." | Nota 05 A-01/A-07 |
+| C-058 | "s08 es la mejor arquitectura de fusión." | "`s08` es el candidato compatible con la política de umbrales y el de menor coste del estudio; su ventaja no es separable y exige corregir calibración y shift." | Nota 05 A-16/§12.3 |
+| C-059 | "El baseline es mejor en el rango conservador." | "En recall ≥0,70 e18 gana en precision (0,8271 vs 0,8209), FPR (0,00791 vs 0,00825), alertas (133 vs 134) y coste ($7.015 vs $7.020); la diferencia no es concluyente." | Nota 02 AUD-I06 |
+| C-060 | "Fraudes perdidos vs baseline" como columna. | "Desglose bidireccional: +7 ganados / −6 perdidos; el 17 es el FN propio de e18." | Nota 02 AUD-I02; nota 05 §12.1 |
+| C-061 | "Costes $5/$150 validados." | "Supuesto explícito, no validado; la media real del fraude es $233,26." | Nota 07 CR-01/CR-03 |
+| C-062 | "e15 es un cambio mínimo sin tocar features de servicio." | "Reduce el vector de 25 a 22; a umbral 0,50 es peor que el baseline ($7.530 vs $6.740)." | Nota 02 AUD-D04 |
+| C-063 | "El servicio implementa la decisión del laboratorio." | "El umbral coste-óptimo cae en MEDIUM y no genera alertas con `critical=0,50`." | Nota 06 AR-13; nota 07 CR-14 |
+
+**También NO USAR** (sin ID propio, agrupadas por afinidad):
+
+- "spw=auto solo funciona con cold start" — hipótesis post-hoc sobre un
+  factorial incompleto (5 de 8 celdas); reformular como hipótesis no
+  verificable. (Nota 02 AUD-D06.)
+- "af180ebe es el estado del commit" — es el digest SHA-256 del árbol de
+  `artifacts/3.0.0`, no un objeto de Git. (Nota 02 C-16.)
+- "El sistema reduce pérdidas" — el sistema detecta y prioriza revisión; el FN
+  de $150 no se materializa en el flujo actual. (Nota 07 §5.4.)
+- "La calibración descalifica a s08" — la calibración es separable del ranking;
+  el defecto duro es el shift OOF↔serving. (Nota 05 §5.2/A-11.)
+- "PR-AUC 0,8525 (+0,0363) y recall 0,9038 (+0,013)" en la misma viñeta — dos
+  referencias mezcladas (+0,0363 vs e01; +0,013 vs e18). (Nota 02 AUD-I13.)
+
+## 5. Claims nuevos de la decisión editorial (C-064…C-067, C-072)
+
+| ID | Texto sugerido | Fuente (nota y §) | Estado |
+|---|---|---|---|
+| C-064 | "`s08` es el único candidato compatible con el umbral de producción 0,50: umbral 0,4802; a 0,50, 281 alertas (+5) y $2.950 (−$25)." | Nota 05 A-15 | RESPALDADA (laboratorio) |
+| C-065 | "`s08` comparte el 87,8 % de sus alertas con `e18` (Jaccard 0,878); su ventaja de coste no es separable (IC jackknife [−$199,+$639])." | Nota 05 A-16/§12.3 | RESPALDADA |
+| C-066 | "`s08` presenta un shift OOF↔serving grave: KS D 0,7846; 84,9 % de las puntuaciones fuera del rango de entrenamiento; lift de cold invertido (1,091→0,856)." | Nota 05 A-11/A-12 | RESPALDADA (diagnóstico) |
+| C-067 | "La calibración de `s08` es corregible con Platt en `val_select`: Brier 0,04294→0,01704, ECE 0,05443→0,00707, PR-AUC invariante (0,85251). Diagnóstico, no aplicado." | Nota 05 A-14 | RESPALDADA (diagnóstico) |
+| C-072 | "El coste de la cascada no domina la latencia: IF 7,69 ms + meta 0,177 ms frente a 121–173 ms del estado." | Nota 06 §B.5.5 | RESPALDADA |
+
+---
+
+## 6. Conteo y uso
+
+- **Respaldadas**: 25 (C-001…C-025) + 5 nuevas (C-064…C-067, C-072) = **30**.
+- **Diseño adoptado**: 11 (C-026…C-036) + 5 nuevas (C-068…C-071, C-073) = **16**.
+- **Pendientes de re-medición**: **8** (C-038…C-045).
+- **No usar**: **18** (C-046…C-063) + 5 agrupadas sin ID = **23**.
+- Total: **73** claims con ID + 5 agrupadas.
+
+**Recordatorio de redacción**: las afirmaciones DISEÑO ADOPTADO se escriben en
+presente de arquitectura ("el sistema separa…", "la política define…"), nunca
+como resultados medidos; las PENDIENTE DE RE-MEDICIÓN llevan su `[[FALTA]]`
+en el texto hasta que exista la medición.
+
+---
+
+**IDs de trazabilidad emitidos en esta nota:** `[C-001]`…`[C-073]` y las cinco
+agrupadas de la sección 4. [INFERIDO] la agrupación por estado y los textos
+sugeridos; las cifras son [DOCUMENTADO] en las notas de origen con el ID
+indicado.
