@@ -8,39 +8,34 @@
 La política de decisión convierte el score en acciones: una función de coste
 elige el punto de operación y unas bandas de riesgo asignan la acción.
 
-El modelo de coste es un supuesto, no un dato: USD~5 por alerta revisada
-(falso positivo) y USD~150 por fraude no detectado, constantes nacidas en el
-primer commit sin derivación documentada.
+El modelo de coste es un supuesto, no un dato: USD~5 por alerta revisada y
+USD~150 por fraude no detectado, constantes nacidas en el primer commit sin
+derivación documentada.
 % [C-061] [notas/07 · CR-01, CR-02]
-El análisis de sensibilidad muestra que el supuesto no es decorativo: la
-media medida del importe del fraude es de USD~233,26 (mediana USD~100,00),
-de modo que la constante de 150 no describe ni la media ni la mediana;
-% [notas/07 · CR-03]
-recalculado por importe, el coste declarado infravalora el medido en un
-factor de 7,0 a 10,9.
-% [notas/07 · CR-06]
+El supuesto no es decorativo: la media medida del importe del fraude es de
+USD~233,26 (mediana USD~100,00), de modo que la constante de 150 no
+describe ni la media ni la mediana y, recalculado por importe, el coste
+declarado infravalora el medido en un factor de 7,0 a 10,9.
+% [notas/07 · CR-03] [notas/07 · CR-06]
 El ganador por coste cambia con el supuesto: \texttt{s08@e18} gana 3 de 4
 escenarios planos, \texttt{e18} con fraude valorado por importe y
-\texttt{s06@e18} bajo la semántica de bloqueo; los márgenes entre candidatos
-(USD~0--360) son menores que la semianchura jackknife del $\Delta$coste
-(USD~419), por lo que ningún escenario separa estadísticamente a los
-candidatos.
-% [notas/07 · CR-07, CR-08]
-Lo que sí es robusto: los tres candidatos superan al baseline en los 8
-escenarios de coste evaluados.
-% [notas/07 · CR-09]
+\texttt{s06@e18} bajo la semántica de bloqueo; los márgenes (USD~0--360) son
+menores que la semianchura jackknife del $\Delta$coste (USD~419), de modo
+que ningún escenario separa estadísticamente a los candidatos, mientras que
+los tres superan al baseline en los 8 escenarios evaluados.
+% [notas/07 · CR-07, CR-08] [notas/07 · CR-09]
 Por eso la comparación de arquitecturas no se apoya en el coste
 (sección~IV); el re-ranking con costes derivados de medición queda pendiente
 (sección~III).
 
 La política de bandas vigente durante el estudio (ADR-002) cortaba en 0,05,
-0,25 y 0,50 y solo alertaba en HIGH y CRITICAL; dos de las cuatro bandas no
-tenían acción implementada (MEDIUM sin acción, CRITICAL idéntica a HIGH) y
-la revisión del analista no alteraba el estado de la transacción.
+0,25 y 0,50 y solo alertaba en HIGH y CRITICAL; dos bandas no tenían acción
+implementada y la revisión del analista no alteraba el estado de la
+transacción.
 % [notas/07 · CR-15, CR-16] [notas/06]
 Además, los umbrales de coste de \texttt{e01} (0,0145), \texttt{e18}
-(0,1413) y \texttt{s06} (0,1638) caen en bandas sin alerta, de modo que el
-punto de operación del laboratorio no generaba ninguna alerta en producción.
+(0,1413) y \texttt{s06} (0,1638) caen en bandas sin alerta: el punto de
+operación del laboratorio no generaba ninguna alerta en producción.
 % [C-063] [notas/07 · CR-14] [notas/06 · AR-13]
 El diseño adoptado corrige esta desconexión con una regla única de decisión:
 el umbral del meta-modelo (0,4802 en el laboratorio) se reconcilia con la
@@ -51,35 +46,31 @@ Bajo esa regla única, el punto de operación y el coste finales son
 [[FALTA: re-medir RM-04]].
 % [C-040]
 
-El umbral, además, requiere que el score se comporte como una probabilidad o
-que la selección sea empírica. Los scores no son
-probabilidades calibradas: en la banda del umbral teórico
+El umbral requiere que el score se comporte como probabilidad o que la
+selección sea empírica. Los scores no son probabilidades calibradas: en la
+banda del umbral teórico
 $t^\ast = C_{\mathrm{FP}}/(C_{\mathrm{FP}}+C_{\mathrm{FN}})$ la tasa real de
-fraude varía del 0,40 \% al 3,92 \% según el candidato, con un exceso de
+fraude varía del 0,40 \% al 3,92 \% según el candidato, con exceso de
 probabilidad predicha del +5,3 \% al +108,8 \%.
 % [notas/07 · CR-11]
 Aplicar $t^\ast$ sin calibrar perjudica a los tres candidatos no baseline
 (p. ej. \texttt{e18}: +USD~1.700 y 3,7 veces más alertas), por lo que el
 umbral se elige por minimización empírica del coste en
-\texttt{val\_select} ---el procedimiento que la auditoría califica de
-correcto--- y la salida se calibra a posteriori con Platt sobre
+\texttt{val\_select} y la salida se calibra con Platt sobre
 \texttt{val\_select}, coherente con la literatura de calibración previa a
 umbrales~\cite{niculescumizil2005predicting}.
 % [notas/07 · CR-12, §4.10] [C-067]
 
-La capacidad de revisión se midió con la precisión en los primeros $K$
-alertas (precision@K). En $K=250$, \texttt{s08@e18} registra 0,556 y
-\texttt{e18} 0,544: la diferencia equivale a tres transacciones de las 156 y
-a 0,4 errores estándar binomiales; el contraste no resuelve.
+La capacidad de revisión se midió con precision@K: en $K=250$,
+\texttt{s08@e18} registra 0,556 y \texttt{e18} 0,544 (diferencia de tres
+transacciones de las 156; el contraste no resuelve).
 % [notas/05 · §4.2]
-El volumen de alertas es estable entre candidatos (268--361 por 10 días;
-87,5--117,8 por 1.000 transacciones) y la carga escala linealmente: a
-30.640 transacciones por día, \texttt{e18} generaría 2.080 alertas diarias,
-unas 173,3 horas de analista al día; la capacidad de revisión es una
-restricción de diseño y no un detalle de operación.
+El volumen de alertas es estable entre candidatos (268--361 por 10 días) y
+la carga escala linealmente: a 30.640 transacciones por día, \texttt{e18}
+generaría 2.080 alertas diarias, unas 173,3 horas de analista al día; la
+capacidad de revisión es una restricción de diseño.
 % [notas/07 · §3.8, CR-21]
-La decisión de adopción se apoya también en la continuidad operativa:
-\texttt{s08@e18} comparte el 87,8 \% de sus alertas con \texttt{e18}
-(Jaccard 0,878), de modo que el cambio de candidato no reordena el trabajo
-de revisión.
+La adopción se apoya también en la continuidad operativa: \texttt{s08@e18}
+comparte el 87,8 \% de sus alertas con \texttt{e18} (Jaccard 0,878), de modo
+que el cambio de candidato no reordena el trabajo de revisión.
 % [C-065] [notas/05 · A-16]

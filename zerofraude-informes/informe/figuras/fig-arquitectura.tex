@@ -1,0 +1,66 @@
+% Fig. 1 — Arquitectura del sistema y flujo de una transacción (esquema.md §4, Fig. 1).
+% Fuentes: notas/09 (stack), notas/21 (RM-NAR clase A), notas/05 §7.1, notas/06 §B (AR-11),
+% notas/08 (RM-07/08/13/16/22-24), notas/22_registro_afirmaciones (C-026..C-036, C-063).
+% Regla: diseño esquemático en presente (DISEÑO ADOPTADO); las bandas 0,05/0,25/0,50 son
+% la política ADR-002 vigente [notas/07 · §5.1]. Sin cifras "de la versión final".
+% Formato: figure* a ancho completo; fuentes del nodo base 8pt (\footnotesize) y cuerpo 7pt
+% (\scriptsize), ambas por encima del mínimo de 7pt; relleno de grises para legibilidad B/N.
+\begin{figure*}[!t]
+\centering
+\begin{tikzpicture}[>=Stealth, line cap=round]
+  \tikzset{
+    comp/.style={draw, fill=gray!12, rounded corners=1.5pt, align=left,
+                 font=\scriptsize, inner sep=4pt},
+    sop/.style={draw, fill=gray!4, rounded corners=1.5pt, align=left,
+                font=\scriptsize, inner sep=4pt},
+    flecha/.style={->, thick},
+    punta/.style={->, densely dashed, thin, black!60},
+    rot/.style={font=\scriptsize},
+  }
+  % --- Componentes principales ---
+  \node[comp, anchor=south west] (fe) at (0,0)
+    {{\bfseries Frontend (React + TypeScript)}\\
+     transacciones, riesgo, alertas\\
+     e indicadores (dashboard)};
+  \node[comp, anchor=south west] (be) at (5.8,0)
+    {{\bfseries Backend (Java \textperiodcentered\ Spring Boot)}\\
+     API REST; persiste la transacción\\
+     y solicita el score al servicio ML;\\
+     clasifica en bandas LOW/MEDIUM/\\
+     HIGH/CRITICAL ($0{,}05/0{,}25/0{,}50$)\\
+     y genera las alertas};
+  \node[comp, anchor=south west] (ml) at (12.4,0)
+    {{\bfseries Servicio ML (Python)}\\
+     base LightGBM (19 features, con\\
+     \texttt{is\_cold\_start}) $\rightarrow$ meta-modelo\\
+     logístico OOF (logit base + anomalía\\
+     + desviación + cold); IF en paralelo};
+  % --- Flujo de una transacción ---
+  \draw[flecha] ([yshift=6pt]fe.east)  -- node[above, rot]{transacción} ([yshift=6pt]be.west);
+  \draw[flecha] ([yshift=-7pt]be.west) -- node[below, rot]{banda / alerta} ([yshift=-7pt]fe.east);
+  \draw[flecha] ([yshift=6pt]be.east)  -- node[above, rot]{features} ([yshift=6pt]ml.west);
+  \draw[flecha] ([yshift=-7pt]ml.west) -- node[below, rot]{score} ([yshift=-7pt]be.east);
+  % --- Soporte: artefactos, estado, etiquetas y observabilidad ---
+  \node[sop, anchor=north west] (art) at (0,-0.55)
+    {{\bfseries Artefactos por release (inmutables)}\\
+     \texttt{feature\_contract.json} de dos etapas,\\
+     umbral, scaler, meta-modelo, IF};
+  \node[sop, anchor=north west] (est) at (5.8,-0.55)
+    {{\bfseries Estado vivo (fuera del release)}\\
+     \texttt{var/state/<version>}, escritura\\
+     atómica (\texttt{os.replace} + \texttt{fsync})};
+  \node[sop, anchor=north west] (etq) at (12.4,-0.55)
+    {{\bfseries Etiquetas y observabilidad}\\
+     canal con maduración y muestreo\\
+     aleatorio de LOW/MEDIUM; monitoreo\\
+     de calibración, shift y cold start};
+  \draw[punta] (be.south) -- (est.north);
+  \draw[punta] ([xshift=-8pt]be.south) -- (art.north east);
+  \draw[punta] (ml.south) -- (etq.north);
+  \draw[punta] ([xshift=8pt]ml.south west) -- (est.north east);
+\end{tikzpicture}
+\caption{Arquitectura de ZeroFraudE y flujo de una transacción. Las bandas cortan
+en $0{,}05/0{,}25/0{,}50$; el estado de serving vive fuera del release y el
+contrato de features de dos etapas se valida al arrancar el servicio.}
+\label{fig:arquitectura}
+\end{figure*}

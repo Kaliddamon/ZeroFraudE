@@ -1,0 +1,44 @@
+% Fig. 2 — Línea de tiempo de decisiones de modelado (esquema.md §4, Fig. 2).
+% Fuentes: notas/20 §3 (hitos 1-12 de la línea de tiempo v0 -> v3.2, condensados en 9),
+% con IDs de cada hito citados aquí: nota 09 (anteproyecto); nota 07 CR-01 y [AUTOR-01]
+% [AUTOR-08] (primer commit ecf2588); nota 02 AUD-R13 (baseline e01); nota 02 AUD-I08,
+% nota 07 §5.1, [AUTOR-02] [AUTOR-03] (ADR-001/002, commit 5666971); nota 01 §2 (laboratorio);
+% nota 01 H-01 (higiene e15-e18); nota 01 H-11/H-12 (INC-001); nota 01 §4.3/§8 y §15
+% (fusiones y decisión pendiente); notas 02-07 (auditorías #1-#6), nota 08 (roadmap RM),
+% [AUTOR-DEC-B] [AUTOR-DEC-A] (decisión editorial).
+% Formato: columna única; texto a 7pt (\scriptsize) >= mínimo; escala de grises
+% (rellenos gray!10/40); cada hito es una línea para minimizar altura.
+\begin{figure}[!t]
+\centering
+\begin{tikzpicture}[line cap=round]
+  \tikzset{
+    hito/.style={draw, fill=gray!10, rounded corners=1pt, align=left,
+                 font=\scriptsize, inner sep=2.5pt},
+    fase/.style={font=\scriptsize\bfseries, anchor=east},
+  }
+  \draw[thick, black!60] (1.95,0.30) -- (1.95,-4.46);
+  \node[hito, anchor=west] at (2.20, 0.00) {Anteproyecto: stack, restricción económica, descarte de GNN};
+  \node[hito, anchor=west] at (2.20,-0.52) {Primer commit \texttt{ecf2588}: LightGBM y costes placeholders};
+  \node[hito, anchor=west] at (2.20,-1.04) {Baseline \texttt{e01}: LightGBM, 25 features, PR-AUC 0,8162};
+  \node[hito, anchor=west] at (2.20,-1.56) {ADR-001/002: IF para cold start; bandas 0,05/0,25/0,50};
+  \node[hito, anchor=west] at (2.20,-2.08) {Laboratorio: 34 corridas, particiones 70/85, test sellado};
+  \node[hito, anchor=west] at (2.20,-2.60) {Higiene: sin TE ni velocity; \texttt{spw} auto + cold $\rightarrow$ \texttt{e18}};
+  \node[hito, anchor=west] at (2.20,-3.12) {INC-001: el guard aborta la mutación; 214 pruebas en verde};
+  \node[hito, anchor=west] at (2.20,-3.64) {Fusiones: \texttt{s06} PR-AUC máx., \texttt{s08} coste mín.; sin decisión};
+  \node[hito, anchor=west] at (2.20,-4.16) {Auditorías \#1--\#6, roadmap RM y decisión editorial \texttt{s08@e18}};
+  \node[fase] at (1.90, 0.00) {anteproy.};
+  \node[fase] at (1.90,-0.52) {09-05};
+  \node[fase] at (1.90,-1.04) {\texttt{e01}};
+  \node[fase] at (1.90,-1.56) {ADR-002};
+  \node[fase] at (1.90,-2.08) {estudio};
+  \node[fase] at (1.90,-2.60) {\texttt{e18}};
+  \node[fase] at (1.90,-3.12) {INC-001};
+  \node[fase] at (1.90,-3.64) {fusiones};
+  \node[fase] at (1.90,-4.16) {11-12};
+  \foreach \y in {0.00,-0.52,-1.04,-1.56,-2.08,-2.60,-3.12,-3.64,-4.16}
+    \filldraw[fill=gray!40, draw=black] (1.95,\y) circle (1.4pt);
+\end{tikzpicture}
+\caption{Línea de tiempo de las decisiones de modelado, del anteproyecto a la
+arquitectura final.}
+\label{fig:genealogia}
+\end{figure}

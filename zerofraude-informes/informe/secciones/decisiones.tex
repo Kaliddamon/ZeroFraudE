@@ -6,145 +6,128 @@
 % se formulan como hipótesis de diseño; las [NO SOSTENIBLE] se narran como refutadas.
 \section{Evolución de decisiones de modelado}
 
+\input{figuras/fig-genealogia}
+
 Esta sección narra la cadena de decisiones desde el baseline \texttt{e01}
----el espejo del modelo productivo: LightGBM con 25
-features--- hasta la arquitectura final.
-% [notas/02 · AUD-R13]
-Para cada decisión se indica el problema que la motivó, las alternativas
-consideradas, la decisión adoptada y la evidencia con que las auditorías la
-contrastaron. Las razones no documentadas se formulan como hipótesis de
-diseño o se dejan fuera.
-% [notas/20]
+---el espejo del modelo productivo: LightGBM con 25 features--- hasta la
+arquitectura final; la Fig.~\ref{fig:genealogia} resume la línea de tiempo
+de los hitos.
+% [notas/02 · AUD-R13] [notas/20]
+Para cada decisión se indican problema, alternativas, decisión adoptada y
+evidencia; lo no documentado se formula como hipótesis o se deja fuera.
 
 \subsection{Modelo base}
-El problema era puntuar transacciones tabulares (importes, comercios,
-dispositivos, países e historial por usuario) con una prevalencia de fraude
-de 5,5 \%, con inferencia económica en CPU y resultados interpretables para
-los responsables del monitoreo.
+El problema era puntuar transacciones tabulares con prevalencia de fraude de
+5,5 \%, inferencia económica en CPU y resultados interpretables.
 % [notas/20 §2a] [nota 09 · interpretabilidad]
-Las alternativas eran la regresión logística, probada en el estudio
-(\texttt{e07}); XGBoost, citado en el anteproyecto vía el referente de AWS
-sin prueba en el estudio; las GNN de los referentes industriales, descartadas
-por complejidad para un proyecto pequeño; y las reglas estáticas que el
-proyecto pretendía superar.
+Las alternativas eran la regresión logística (probada, \texttt{e07}),
+XGBoost (citado vía AWS sin prueba), las GNN (descartadas por complejidad
+para un proyecto pequeño) y las reglas estáticas que el proyecto pretendía
+superar.
 % [notas/20 §2a] [nota 09 · H-06] [SOTA-005]
-LightGBM no fue una elección deliberada del estudio: fue la condición de
-partida del primer commit, confirmada por el autor, y el estudio la conservó
-y la contrastó frente a la alternativa lineal, que resultó inferior
-($\Delta$PR-AUC $-0{,}1245$; IC $[-0{,}1691, -0{,}0792]$), con la salvedad de que
-esa alternativa se entrenó con 17,6 \% más filas.
+LightGBM no fue una elección del estudio sino la condición de partida del
+primer commit; el estudio la contrastó frente a la alternativa lineal,
+inferior ($\Delta$PR-AUC $-0{,}1245$; IC $[-0{,}1691, -0{,}0792]$), con la
+salvedad de que esa alternativa se entrenó con 17,6 \% más filas.
 % [AUTOR-01] [C-012] [notas/03 · D-03]
 
 \subsection{Señal auxiliar de anomalía}
-El problema era el cold start: usuarios sin historial sobre los que el
-modelo supervisado no dispone de señal.
+El problema era el cold start: usuarios sin historial sin señal supervisada
 % [AUTOR-02]
-Las alternativas citadas en el anteproyecto eran el autoencoder, el Random
-Cut Forest y las reglas por umbral.
+; las alternativas citadas eran el autoencoder, el Random Cut Forest y las
+reglas por umbral.
 % [notas/20 §2b] [nota 09]
-La decisión fue introducir Isolation Forest (IF) como señal de escalada
-separada del score (ADR-001), no como término del score.
-% [notas/20 §2b]
-La evidencia la respalda por ablación: integrar \texttt{anomaly\_score} al
-score costó +USD~1.265 con +343 falsos positivos, y combinar ambas señales
-empeoró el PR-AUC.
-% [notas/01 · H-03, H-04]
+La decisión (ADR-001) fue introducir Isolation Forest (IF) como señal de
+escalada separada del score, no como término del score; la ablación la
+respalda: integrar \texttt{anomaly\_score} al score costó +USD~1.265 con
++343 falsos positivos, y combinar ambas señales empeoró el PR-AUC.
+% [notas/20 §2b] [notas/01 · H-03, H-04]
 
 \subsection{Perfiles de comportamiento}
-El problema era dar soporte a la adaptatividad presumida en el anteproyecto:
-comparar cada transacción contra el patrón propio del usuario.
-% [AUTOR-03]
-Las alternativas eran features de velocity sin perfil agregado, reglas por
-usuario o no mantener estado.
-% [notas/20 §2c]
-La decisión fue mantener perfiles por usuario con una desviación
-comportamental. La medición posterior reclasificó su rol: la señal aislada
-es débil (PR-AUC 0,4274) y añadirla al score base degradó el PR-AUC de
-0,8515 a 0,8461; su valor se realiza como entrada del meta-modelo.
+El problema era dar soporte a la adaptatividad presumida: comparar cada
+transacción contra el patrón propio del usuario; las alternativas eran
+features de velocity sin perfil agregado, reglas por usuario o no mantener
+estado.
+% [AUTOR-03] [notas/20 §2c]
+La decisión fue mantener perfiles por usuario con desviación comportamental;
+la medición posterior reclasificó su rol: la señal aislada es débil (PR-AUC
+0,4274) y añadirla al score base lo degradó de 0,8515 a 0,8461, de modo que
+su valor se realiza como entrada del meta-modelo.
 % [C-014] [notas/05 · A-05]
 
 \subsection{Velocity}
-El patrón de ráfaga concentraba el 48,05 \% del fraude con un ratio de
-importe mediano de 3,06; sobre esa base se plantearon, como hipótesis de
-diseño, ventanas de corto horizonte.
+El patrón de ráfaga concentraba el 48,05 \% del fraude con ratio de importe
+mediano de 3,06; sobre esa base se plantearon, como hipótesis de diseño,
+ventanas de corto horizonte.
 % [notas/04 · FE-009] [notas/20 §2d: reconstrucción]
-La decisión del estudio fue excluirlas del candidato \texttt{e18}; la razón
-declarada ---que no eran reproducibles en serving--- fue refutada: el perfil
-se persiste y recarga con 4.995 usuarios con historial, y la semántica real
-del historial de serving borra el 78,57 \% de las ráfagas.
+El estudio las excluyó del candidato \texttt{e18}; su razón declarada ---que
+no eran reproducibles en serving--- fue refutada: el perfil se persiste y
+recarga con 4.995 usuarios, y la semántica real del historial de serving
+borra el 78,57 \% de las ráfagas.
 % [notas/04 · D-10] [C-017] [notas/06 · AR-05]
-Lo que sí se midió es que las features de velocity eran constantes cero en
-toda la validación del laboratorio, por el hueco de 15,77 días entre
-particiones, y que con semántica online \texttt{tx\_count\_5min} alcanza un
-PR-AUC de 0,4012.
+Lo medido es que las features de velocity eran constantes cero en toda la
+validación, por el hueco de 15,77 días entre particiones, y que con
+semántica online \texttt{tx\_count\_5min} alcanza un PR-AUC de 0,4012.
 % [C-016]
-El autor no recuerda si se conocía el comportamiento constante al decidir
-(pregunta abierta); la exclusión se conserva, su razón declarada queda
-refutada y la paridad de semántica batch/serving adoptada tiene un efecto
-sobre PR-AUC y coste de [[FALTA: re-medir RM-01]].
+El autor no recuerda si se conocía ese comportamiento al decidir; la
+exclusión se conserva, su razón declarada queda refutada y la paridad de
+semántica batch/serving adoptada tiene un efecto sobre PR-AUC y coste de
+[[FALTA: re-medir RM-01]].
 % [AUTOR-04] [C-038] [RM-NAR-01]
 
 \subsection{Cold start}
-El flag nació como mecanismo de gestión de falsos positivos en usuarios
-nuevos, confirmado por el autor, y la medición posterior es consistente con
-esa intención: no identifica usuarios más arriesgados (lift de fraude 0,856
-en \texttt{val\_confirm}), sino la fiabilidad del perfil; el segmento cold
-concentra el 66,5 \% del coste de \texttt{e18} (USD~2.125 de USD~3.195) con
-PR-AUC de 0,6420 frente a 0,9400 en warm.
+El flag nació como gestión de falsos positivos en usuarios nuevos y la
+medición es consistente: no identifica usuarios más arriesgados (lift de
+fraude 0,856 en \texttt{val\_confirm}) sino la fiabilidad del perfil; el
+segmento cold concentra el 66,5 \% del coste de \texttt{e18} (USD~2.125 de
+USD~3.195) con PR-AUC de 0,6420 frente a 0,9400 en warm, y la
+interpretación como factor de riesgo quedó refutada.
 % [AUTOR-06] [C-018] [notas/04 · D-13]
-La interpretación como factor de riesgo quedó refutada. La arquitectura
-final lo trata una sola vez: \texttt{is\_cold\_start} entra al vector del
-modelo base, el meta-modelo no lo vuelve a ponderar para evitar el doble
-conteo, y los pesos de fusión cold (0,85/0,15/0,00) se retiran del camino de
-decisión.
+La arquitectura final lo trata una sola vez: \texttt{is\_cold\_start} entra
+al vector del modelo base, el meta-modelo no lo re-pondera (doble conteo) y
+los pesos de fusión cold (0,85/0,15/0,00) se retiran del camino de decisión.
 % [C-035] [RM-NAR-06] [RM-NAR-14] [AUTOR-DEC-A]
 
 \subsection{Target encoding}
 El problema eran categóricas de alta cardinalidad (5.491 dispositivos, 500
 comercios, 20 países) en un GBDT; la adopción inicial no está documentada y
-se formula como hipótesis de diseño: la elección estándar para alta
-cardinalidad.
+se formula como hipótesis: la elección estándar para alta cardinalidad.
 % [notas/20 §2e]
-La decisión del estudio fue eliminarlos del candidato final. La razón
-declarada al decidir ---un artefacto del generador sobre dispositivos
-nuevos--- era lo que se creía entonces, y la auditoría la refutó como
-mecanismo: la causa real es estructural, pues el 100 \% de las filas cambia
-de valor entre OOF y full-fit, el OOF barajado introduce información futura
-en el 81,2 \% de las filas, y las categorías singleton reciben valores
-irreproducibles en serving.
+El estudio los eliminó del candidato final; la razón declarada ---un
+artefacto del generador sobre dispositivos nuevos--- era lo que se creía
+entonces y la auditoría la refutó como mecanismo: la causa es estructural
+(el 100 \% de las filas cambia de valor entre OOF y full-fit, el OOF
+barajado introduce información futura en el 81,2 \% y las categorías
+singleton reciben valores irreproducibles en serving).
 % [AUTOR-05] [C-015] [notas/04 · D-04, D-05, D-06]
 
 \subsection{Escalado de clases}
-Con una prevalencia de 5,5 \% (16,76 negativos por positivo en
-\texttt{train\_fit}), el modelo sin reweighting perdía recall económico.
-% [notas/20 §2g]
-La cadena experimental fue: sin reweighting (\texttt{e05}), \texttt{sqrt}
-(4,09, la de producción) y \texttt{auto} (16,76); la primera resultó inferior
+Con prevalencia de 5,5 \% (16,76 negativos por positivo en
+\texttt{train\_fit}), el modelo sin reweighting perdía recall económico; la
+cadena experimental fue sin reweighting (\texttt{e05}), \texttt{sqrt} (4,09,
+la de producción) y \texttt{auto} (16,76), con \texttt{e05} inferior
 ($\Delta$PR-AUC $-0{,}0204$; $\Delta$coste +USD~1.050).
-% [C-011]
-La evidencia matizó la explicación: el reweighting cambia el ranking y no
-solo la escala de probabilidades (18,05 \% de pares discordantes), desplaza
-el umbral operativo un factor de 17 y empeora la calibración; \texttt{e05},
-sin reweighting, registró el Brier más bajo de la cadena (0,0189).
+% [notas/20 §2g] [C-011]
+La evidencia matizó la explicación: el reweighting cambia el ranking (18,05
+\% de pares discordantes), desplaza el umbral operativo un factor de 17 y
+empeora la calibración (\texttt{e05} registró el Brier más bajo, 0,0189).
 % [C-019]
 La causalidad declarada ---que \texttt{auto} solo funciona con cold start y
-con los target encodings--- es una hipótesis post-hoc sobre un factorial
-incompleto y no se sostiene; la discrepancia entre el \texttt{sqrt} de
-producción y el \texttt{auto} del estudio queda como pregunta pendiente.
+target encodings--- es una hipótesis post-hoc sobre un factorial incompleto
+y no se sostiene; la discrepancia entre el \texttt{sqrt} de producción y el
+\texttt{auto} del estudio queda como pregunta pendiente.
 % [notas/02 · AUD-D06] [AUTOR-07] [notas/20 §2g]
 
 \subsection{Elección de la arquitectura final}
-La elección entre los candidatos finales se hizo contra la evidencia
-disponible: \texttt{e18}, \texttt{s08@e18} y \texttt{s06@e18} son
-estadísticamente indistinguibles (6 de 6 intervalos pareados incluyen el
-cero), de modo que ni el PR-AUC ni el coste separan la decisión.
+La elección se hizo contra la evidencia disponible: \texttt{e18},
+\texttt{s08@e18} y \texttt{s06@e18} son estadísticamente indistinguibles
+(6 de 6 intervalos pareados incluyen el cero), de modo que ni el PR-AUC ni
+el coste separan la decisión.
 % [C-006] [notas/03 · D-14]
-La arquitectura final adoptada es la cascada \texttt{s08@e18} con
-\texttt{is\_cold\_start} como entrada del base, por compatibilidad con la
-regla de decisión (único candidato con umbral compatible con la banda
-crítica 0,50: 0,4802 en el laboratorio) y criterios no económicos
-documentados, no por superioridad estadística.
-% [AUTOR-DEC-B] [AUTOR-DEC-A] [C-034] [C-064]
+Se adopta la cascada \texttt{s08@e18} con \texttt{is\_cold\_start} como
+entrada del base, por compatibilidad con la regla de decisión (único
+candidato con umbral compatible con la banda crítica 0,50: 0,4802) y
+criterios no económicos documentados, no por superioridad estadística;
 \texttt{s06} no se promueve con los números publicados (pesos retirados
 0,70/0,30 y FPR un 70 \% relativo mayor).
-% [C-073]
+% [AUTOR-DEC-B] [AUTOR-DEC-A] [C-034] [C-064] [C-073]

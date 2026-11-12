@@ -5,28 +5,26 @@
 
 Frente a los objetivos específicos del anteproyecto, el proyecto entrega los
 tres componentes previstos (interfaz web en React y TypeScript, backend
-transaccional en Java con Spring Boot con API REST, y motor de ML en
-Python) operando de extremo a extremo y auditados en el release.
+transaccional en Java con Spring Boot y motor de ML en Python) operando de
+extremo a extremo y auditados en el release.
 % [nota 09 · OBJETIVOS] [notas/06]
-El motor adopta la cascada \texttt{s08@e18} por criterios documentados de
-compatibilidad con la política de decisión, no por superioridad
-estadística, que no es separable.
+El motor adopta la cascada \texttt{s08@e18} por compatibilidad con la
+política de decisión, no por superioridad estadística, que no es separable.
 % [C-034]
 La interpretabilidad exigida se sostiene en la explicabilidad del modelo
 base: SHAP~\cite{lundberg2017shap} explica el modelo que produce el score y
 se declara como tal en la cascada.
 % [C-069]
 La integración queda garantizada por un \texttt{feature\_contract.json}
-versionado por release que cubre las dos etapas y se valida al arrancar;
-% [C-027]
-la validación declarada en términos genéricos en el anteproyecto queda
-concretada en un protocolo por etapas con test sellado, bootstrap pareado y
-control de multiplicidad.
-% [nota 09 · H-08] [C-009] [C-005]
-Y la restricción transversal de economicidad se atiende por dos vías: el
-coste de la cascada no domina la latencia de decisión (el IF añade 7,69 ms
-y el meta-modelo 0,18 ms por decisión) y el modelo de coste queda como
-supuesto versionado, separado de la regla de decisión.
+versionado por release que cubre las dos etapas y se valida al arrancar, y
+la validación declarada en términos genéricos queda concretada en un
+protocolo por etapas con test sellado, bootstrap pareado y control de
+multiplicidad.
+% [C-027] [nota 09 · H-08] [C-009] [C-005]
+La restricción de economicidad se atiende por dos vías: el coste de la
+cascada no domina la latencia de decisión (el IF añade 7,69 ms y el
+meta-modelo 0,18 ms por decisión) y el modelo de coste queda como supuesto
+versionado, separado de la regla de decisión.
 % [C-072] [C-061]
 
 El valor defendible del sistema no son sus métricas de precisión ---no
@@ -37,9 +35,8 @@ registrada, refutada o marcada para re-medición.
 % [notas/30 · MAT-06] [C-023]--[C-025]
 
 Como alcance y trabajo futuro, el plan consiste en contrastar el sistema en
-datos reales con etiquetas maduras y muestreo propio (P-01--P-08), aplicar
-la calibración de Platt y re-verificar el shift
-OOF$\leftrightarrow$serving del meta-modelo como condición previa a
-producción, re-derivar el punto de operación bajo la regla única de
-decisión y completar las re-mediciones pendientes de las secciones~III--VI.
+datos reales con etiquetas maduras y muestreo propio (P-01--P-08), calibrar
+con Platt y re-verificar el shift OOF$\leftrightarrow$serving como condición
+previa a producción, re-derivar el punto de operación bajo la regla única y
+completar las re-mediciones pendientes (secciones~III--VI).
 % [C-031] [C-066] [C-067] [notas/04 §8 · P-01..P-08] [C-038]--[C-045]

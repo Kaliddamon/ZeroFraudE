@@ -15,7 +15,7 @@ superficie de cambio acotada (sección~III).
 % [C-034] [C-023]--[C-036]
 
 Los resultados son interpretables porque las auditorías midieron de qué
-están hechos. La etiqueta es función determinista de campos que el modelo
+están hechos: la etiqueta es función determinista de campos que el modelo
 lee, de modo que las métricas miden en gran parte la reproducción de las
 reglas del generador, no capacidad antifraude transferible.
 % [notas/04 · FE-001]
@@ -23,22 +23,20 @@ La segmentación lo cuantifica: el PR-AUC es 1,0000 en las 105 filas
 nocturnas deterministas y 0,5320 fuera de ellas, donde se genera el 98,1 \%
 del coste.
 % [notas/04 · FE-014]
-El reparto del gain confirma el diagnóstico: 18,21 \% del gain recae en
-features constantes en validación, 14,98 \% en el artefacto horario y 7,13
-\% en features sin señal, frente a un 20,65 \% con señal causal defendible.
+El reparto del gain confirma el diagnóstico: 18,21 \% recae en features
+constantes en validación, 14,98 \% en el artefacto horario y 7,13 \% en
+features sin señal, frente a un 20,65 \% con señal causal defendible.
 % [notas/04 · FE-021]
 Por eso este informe no compara su PR-AUC con el estado del arte.
 
-Los resultados generalizan hasta donde lo permite el diseño experimental, y
-ese alcance se declara con precisión. Todo se mide sobre un dataset
-sintético con etiqueta determinista, con una sola partición temporal y una
-sola semilla de entrenamiento, cuya variabilidad no está acotada.
+Los resultados generalizan hasta donde lo permite el diseño experimental:
+todo se mide sobre datos sintéticos con etiqueta determinista, con una sola
+partición temporal y una sola semilla de entrenamiento, cuya variabilidad no
+está acotada.
 % [notas/01 · H-10] [notas/05 · A-26]
 La confirmación se apoya en 10 días de \texttt{val\_confirm} con 156
-fraudes, de los que 3 días concentran el 47 \%, con el techo de resolución
-ya declarado en la sección~V.
+fraudes, de los que 3 días concentran el 47 \%.
 % [notas/03 · D-12, D-17, D-18]
-En consecuencia, las conclusiones de este artículo caracterizan el
-comportamiento del sistema bajo este generador, este protocolo y estas
-particiones; el contraste con datos reales es la primera prioridad del plan
-de trabajo (sección~VIII).
+Las conclusiones caracterizan el comportamiento del sistema bajo este
+generador, este protocolo y estas particiones; el contraste con datos reales
+es la primera prioridad del plan de trabajo (sección~VIII).

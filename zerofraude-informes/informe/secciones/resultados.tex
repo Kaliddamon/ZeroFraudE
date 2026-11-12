@@ -20,17 +20,16 @@ La etiqueta es función determinista de campos que el modelo lee
 condición que delimita la interpretación de todas las métricas.
 % [notas/04 · FE-001]
 
-La regla de selección fue uniforme para las 34 corridas (18 supervisadas y 16
+La regla de selección fue uniforme en las 34 corridas (18 supervisadas y 16
 de fusión): el umbral se eligió por minimización del coste estimado en
-\texttt{val\_select} ---nunca por F1 ni por PR-AUC aislado---, y
+\texttt{val\_select} ---nunca por F1 ni por PR-AUC aislado--- y
 \texttt{val\_confirm} se reservó para la evaluación.
 % [notas/01 §2.2, §10]
-La auditoría documentó dos matices que el registro adopta como parte del
-resultado: la fase de confirmación fue adaptativa y \texttt{val\_confirm}
-participó en la comparación final de candidatos (por lo que la elección se
-re-enmarca como hipótesis), y con la regla de selección aplicada el candidato
-\texttt{e18} habría sido el seleccionado en 2 de 300 replicados del bootstrap
-conjunto (curse of the winner).
+La auditoría documentó dos matices que el registro adopta: la confirmación
+fue adaptativa y \texttt{val\_confirm} participó en la comparación final
+(la elección se re-enmarca como hipótesis), y con la regla aplicada
+\texttt{e18} habría sido el seleccionado en 2 de 300 replicados del
+bootstrap conjunto (curse of the winner).
 % [notas/03 · D-05, D-06]
 
 Frente al baseline \texttt{e01}, el candidato supervisado \texttt{e18} reduce
@@ -41,30 +40,54 @@ frente a 138 verdaderos positivos).
 La diferencia de PR-AUC es de +0,0353 (intervalo de confianza, IC, por filas
 $[+0{,}0094, +0{,}0669]$).
 % [C-003]
+La Tabla~\ref{tab:candidatos} resume los puntos de operación de los cuatro
+candidatos en esa partición.
+
+% Tabla I — puntos de operación de los candidatos (solo cifras de las notas, con ID).
+% Datos: notas/05 §3.2 (tabla de punto alcanzable: umbral, precision, recall, alertas y
+% coste de e01/e18/s06/s08); PR-AUC: e01 0,8162 [notas/01 · H-01], e18 0,8515 [notas/01],
+% s06 0,8588 [C-008], s08 0,8525 [notas/05 · §5.1 / A-14].
+% Prohibida la columna "fraudes perdidos vs baseline" (notas/22 · C-060).
+\begin{table}[!t]
+\caption{Candidatos en \texttt{val\_confirm} en el umbral elegido en
+\texttt{val\_select} (laboratorio; 3.064 filas, 156 fraudes). El coste está
+en USD y el PR-AUC es global.}
+\label{tab:candidatos}
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lcccccc}
+\hline
+Candidato & Umbral & Precision & Recall & Alertas & Coste & PR-AUC\\
+\hline
+\texttt{e01}    & 0,0145 & 0,2706 & 0,8846 & 510 & 4.560 & 0,8162\\
+\texttt{e18}    & 0,1413 & 0,5187 & 0,8910 & 268 & 3.195 & 0,8515\\
+\texttt{s06@e18} & 0,1638 & 0,3934 & 0,9103 & 361 & 3.195 & 0,8588\\
+\texttt{s08@e18} & 0,4802 & 0,4930 & 0,9038 & 286 & 2.975 & 0,8525\\
+\hline
+\end{tabular}
+\end{table}
 
 La incertidumbre se cuantificó con un protocolo verificado: bootstrap pareado
-reproducible bit a bit con semilla 42 y estable frente a 20 semillas, y test
+reproducible bit a bit (semilla 42, estable frente a 20 semillas) y test
 sellado en las 34 corridas (0 filas materializadas).
 % [C-010] [C-009]
 La mejora de coste es robusta al esquema de remuestreo: por filas
 $[\$250, \$2.360]$, jackknife por usuario (2.300 clusters)
 $[\$71, \$2.659]$ y bloques diarios $[\$30, \$3.050]$, positiva en los 10
-días de \texttt{val\_confirm} (USD~775--USD~1.690).
-% [C-002] [notas/03 · D-11]
-La mejora de PR-AUC, en cambio, deja de excluir el cero bajo jackknife por
-usuario ($[-0{,}0096, +0{,}0802]$).
-% [C-003]
+días de \texttt{val\_confirm} (USD~775--USD~1.690); la de PR-AUC deja de
+excluir el cero bajo jackknife por usuario ($[-0{,}0096, +0{,}0802]$).
+% [C-002] [notas/03 · D-11] [C-003]
 Con control de multiplicidad (max-T al 95 \%), ninguna de las 33
-comparaciones individuales contra el baseline conserva significación en
-PR-AUC ni en coste (sin corrección sobreviven 8/33 y 7/33); sí queda
-establecido que al menos una arquitectura de la familia mejora al baseline
-(IC del máximo $[+0{,}0168, +0{,}0714]$ en PR-AUC y $[\$725, \$2.777]$ en
-coste).
+comparaciones individuales contra el baseline conserva significación (sin
+corrección sobreviven 8/33 y 7/33); sí queda establecido que al menos una
+arquitectura de la familia mejora al baseline (IC del máximo
+$[+0{,}0168, +0{,}0714]$ en PR-AUC y $[\$725, \$2.777]$ en coste).
 % [C-005] [C-004]
 
-Entre los tres candidatos finales la comparación no resuelve: los seis
-intervalos pareados entre \texttt{e18}, \texttt{s08@e18} y \texttt{s06@e18}
-incluyen el cero.
+Entre los tres candidatos finales la comparación no resuelve (los seis
+intervalos pareados entre \texttt{e18}, \texttt{s08@e18} y
+\texttt{s06@e18} incluyen el cero; sección~IV).
 % [C-006] [notas/03 · D-14]
 \texttt{s06@e18} registró el PR-AUC máximo (0,8588) y \texttt{s08@e18} el
 coste mínimo (USD~2.975); \texttt{e18} es el mejor supervisado de una sola
@@ -76,19 +99,13 @@ menores no son interpretables.
 % [notas/03 · D-17, D-12]
 
 El rigor del proceso es en sí un resultado verificable: la validación fue
-por etapas (ajuste en \texttt{train\_fit}, selección en
-\texttt{val\_select}, confirmación en \texttt{val\_confirm}) y el test
-permaneció sellado.
-% [C-009]
-El re-análisis re-etiquetó la columna P del estudio como proporción
-bootstrap (299/300 remuestreos a favor), no p-valor, y aplicó la corrección
-de multiplicidad sobre las 33 comparaciones.
-% [notas/02 · AUD-I03] [C-005]
-Una auditoría independiente verificó unas 700 celdas numéricas de las tablas
-del estudio con cero discrepancias y reprodujo el bootstrap bit a bit.
-% [notas/02 · §1.1, R-04, R-05]
-El guard de artefactos detectó y abortó la única mutación del release
-durante el estudio (sección~III).
+por etapas y el test permaneció sellado; el re-análisis re-etiquetó la
+columna P del estudio como proporción bootstrap (299/300 remuestreos a
+favor), no p-valor; una auditoría independiente verificó unas 700 celdas
+numéricas con cero discrepancias y reprodujo el bootstrap bit a bit; y el
+guard de artefactos abortó la única mutación del release durante el estudio
+(sección~III).
+% [C-009] [notas/02 · AUD-I03] [C-005] [notas/02 · §1.1, R-04, R-05]
 % [notas/01 · H-11, H-12] [notas/06 · PR-37]
 Los resultados adversos se publicaron con su causa: la fusión por rangos
 ECDF destruyó el score ($\Delta$PR-AUC $-0{,}1422/-0{,}1543$); las demás

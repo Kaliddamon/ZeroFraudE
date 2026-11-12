@@ -9,6 +9,8 @@
 \usepackage[spanish,es-noshorthands]{babel}
 \usepackage{graphicx}
 \usepackage{cite}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
 
 % --- Etiquetas en espanol sin modificar la clase ---
 % [ANT] Idioma del informe: Resumen en espanol y Abstract en ingles (regla AGENTS.md).
@@ -16,6 +18,12 @@
 \renewcommand{\IEEEkeywordsname}{Palabras clave}
 
 \begin{document}
+
+% [ANT] Etiquetas de flotantes en estilo IEEE: "Fig." y "TABLE" (babel-es las
+% castellaniza a "Figura"/"Cuadro"; se restauran tras el cambio de idioma de
+% babel, sin tocar la clase ni la geometria).
+\renewcommand{\figurename}{Fig.}
+\renewcommand{\tablename}{TABLE}
 
 \title{Pipeline de ML para la Detecci\'on Adaptativa de Comportamiento Fraudulento en E-Commerce\\
 {\footnotesize ZeroFraudE --- Proyecto Integrador I}}

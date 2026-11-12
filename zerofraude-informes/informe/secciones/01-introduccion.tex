@@ -3,56 +3,50 @@
 % notas/20 ([AUTOR-01..03]); notas/30 §3–§4 (MAT-01..09); notas/22_registro_afirmaciones (C-xxx).
 \section{Introducción}
 
-El crecimiento sostenido de las transacciones digitales en comercio
-electrónico convierte la detección oportuna de operaciones fraudulentas en un
-requisito operativo. Los sistemas basados en reglas estáticas pueden quedar
-limitados ante patrones cambiantes y generar falsos positivos que elevan la
-carga de revisión manual; esta motivación se formuló en el anteproyecto del
-proyecto sin evidencia citada y se adopta aquí como premisa de partida.
+La detección oportuna de operaciones fraudulentas es un requisito operativo
+en comercio electrónico: las reglas estáticas quedan limitadas ante patrones
+cambiantes y generan falsos positivos que elevan la carga de revisión manual;
+esta motivación se formuló en el anteproyecto sin evidencia citada y se
+adopta aquí como premisa de partida.
 % [nota 09 · H-01] [nota 09 · RESUMEN]
 Los referentes industriales desplegados a escala combinan redes neuronales de
 grafos (Graph Neural Networks, GNN) con detección no supervisada y señales de
-comportamiento \cite{rao2025ebay}, y la propia experiencia agregada de eBay
-documenta heterogeneidad, escalabilidad, explicabilidad y evolución de
-patrones como desafíos permanentes.
+comportamiento, y documentan heterogeneidad, escalabilidad, explicabilidad y
+evolución de patrones como desafíos permanentes \cite{rao2025ebay}.
 % [SOTA-002] [nota 09 · H-05]
 
 El anteproyecto de ZeroFraudE (Proyecto Integrador I) planteó un sistema web
-integrado por tres componentes: una interfaz web, un backend transaccional en
-Java con Spring Boot que expone una API REST, y un motor de aprendizaje
-automático (Machine Learning, ML) en Python que estima el nivel de riesgo de
-cada transacción y genera alertas, con un dashboard para consultar
-transacciones, riesgos, alertas e indicadores.
+de tres componentes: una interfaz web con dashboard, un backend transaccional
+en Java con Spring Boot con API REST, y un motor de aprendizaje automático
+(Machine Learning, ML) en Python que estima el riesgo de cada transacción y
+genera alertas.
 % [nota 09 · RESUMEN/PLANTEAMIENTO]
 La restricción transversal declarada fue lograrlo ``de la forma más económica
 posible, sin dejar de lado la eficiencia del modelo'', sin presupuesto
 cuantificado ni criterio operativo de eficiencia; este informe la trata como
 hipótesis de diseño y no como resultado medido.
 % [nota 09 · H-02]
-La revisión bibliográfica del anteproyecto tomó como semillas tres referentes:
-eFraudCom, un sistema completo sobre grafo heterogéneo usuario-ítem cuyo AUC
-de 0,9983 se reportó en uno de los conjuntos de evaluación de un sistema
-tercero y se usó solo como contexto \cite{zhang2022efraudcom};
+La revisión bibliográfica del anteproyecto tomó tres semillas: eFraudCom, un
+sistema sobre grafo usuario-ítem usado solo como contexto (su AUC de 0,9983
+se reportó en un conjunto de evaluación de un sistema tercero);
 % [SOTA-001] [nota 09 · H-04]
 la experiencia industrial de eBay \cite{rao2025ebay};
 % [SOTA-002]
 y la arquitectura abierta de AWS que combina Random Cut Forest (RCF) y
 XGBoost \cite{aws2022sagemaker}.
 % [SOTA-005]
-La replicación del enfoque GNN tipo eFraudCom se descartó por la complejidad y
-la dependencia de estructuras gráficas en proyectos pequeños.
+La replicación del enfoque GNN tipo eFraudCom se descartó por complejidad y
+dependencia de estructuras gráficas en proyectos pequeños.
 % [nota 09 · H-06]
-El modelo supervisado de partida fue LightGBM, condición heredada del primer
-commit y no una decisión del estudio; el Isolation Forest (IF) se introdujo
-para cubrir el cold start y los perfiles de comportamiento, para dar soporte a
-la adaptatividad declarada en el anteproyecto.
+El modelo supervisado de partida fue LightGBM, heredado del primer commit y
+no una decisión del estudio; el Isolation Forest (IF) cubrió el cold start y
+los perfiles de comportamiento dieron soporte a la adaptatividad declarada.
 % [AUTOR-01] [AUTOR-02] [AUTOR-03] [notas/20]
 
 El sistema se construyó con los tres componentes declarados y su evaluación se
-realizó en un laboratorio sobre datos sintéticos con etiqueta determinista,
-condición que este informe declara de forma explícita: las métricas de
-precisión obtenidas no son comparables con las de datos reales ni con las del
-estado del arte.
+realizó sobre datos sintéticos con etiqueta determinista, condición que este
+informe declara de forma explícita: sus métricas de precisión no son
+comparables con las de datos reales ni con las del estado del arte.
 % [notas/01 · H-08] [notas/04 · FE-001]
 En consecuencia, la tesis del informe es que el valor defendible de ZeroFraudE
 no está en métricas de precisión, sino en un proceso de decisión auditable en
@@ -71,11 +65,10 @@ remuestreo y positiva en 10 de 10 días.
 % [C-001] [C-002] [notas/02 · R-05/R-06] [notas/03 · D-11]
 \item Un protocolo de incertidumbre verificado y publicado: test sellado en 34
 de 34 corridas, bootstrap pareado reproducible, control de multiplicidad
-(método max-T) en el que ninguna de las 33 comparaciones individuales conserva
-significación, jackknife por usuario y límites de resolución declarados
-(diferencias menores a 0,01 de área bajo la curva de precisión--exhaustividad,
-PR-AUC, o a \$300, no distinguibles). Es la única dimensión de ventaja
-defendible frente al estado del arte.
+(max-T) en el que ninguna de las 33 comparaciones conserva significación,
+jackknife por usuario y límites de resolución declarados (diferencias menores
+a 0,01 de área bajo la curva de precisión--exhaustividad, PR-AUC, o a \$300,
+no distinguibles); es la única ventaja defendible frente al estado del arte.
 % [C-003] [C-005] [C-009] [C-010] [notas/30 · MAT-06]
 \item Una elección de arquitectura documentada contra la evidencia: se adopta
 la cascada \texttt{s08@e18} por compatibilidad con la política de decisión y
@@ -86,9 +79,7 @@ pareados incluyen el cero).
 % [C-034] [C-064] [C-006] [notas/05 · A-15] [notas/03 · D-14]
 \item Un diagnóstico productivo medido y un plan de remediación trazable de 25
 tarjetas: el estado vivo ocupa el 86,8 \% del release y corrompe 231 de 240
-lecturas con cuatro escritores concurrentes; la latencia (121--173 ms de
-mediana) está dominada por la conversión de fechas
-(\texttt{pandas.to\_datetime}, 61,8 \%); el historial de serving borra el
-78,57 \% de las ráfagas, que concentran el 96,43 \% del fraude.
+lecturas con cuatro escritores; la latencia (121--173 ms de mediana) está
+dominada por la conversión de fechas (\texttt{pandas.to\_datetime}, 61,8 \%).
 % [C-023] [C-024] [C-025] [notas/06 · AR-01/AR-02/AR-05/AR-07/AR-08]
 \end{itemize}

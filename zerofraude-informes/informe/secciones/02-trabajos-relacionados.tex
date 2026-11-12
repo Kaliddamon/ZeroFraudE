@@ -14,22 +14,18 @@ desplazados por el aprendizaje profundo \cite{grinsztajn2022tree}.
 % [SOTA-008, SOTA-010] [notas/30 §1.1]
 
 Cuando existe estructura de grafo explotable, las redes neuronales de grafos
-(Graph Neural Networks, GNN) dominan la literatura aplicada ---eFraudCom
-implementó un sistema completo sobre un grafo heterogéneo usuario-ítem
-\cite{zhang2022efraudcom}--- y la experiencia agregada de eBay documenta
-heterogeneidad, escalabilidad, explicabilidad y evolución de patrones como
-desafíos permanentes \cite{rao2025ebay}.
-% [SOTA-001, SOTA-002] [notas/30 §1.2]
+(Graph Neural Networks, GNN) dominan la literatura aplicada, y la experiencia
+agregada de eBay documenta heterogeneidad, escalabilidad, explicabilidad y
+evolución de patrones como desafíos permanentes \cite{rao2025ebay}.
+% [SOTA-002] [notas/30 §1.2]
 Las características de velocity y de comportamiento de sesión son estándar
-del dominio, con la frontera actual aprendiendo las agregaciones temporales
-en lugar de definirlas manualmente.
+del dominio, con la frontera actual aprendiendo las agregaciones temporales.
 % [SOTA-013] [notas/30 §1.3]
 
-La detección de anomalías no supervisada opera como señal auxiliar en
-producción: Isolation Forest (IF) es el detector de referencia
-\cite{liu2008isolationforest} y la arquitectura industrial abierta de AWS la
-combina con el modelo supervisado como señal paralela (fuente técnica de
-empresa, no revisada por pares) \cite{aws2022sagemaker}.
+La detección de anomalías opera como señal auxiliar en producción: Isolation
+Forest (IF) es el detector de referencia \cite{liu2008isolationforest} y la
+arquitectura abierta de AWS la combina con el modelo supervisado como señal
+paralela (fuente de empresa, no revisada por pares) \cite{aws2022sagemaker}.
 % [SOTA-011, SOTA-005] [notas/30 §1.4]
 
 En la política de decisión, la línea dominante abandonó el umbral escalar
@@ -40,41 +36,35 @@ calibración previa (Platt o isotónica) es un prerrequisito documentado
 % [SOTA-015, SOTA-017] [notas/30 §1.5]
 
 En la evaluación, la fuga de datos y la validación temporal inadecuada
-producen métricas engañosamente altas \cite{hayat2025leakage}; las etiquetas
-retrasadas son un problema estructural del dominio, modelado clásicamente
-como clasificación de secuencias \cite{jurgovsky2018sequence}.
+producen métricas engañosamente altas \cite{hayat2025leakage}, y las etiquetas
+retrasadas son un problema estructural del dominio.
 % [SOTA-018, SOTA-019] [notas/30 §1.6]
 
 Frente a este panorama, ZeroFraudE se posiciona por paridad en cuatro
-dimensiones y por una sola ventaja defendible. En el modelo de predicción usa
-la misma familia GBDT que el estándar del tabular.
+dimensiones y por una ventaja defendible: usa la familia GBDT estándar del
+tabular
 % [notas/30 · MAT-01]
-En la señal auxiliar no supervisada, su estructura equivale a la referencia
-industrial (señal de anomalía separada del score), con una decisión de
-escalada respaldada por ablación propia.
+; su señal auxiliar equivale a la referencia industrial (señal de anomalía
+separada del score, con escalada respaldada por ablación propia)
 % [notas/30 · MAT-09] [notas/01 · H-03, H-04]
-En la política de decisión sensible al costo mantiene una estructura completa
-con sensibilidad documentada ante el supuesto de costes.
+; mantiene una política sensible al costo completa, con sensibilidad
+documentada ante el supuesto de costes
 % [notas/30 · MAT-05] [notas/07 · CR-07, CR-10, CR-11]
-En costo de inferencia, sus componentes de CPU medidos (IF de 7,7 ms y
-meta-modelo de 0,18 ms por decisión) son consistentes con esa misma
-referencia.
+; y sus componentes de CPU medidos (IF de 7,7 ms y meta-modelo de 0,18 ms por
+decisión) son consistentes con esa misma referencia.
 % [notas/30 · MAT-03] [notas/06 · PR-26, PR-27]
 La dimensión con ventaja defendible es la validación temporal y estadística
 del proceso de modelado: el proyecto no reporta métricas de precisión
-comparables ---su evaluación usa datos sintéticos con etiqueta determinista,
-condición que declara de forma explícita---,
+comparables ---su evaluación usa datos sintéticos con etiqueta
+determinista---,
 % [notas/01 · H-08] [notas/04 · FE-001]
-pero documenta un protocolo de incertidumbre completo: partición temporal con
-test sellado y hueco controlado, bootstrap pareado, jackknife por usuario y
-por bloques diarios, control de multiplicidad (max-T) y análisis de
-winner's curse sobre la selección de arquitectura, con límites de resolución
-publicados (diferencias menores a 0,01 de PR-AUC o a \$300 declaradas no
-distinguibles).
+pero documenta un protocolo de incertidumbre completo: test sellado con hueco
+controlado, bootstrap pareado, jackknife por usuario y por bloques diarios,
+control de multiplicidad (max-T), análisis de winner's curse y límites de
+resolución publicados (0,01 de PR-AUC, \$300).
 % [notas/03 · D-02, D-06, D-07, D-11, D-17] [notas/30 · MAT-06]
 Esta cuantificación, consistente con la crítica de la literatura a las
 evaluaciones con fuga \cite{hayat2025leakage}, está implementada y verificada
-aquí, no solo recomendada: la contribución defendible no es un modelo más
-preciso, sino un proceso de decisión auditable en el que cada resultado
-publicado lleva acotada su incertidumbre.
+aquí, no solo recomendada: la contribución no es un modelo más preciso, sino
+un proceso de decisión auditable.
 % [notas/30 §4] [SOTA-019]
