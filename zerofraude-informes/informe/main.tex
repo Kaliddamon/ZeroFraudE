@@ -36,18 +36,66 @@ juan.posada13@udea.edu.co}
 
 \maketitle
 
-% [ANT] Resumen derivado del apartado RESUMEN de fuentes/anteproyecto.md.
+% [ANT] Resumen derivado del esquema (mensaje central + 4 aportes) y del propósito
+% del anteproyecto (fuentes/anteproyecto.md, ficha en notas/09).
 \begin{abstract}
-El aumento de las transacciones digitales exige detectar oportunamente operaciones potencialmente fraudulentas. Las reglas est\'aticas pueden quedar limitadas ante patrones cambiantes y generar falsos positivos. Por ello, se propone un sistema web que integra una interfaz, un backend en Java con Spring Boot y un motor de Machine Learning en Python para procesar transacciones, estimar su nivel de riesgo y generar alertas. El dashboard permite consultar transacciones, riesgos, alertas e indicadores, integrando en una sola soluci\'on el procesamiento, an\'alisis y monitoreo de posibles fraudes, buscando lograrlo de la forma m\'as econ\'omica posible sin descuidar la eficiencia del modelo.
+Este art\'iculo documenta el desarrollo y la auditor\'ia de ZeroFraudE, un
+sistema integrado de detecci\'on de fraude en comercio electr\'onico compuesto
+por una interfaz web, un backend transaccional y un motor de aprendizaje
+autom\'atico (Machine Learning, ML).
+% [nota 09 · RESUMEN/PLANTEAMIENTO]
+El proyecto se plante\'o con una restricci\'on transversal de economicidad sin
+descuidar la eficiencia, y su evaluaci\'on se realiz\'o sobre datos
+sint\'eticos con etiqueta determinista, lo que impide comparar m\'etricas de
+precisi\'on con el estado del arte.
+% [nota 09 · H-02] [notas/01 · H-08] [notas/04 · FE-001]
+El valor defendible del sistema no reside en dichas m\'etricas, sino en un
+proceso de decisi\'on auditable: cada cifra publicada lleva acotada su
+incertidumbre y cada decisi\'on de arquitectura queda registrada, refutada o
+marcada para re-medici\'on.
+% [notas/30 · MAT-06]
+Sobre esa base, el art\'iculo presenta: un candidato supervisado que reduce el
+coste estimado de \$4.560 a \$3.195 y la tasa de falsos positivos un 65,3 \%
+frente al baseline en la partici\'on de confirmaci\'on (laboratorio);
+% [C-001] [notas/02 · R-05/R-06]
+un protocolo de validaci\'on temporal y estad\'istica con test sellado,
+bootstrap pareado y control de multiplicidad;
+% [C-005] [C-009]
+la adopci\'on de una arquitectura de fusi\'on en cascada por compatibilidad
+con la pol\'itica de decisi\'on,
+% [C-034]
+y un diagn\'ostico productivo medido junto a su plan de remediaci\'on
+trazable.
+% [C-023]
 \par\vspace{0.5\baselineskip}
-{\bfseries\itshape Abstract}---The growth of digital transactions demands the timely detection of potentially fraudulent operations. Static rules can become limited against changing patterns and may generate false positives. Therefore, we propose a web system that integrates a user interface, a Java backend built with Spring Boot, and a Machine Learning engine in Python to process transactions, estimate their risk level, and generate alerts. The dashboard allows consulting transactions, risks, alerts, and indicators, integrating processing, analysis, and monitoring of potential fraud into a single solution, while pursuing the most economical approach without neglecting model efficiency.
+{\bfseries\itshape Abstract}---This paper documents the development and audit
+of ZeroFraudE, an integrated fraud detection system for e-commerce composed
+of a web interface, a transactional backend, and a machine learning (ML)
+engine. The project was conceived under a cross-cutting constraint of economy
+without neglecting efficiency, and its evaluation was performed on synthetic
+data with a deterministic label, which prevents comparing accuracy metrics
+against the state of the art. The defensible value of the system does not lie
+in such metrics, but in an auditable decision process: every published figure
+has a bounded uncertainty, and every architecture decision is recorded,
+refuted, or marked for re-measurement. On that basis, the paper presents: a
+supervised candidate that reduces the estimated cost from \$4,560 to \$3,195
+and the false positive rate by 65.3\% against the baseline on the
+confirmation partition (laboratory); a temporal and statistical validation
+protocol with a sealed test set, paired bootstrap, and multiplicity control;
+the adoption of a cascade fusion architecture for compatibility with the
+decision policy; and a measured production diagnosis together with its
+traceable remediation plan.
 \end{abstract}
 
-% [ANT] Palabras clave tomadas del apartado PALABRAS CLAVE de fuentes/anteproyecto.md.
+% [ANT] Palabras clave en espanol e Index Terms en ingles (esquema.md, seccion 3).
 \begin{IEEEkeywords}
-Detecci\'on de fraude, Machine Learning, sistemas web, procesamiento transaccional, an\'alisis de riesgo, dashboard.
+Detecci\'on de fraude, comercio electr\'onico, gradient boosting,
+aprendizaje sensible al costo, validaci\'on temporal, fuga de datos,
+despliegue de modelos.
 \par\vspace{0.5\baselineskip}
-{\bfseries\itshape Index Terms}---Fraud detection, Machine Learning, web systems, transaction processing, risk analysis, dashboard.
+{\bfseries\itshape Index Terms}---Fraud detection, e-commerce, gradient
+boosting, cost-sensitive learning, temporal validation, data leakage, model
+serving.
 \end{IEEEkeywords}
 
 \IEEEpeerreviewmaketitle
@@ -61,9 +109,7 @@ Detecci\'on de fraude, Machine Learning, sistemas web, procesamiento transaccion
 \input{secciones/06-alcance-y-trabajo-futuro}
 \input{secciones/07-conclusiones}
 
-% Mientras las secciones no tienen citas, se incluye la bibliografia verificada de refs.bib.
-% Cuando aparezcan \cite en las secciones, eliminar este \nocite{*}.
-\nocite{*}
+% Las secciones 01 y 02 ya contienen \cite; solo se listan las referencias citadas.
 \bibliographystyle{IEEEtran}
 \bibliography{refs}
 

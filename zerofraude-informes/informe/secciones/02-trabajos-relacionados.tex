@@ -1,1 +1,97 @@
-﻿% Revision bibliografica (eFraudCom, eBay, AWS, aprendizaje contrastivo). Fuente: fuentes/anteproyecto.md.% Seccion pendiente de redaccion.
+﻿% II. Estado del arte y posicionamiento.
+% Fuentes: notas/30 (síntesis §1, referencias verificadas §2, matriz MAT-01..09 §3, cierre §4);
+% notas/22 (método de verificación y matriz completa §3); notas/01 (H-08); notas/04 (FE-001).
+% Reglas: citar solo referencias verificadas de refs.bib; sin afirmaciones de
+% superioridad en precisión (evaluación sintética); el cierre usa solo las
+% dimensiones con VENTAJA DEFENDIBLE o PARIDAD de la matriz.
+\section{Estado del arte y posicionamiento}
+
+En datos transaccionales tabulares, el consenso práctico favorece los árboles
+de decisión potenciados por gradiente (gradient boosted decision trees, GBDT).
+XGBoost aportó regularización de segundo orden y manejo de faltantes
+\cite{chen2016xgboost}; LightGBM añadió GOSS y EFB \cite{ke2017lightgbm};
+CatBoost propuso ordered boosting y un manejo de categóricas que evita el
+prediction shift por fuga de etiquetas \cite{prokhorenkova2018catboost},
+relevante para los target encodings auditados en este proyecto. En un
+benchmark de 45 conjuntos tabulares de tamaño medio, los modelos basados en
+árboles no fueron desplazados por el aprendizaje profundo
+\cite{grinsztajn2022tree}.
+% [SOTA-007..010] [notas/30 §1.1]
+
+Cuando existe estructura de grafo explotable, las redes neuronales de grafos
+(Graph Neural Networks, GNN) dominan la literatura aplicada: eFraudCom
+implementó un sistema completo sobre un grafo heterogéneo usuario-ítem
+\cite{zhang2022efraudcom}; eBay desplegó xFraud, un detector con explicación
+por transacción sobre un grafo de alrededor de 1.100 millones de nodos
+\cite{rao2022xfraud}, y BRIGHT, una GNN en tiempo real con latencia acotada y
+manejo de información futura en grafos dinámicos \cite{lu2022bright}. La
+experiencia agregada de eBay documenta heterogeneidad, escalabilidad,
+explicabilidad y evolución de patrones como desafíos permanentes
+\cite{rao2025ebay}.
+% [SOTA-001..004] [notas/30 §1.2]
+
+Las características de velocidad (velocity) y de comportamiento de sesión son
+estándar del dominio; la frontera actual aprende las agregaciones temporales
+en lugar de definirlas manualmente, evaluadas sobre datos reales de
+plataformas de comercio electrónico \cite{ling2023temporalaggregations}.
+% [SOTA-013] [notas/30 §1.3]
+
+La detección de anomalías no supervisada opera como señal auxiliar en
+producción: Isolation Forest (IF) y Random Cut Forest (RCF) son los
+detectores de referencia \cite{liu2008isolationforest,guha2016rcf}. La
+arquitectura industrial abierta de AWS combina RCF y XGBoost como señales
+paralelas (fuente técnica de empresa, no revisada por pares)
+\cite{aws2022sagemaker}, y la combinación de ambos mundos se estudia como
+marco incremental \cite{carcillo2021combining}.
+% [SOTA-011, SOTA-012, SOTA-005, SOTA-014] [notas/30 §1.4]
+
+En la política de decisión, la línea dominante abandonó el umbral escalar
+global: costes instancia-dependientes con umbral por caso
+\cite{hoppner2022instance} y regiones de decisión bidimensionales
+(probabilidad e importe) coste-óptimas que no exigen probabilidades
+calibradas \cite{rella2024costsensitive}; para umbrales derivados de
+probabilidades, la calibración previa (Platt o isotónica) es un prerrequisito
+documentado \cite{niculescumizil2005predicting}.
+% [SOTA-015..017] [notas/30 §1.5]
+
+En la evaluación, la fuga de datos y la validación temporal inadecuada
+producen métricas engañosamente altas \cite{hayat2025leakage}; las etiquetas
+retrasadas son un problema estructural del dominio, modelado clásicamente
+como clasificación de secuencias \cite{jurgovsky2018sequence}; la
+explicabilidad por predicción tiene un estándar de facto en SHAP
+\cite{lundberg2017shap}.
+% [SOTA-018..020] [notas/30 §1.6]
+
+Frente a este panorama, ZeroFraudE se posiciona por paridad en cuatro
+dimensiones y por una sola ventaja defendible. En el modelo de predicción usa
+la misma familia GBDT que el estándar del tabular.
+% [notas/30 · MAT-01]
+En la señal auxiliar no supervisada, su estructura equivale a la referencia
+industrial (señal de anomalía separada del score), con una decisión de
+escalada respaldada por ablación propia.
+% [notas/30 · MAT-09] [notas/01 · H-03, H-04]
+En la política de decisión sensible al costo mantiene una estructura completa
+con sensibilidad documentada ante el supuesto de costes.
+% [notas/30 · MAT-05] [notas/07 · CR-07, CR-10, CR-11]
+En costo de inferencia, sus componentes de CPU medidos (IF de 7,7 ms y
+meta-modelo de 0,18 ms por decisión) son consistentes con esa misma
+referencia.
+% [notas/30 · MAT-03] [notas/06 · PR-26, PR-27]
+La dimensión con ventaja defendible es la validación temporal y estadística
+del proceso de modelado: el proyecto no reporta métricas de precisión
+comparables ---su evaluación usa datos sintéticos con etiqueta determinista,
+condición que declara de forma explícita---,
+% [notas/01 · H-08] [notas/04 · FE-001]
+pero documenta un protocolo de incertidumbre completo: partición temporal con
+test sellado y hueco controlado, bootstrap pareado, jackknife por usuario y
+por bloques diarios, control de multiplicidad (max-T) y análisis de
+winner's curse sobre la selección de arquitectura, con límites de resolución
+publicados (diferencias menores a 0,01 de PR-AUC o a \$300 declaradas no
+distinguibles).
+% [notas/03 · D-02, D-06, D-07, D-11, D-17] [notas/30 · MAT-06]
+Esta cuantificación es consistente con la crítica de la literatura a las
+evaluaciones con fuga \cite{hayat2025leakage}, pero en ZeroFraudE está
+implementada y verificada, no solo recomendada: la contribución defendible no
+es un modelo más preciso, sino un proceso de decisión auditable en el que
+cada resultado publicado lleva acotada su incertidumbre.
+% [notas/30 §4] [SOTA-019]
