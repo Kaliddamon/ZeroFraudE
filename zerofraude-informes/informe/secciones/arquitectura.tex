@@ -15,11 +15,10 @@ ML su puntuación, aplica la política de bandas de riesgo (LOW, MEDIUM, HIGH,
 CRITICAL) y genera alertas.
 % [nota 09 · stack] [notas/06 · AR-11]
 El servicio de ML, en Python, calcula el score de riesgo de cada
-transacción. El flujo extremo a extremo es: la transacción llega al backend,
-que la persiste y la envía al servicio de ML; este construye el vector de
-features a partir del estado del usuario, puntúa y devuelve el score y las
-señales auxiliares; el backend clasifica en bandas, decide la alerta y expone
-el resultado al frontend.
+transacción. El flujo extremo a extremo es: el backend persiste la transacción y la
+envía al servicio de ML; este construye el vector de features desde el
+estado del usuario, puntúa y devuelve el score y las señales auxiliares; el
+backend clasifica en bandas, decide la alerta y expone el resultado.
 
 El núcleo de ML es la cascada de dos etapas \texttt{s08@e18}: un modelo base
 LightGBM con 19 features, entre ellas \texttt{is\_cold\_start} como entrada
@@ -37,7 +36,7 @@ del artefacto de laboratorio, que no serializaba el meta-modelo.
 El contrato de features es único por release: un
 \texttt{feature\_contract.json} versionado que cubre las dos etapas ---las 19
 features del modelo base, las entradas del meta-modelo, el scaler, el umbral
-y el hash de versión--- y se valida al arrancar el servicio.
+y el hash de versión--- y se valida al arrancar.
 % [C-027] [RM-NAR-13]
 La política de arranque falla de forma dura si falta el modelo base y declara
 la degradación con fallback explícito para las entradas del meta-modelo.
@@ -70,17 +69,16 @@ borraba el 78,57 \% de las ráfagas, que concentran el 96,43 \% del fraude.
 La verificación de integridad opera en dos planos. En el laboratorio, el
 guard de artefactos detectó y abortó el incidente INC-001 ---la mutación del
 release por la escritura de perfiles--- y el estudio se repitió tras
-restaurar, con 214 pruebas en verde; el dataset se verifica por MD5 y el
-generador es determinista con semilla registrada.
+restaurar, con 214 pruebas en verde.
 % [notas/01 · H-11, H-12] [notas/06 · PR-37]
 En el despliegue, la evidencia de cada corrida se versiona (configuración,
 hash, métricas, contrato y puntos de operación), de modo que la
 reproducibilidad es verificable y no solo reejecutable.
 % [C-036] [RM-NAR-11]
 
-El backend declara una política explícita de indisponibilidad del modelo: si
-el servicio de ML no responde, la transacción no analizada se marca y se
-alerta al operador, con reintento sujeto a un presupuesto de tiempo.
+El backend declara una política explícita de indisponibilidad del modelo: la
+transacción no analizada se marca y se alerta al operador, con reintento
+sujeto a un presupuesto de tiempo.
 % [RM-NAR-12] [notas/06 · AR-09]
 El modelo de coste (USD~5 por falso positivo y USD~150 por fraude no
 detectado) se declara como supuesto explícito, versionado y separado de la
@@ -91,13 +89,12 @@ re-medición con costes derivados de medición queda pendiente
 
 La observabilidad cubre las dos etapas de la cascada: score base, score
 meta, calibración, shift, cold start, cobertura de señales, prevalencia y
-drift; el monitoreo PSI por columna (population stability index) se aplica
-sobre las features del base y las entradas del meta, y el panel agrega el
-ratio de falsos positivos por alerta revisada y la serie de cold start con
-su cobertura. El sistema incorpora además un canal de etiquetas con
-maduración y muestreo aleatorio de LOW/MEDIUM, de modo que el conjunto de
-evaluación no depende solo de la política de alerta.
-% [C-032] [RM-NAR-22/24/25] [C-031] [RM-NAR-02/RM-23]
+drift, con monitoreo PSI por columna (population stability index).
+% [C-032] [RM-NAR-22/24/25]
+El canal de etiquetas incorpora maduración y muestreo aleatorio de
+LOW/MEDIUM, de modo que el conjunto de evaluación no depende solo de la
+política de alerta.
+% [C-031] [RM-NAR-02/RM-23]
 
 Las magnitudes del release auditado fijan el punto de partida de la
 remediación: la latencia de decisión era de 121--173 ms de mediana (p95 de
@@ -110,7 +107,7 @@ meta-modelo 0,18 ms por decisión.
 Tras la remediación, la latencia p50/p95 de la cascada completa es
 [[FALTA: re-medir RM-18/RM-20]], la capacidad tras desacoplar el trabajo
 bloqueante es [[FALTA: re-medir RM-21]], y el efecto de
-\texttt{is\_cold\_start} como entrada del base sobre el PR-AUC y el coste es
+\texttt{is\_cold\_start} sobre PR-AUC y coste es
 [[FALTA: re-medir RM-14]].
 % [C-042] [C-043] [C-044]
 El meta-modelo se calibra con Platt sobre \texttt{val\_select}; el

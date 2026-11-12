@@ -39,8 +39,8 @@ esa alternativa se entrenó con 17,6 \% más filas.
 El problema era el cold start: usuarios sin historial sobre los que el
 modelo supervisado no dispone de señal.
 % [AUTOR-02]
-Las alternativas citadas en el anteproyecto eran el autoencoder y el Random
-Cut Forest, además de reglas por umbral o prescindir de señal no supervisada.
+Las alternativas citadas en el anteproyecto eran el autoencoder, el Random
+Cut Forest y las reglas por umbral.
 % [notas/20 §2b] [nota 09]
 La decisión fue introducir Isolation Forest (IF) como señal de escalada
 separada del score (ADR-001), no como término del score.
@@ -79,10 +79,9 @@ particiones, y que con semántica online \texttt{tx\_count\_5min} alcanza un
 PR-AUC de 0,4012.
 % [C-016]
 El autor no recuerda si se conocía el comportamiento constante al decidir
-(pregunta abierta); la exclusión se conserva como decisión, su razón
-declarada como refutada, y la arquitectura final adopta la paridad de
-semántica batch/serving, cuyo efecto sobre PR-AUC y coste es
-[[FALTA: re-medir RM-01]].
+(pregunta abierta); la exclusión se conserva, su razón declarada queda
+refutada y la paridad de semántica batch/serving adoptada tiene un efecto
+sobre PR-AUC y coste de [[FALTA: re-medir RM-01]].
 % [AUTOR-04] [C-038] [RM-NAR-01]
 
 \subsection{Cold start}
@@ -130,9 +129,8 @@ sin reweighting, registró el Brier más bajo de la cadena (0,0189).
 % [C-019]
 La causalidad declarada ---que \texttt{auto} solo funciona con cold start y
 con los target encodings--- es una hipótesis post-hoc sobre un factorial
-incompleto (5 de 8 celdas) y no se sostiene; la discrepancia entre el
-\texttt{sqrt} de producción y el \texttt{auto} del estudio sigue abierta y se
-registra como pregunta pendiente.
+incompleto y no se sostiene; la discrepancia entre el \texttt{sqrt} de
+producción y el \texttt{auto} del estudio queda como pregunta pendiente.
 % [notas/02 · AUD-D06] [AUTOR-07] [notas/20 §2g]
 
 \subsection{Elección de la arquitectura final}
