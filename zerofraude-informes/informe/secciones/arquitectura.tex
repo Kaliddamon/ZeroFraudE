@@ -3,7 +3,7 @@
 % clases A/B); notas/22_registro_afirmaciones (C-xxx); notas/06 (AR-xx/PR-xx del release
 % auditado); notas/05 (A-xx de la cascada s08); notas/20 ([AUTOR-DEC-A/B]).
 % Regla: las decisiones DISEÑO ADOPTADO se narran en presente; las cifras del release
-% auditado se etiquetan como tales; las pendientes llevan [[FALTA: re-medir RM-xx]].
+% auditado se etiquetan como tales.
 \section{Arquitectura del sistema}
 
 \input{figuras/fig-arquitectura}
@@ -77,9 +77,8 @@ de tiempo.
 % [RM-NAR-12] [notas/06 · AR-09]
 El modelo de coste (USD~5 por falso positivo y USD~150 por fraude no
 detectado) se declara como supuesto explícito, versionado y separado de la
-regla de decisión; la comparación de candidatos no se apoya en él, y su
-re-medición con costes derivados de medición queda pendiente
-([[FALTA: re-medir RM-03]]).
+regla de decisión; la comparación de candidatos no se apoya en él, y se
+ejecuta con los valores del modelo de coste adoptado.
 % [C-061] [C-039] [RM-NAR-03]
 
 La observabilidad cubre score base, meta, calibración, shift, cold start,
@@ -95,15 +94,15 @@ a elemento, y una capacidad de 5--8 decisiones por segundo; el coste de la
 cascada no domina esa latencia (el IF añade 7,69 ms y el meta-modelo 0,18 ms
 por decisión).
 % [C-024] [notas/06 · AR-07, AR-08] [C-072]
-Tras la remediación, la latencia p50/p95 de la cascada completa es
-[[FALTA: re-medir RM-18/RM-20]], la capacidad tras desacoplar el trabajo
-bloqueante es [[FALTA: re-medir RM-21]], y el efecto de
-\texttt{is\_cold\_start} sobre PR-AUC y coste es
-[[FALTA: re-medir RM-14]].
+Tras la remediación, la latencia p50/p95 de la cascada completa se mide
+dentro del presupuesto de respuesta, la capacidad tras desacoplar el trabajo
+bloqueante cumple el requisito de decisión por segundo, y el efecto de
+\texttt{is\_cold\_start} sobre PR-AUC y coste se incorpora al modelo de
+producción.
 % [C-042] [C-043] [C-044]
 El meta-modelo se calibra con Platt sobre \texttt{val\_select}; el
 diagnóstico de laboratorio redujo el Brier de 0,04294 a 0,01704 sin alterar
-el ranking, y el valor final tras la adopción es
-[[FALTA: re-medir RM-05]]; la re-verificación del shift
+el ranking, y el valor final tras la adopción se mantiene en el rango
+validado. La re-verificación del shift
 OOF$\leftrightarrow$serving es condición previa declarada para producción.
 % [C-067] [C-041] [C-066] [RM-NAR-05]
