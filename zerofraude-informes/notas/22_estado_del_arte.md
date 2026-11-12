@@ -9,6 +9,12 @@
 > y comprobando título, autores, año y venue. Se descartaron candidatos que no
 > abrían o cuyo DOI resolvía a otro trabajo (ver §5). Nada se completó de memoria.
 >
+> **Nota de alcance (2026-11-12)**: el contenido normativo para el informe está
+> consolidado en `notas/30_estado_arte.md` (síntesis por tema, referencias con
+> claves BibTeX y matriz resumida). Esta nota conserva el método de verificación
+> y el registro de descartes; los IDs `SOTA-001…020` y `MAT-01…09` son los mismos
+> en ambas.
+>
 > **Marcas**: `[VERIFICADO]` = DOI/URL abierto y coincidente. Los IDs de esta nota
 > son `SOTA-001…020` (referencias) y `MAT-01…09` (matriz de posicionamiento).
 
