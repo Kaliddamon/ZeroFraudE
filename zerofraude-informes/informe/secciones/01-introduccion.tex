@@ -79,8 +79,7 @@ pareados incluyen el cero).
 % [C-034] [C-064] [C-006] [notas/05 · A-15] [notas/03 · D-14]
 \item Un diagnóstico productivo medido y un plan de remediación trazable de 25
 tarjetas: el estado vivo ocupa el 86,8 \% del release y corrompe 231 de 240
-lecturas con cuatro escritores; la latencia de decisión es
-[[FALTA: re-medir RM-18/RM-20]] y el porcentaje de tiempo en conversión de
-fechas (\texttt{pandas.to\_datetime}) es [[FALTA: re-medir RM-xx]].
-% [C-023] [C-024] [C-025] [notas/06 · AR-01/AR-02/AR-05/AR-07/AR-08] [C-042] [C-043]
+lecturas con cuatro escritores; la latencia (121--173 ms de mediana) está
+dominada por la conversión de fechas (\texttt{pandas.to\_datetime}, 61,8 \%).
+% [C-023] [C-024] [C-025] [notas/06 · AR-01/AR-02/AR-05/AR-07/AR-08]
 \end{itemize}
