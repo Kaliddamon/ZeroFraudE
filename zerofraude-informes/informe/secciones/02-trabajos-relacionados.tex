@@ -8,15 +8,16 @@
 
 En datos transaccionales tabulares, el consenso práctico favorece los árboles
 de decisión potenciados por gradiente (gradient boosted decision trees, GBDT):
-LightGBM añadió GOSS y EFB \cite{ke2017lightgbm}, y en un benchmark de 45
+LightGBM añadió GOSS y EFB \cite{ke2017lightgbm}, y en benchmarks de
 conjuntos tabulares de tamaño medio los modelos basados en árboles no fueron
 desplazados por el aprendizaje profundo \cite{grinsztajn2022tree}.
 % [SOTA-008, SOTA-010] [notas/30 §1.1]
 
 Cuando existe estructura de grafo explotable, las redes neuronales de grafos
-(Graph Neural Networks, GNN) dominan la literatura aplicada, y la experiencia
-agregada de eBay documenta heterogeneidad, escalabilidad, explicabilidad y
-evolución de patrones como desafíos permanentes \cite{rao2025ebay}.
+(Graph Neural Networks, GNN) son ampliamente utilizadas en la literatura
+aplicada, y la experiencia agregada de eBay documenta heterogeneidad,
+escalabilidad, explicabilidad y evolución de patrones como desafíos
+permanentes \cite{rao2025ebay}.
 % [SOTA-002] [notas/30 §1.2]
 Las características de velocity y de comportamiento de sesión son estándar
 del dominio, con la frontera actual aprendiendo las agregaciones temporales.
@@ -38,7 +39,7 @@ calibración previa (Platt o isotónica) es un prerrequisito documentado
 En la evaluación, la fuga de datos y la validación temporal inadecuada
 producen métricas engañosamente altas \cite{hayat2025leakage}, y las etiquetas
 retrasadas son un problema estructural del dominio.
-% [SOTA-018, SOTA-019] [notas/30 §1.6]
+% [SOTA-019] [notas/30 §1.6]
 
 Frente a este panorama, ZeroFraudE se posiciona por paridad en cuatro
 dimensiones y por una ventaja defendible: usa la familia GBDT estándar del
@@ -64,7 +65,7 @@ control de multiplicidad (max-T), análisis de winner's curse y límites de
 resolución publicados (0,01 de PR-AUC, \$300).
 % [notas/03 · D-02, D-06, D-07, D-11, D-17] [notas/30 · MAT-06]
 Esta cuantificación, consistente con la crítica de la literatura a las
-evaluaciones con fuga \cite{hayat2025leakage}, está implementada y verificada
-aquí, no solo recomendada: la contribución no es un modelo más preciso, sino
-un proceso de decisión auditable.
+evaluaciones con fuga \cite{hayat2025leakage}, está implementada aquí, no
+solo recomendada: la contribución no es un modelo más preciso, sino un
+proceso de decisión auditable.
 % [notas/30 §4] [SOTA-019]

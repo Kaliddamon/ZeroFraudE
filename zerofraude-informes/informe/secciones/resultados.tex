@@ -34,8 +34,9 @@ bootstrap conjunto (curse of the winner).
 
 Frente al baseline \texttt{e01}, el candidato supervisado \texttt{e18} reduce
 el coste de USD~4.560 a USD~3.195 y el FPR de 0,1279 a 0,0444 (reducción del
-65,3 \%), con precision de 0,2706 a 0,5187; gana 7 fraudes y pierde 6 (139
-frente a 138 verdaderos positivos).
+65,3 \%), con precisión de 0,2706 a 0,5187; gana 7 fraudes y pierde 6 (139
+frente a 138 verdaderos positivos; +7 ganados, −6 perdidos, 20 FP nuevos y
+263 FP evitados).
 % [C-001] [C-007]
 La diferencia de PR-AUC es de +0,0353 (intervalo de confianza, IC, por filas
 $[+0{,}0094, +0{,}0669]$).
@@ -50,15 +51,16 @@ candidatos en esa partición.
 % Prohibida la columna "fraudes perdidos vs baseline" (notas/22 · C-060).
 \begin{table}[!t]
 \caption{Candidatos en \texttt{val\_confirm} en el umbral elegido en
-\texttt{val\_select} (laboratorio; 3.064 filas, 156 fraudes). El coste está
-en USD y el PR-AUC es global.}
+\texttt{val\_select} (laboratorio; 3.064 filas, 156 fraudes). El coste y el
+PR-AUC se midieron en \texttt{val\_confirm} (el test sellado no se evaluó en
+este estudio).}
 \label{tab:candidatos}
 \centering
 \footnotesize
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{lcccccc}
 \hline
-Candidato & Umbral & Precision & Recall & Alertas & Coste & PR-AUC\\
+Candidato & Umbral & Precisión & Recall & Alertas & Coste & PR-AUC\\
 \hline
 \texttt{e01}    & 0,0145 & 0,2706 & 0,8846 & 510 & 4.560 & 0,8162\\
 \texttt{e18}    & 0,1413 & 0,5187 & 0,8910 & 268 & 3.195 & 0,8515\\
@@ -73,10 +75,10 @@ reproducible bit a bit (semilla 42, estable frente a 20 semillas) y test
 sellado en las 34 corridas (0 filas materializadas).
 % [C-010] [C-009]
 La mejora de coste es robusta al esquema de remuestreo: por filas
-$[\$250, \$2.360]$, jackknife por usuario (2.300 clusters)
-$[\$71, \$2.659]$ y bloques diarios $[\$30, \$3.050]$, positiva en los 10
-días de \texttt{val\_confirm} (USD~775--USD~1.690); la de PR-AUC deja de
-excluir el cero bajo jackknife por usuario ($[-0{,}0096, +0{,}0802]$).
+$[\$250, \$2.360]$, jackknife por usuario $[\$71, \$2.659]$ y bloques diarios
+$[\$30, \$3.050]$, positiva en los 10 días de \texttt{val\_confirm}
+(USD~775--USD~1.690); la de PR-AUC deja de excluir el cero bajo jackknife por
+usuario ($[-0{,}0096, +0{,}0802]$).
 % [C-002] [notas/03 · D-11] [C-003]
 Con control de multiplicidad (max-T al 95 \%), ninguna de las 33
 comparaciones individuales contra el baseline conserva significación (sin
@@ -98,13 +100,11 @@ USD~300 en coste (156 fraudes, unos 10 bloques diarios); diferencias
 menores no son interpretables.
 % [notas/03 · D-17, D-12]
 
-El rigor del proceso es en sí un resultado verificable: la validación fue
-por etapas y el test permaneció sellado; el re-análisis re-etiquetó la
-columna P del estudio como proporción bootstrap (299/300 remuestreos a
-favor), no p-valor; una auditoría independiente verificó unas 700 celdas
-numéricas con cero discrepancias y reprodujo el bootstrap bit a bit; y el
-guard de artefactos abortó la única mutación del release durante el estudio
-(sección~III).
+El rigor del proceso es verificable: validación por etapas y test sellado;
+el re-análisis re-etiquetó la columna P como proporción bootstrap
+(299/300 remuestreos a favor), no p-valor; una auditoría verificó unas 700
+celdas numéricas con cero discrepancias; y el guard de artefactos abortó la
+única mutación del release (sección~III).
 % [C-009] [notas/02 · AUD-I03] [C-005] [notas/02 · §1.1, R-04, R-05]
 % [notas/01 · H-11, H-12] [notas/06 · PR-37]
 Los resultados adversos se publicaron con su causa: la fusión por rangos

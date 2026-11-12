@@ -53,7 +53,7 @@ La decisión fue mantener perfiles por usuario con desviación comportamental;
 la medición posterior reclasificó su rol: la señal aislada es débil (PR-AUC
 0,4274) y añadirla al score base lo degradó de 0,8515 a 0,8461, de modo que
 su valor se realiza como entrada del meta-modelo.
-% [C-014] [notas/05 · A-05]
+% [notas/05 · A-05]
 
 \subsection{Velocity}
 El patrón de ráfaga concentraba el 48,05 \% del fraude con ratio de importe
@@ -76,12 +76,12 @@ semántica batch/serving adoptada tiene un efecto sobre PR-AUC y coste de
 % [AUTOR-04] [C-038] [RM-NAR-01]
 
 \subsection{Cold start}
-El flag nació como gestión de falsos positivos en usuarios nuevos y la
+El flag nació como gestión de falsos positivos en usuarios nuevos; la
 medición es consistente: no identifica usuarios más arriesgados (lift de
 fraude 0,856 en \texttt{val\_confirm}) sino la fiabilidad del perfil; el
 segmento cold concentra el 66,5 \% del coste de \texttt{e18} (USD~2.125 de
-USD~3.195) con PR-AUC de 0,6420 frente a 0,9400 en warm, y la
-interpretación como factor de riesgo quedó refutada.
+USD~3.195) con PR-AUC de 0,6420 frente a 0,9400 en warm; la interpretación
+como factor de riesgo quedó refutada.
 % [AUTOR-06] [C-018] [notas/04 · D-13]
 La arquitectura final lo trata una sola vez: \texttt{is\_cold\_start} entra
 al vector del modelo base, el meta-modelo no lo re-pondera (doble conteo) y
@@ -96,8 +96,8 @@ se formula como hipótesis: la elección estándar para alta cardinalidad.
 El estudio los eliminó del candidato final; la razón declarada ---un
 artefacto del generador sobre dispositivos nuevos--- era lo que se creía
 entonces y la auditoría la refutó como mecanismo: la causa es estructural
-(el 100 \% de las filas cambia de valor entre OOF y full-fit, el OOF
-barajado introduce información futura en el 81,2 \% y las categorías
+(el 100 \% de las filas cambia de valor entre OOF y full-fit; el OOF
+barajado introduce información futura en el 81,2 \%; las categorías
 singleton reciben valores irreproducibles en serving).
 % [AUTOR-05] [C-015] [notas/04 · D-04, D-05, D-06]
 
