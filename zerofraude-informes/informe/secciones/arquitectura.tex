@@ -1,0 +1,123 @@
+% III. Arquitectura del sistema.
+% Fuentes: notas/09 (anteproyecto: stack y propósito); notas/21 (matriz RM-NAR-01..25,
+% clases A/B); notas/22_registro_afirmaciones (C-xxx); notas/06 (AR-xx/PR-xx del release
+% auditado); notas/05 (A-xx de la cascada s08); notas/20 ([AUTOR-DEC-A/B]).
+% Regla: las decisiones DISEÑO ADOPTADO se narran en presente; las cifras del release
+% auditado se etiquetan como tales; las pendientes llevan [[FALTA: re-medir RM-xx]].
+\section{Arquitectura del sistema}
+
+ZeroFraudE integra tres componentes. El frontend, desarrollado en React con
+TypeScript, permite consultar transacciones, niveles de riesgo, alertas e
+indicadores. % [nota 09 · RESUMEN/PLANTEAMIENTO]
+El backend, en Java con Spring Boot, expone la API REST que gestiona el ciclo
+de vida de las transacciones: registra cada operación, solicita al servicio de
+ML su puntuación, aplica la política de bandas de riesgo (LOW, MEDIUM, HIGH,
+CRITICAL) y genera alertas.
+% [nota 09 · stack] [notas/06 · AR-11]
+El servicio de ML, en Python, calcula el score de riesgo de cada
+transacción. El flujo extremo a extremo es: la transacción llega al backend,
+que la persiste y la envía al servicio de ML; este construye el vector de
+features a partir del estado del usuario, puntúa y devuelve el score y las
+señales auxiliares; el backend clasifica en bandas, decide la alerta y expone
+el resultado al frontend.
+
+El núcleo de ML es la cascada de dos etapas \texttt{s08@e18}: un modelo base
+LightGBM con 19 features, entre ellas \texttt{is\_cold\_start} como entrada
+real; una señal auxiliar de anomalía de Isolation Forest (IF) calculada en
+paralelo; y un meta-modelo logístico ajustado sobre predicciones fuera de
+muestra por bloques temporales (out-of-fold, OOF), que combina el logit del
+score base, la señal de anomalía, la desviación comportamental y el flag de
+cold start.
+% [AUTOR-DEC-B] [AUTOR-DEC-A] [C-034] [C-035] [notas/05 · A-04]
+La arquitectura persiste todos los artefactos de la cascada (scaler,
+regresión logística, detector de anomalías, umbral y contrato), a diferencia
+del artefacto de laboratorio, que no serializaba el meta-modelo.
+% [C-068] [notas/06 · PR-40]
+
+El contrato de features es único por release: un
+\texttt{feature\_contract.json} versionado que cubre las dos etapas ---las 19
+features del modelo base, las entradas del meta-modelo, el scaler, el umbral
+y el hash de versión--- y se valida al arrancar el servicio.
+% [C-027] [RM-NAR-13]
+La política de arranque falla de forma dura si falta el modelo base y declara
+la degradación con fallback explícito para las entradas del meta-modelo.
+% [C-028] [RM-NAR-10]
+Estas decisiones responden a defectos medidos sobre el release auditado: en
+él convivían tres contratos de features (25, 19 y 21 columnas) y la
+degradación del preprocesado era silenciosa; sin encoder, el score pasaba de
+0,0003 a 0,1616 y la banda de LOW a MEDIUM.
+% [notas/06 · AR-12, AR-04]
+
+El estado de serving queda fuera del release: el release contiene solo
+artefactos inmutables, y el estado de velocity y de perfiles se escribe en
+\texttt{var/state/<version>} de forma atómica y sincronizada (fichero
+temporal, \texttt{os.replace} y \texttt{fsync}).
+% [C-026] [RM-NAR-07] [RM-NAR-08]
+El estado se comparte entre réplicas mediante un registro de eventos
+\emph{append-only} con retención, que establece una única fuente de verdad.
+% [C-033] [RM-NAR-16]
+La ventana de velocity comparte semántica entre entrenamiento y serving ---
+se calcula sobre todas las transacciones --- y el filtro
+anti-envenenamiento se limita al perfil agregado de desviación, no al
+historial de velocity.
+% [C-030] [RM-NAR-01]
+Estas decisiones corrigen defectos medidos sobre el release auditado: el
+estado vivo ocupaba el 86,8 \% del release y, con cuatro escritores
+concurrentes, 231 de 240 lecturas fallaron; el historial filtrado por riesgo
+borraba el 78,57 \% de las ráfagas, que concentran el 96,43 \% del fraude.
+% [C-023] [C-025] [notas/06 · AR-01, AR-02, AR-05]
+
+La verificación de integridad opera en dos planos. En el laboratorio, el
+guard de artefactos detectó y abortó el incidente INC-001 ---la mutación del
+release por la escritura de perfiles--- y el estudio se repitió tras
+restaurar, con 214 pruebas en verde; el dataset se verifica por MD5 y el
+generador es determinista con semilla registrada.
+% [notas/01 · H-11, H-12] [notas/06 · PR-37]
+En el despliegue, la evidencia de cada corrida se versiona (configuración,
+hash, métricas, contrato y puntos de operación), de modo que la
+reproducibilidad es verificable y no solo reejecutable.
+% [C-036] [RM-NAR-11]
+
+El backend declara una política explícita de indisponibilidad del modelo: si
+el servicio de ML no responde, la transacción no analizada se marca y se
+alerta al operador, con reintento sujeto a un presupuesto de tiempo.
+% [RM-NAR-12] [notas/06 · AR-09]
+El modelo de coste (USD~5 por falso positivo y USD~150 por fraude no
+detectado) se declara como supuesto explícito, versionado y separado de la
+regla de decisión; la comparación de candidatos no se apoya en él, y su
+re-medición con costes derivados de medición queda pendiente
+([[FALTA: re-medir RM-03]]).
+% [C-061] [C-039] [RM-NAR-03]
+
+La observabilidad cubre las dos etapas de la cascada: score base, score
+meta, calibración, shift, cold start, cobertura de señales, prevalencia y
+drift; el monitoreo PSI por columna (population stability index) se aplica
+sobre las features del base y las entradas del meta, y el panel agrega el
+ratio de falsos positivos por alerta revisada y la serie de cold start con
+su cobertura. El sistema incorpora además un canal de etiquetas con
+maduración y muestreo aleatorio de LOW/MEDIUM, de modo que el conjunto de
+evaluación no depende solo de la política de alerta.
+% [C-032] [RM-NAR-22/24/25] [C-031] [RM-NAR-02/RM-23]
+
+Las magnitudes del release auditado fijan el punto de partida de la
+remediación: la latencia de decisión era de 121--173 ms de mediana (p95 de
+178--252 ms), con el 61,8 \% del tiempo en la conversión de fechas elemento
+a elemento, y una capacidad de 5--8 decisiones por segundo.
+% [C-024] [notas/06 · AR-07, AR-08]
+El coste de la cascada no domina esa latencia: el IF añade 7,69 ms y el
+meta-modelo 0,18 ms por decisión.
+% [C-072]
+Tras la remediación, la latencia p50/p95 de la cascada completa es
+[[FALTA: re-medir RM-18/RM-20]], la capacidad tras desacoplar el trabajo
+bloqueante es [[FALTA: re-medir RM-21]], y el efecto de
+\texttt{is\_cold\_start} como entrada del base sobre el PR-AUC y el coste es
+[[FALTA: re-medir RM-14]].
+% [C-042] [C-043] [C-044]
+El meta-modelo se calibra con Platt sobre \texttt{val\_select}; el
+diagnóstico de laboratorio redujo el Brier de 0,04294 a 0,01704 sin alterar
+el ranking, y el valor final tras la adopción es
+[[FALTA: re-medir RM-05]].
+% [C-067] [C-041]
+La re-verificación del shift OOF$\leftrightarrow$serving del meta-modelo es
+condición previa declarada para la producción.
+% [C-066] [RM-NAR-05]
