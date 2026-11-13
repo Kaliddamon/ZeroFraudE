@@ -1,0 +1,14 @@
+{
+  "transaction_id": "TX0000004",
+  "fraud_probability": 0.0319,
+  "anomaly_score": 0.4129,
+  "behavioral_deviation": 0.1086,
+  "risk_score": 0.0319,
+  "risk_level": "LOW",
+  "explanations": [
+    "Weekend transaction outside typical pattern"
+  ],
+  "model_version": "3.0.0",
+  "is_cold_start": false,
+  "anomaly_alert": false
+}

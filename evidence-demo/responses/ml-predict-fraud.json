@@ -1,0 +1,16 @@
+{
+  "transaction_id": "TX0000000",
+  "fraud_probability": 0.9819,
+  "anomaly_score": 0.6487,
+  "behavioral_deviation": 0.1202,
+  "risk_score": 0.9819,
+  "risk_level": "CRITICAL",
+  "explanations": [
+    "Transaction at unusual nighttime hour",
+    "Device associated with previous suspicious activity",
+    "0 transactions in the last hour"
+  ],
+  "model_version": "3.0.0",
+  "is_cold_start": false,
+  "anomaly_alert": false
+}

@@ -1,0 +1,2 @@
+$python = "C:\Users\CRIST\Desktop\Pipeline 2\fraud_detection_ml\venv\Scripts\python.exe"
+& $python -c "import lightgbm, fastapi, uvicorn, sklearn, pandas, numpy, yaml, joblib; print('lightgbm:', lightgbm.__version__); print('fastapi:', fastapi.__version__); print('uvicorn:', uvicorn.__version__); print('scikit-learn:', sklearn.__version__); print('pandas:', pandas.__version__); print('numpy:', numpy.__version__)"
