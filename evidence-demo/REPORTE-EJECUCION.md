@@ -153,7 +153,8 @@ Se enviaron dos transacciones reales del dataset sintético (`fraud_detection_ml
 
 ### Paso 3: Backend (❌ bloqueado — PostgreSQL no disponible)
 
-El comando `mvn spring-boot:run -Dspring-boot.run.profiles=dev` falló con el siguiente error:
+**Intento A — Perfil `dev` con PostgreSQL:**
+El comando `mvn spring-boot:run -Dspring-boot.run.profiles=dev` falló con:
 
 ```
 Caused by: java.net.ConnectException: Connection refused: getsockopt
@@ -161,12 +162,18 @@ Caused by: java.net.ConnectException: Connection refused: getsockopt
     at org.postgresql.core.PGStream.createSocket(PGStream.java:243)
     ...
 [INFO] BUILD FAILURE
-[INFO] Failed to execute goal ... spring-boot-maven-plugin:3.3.3:run: Process terminated with exit code: 1
 ```
 
 **Causa:** No hay servidor PostgreSQL ejecutándose en `localhost:5432`. El backend requiere PostgreSQL para Flyway migraciones y persistencia de transacciones, análisis de fraude y alertas.
 
 **Evidencia de error:** `evidence-demo/logs/backend-err.log` y `evidence-demo/logs/backend.log`
+
+**Intento B — Perfil `test` con H2 en memoria:**
+Se intentó levantar el backend con el perfil `test` (que usa H2 in-memory `jdbc:h2:mem:fraud_test`, `flyway.enabled: false`, `hibernate.ddl-auto: create-drop`) para evitar la dependencia de PostgreSQL. El proceso de Maven no se mantuvo vivo: tras múltiples intentos usando `Start-Process` y ventanas separadas de PowerShell, ningún proceso `java` ni `mvn` permaneció en ejecución tras el arranque, y el health check `GET /actuator/health` en `localhost:8081` no respondió.
+
+**Causa probable:** `mvn spring-boot:run` no logra mantener el proceso en este entorno (posiblemente por límites de recursos, descarga de dependencias de runtime, o configuración del perfil `test` sin datos semillados — ni `DevDataInitializer` ni `AdminBootstrapRunner` ejecutan en perfil `test`, por lo que no hay usuario autenticado disponible para llamadas a `/api/v1/transactions`).
+
+**Evidencia:** No hay procesos `java` ni `mvn` activos tras el intento; archivo `backend-test.log` no se generó; health check falló con error de conexión.
 
 ### Paso 4: Frontend (⚠️ no probado)
 
@@ -181,13 +188,13 @@ La definición de "ejecución completa" requiere 6 pasos:
 | Paso | Descripción | Estado | Evidencia |
 |---|---|---|---|
 | 1 | Generar/seleccionar transacción | ✅ | Dataset sintético `synthetic_transactions.csv` (TX0000004, TX0000000) |
-| 2 | Enviar por interfaz/API | ❌ | Backend no disponible (PostgreSQL no instalado) |
+| 2 | Enviar por interfaz/API | ❌ | Backend no disponible (PostgreSQL no instalado; perfil test/H2 no mantuvo el proceso vivo) |
 | 3 | Análisis ML | ✅ | `POST /predict` respondió con risk_score y risk_level |
-| 4 | Persistencia | ❌ | Backend no pudo guardar en PostgreSQL |
-| 5 | Visualización en tablero | ❌ | Backend no expuso `/statistics/dashboard` |
+| 4 | Persistencia | ❌ | Backend no pudo guardar (no arrancó) |
+| 5 | Visualización en tablero | ❌ | Backend no expuso `/statistics/dashboard` (no arrancó) |
 | 6 | Captura de evidencia | ✅ (parcial) | Respuestas ML guardadas en `evidence-demo/responses/` |
 
-**Solo se completaron los pasos 1 y 3.** Los pasos 2, 4, 5 y 6 (persistencia y tablero) requieren el backend, que no pudo iniciarse.
+**Solo se completaron los pasos 1 y 3.** Los pasos 2, 4, 5 y 6 requieren el backend, que no pudo iniciarse en este entorno.
 
 ---
 
@@ -196,7 +203,7 @@ La definición de "ejecución completa" requiere 6 pasos:
 | Componente | Versión/runtime | Configuración |
 |---|---|---|
 | ML Service | Python 3.14.3, FastAPI 0.141.1, uvicorn 0.52.4, LightGBM 4.7.0 | `MODEL_VERSION=3.0.0`, puerto 8000, artefactos en `artifacts/3.0.0/` |
-| Backend | Java 26 (JDK), Spring Boot 3.3.3, Maven 3.9.14 | No se pudo iniciar (requiere PostgreSQL) |
+| Backend | Java 26 (JDK), Spring Boot 3.3.3, Maven 3.9.14 | No se pudo iniciar (PostgreSQL no disponible; perfil test/H2 no mantuvo el proceso `java`/`mvn` vivo) |
 | Frontend | Node.js 24.14.0, npm 11.9.0, Vite 8.3.0, React 19.2.8 | No se probó (requiere backend) |
 | Repositorio Git | Commit `52d890b`, rama master | No se hicieron commits de código |
 
@@ -208,8 +215,10 @@ La definición de "ejecución completa" requiere 6 pasos:
 |---|---|
 | `evidence-demo/logs/ml-service.log` | Log de arranque y requests del ML Service |
 | `evidence-demo/logs/ml-service-err.log` | Log de errores del ML Service (vacío) |
-| `evidence-demo/logs/backend.log` | Log de error del backend (ConnectException a PostgreSQL) |
-| `evidence-demo/logs/backend-err.log` | Log de errores del backend |
+| `evidence-demo/logs/backend.log` | Log de error del backend (Intento A: ConnectException a PostgreSQL) |
+| `evidence-demo/logs/backend-err.log` | Log de errores del backend (Intento A) |
+| `evidence-demo/logs/backend-maven-test.log` | Log de salida del backend (Intento B: perfil test/H2) |
+| `evidence-demo/logs/backend-maven-test-err.log` | Log de errores del backend (Intento B: perfil test/H2) |
 | `evidence-demo/responses/ml-health.json` | Respuesta `GET /health` del ML Service |
 | `evidence-demo/responses/ml-predict-legit.json` | Respuesta `POST /predict` transacción legítima |
 | `evidence-demo/responses/ml-predict-fraud.json` | Respuesta `POST /predict` transacción fraudulenta |
@@ -225,16 +234,19 @@ La definición de "ejecución completa" requiere 6 pasos:
 - Se validó el contrato `POST /predict` con dos transacciones reales del dataset sintético: una legítima (risk_level: LOW, score 0.0319) y una fraudulenta (risk_level: CRITICAL, score 0.9819).
 
 ### Lo que quedó bloqueado
-- **Backend Spring Boot**: no puede iniciarse sin PostgreSQL en `localhost:5432`. Error exacto: `java.net.ConnectException: Connection refused: getsockopt`.
+- **Backend Spring Boot**: no se pudo iniciar en este entorno.
+  - Intento A (perfil `dev`, PostgreSQL): `java.net.ConnectException: Connection refused: getsockopt` — no hay PostgreSQL en `localhost:5432`.
+  - Intento B (perfil `test`, H2 en memoria): el proceso `java`/`mvn` no se mantuvo vivo tras el arranque; health check `GET /actuator/health` no respondió.
 - **Frontend**: no se probó porque requiere el backend.
 - **Persistencia y tablero**: no se pudo verificar porque el backend no estuvo disponible.
 
 ### Pasos para completar la ejecución de extremo a extremo
-1. Instalar PostgreSQL 16 y crear la base de datos `fraud_dev` (o usar Docker: `docker compose up -d postgres`).
+1. **Instalar PostgreSQL 16** y crear la base de datos `fraud_dev` (usuario `postgres`, contraseña `postgres`), o usar Docker: `docker compose up -d postgres`. Este es el camino recomendado: el backend está diseñado para PostgreSQL y el perfil `test` (H2) no tiene datos semillados ni mantiene el proceso vivo en este entorno.
 2. Levantar el backend: `cd fraud-detection-backend && mvn spring-boot:run -Dspring-boot.run.profiles=dev`.
-3. Verificar que el backend conecte con el ML service en `http://localhost:8000`.
-4. Enviar una transacción por `POST /api/v1/transactions` y verificar que quede persistida.
-5. Consultar `GET /api/v1/statistics/dashboard` para ver las métricas en el tablero.
-6. Levantar el frontend: `cd fraud-detection-frontend && npm run dev` y verificar la visualización en el Dashboard.
+3. Verificar que el backend conecte con el ML service en `http://localhost:8000` (endpoint `/predict`).
+4. Autenticar al usuario (ej. `admin@frauddetection.com` semillado en migración V6) y obtener el JWT.
+5. Enviar una transacción por `POST /api/v1/transactions` con el token JWT y verificar que quede persistida (status `ANALYZED` con `fraud_analysis`).
+6. Consultar `GET /api/v1/statistics/dashboard` para ver las métricas en el tablero.
+7. Levantar el frontend: `cd fraud-detection-frontend && npm run dev` y verificar la visualización en el Dashboard.
 
 **Nota:** No se modificó ningún archivo existente del repositorio. Se creó el directorio `evidence-demo/` con scripts y evidencia de la ejecución. No se usaron credenciales reales ni mocks en lugar del backend real.
