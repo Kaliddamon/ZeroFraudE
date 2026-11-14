@@ -1,0 +1,40 @@
+================================================================
+  FINAL EVALUATION — Test Set
+  Model version: 3.0.0
+================================================================
+  WARNING: scaler.joblib ausente. Se evalúa sin escalado, que es consistente con el modelo servido (entrenado antes del paso de scaler).
+[Metrics] Saved to C:\Users\CRIST\Desktop\Pipeline 2\fraud_detection_ml\experiments\final_evaluation\lgbm_test_metrics.json
+  PR-AUC:  0.7860
+  ROC-AUC: 0.9372
+  F1:      0.7560
+  Recall:  0.6738
+  FPR:     0.0064
+  Cost:    $20,930.00
+[Metrics] Saved to C:\Users\CRIST\Desktop\Pipeline 2\fraud_detection_ml\experiments\final_evaluation\hybrid_test_metrics.json
+  PR-AUC:  0.7859
+  ROC-AUC: 0.9372
+  F1:      0.7560
+  Recall:  0.6738
+  FPR:     0.0064
+  Cost:    $20,930.00
+[Metrics] Saved to C:\Users\CRIST\Desktop\Pipeline 2\fraud_detection_ml\experiments\final_evaluation\baseline_test_metrics.json
+  PR-AUC:  0.6385
+  ROC-AUC: 0.8926
+  F1:      0.5961
+  Recall:  0.6454
+  FPR:     0.0304
+  Cost:    $23,600.00
+[Report] Saved to C:\Users\CRIST\Desktop\Pipeline 2\evidence-demo\responses\final-metrics-report.md
+
+================================================================
+  FINAL RESULTS (Test Set) — umbral operativo 0.50
+================================================================
+  Test set size:   7,659
+  Fraud rate:      5.52%
+  Baseline  PR-AUC 0.6385 | F1 0.5961 | Recall 0.6454
+  LightGBM  PR-AUC 0.7860 | F1 0.7560 | Recall 0.6738
+  Híbrido   PR-AUC 0.7859 | F1 0.7560 | Recall 0.6738
+  Niveles:        {'LOW': 6994, 'MEDIUM': 259, 'HIGH': 75, 'CRITICAL': 331}
+  Anomaly alerts: 76
+  Reporte:        C:\Users\CRIST\Desktop\Pipeline 2\evidence-demo\responses\final-metrics-report.md
+================================================================

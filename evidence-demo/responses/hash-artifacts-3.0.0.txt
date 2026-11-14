@@ -1,0 +1,24 @@
+"=== Hash SHA-256 de artefactos version 3.0.0 ===" 
+"Fecha: vie 13/11/2026 21:24:25,91" 
+"Directorio: artifacts/3.0.0" 
+ 
+"anomaly_model.joblib" 
+d1efbedee3263bdaa80afe123d6cbc568a316a2dcc7a3a0e1927032b5d574fd6
+"behavior_profiles.pkl" 
+f438b54395dbf30dc81e957e5ccadd6993ee3699be8185f717c36e4d8b5cbc40
+"encoder.joblib" 
+4776134ac742c8e48295583534445e157d10b4fa30ecadd2deada5c9db0135b7
+"feature_config.json" 
+0c7fadab68ba69082ee653dd6a60754c3311070f2797bb5d6cc6aeeceb2a8c6d
+"fraud_model.joblib" 
+89a5caa9b4c4ae069d41fc521671d0442a208e7b2b01ff0a61118c8f7bb9fb6c
+"imputer.joblib" 
+0a7af574c207686568f72fb3060a2c7d0dc1458812a7940236bd1674b782c812
+"metrics.json" 
+377297c2e0e52942ba0dce9e5f933d71605ca5a9e46b433c0a330cec797a2624
+"thresholds.json" 
+cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7
+ 
+"=== Hash SHA-256 del dataset sintético ===" 
+c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2
+"Fin." 
