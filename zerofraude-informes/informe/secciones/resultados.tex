@@ -34,11 +34,10 @@ bootstrap conjunto (curse of the winner).
 
 Frente al baseline \texttt{e01}, el candidato supervisado \texttt{e18} reduce
 el coste de USD~4.560 a USD~3.195 y el FPR de 0,1279 a 0,0444 (reducción del
-65,3 \%), con precisión de 0,2706 a 0,5187; gana 7 fraudes y pierde 6 (139
-frente a 138 verdaderos positivos; +7 ganados, −6 perdidos, 20 FP nuevos y
-263 FP evitados).
+65,3 \%), con precisión de 0,2706 a 0,5187; gana 7 fraudes y pierde 6
+(+7 ganados, −6 perdidos, 20 FP nuevos y 263 FP evitados).
 % [C-001] [C-007]
-La diferencia de PR-AUC es de +0,0353 (intervalo de confianza, IC, por filas
+La diferencia de PR-AUC es de +0,0353 (IC por filas
 $[+0{,}0094, +0{,}0669]$).
 % [C-003]
 La Tabla~\ref{tab:candidatos} resume los puntos de operación de los cuatro
@@ -76,20 +75,17 @@ sellado en las 34 corridas (0 filas materializadas).
 % [C-010] [C-009]
 La mejora de coste es robusta al esquema de remuestreo: por filas
 $[\$250, \$2.360]$, jackknife por usuario $[\$71, \$2.659]$ y bloques diarios
-$[\$30, \$3.050]$, positiva en los 10 días de \texttt{val\_confirm}
-(USD~775--USD~1.690); la de PR-AUC deja de excluir el cero bajo jackknife por
-usuario ($[-0{,}0096, +0{,}0802]$).
+$[\$30, \$3.050]$, positiva en 10/10 días.
 % [C-002] [notas/03 · D-11] [C-003]
 Con control de multiplicidad (max-T al 95 \%), ninguna de las 33
-comparaciones individuales contra el baseline conserva significación (sin
-corrección sobreviven 8/33 y 7/33); sí queda establecido que al menos una
-arquitectura de la familia mejora al baseline (IC del máximo
-$[+0{,}0168, +0{,}0714]$ en PR-AUC y $[\$725, \$2.777]$ en coste).
+comparaciones individuales conserva significación (sin corrección: 8/33 y 7/33);
+sí queda establecido que al menos una arquitectura de la familia mejora al
+baseline (IC del máximo $[+0{,}0168, +0{,}0714]$ en PR-AUC y
+$[\$725, \$2.777]$ en coste).
 % [C-005] [C-004]
 
 Entre los tres candidatos finales la comparación no resuelve (los seis
-intervalos pareados entre \texttt{e18}, \texttt{s08@e18} y
-\texttt{s06@e18} incluyen el cero; sección~IV).
+intervalos pareados incluyen el cero; sección~IV).
 % [C-006] [notas/03 · D-14]
 \texttt{s06@e18} registró el PR-AUC máximo (0,8588) y \texttt{s08@e18} el
 coste mínimo (USD~2.975); \texttt{e18} es el mejor supervisado de una sola

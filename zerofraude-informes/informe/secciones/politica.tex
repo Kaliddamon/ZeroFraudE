@@ -42,7 +42,8 @@ banda crítica de 0,50 ---fijar 0,50 cambia 5 alertas y USD~25--- y las
 cuatro bandas tienen acción definida.
 % [C-029] [C-064] [RM-NAR-04]
 Bajo esa regla única, el punto de operación y el coste finales se establecen
-con los valores del modelo de coste adoptado.
+con los valores del modelo de coste adoptado, pero sus valores reales quedan
+pendientes de re-medición: \textbf{[[FALTA: re-medir RM-04]]}.
 % [C-040]
 
 El umbral requiere que el score se comporte como probabilidad o que la
@@ -66,8 +67,8 @@ transacciones de las 156; el contraste no resuelve).
 % [notas/05 · §4.2]
 El volumen de alertas es estable entre candidatos (268--361 por 10 días) y
 la carga escala linealmente: a 30.640 transacciones por día, \texttt{e18}
-generaría 2.080 alertas diarias, unas 173,3 horas de analista al día; la
-capacidad de revisión es una restricción de diseño.
+generaría 2.080 alertas diarias; la capacidad de revisión es una restricción
+de diseño.
 % [notas/07 · §3.8, CR-21]
 La adopción se apoya también en la continuidad operativa: \texttt{s08@e18}
 comparte el 87,8 \% de sus alertas con \texttt{e18} (Jaccard 0,878), de modo

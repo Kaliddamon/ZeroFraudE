@@ -59,8 +59,7 @@ filtro anti-envenenamiento se limita al perfil agregado de desviación.
 % [C-030] [RM-NAR-01]
 Estas decisiones corrigen defectos medidos sobre el release auditado: el
 estado vivo ocupaba el 86,8 \% del release y, con cuatro escritores
-concurrentes, 231 de 240 lecturas fallaron; el historial filtrado por riesgo
-borraba el 78,57 \% de las ráfagas, que concentran el 96,43 \% del fraude.
+concurrentes, 231 de 240 lecturas fallaron.
 % [C-023] [C-025] [notas/06 · AR-01, AR-02, AR-05]
 
 La verificación de integridad opera en dos planos: en el laboratorio, el
@@ -94,15 +93,17 @@ a elemento, y una capacidad de 5--8 decisiones por segundo; el coste de la
 cascada no domina esa latencia (el IF añade 7,69 ms y el meta-modelo 0,18 ms
 por decisión).
 % [C-024] [notas/06 · AR-07, AR-08] [C-072]
-Tras la remediación, la latencia p50/p95 de la cascada completa se mide
-dentro del presupuesto de respuesta, la capacidad tras desacoplar el trabajo
-bloqueante cumple el requisito de decisión por segundo, y el efecto de
-\texttt{is\_cold\_start} sobre PR-AUC y coste se incorpora al modelo de
-producción.
+Las magnitudes del release auditado fijan el punto de partida, pero las cifras
+del release remediado siguen pendientes de re-medición: la latencia p50/p95 de
+la cascada completa es \textbf{[[FALTA: re-medir RM-18/RM-20]]}, la capacidad
+tras desacoplar el trabajo bloqueante es \textbf{[[FALTA: re-medir RM-21]]},
+y el efecto de \texttt{is\_cold\_start} como entrada del base sobre PR-AUC y
+coste del \texttt{e18'} es \textbf{[[FALTA: re-medir RM-14]]}.
 % [C-042] [C-043] [C-044]
 El meta-modelo se calibra con Platt sobre \texttt{val\_select}; el
 diagnóstico de laboratorio redujo el Brier de 0,04294 a 0,01704 sin alterar
-el ranking, y el valor final tras la adopción se mantiene en el rango
-validado. La re-verificación del shift
+el ranking, pero el Brier/ECE del \texttt{s08} final tras Platt sobre el
+\texttt{e18'} queda pendiente de re-medición: \textbf{[[FALTA: re-medir RM-05]]}.
+La re-verificación del shift
 OOF$\leftrightarrow$serving es condición previa declarada para producción.
 % [C-067] [C-041] [C-066] [RM-NAR-05]

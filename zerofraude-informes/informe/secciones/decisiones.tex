@@ -21,14 +21,13 @@ El problema era puntuar transacciones tabulares con prevalencia de fraude de
 5,5 \%, inferencia económica en CPU y resultados interpretables.
 % [notas/20 §2a] [nota 09 · interpretabilidad]
 Las alternativas eran la regresión logística (probada, \texttt{e07}),
-XGBoost (citado vía AWS sin prueba), las GNN (descartadas por complejidad
-para un proyecto pequeño) y las reglas estáticas que el proyecto pretendía
-superar.
+XGBoost (citado vía AWS sin prueba), las GNN (descartadas por complejidad)
+y las reglas estáticas que el proyecto pretendía superar.
 % [notas/20 §2a] [nota 09 · H-06] [SOTA-005]
 LightGBM no fue una elección del estudio sino la condición de partida del
 primer commit; el estudio la contrastó frente a la alternativa lineal,
 inferior ($\Delta$PR-AUC $-0{,}1245$; IC $[-0{,}1691, -0{,}0792]$), con la
-salvedad de que esa alternativa se entrenó con 17,6 \% más filas.
+salvedad de que esa alternativa se entrenó con más filas.
 % [AUTOR-01] [C-012] [notas/03 · D-03]
 
 \subsection{Señal auxiliar de anomalía}
@@ -66,22 +65,21 @@ recarga con 4.995 usuarios, y la semántica real del historial de serving
 borra el 78,57 \% de las ráfagas.
 % [notas/04 · D-10] [C-017] [notas/06 · AR-05]
 Lo medido es que las features de velocity eran constantes cero en toda la
-validación, por el hueco de 15,77 días entre particiones, y que con
-semántica online \texttt{tx\_count\_5min} alcanza un PR-AUC de 0,4012.
+validación, por el hueco de 15,77 días entre particiones.
 % [C-016]
 El autor no recuerda si se conocía ese comportamiento al decidir; la
 exclusión se conserva, su razón declarada queda refutada y la paridad de
-semántica batch/serving adoptada se incorpora en el modelo de producción
-con un efecto medible sobre PR-AUC y coste.
+semántica batch/serving se adopta como diseño, pero su efecto medible sobre
+PR-AUC y coste queda pendiente de re-medición: \textbf{[[FALTA: re-medir RM-01]]}.
 % [AUTOR-04] [C-038] [RM-NAR-01]
 
 \subsection{Cold start}
 El flag nació como gestión de falsos positivos en usuarios nuevos; la
 medición es consistente: no identifica usuarios más arriesgados (lift de
 fraude 0,856 en \texttt{val\_confirm}) sino la fiabilidad del perfil; el
-segmento cold concentra el 66,5 \% del coste de \texttt{e18} (USD~2.125 de
-USD~3.195) con PR-AUC de 0,6420 frente a 0,9400 en warm; la interpretación
-como factor de riesgo quedó refutada.
+segmento cold concentra el 66,5 \% del coste de \texttt{e18} con PR-AUC de
+0,6420 frente a 0,9400 en warm; la interpretación como factor de riesgo
+quedó refutada.
 % [AUTOR-06] [C-018] [notas/04 · D-13]
 La arquitectura final lo trata una sola vez: \texttt{is\_cold\_start} entra
 al vector del modelo base, el meta-modelo no lo re-pondera (doble conteo) y
@@ -95,22 +93,20 @@ se formula como hipótesis: la elección estándar para alta cardinalidad.
 % [notas/20 §2e]
 El estudio los eliminó del candidato final; la razón declarada ---un
 artefacto del generador sobre dispositivos nuevos--- era lo que se creía
-entonces y la auditoría la refutó como mecanismo: la causa es estructural
+entonces, pero la auditoría la refutó como mecanismo: la causa es estructural
 (el 100 \% de las filas cambia de valor entre OOF y full-fit; el OOF
-barajado introduce información futura en el 81,2 \%; las categorías
-singleton reciben valores irreproducibles en serving).
+barajado introduce información futura en el 81,2 \%).
 % [AUTOR-05] [C-015] [notas/04 · D-04, D-05, D-06]
 
 \subsection{Escalado de clases}
 Con prevalencia de 5,5 \% (16,76 negativos por positivo en
-\texttt{train\_fit}), el modelo sin reweighting perdía recall económico; la
-cadena experimental fue sin reweighting (\texttt{e05}), \texttt{sqrt} (4,09,
-la de producción) y \texttt{auto} (16,76), con \texttt{e05} inferior
-($\Delta$PR-AUC $-0{,}0204$; $\Delta$coste +USD~1.050).
+\texttt{train\_fit}), el modelo sin reweighting (\texttt{e05}) fue inferior a
+\texttt{sqrt} y \texttt{auto} ($\Delta$PR-AUC $-0{,}0204$; $\Delta$coste
++USD~1.050).
 % [notas/20 §2g] [C-011]
-La evidencia matizó la explicación: el reweighting cambia el ranking (18,05
-\% de pares discordantes), desplaza el umbral operativo un factor de 17 y
-empeora la calibración (\texttt{e05} registró el Brier más bajo, 0,0189).
+El reweighting cambia el ranking (18,05 \% de pares discordantes), desplaza
+el umbral operativo un factor de 17 y empeora la calibración
+(\texttt{e05} registró el Brier más bajo, 0,0189).
 % [C-019]
 La causalidad declarada ---que \texttt{auto} solo funciona con cold start y
 target encodings--- es una hipótesis post-hoc sobre un factorial incompleto
@@ -128,6 +124,5 @@ Se adopta la cascada \texttt{s08@e18} con \texttt{is\_cold\_start} como
 entrada del base, por compatibilidad con la regla de decisión (único
 candidato con umbral compatible con la banda crítica 0,50: 0,4802) y
 criterios no económicos documentados, no por superioridad estadística;
-\texttt{s06} no se promueve con los números publicados (pesos retirados
-0,70/0,30 y FPR un 70 \% relativo mayor).
+\texttt{s06} no se promueve con los números publicados.
 % [AUTOR-DEC-B] [AUTOR-DEC-A] [C-034] [C-064] [C-073]
