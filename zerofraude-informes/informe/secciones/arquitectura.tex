@@ -97,13 +97,17 @@ Las magnitudes del release auditado fijan el punto de partida, pero las cifras
 del release remediado siguen pendientes de re-medición: la latencia p50/p95 de
 la cascada completa es \textbf{[[FALTA: re-medir RM-18/RM-20]]}, la capacidad
 tras desacoplar el trabajo bloqueante es \textbf{[[FALTA: re-medir RM-21]]},
-y el efecto de \texttt{is\_cold\_start} como entrada del base sobre PR-AUC y
-coste del \texttt{e18'} es \textbf{[[FALTA: re-medir RM-14]]}.
-% [C-042] [C-043] [C-044]
-El meta-modelo se calibra con Platt sobre \texttt{val\_select}; el
-diagnóstico de laboratorio redujo el Brier de 0,04294 a 0,01704 sin alterar
-el ranking, pero el Brier/ECE del \texttt{s08} final tras Platt sobre el
-\texttt{e18'} queda pendiente de re-medición: \textbf{[[FALTA: re-medir RM-05]]}.
+y el efecto de \texttt{is\_cold\_start} como entrada del base mide en la
+partición autorizada \texttt{val\_confirm}: PR-AUC 0,8384 vs 0,8515 de
+\texttt{e18}, coste \$3.400 vs \$3.195, precisión 0,2517 vs 0,5187, recall
+0,9487 vs 0,8910 de \texttt{e18}; \texttt{e18'} no supera a \texttt{e18} en
+\texttt{val\_confirm}.
+% [RM-14] [C-044] [C-042] [C-043]
+El meta-modelo se calibra con Platt sobre \texttt{val\_select} y se evalúa en
+\texttt{val\_confirm} (nunca usada para ajustar). Sobre \texttt{e18'}, Brier
+pasa de 0,1845 a 0,0338 y ECE de 0,2766 a 0,0403 tras Platt (10 bins sobre
+$[0,1]$), sin alterar el ranking (PR-AUC 0,8320).
+% [RM-05] [C-041] [C-067]
 La re-verificación del shift
 OOF$\leftrightarrow$serving es condición previa declarada para producción.
 % [C-067] [C-041] [C-066] [RM-NAR-05]

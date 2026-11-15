@@ -35,18 +35,21 @@ registrada, refutada o marcada para re-medición.
 % [notas/30 · MAT-06] [C-023]--[C-025]
 
 Como alcance y trabajo futuro, el plan consiste en contrastar el sistema en
-datos reales con etiquetas maduras y muestreo propio (P-01--P-08), calibrar
-con Platt y re-verificar el shift OOF$\leftrightarrow$serving como condición
-previa a producción. Las siguientes verificaciones siguen pendientes de
-re-medición y no se presentan como resultados obtenidos: paridad de semántica
-de velocity (\textbf{[[FALTA: re-medir RM-01]]}), ranking con costes derivados
-de medición (\textbf{[[FALTA: re-medir RM-03]]}), punto de operación y coste
-bajo regla única (\textbf{[[FALTA: re-medir RM-04]]}), Brier/ECE del \texttt{s08}
-final tras Platt (\textbf{[[FALTA: re-medir RM-05]]}), latencia p50/p95 de la
-cascada completa (\textbf{[[FALTA: re-medir RM-18/RM-20]]}), capacidad de
-decisiones por segundo tras desacoplar trabajo bloqueante
-(\textbf{[[FALTA: re-medir RM-21]]}), efecto de \texttt{is\_cold\_start} como
-entrada del base sobre PR-AUC y coste (\textbf{[[FALTA: re-medir RM-14]]}), y
-valores de referencia de drift, ratio FP y cold start en operación
-(\textbf{[[FALTA: re-medir RM-22/24/25]]}).
+datos reales con etiquetas maduras y muestreo propio (P-01--P-08), y
+re-verificar el shift OOF$\leftrightarrow$serving como condición previa a
+producción. Dos mediciones pendientes se completaron tras el borrador: el
+efecto de \texttt{is\_cold\_start} como entrada del base
+(\texttt{e18'}, PR-AUC 0,8384 y coste \$3.400 en \texttt{val\_confirm}) y el
+Brier/ECE del \texttt{s08} tras Platt sobre \texttt{e18'} (Brier 0,0338, ECE
+0,0403; Platt ajustado en \texttt{val\_select}, evaluación en
+\texttt{val\_confirm}).
+% [RM-14] [RM-05]
+Las siguientes verificaciones siguen pendientes de re-medición: paridad de
+semántica de velocity (\textbf{[[FALTA: re-medir RM-01]]}), ranking con
+costes derivados de medición (\textbf{[[FALTA: re-medir RM-03]]}), punto de
+operación y coste bajo regla única (\textbf{[[FALTA: re-medir RM-04]]}),
+latencia p50/p95 de la cascada completa (\textbf{[[FALTA: re-medir RM-18/RM-20]]}),
+capacidad de decisiones por segundo tras desacoplar trabajo bloqueante
+(\textbf{[[FALTA: re-medir RM-21]]}), y valores de referencia de drift, ratio
+FP y cold start en operación (\textbf{[[FALTA: re-medir RM-22/24/25]]}).
 % [C-031] [C-066] [C-067] [notas/04 §8 · P-01..P-08] [C-038]--[C-045]
