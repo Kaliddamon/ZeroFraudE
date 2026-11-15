@@ -9,9 +9,8 @@
 \input{figuras/fig-genealogia}
 
 Esta sección narra la cadena de decisiones desde el baseline \texttt{e01}
----el espejo del modelo productivo: LightGBM con 25 features--- hasta la
-arquitectura final; la Fig.~\ref{fig:genealogia} resume la línea de tiempo
-de los hitos.
+(espejo del modelo productivo: LightGBM con 25 features) hasta la arquitectura
+final; la Fig.~\ref{fig:genealogia} resume la línea de tiempo.
 % [notas/02 · AUD-R13] [notas/20]
 Para cada decisión se indican problema, alternativas, decisión adoptada y
 evidencia; lo no documentado se formula como hipótesis o se deja fuera.
@@ -20,26 +19,16 @@ evidencia; lo no documentado se formula como hipótesis o se deja fuera.
 El problema era puntuar transacciones tabulares con prevalencia de fraude de
 5,5 \%, inferencia económica en CPU y resultados interpretables.
 % [notas/20 §2a] [nota 09 · interpretabilidad]
-Las alternativas eran la regresión logística (probada, \texttt{e07}),
-XGBoost (citado vía AWS sin prueba), las GNN (descartadas por complejidad)
-y las reglas estáticas que el proyecto pretendía superar.
-% [notas/20 §2a] [nota 09 · H-06] [SOTA-005]
-LightGBM no fue una elección del estudio sino la condición de partida del
-primer commit; el estudio la contrastó frente a la alternativa lineal,
-inferior ($\Delta$PR-AUC $-0{,}1245$; IC $[-0{,}1691, -0{,}0792]$), con la
-salvedad de que esa alternativa se entrenó con más filas.
+LightGBM fue la condición de partida del primer commit; el estudio la
+contrastó frente a la regresión logística (\texttt{e07}), inferior
+($\Delta$PR-AUC $-0{,}1245$; IC $[-0{,}1691, -0{,}0792]$).
 % [AUTOR-01] [C-012] [notas/03 · D-03]
 
 \subsection{Señal auxiliar de anomalía}
-El problema era el cold start: usuarios sin historial sin señal supervisada
-% [AUTOR-02]
-; las alternativas citadas eran el autoencoder, el Random Cut Forest y las
-reglas por umbral.
-% [notas/20 §2b] [nota 09]
 La decisión (ADR-001) fue introducir Isolation Forest (IF) como señal de
 escalada separada del score, no como término del score; la ablación la
 respalda: integrar \texttt{anomaly\_score} al score costó +USD~1.265 con
-+343 falsos positivos, y combinar ambas señales empeoró el PR-AUC.
++343 falsos positivos.
 % [notas/20 §2b] [notas/01 · H-03, H-04]
 
 \subsection{Perfiles de comportamiento}
@@ -50,27 +39,20 @@ estado.
 % [AUTOR-03] [notas/20 §2c]
 La decisión fue mantener perfiles por usuario con desviación comportamental;
 la medición posterior reclasificó su rol: la señal aislada es débil (PR-AUC
-0,4274) y añadirla al score base lo degradó de 0,8515 a 0,8461, de modo que
-su valor se realiza como entrada del meta-modelo.
+0,4274) y añadirla al score base lo degradó, de modo que su valor se realiza
+como entrada del meta-modelo.
 % [notas/05 · A-05]
 
 \subsection{Velocity}
-El patrón de ráfaga concentraba el 48,05 \% del fraude con ratio de importe
-mediano de 3,06; sobre esa base se plantearon, como hipótesis de diseño,
-ventanas de corto horizonte.
-% [notas/04 · FE-009] [notas/20 §2d: reconstrucción]
-El estudio las excluyó del candidato \texttt{e18}; su razón declarada ---que
-no eran reproducibles en serving--- fue refutada: el perfil se persiste y
-recarga con 4.995 usuarios, y la semántica real del historial de serving
-borra el 78,57 \% de las ráfagas.
-% [notas/04 · D-10] [C-017] [notas/06 · AR-05]
+El patrón de ráfaga concentraba el 48,05 \% del fraude; el estudio excluyó
+las features de velocity de \texttt{e18} por su razón declarada (no
+reproducibles en serving), refutada: el perfil se persiste y la semántica
+real del historial de serving borra el 78,57 \% de las ráfagas.
+% [notas/04 · FE-009, D-10] [C-016, C-017] [notas/06 · AR-05]
 Lo medido es que las features de velocity eran constantes cero en toda la
-validación, por el hueco de 15,77 días entre particiones.
-% [C-016]
-El autor no recuerda si se conocía ese comportamiento al decidir; la
-exclusión se conserva, su razón declarada queda refutada y la paridad de
-semántica batch/serving se adopta como diseño, pero su efecto medible sobre
-PR-AUC y coste queda pendiente de re-medición: \textbf{[[FALTA: re-medir RM-01]]}.
+validación, por el hueco de 15,77 días entre particiones; su efecto medible
+sobre PR-AUC y coste queda pendiente de re-medición:
+\textbf{[[FALTA: re-medir RM-01]]}.
 % [AUTOR-04] [C-038] [RM-NAR-01]
 
 \subsection{Cold start}
@@ -87,15 +69,10 @@ los pesos de fusión cold (0,85/0,15/0,00) se retiran del camino de decisión.
 % [C-035] [RM-NAR-06] [RM-NAR-14] [AUTOR-DEC-A]
 
 \subsection{Target encoding}
-El problema eran categóricas de alta cardinalidad (5.491 dispositivos, 500
-comercios, 20 países) en un GBDT; la adopción inicial no está documentada y
-se formula como hipótesis: la elección estándar para alta cardinalidad.
-% [notas/20 §2e]
-El estudio los eliminó del candidato final; la razón declarada ---un
-artefacto del generador sobre dispositivos nuevos--- era lo que se creía
-entonces, pero la auditoría la refutó como mecanismo: la causa es estructural
-(el 100 \% de las filas cambia de valor entre OOF y full-fit; el OOF
-barajado introduce información futura en el 81,2 \%).
+El estudio eliminó los target encodings del candidato final; la razón
+declarada (artefacto del generador sobre dispositivos nuevos) fue refutada:
+la causa es estructural (el 100 \% de las filas cambia de valor entre OOF y
+full-fit; el OOF barajado introduce información futura en el 81,2 \%).
 % [AUTOR-05] [C-015] [notas/04 · D-04, D-05, D-06]
 
 \subsection{Escalado de clases}

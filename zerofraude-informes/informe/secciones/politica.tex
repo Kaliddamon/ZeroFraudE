@@ -24,8 +24,10 @@ que ningún escenario separa estadísticamente a los candidatos, mientras que
 los tres superan al baseline en los 8 escenarios evaluados.
 % [notas/07 · CR-07, CR-08] [notas/07 · CR-09]
 Por eso la comparación de arquitecturas no se apoya en el coste
-(sección~IV); el re-ranking con costes derivados de medición queda pendiente
-(sección~III).
+(sección~IV); el re-ranking con costes derivados de medición se ejecutó en
+RM-03 sobre \texttt{val\_confirm} y muestra que el orden de candidatos depende
+de la función de costo, no es una propiedad estable de los modelos.
+% [RM-03] [C-039]
 
 La política de bandas vigente durante el estudio (ADR-002) cortaba en 0,05,
 0,25 y 0,50 y solo alertaba en HIGH y CRITICAL; dos bandas no tenían acción
@@ -66,11 +68,9 @@ La capacidad de revisión se midió con precision@K: en $K=250$,
 transacciones de las 156; el contraste no resuelve).
 % [notas/05 · §4.2]
 El volumen de alertas es estable entre candidatos (268--361 por 10 días) y
-la carga escala linealmente: a 30.640 transacciones por día, \texttt{e18}
-generaría 2.080 alertas diarias; la capacidad de revisión es una restricción
-de diseño.
+escala linealmente; a 30.640 transacciones por día, \texttt{e18} generaría
+2.080 alertas diarias.
 % [notas/07 · §3.8, CR-21]
-La adopción se apoya también en la continuidad operativa: \texttt{s08@e18}
-comparte el 87,8 \% de sus alertas con \texttt{e18} (Jaccard 0,878), de modo
-que el cambio de candidato no reordena el trabajo de revisión.
+La adopción se apoya en la continuidad operativa: \texttt{s08@e18} comparte
+el 87,8 \% de sus alertas con \texttt{e18} (Jaccard 0,878).
 % [C-065] [notas/05 · A-16]
