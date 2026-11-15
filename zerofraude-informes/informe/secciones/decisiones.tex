@@ -104,14 +104,12 @@ Con prevalencia de 5,5 \% (16,76 negativos por positivo en
 \texttt{sqrt} y \texttt{auto} ($\Delta$PR-AUC $-0{,}0204$; $\Delta$coste
 +USD~1.050).
 % [notas/20 §2g] [C-011]
-El reweighting cambia el ranking (18,05 \% de pares discordantes), desplaza
-el umbral operativo un factor de 17 y empeora la calibración
+El reweighting cambia el ranking y empeora la calibración
 (\texttt{e05} registró el Brier más bajo, 0,0189).
 % [C-019]
 La causalidad declarada ---que \texttt{auto} solo funciona con cold start y
 target encodings--- es una hipótesis post-hoc sobre un factorial incompleto
-y no se sostiene; la discrepancia entre el \texttt{sqrt} de producción y el
-\texttt{auto} del estudio queda como pregunta pendiente.
+y no se sostiene.
 % [notas/02 · AUD-D06] [AUTOR-07] [notas/20 §2g]
 
 \subsection{Elección de la arquitectura final}
@@ -121,8 +119,7 @@ La elección se hizo contra la evidencia disponible: \texttt{e18},
 el coste separan la decisión.
 % [C-006] [notas/03 · D-14]
 Se adopta la cascada \texttt{s08@e18} con \texttt{is\_cold\_start} como
-entrada del base, por compatibilidad con la regla de decisión (único
-candidato con umbral compatible con la banda crítica 0,50: 0,4802) y
-criterios no económicos documentados, no por superioridad estadística;
+entrada del base, por compatibilidad con la regla de decisión y
+criterios no económicos documentados;
 \texttt{s06} no se promueve con los números publicados.
 % [AUTOR-DEC-B] [AUTOR-DEC-A] [C-034] [C-064] [C-073]

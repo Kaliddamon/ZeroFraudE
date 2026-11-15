@@ -44,9 +44,17 @@ Brier/ECE del \texttt{s08} tras Platt sobre \texttt{e18'} (Brier 0,0338, ECE
 0,0403; Platt ajustado en \texttt{val\_select}, evaluación en
 \texttt{val\_confirm}).
 % [RM-14] [RM-05]
+El ranking bajo costes derivados de medición (coste por monto en
+\texttt{val\_confirm}: FP = importe legítimo bloqueado, FN = importe del
+fraude omitido) es \texttt{s06@e18} (USD~6.043), \texttt{e18} (USD~8.768),
+\texttt{s08@e18} (USD~9.085), \texttt{e18'} (USD~9.262),
+\texttt{s08@e18'} (USD~9.271), \texttt{e01} (USD~10.148). Bajo el coste plano
+declarado (FP=USD~5, FN=USD~150, control de consistencia) el ranking es
+distinto (\texttt{s08@e18} primero, USD~2.975): el orden depende de la
+función de costo, no es una propiedad estable de los modelos.
+% [RM-03] [C-039] [C-061]
 Las siguientes verificaciones siguen pendientes de re-medición: paridad de
-semántica de velocity (\textbf{[[FALTA: re-medir RM-01]]}), ranking con
-costes derivados de medición (\textbf{[[FALTA: re-medir RM-03]]}), punto de
+semántica de velocity (\textbf{[[FALTA: re-medir RM-01]]}), punto de
 operación y coste bajo regla única (\textbf{[[FALTA: re-medir RM-04]]}),
 latencia p50/p95 de la cascada completa (\textbf{[[FALTA: re-medir RM-18/RM-20]]}),
 capacidad de decisiones por segundo tras desacoplar trabajo bloqueante

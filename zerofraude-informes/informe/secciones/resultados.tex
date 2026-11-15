@@ -69,9 +69,8 @@ Candidato & Umbral & Precisión & Recall & Alertas & Coste & PR-AUC\\
 \end{tabular}
 \end{table}
 
-La incertidumbre se cuantificó con un protocolo verificado: bootstrap pareado
-reproducible bit a bit (semilla 42, estable frente a 20 semillas) y test
-sellado en las 34 corridas (0 filas materializadas).
+La incertidumbre se cuantificó con bootstrap pareado reproducible (semilla 42)
+y test sellado en las 34 corridas (0 filas materializadas).
 % [C-010] [C-009]
 La mejora de coste es robusta al esquema de remuestreo: por filas
 $[\$250, \$2.360]$, jackknife por usuario $[\$71, \$2.659]$ y bloques diarios
@@ -97,10 +96,8 @@ menores no son interpretables.
 % [notas/03 · D-17, D-12]
 
 El rigor del proceso es verificable: validación por etapas y test sellado;
-el re-análisis re-etiquetó la columna P como proporción bootstrap
-(299/300 remuestreos a favor), no p-valor; una auditoría verificó unas 700
-celdas numéricas con cero discrepancias; y el guard de artefactos abortó la
-única mutación del release (sección~III).
+una auditoría verificó unas 700 celdas numéricas con cero discrepancias; el
+guard de artefactos abortó la única mutación del release (sección~III).
 % [C-009] [notas/02 · AUD-I03] [C-005] [notas/02 · §1.1, R-04, R-05]
 % [notas/01 · H-11, H-12] [notas/06 · PR-37]
 Los resultados adversos se publicaron con su causa: la fusión por rangos
