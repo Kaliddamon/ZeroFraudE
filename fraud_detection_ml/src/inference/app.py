@@ -19,6 +19,7 @@ Endpoints auxiliares:
 
 from __future__ import annotations
 
+import asyncio
 import os
 import statistics
 import threading
@@ -257,7 +258,8 @@ async def predict(transaction: TransactionInput) -> PredictionOutput:
 
     t0 = time.perf_counter()
     try:
-        result = _service.predict(transaction)
+        loop = asyncio.get_event_loop()
+        result = await loop.run_in_executor(None, _service.predict, transaction)
         latency_ms = (time.perf_counter() - t0) * 1000
         _metrics.record_success(risk_level=result.risk_level, latency_ms=latency_ms)
         return result
