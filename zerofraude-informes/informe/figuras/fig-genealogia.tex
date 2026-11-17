@@ -1,37 +1,38 @@
 % Fig. 2 — Línea de tiempo de decisiones de modelado (esquema.md §4, Fig. 2).
 % Cada hito describe una decisión de modelado adoptada en el proyecto.
 % Formato: columna única; texto a 7pt (\scriptsize) >= mínimo; escala de grises
-% (rellenos gray!10/40); cada hito es una línea para minimizar altura.
+% (rellenos gray!10/40); hitos breves de una línea para evitar solapamientos.
+% Trazabilidad: notas/20 (genealogía); notas/01 (baseline/e18); [C-008] [C-009] [C-034].
 \begin{figure}[!t]
 \centering
 \begin{tikzpicture}[line cap=round]
   \tikzset{
     hito/.style={draw, fill=gray!10, rounded corners=1pt, align=left,
-                 font=\scriptsize, inner sep=5pt,
-                 text width=0.68\columnwidth},
+                 font=\scriptsize, inner sep=2pt,
+                 text width=0.80\columnwidth},
     fase/.style={font=\scriptsize\bfseries, anchor=east},
   }
-  \draw[thick, black!60] (1.95,0.30) -- (1.95,-4.46);
-  \node[hito, anchor=west] at (2.20, 0.00) {Anteproyecto: stack, restricción económica, descarte de GNN};
-  \node[hito, anchor=west] at (2.20,-0.52) {Primer commit: LightGBM como modelo base y costes de referencia};
-  \node[hito, anchor=west] at (2.20,-1.04) {Baseline: LightGBM con 25 features y PR-AUC 0,8162};
-  \node[hito, anchor=west] at (2.20,-1.56) {ADR-001/002: Isolation Forest para cold start; bandas de riesgo 0,05/0,25/0,50};
-  \node[hito, anchor=west] at (2.20,-2.08) {Estudio de modelo: 34 corridas, particiones temporales 70/85, test sellado};
-  \node[hito, anchor=west] at (2.20,-2.60) {Higiene de features: sin target encoding ni velocity; reweighting automático con cold start};
-  \node[hito, anchor=west] at (2.20,-3.12) {Validación de integridad: guard de artefactos y pruebas de integración};
-  \node[hito, anchor=west] at (2.20,-3.64) {Fusiones de modelo: s06 con PR-AUC máximo, s08 con coste mínimo};
-  \node[hito, anchor=west] at (2.20,-4.16) {Decisión final: adopción de la cascada s08@e18};
-  \node[fase] at (1.90, 0.00) {anteproy.};
-  \node[fase] at (1.90,-0.52) {09-05};
-  \node[fase] at (1.90,-1.04) {baseline};
-  \node[fase] at (1.90,-1.56) {ADR-002};
-  \node[fase] at (1.90,-2.08) {estudio};
-  \node[fase] at (1.90,-2.60) {e18};
-  \node[fase] at (1.90,-3.12) {validación};
-  \node[fase] at (1.90,-3.64) {fusiones};
-  \node[fase] at (1.90,-4.16) {decisión};
+  \draw[thick, black!60] (1.55,0.30) -- (1.55,-4.46);
+  \node[hito, anchor=west] at (1.80, 0.00) {Stack web, restricción económica y descarte de GNN};
+  \node[hito, anchor=west] at (1.80,-0.52) {Primer commit: LightGBM y costes de referencia};
+  \node[hito, anchor=west] at (1.80,-1.04) {Baseline: 25 features; PR-AUC 0,8162};
+  \node[hito, anchor=west] at (1.80,-1.56) {ADR-001/002: IF cold start; bandas 0,05/0,25/0,50};
+  \node[hito, anchor=west] at (1.80,-2.08) {Estudio: 34 corridas, partición 70/85 y test sellado};
+  \node[hito, anchor=west] at (1.80,-2.60) {e18: sin encoding/velocity; pesos con cold start};
+  \node[hito, anchor=west] at (1.80,-3.12) {Guard de artefactos y pruebas de integración};
+  \node[hito, anchor=west] at (1.80,-3.64) {Fusión: s06 PR-AUC máximo; s08 costo mínimo (lab.)};
+  \node[hito, anchor=west] at (1.80,-4.16) {Decisión: cascada s08@e18};
+  \node[fase] at (1.50, 0.00) {anteproy.};
+  \node[fase] at (1.50,-0.52) {09-05};
+  \node[fase] at (1.50,-1.04) {baseline};
+  \node[fase] at (1.50,-1.56) {ADR-002};
+  \node[fase] at (1.50,-2.08) {estudio};
+  \node[fase] at (1.50,-2.60) {e18};
+  \node[fase] at (1.50,-3.12) {validación};
+  \node[fase] at (1.50,-3.64) {fusiones};
+  \node[fase] at (1.50,-4.16) {decisión};
   \foreach \y in {0.00,-0.52,-1.04,-1.56,-2.08,-2.60,-3.12,-3.64,-4.16}
-    \filldraw[fill=gray!40, draw=black] (1.95,\y) circle (1.4pt);
+    \filldraw[fill=gray!40, draw=black] (1.55,\y) circle (1.4pt);
 \end{tikzpicture}
 \caption{Línea de tiempo de las decisiones de modelado, del anteproyecto a la
 arquitectura final.}
