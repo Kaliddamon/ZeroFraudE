@@ -1,6 +1,6 @@
 % Fig. 1 — Arquitectura del sistema y flujo de una transacción (esquema.md §4, Fig. 1).
 % Fuentes: notas/09 (stack), notas/21 (RM-NAR clase A), notas/05 §7.1, notas/06 §B (AR-11),
-% notas/08 (RM-07/08/13/16/22-24), notas/22_registro_afirmaciones (C-026..C-036, C-063).
+% notas/08 (/08/13/16/22-24), notas/22_registro_afirmaciones (C-026..C-036, C-063).
 % Regla: diseño esquemático en presente (DISEÑO ADOPTADO); las bandas 0,05/0,25/0,50 son
 % la política ADR-002 vigente [notas/07 · §5.1]. Sin cifras "de la versión final".
 % Formato: figure* a ancho completo; fuentes del nodo base 8pt (\footnotesize) y cuerpo 7pt
@@ -17,7 +17,7 @@
     punta/.style={->, densely dashed, thin, black!60},
     rot/.style={font=\scriptsize},
   }
-  % --- Componentes principales ---
+ % --- Componentes principales ---
   \node[comp, anchor=south west] (fe) at (0,0)
     {{\bfseries Frontend (React + TypeScript)}\\
      transacciones, riesgo, alertas\\
@@ -35,12 +35,12 @@
      \texttt{is\_cold\_start}) $\rightarrow$ meta-modelo\\
      logístico OOF (logit base + anomalía\\
      + desviación + cold); IF en paralelo};
-  % --- Flujo de una transacción ---
+ % --- Flujo de una transacción ---
   \draw[flecha] ([yshift=6pt]fe.east)  -- node[above, rot]{transacción} ([yshift=6pt]be.west);
   \draw[flecha] ([yshift=-7pt]be.west) -- node[below, rot]{banda / alerta} ([yshift=-7pt]fe.east);
   \draw[flecha] ([yshift=6pt]be.east)  -- node[above, rot]{features} ([yshift=6pt]ml.west);
   \draw[flecha] ([yshift=-7pt]ml.west) -- node[below, rot]{score} ([yshift=-7pt]be.east);
-  % --- Soporte: artefactos, estado, etiquetas y observabilidad ---
+ % --- Soporte: artefactos, estado, etiquetas y observabilidad ---
   \node[sop, anchor=north west] (art) at (0,-0.55)
     {{\bfseries Artefactos por release (inmutables)}\\
      \texttt{feature\_contract.json} de dos etapas,\\

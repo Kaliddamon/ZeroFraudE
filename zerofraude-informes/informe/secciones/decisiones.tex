@@ -52,8 +52,11 @@ real del historial de serving borra el 78,57 \% de las ráfagas.
 Lo medido es que las features de velocity eran constantes cero en toda la
 validación, por el hueco de 15,77 días entre particiones; su efecto medible
 sobre PR-AUC y coste queda pendiente de re-medición:
-\textbf{[[FALTA: re-medir RM-01]]}.
-% [AUTOR-04] [C-038] [RM-NAR-01]
+Lo medido es que las features de velocity eran constantes cero en toda la
+validaci´on, por el hueco de 15,77 días entre particiones; su efecto medible
+sobre PR-AUC y coste queda pendiente de re-medici´on: la paridad de semántica
+de velocity batch/serving no se verificó (clase B en notas/21; no existe artefacto de medición publicado que respalde una mejora).
+% [AUTOR-04] [C-038] [notas/21 · ]
 
 \subsection{Cold start}
 El flag nació como gestión de falsos positivos en usuarios nuevos; la
@@ -66,7 +69,7 @@ quedó refutada.
 La arquitectura final lo trata una sola vez: \texttt{is\_cold\_start} entra
 al vector del modelo base, el meta-modelo no lo re-pondera (doble conteo) y
 los pesos de fusión cold (0,85/0,15/0,00) se retiran del camino de decisión.
-% [C-035] [RM-NAR-06] [RM-NAR-14] [AUTOR-DEC-A]
+% [C-035] [AUTOR-DEC-A]
 
 \subsection{Target encoding}
 El estudio eliminó los target encodings del candidato final; la razón

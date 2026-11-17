@@ -1,5 +1,5 @@
 % III. Arquitectura del sistema.
-% Fuentes: notas/09 (anteproyecto: stack y propósito); notas/21 (matriz RM-NAR-01..25,
+% Fuentes: notas/09 (anteproyecto: stack y propósito); notas/21 (matriz ..25,
 % clases A/B); notas/22_registro_afirmaciones (C-xxx); notas/06 (AR-xx/PR-xx del release
 % auditado); notas/05 (A-xx de la cascada s08); notas/20 ([AUTOR-DEC-A/B]).
 % Regla: las decisiones DISEÑO ADOPTADO se narran en presente; las cifras del release
@@ -40,7 +40,7 @@ El contrato de features es único por release: un
 features del base, entradas del meta-modelo, scaler, umbral y hash) y se
 valida al arrancar; la política de arranque falla de forma dura si falta el
 modelo base y declara la degradación con fallback explícito.
-% [C-027] [RM-NAR-13] [C-028] [RM-NAR-10]
+% [C-027] [C-028] 
 Estas decisiones responden a defectos medidos sobre el release auditado: en
 él convivían tres contratos de features (25, 19 y 21 columnas ---la fuente
 documenta una contradicción interna 19 vs 21 no resuelta, notas/01 §3---) y
@@ -53,10 +53,10 @@ inmutables y el estado de velocity y perfiles se escribe en
 \texttt{var/state/<version>} de forma atómica (\texttt{os.replace} +
 \texttt{fsync}), compartido entre réplicas mediante un registro de eventos
 \emph{append-only}.
-% [C-026] [RM-NAR-07/08/16] [C-033]
+% [C-026] [/08/16] [C-033]
 La ventana de velocity comparte semántica entre entrenamiento y serving y el
 filtro anti-envenenamiento se limita al perfil agregado de desviación.
-% [C-030] [RM-NAR-01]
+% [C-030] 
 Estas decisiones corrigen defectos medidos sobre el release auditado: el
 estado vivo ocupaba el 86,8 \% del release y, con cuatro escritores
 concurrentes, 231 de 240 lecturas fallaron.
@@ -68,22 +68,22 @@ release por la escritura de perfiles) y el estudio se repitió con 214 pruebas
 en verde; en el despliegue, la evidencia de cada corrida se versiona
 (configuración, hash, métricas, contrato y puntos de operación), de modo que
 la reproducibilidad es verificable y no solo reejecutable.
-% [notas/01 · H-11, H-12] [notas/06 · PR-37] [C-036] [RM-NAR-11]
+% [notas/01 · H-11, H-12] [notas/06 · PR-37] [C-036] 
 
 El backend declara una política de indisponibilidad: la transacción no
 analizada se marca, se alerta al operador y el reintento tiene presupuesto
 de tiempo.
-% [RM-NAR-12] [notas/06 · AR-09]
+% [notas/06 · AR-09]
 El modelo de coste (USD~5 por falso positivo y USD~150 por fraude no
 detectado) se declara como supuesto explícito, versionado y separado de la
 regla de decisión; la comparación de candidatos no se apoya en él, y se
 ejecuta con los valores del modelo de coste adoptado.
-% [C-061] [C-039] [RM-NAR-03]
+% [C-061] [C-039] 
 
 La observabilidad cubre score base, meta, calibración, shift, cold start,
 prevalencia y drift (PSI por columna); el canal de etiquetas incorpora
 maduración y muestreo aleatorio de LOW/MEDIUM.
-% [C-032] [RM-NAR-22/24/25] [C-031] [RM-NAR-02/RM-23]
+% [C-032] [/24/25] [C-031] [/]
 
 Las magnitudes del release auditado fijan el punto de partida de la
 remediación: la latencia de decisión era de 121--173 ms de mediana (p95 de
@@ -93,21 +93,23 @@ cascada no domina esa latencia (el IF añade 7,69 ms y el meta-modelo 0,18 ms
 por decisión).
 % [C-024] [notas/06 · AR-07, AR-08] [C-072]
 Las magnitudes del release auditado fijan el punto de partida, pero las cifras
-del release remediado siguen pendientes de re-medición: la latencia p50/p95 de
-la cascada completa es \textbf{[[FALTA: re-medir RM-18/RM-20]]}, la capacidad
-tras desacoplar el trabajo bloqueante es \textbf{[[FALTA: re-medir RM-21]]}.
+la cascada completa tras la remediaci´on, y la capacidad de decisiones por
+segundo tras desacoplar el trabajo bloqueante, no se midieron en este ciclo
+(clase B en notas/21). El release auditado registraba 121--173 ms de mediana y 5--8 decisiones por segundo; esos valores
+son del estado previo a la remediaci´on y no pueden atribuirse al release
+remediado sin nueva medici´on.
+% [C-042] [C-043] [notas/21 · /20/21]
 El efecto de \texttt{is\_cold\_start} como entrada del base sobre PR-AUC y
-coste del \texttt{e18'} se mide en la partición autorizada
-\texttt{val\_confirm}: PR-AUC 0,8384 vs 0,8515 de \texttt{e18}, coste
-USD~3.400 vs USD~3.195, precisión 0,2517 vs 0,5187, recall 0,9487 vs 0,8910
-de \texttt{e18}; \texttt{e18'} no supera a \texttt{e18} en
-\texttt{val\_confirm}.
-% [RM-14] [C-044]
+coste del \texttt{e18'} se mede en la partici´on autorizada \texttt{val\_confirm}
+(PR-AUC 0,8384 vs 0,8515 de \texttt{e18}, coste USD~3.400 vs USD~3.195,
+precisión 0,2517 vs 0,5187, recall 0,9487 vs 0,8910 de \texttt{e18});
+\texttt{e18'} no supera a \texttt{e18} en \texttt{val\_confirm}.
+% [C-044] [notas/21 · ]
 El meta-modelo se calibra con Platt sobre \texttt{val\_select} y se evalúa en
 \texttt{val\_confirm} (nunca usada para ajustar). Sobre \texttt{e18'}, Brier
 pasa de 0,1845 a 0,0338 y ECE de 0,2766 a 0,0403 tras Platt (10 bins sobre
 $[0,1]$), sin alterar el ranking (PR-AUC 0,8320).
-% [RM-05] [C-041] [C-067]
+% [C-041] [notas/21 · ]
 La re-verificación del shift
 OOF$\leftrightarrow$serving es condición previa declarada para producción.
-% [C-067] [C-041] [C-066] [RM-NAR-05]
+% [C-067] [C-041] [C-066] 

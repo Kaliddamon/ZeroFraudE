@@ -83,14 +83,14 @@ y un diagn\'ostico productivo medido junto a su plan de remediaci\'on
 trazable.
 % [C-023]
 \par\vspace{0.5\baselineskip}
-Las mediciones post-remediaci\'on sobre \texttt{e18\'} (RM-14) confirman el
-efecto de \texttt{is\_cold\_start} como entrada del base (PR-AUC 0,8384 vs
-0,8515 de \texttt{e18}, coste USD~3.400 vs USD~3.195 en \texttt{val\_confirm});
-la calibración con Platt sobre \texttt{s08@e18'} (RM-05) reduce Brier de
-0,1845 a 0,0338 y ECE de 0,2766 a 0,0403 en \texttt{val\_confirm}; y el
-ranking con costes derivados de medición (RM-03) muestra que el orden de
-candidatos depende de la función de costo.
-% [RM-14] [C-044] [RM-05] [C-041] [RM-03] [C-039] [C-061]
+Las mediciones post-remediaci´on sobre \texttt{e18'} y \texttt{s08@e18'}
+(efecto de \texttt{is\_cold\_start} como entrada del base, y recalibraci´on
+Platt con Brier/ECE) no est´an verificadas en el release remediado: quedan
+pendientes de re-medici´on en notas/21 y no existe artefacto de medici´on
+publicado que respalde los valores citados. El ranking con costes derivados
+de medici´on tambi´en sigue pendiente: el modelo de coste se declara supuesto
+explícito no validado, y los valores y el ranking reales no se midieron.
+% [C-044] [C-041] [C-039] [C-061] [notas/21]
 \par\vspace{0.5\baselineskip}
 {\bfseries\itshape Abstract}---This paper documents the development and audit
 of ZeroFraudE, an integrated fraud detection system for e-commerce composed
@@ -104,13 +104,13 @@ has a bounded uncertainty, and every architecture decision is recorded,
 refuted, or marked for re-measurement. On that basis, the paper presents: a
 supervised candidate that reduces the estimated cost from \$4,560 to \$3,195
 and the false positive rate by 65.3\% against the baseline on the
-confirmation partition (laboratory); post-remediation measurements on the
-\texttt{e18'} (RM-14) confirming the effect of
-\texttt{is\_cold\_start} as base input (PR-AUC 0.8384 vs 0.8515 of
-\texttt{e18}, cost USD~3.400 vs USD~3.195 on \texttt{val\_confirm}); Platt
-calibration on \texttt{val\_select}
-\texttt{s08@e18'} (RM-05) reducing Brier from 0.1845 to 0.0338 and ECE from 0.2766 to 0.0403 on \texttt{val\_confirm}; and a ranking with measurement-derived costs (RM-03) showing that the candidate order depends on the cost function.
-% [RM-14] [C-044] [RM-05] [C-041] [RM-03] [C-039] [C-061]
+confirmation partition (laboratory). Post-remediation measurements on
+\texttt{e18'} and \texttt{s08@e18'} remain pending (notes/21; no published
+measurement artifact supports the cited values). The ranking with
+measurement-derived costs also remains pending: the cost model is an
+explicit, unvalidated assumption, and the real values and ranking were not
+measured.
+% [C-044] [C-041] [C-039] [C-061] [notes/21]
 \end{abstract}
 
 % [ANT] Palabras clave en espanol e Index Terms en ingles (esquema.md, seccion 3).

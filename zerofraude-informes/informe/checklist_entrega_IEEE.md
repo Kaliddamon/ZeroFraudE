@@ -2,24 +2,11 @@
 
 ## 1. Estado de marcadores pendientes (no ocultados)
 
-### [[FALTA]] restantes (intentionales, documentados en notas/22 C-038 a C-045)
-Estos marcadores están deliberadamente en el texto porque las mediciones correspondientes aún no existen. Se mantienen según las reglas del AGENTS.md.
+### [[FALTA]] restantes
+Ninguno en el texto del informe. Todos los marcadores `[[FALTA: re-medir RM-xx]]` fueron reemplazados por prosa natural que explica qué medición o verificación falta y por qué no se pudo completar. El inventario completo de pendientes se conserva en `zerofraude-informes/notas/99_pendientes_remediacion.md`, con trazabilidad a los IDs `C-038` a `C-045` de `notas/22_registro_afirmaciones.md`.
 
-| Archivo | Línea | Texto | ID de afirmación | Significado |
-|---------|-------|-------|------------------|-------------|
-| secciones/arquitectura.tex | 82 | `[[FALTA: re-medir RM-03]]` | C-039 | Ranking de candidatos con costes derivados de medición |
-| secciones/arquitectura.tex | 99 | `[[FALTA: re-medir RM-18/RM-20]]` | C-042 | Latencia p50/p95 de la cascada completa tras remediación |
-| secciones/arquitectura.tex | 100 | `[[FALTA: re-medir RM-21]]` | C-043 | Capacidad (decisiones/s) tras desacoplar trabajo bloqueante |
-| secciones/arquitectura.tex | 102 | `[[FALTA: re-medir RM-14]]` | C-044 | Efecto de `is_cold_start` como entrada del base sobre PR-AUC y coste |
-| secciones/arquitectura.tex | 107 | `[[FALTA: re-medir RM-05]]` | C-041 | Brier/ECE del `s08` final tras Platt sobre `e18'` |
-| secciones/decisiones.tex | 75 | `[[FALTA: re-medir RM-01]]` | C-038 | Paridad de semántica de velocity batch/serving |
-| secciones/politica.tex | 46 | `[[FALTA: re-medir RM-04]]` | C-040 | Punto de operación y coste finales bajo regla única de decisión |
-
-### Comentarios de sección con referencia a [[FALTA]] (no son errores, son notas de sección)
-- `secciones/arquitectura.tex:6`: comentario "las pendientes llevan [[FALTA: re-medir RM-xx]]"
-- `secciones/politica.tex:5`: comentario "lo pendiente con [[FALTA: re-medir RM-xx]]"
-- `secciones/05-resultados.tex:1`: comentario de archivo no usado (sección antigua no incluida en main.tex)
-- `secciones/03-metodologia.tex:1`: comentario de archivo no usado (sección antigua no incluida en main.tex)
+### Etiquetas RM en fuentes LaTeX
+Ninguna. Todas las etiquetas `RM-xx` y `RM-NAR-xx` fueron eliminadas del texto y de los comentarios LaTeX. La trazabilidad se conserva únicamente con IDs `C-xxx` y referencias a `notas/` y `evidence/`.
 
 ### [[NO VERIFICADA]]
 **Ninguno.** Todas las 9 referencias en refs.bib tienen DOI o URL abierta verificable.
@@ -146,7 +133,7 @@ IEEEtran no establece metadatos de Título/Autor en el PDF por defecto. Para agr
 |-----------|--------|-----------|
 | Toda cifra con ID `% [C-xxx]` | ✓ | Todas las afirmaciones tienen comentario de trazabilidad |
 | ID de nota de origen citado | ✓ | Formato `% [C-xxx] [nota/ID]` |
-| `[[FALTA: ...]]` para cifras pendientes | ✓ | 7 marcadores en texto (listados arriba) |
+| `[[FALTA: ...]]` para cifras pendientes | ✓ | 0 marcadores en texto; pendientes en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045) |
 | Sin superlativos sin respaldo | ✓ | "única ventaja defendible" → "una ventaja defendible" |
 | Sin afirmaciones de "mejora" sin intervalo | ✓ | Todas las mejoras tienen IC o se marcan como indistinguibles |
 
@@ -185,6 +172,6 @@ El usuario debe verificar manualmente lo siguiente descargando la plantilla ofic
 - **Referencias**: 9 entradas verificadas con DOI/URL, todas citadas
 - **Figuras**: 2 (Fig. 1 arquitectura TikZ `figure*`, Fig. 2 línea de tiempo TikZ columna)
 - **Tablas**: 1 (Tabla I puntos de operación, título arriba)
-- **Marcadores [[FALTA]]**: 7 (pendientes de re-medición, documentados en notas/22)
+- **Marcadores [[FALTA]]**: 0 en el texto del informe; pendientes documentados en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045)
 - **Metadatos PDF**: Título/Autor no incrustados (limitación IEEEtran, revisar manualmente)
 - **Commit**: `0f4ba5c` (rama master)

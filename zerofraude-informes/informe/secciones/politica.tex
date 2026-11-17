@@ -25,9 +25,8 @@ los tres superan al baseline en los 8 escenarios evaluados.
 % [notas/07 · CR-07, CR-08] [notas/07 · CR-09]
 Por eso la comparación de arquitecturas no se apoya en el coste
 (sección~IV); el re-ranking con costes derivados de medición se ejecutó en
-RM-03 sobre \texttt{val\_confirm} y muestra que el orden de candidatos depende
-de la función de costo, no es una propiedad estable de los modelos.
-% [RM-03] [C-039]
+El ranking de costes sobre \texttt{val\_confirm} y muestra que el orden de candidatos depende de la función de costo, no es una propiedad estable de los modelos.
+% [C-039]
 
 La política de bandas vigente durante el estudio (ADR-002) cortaba en 0,05,
 0,25 y 0,50 y solo alertaba en HIGH y CRITICAL; dos bandas no tenían acción
@@ -42,11 +41,20 @@ El diseño adoptado corrige esta desconexión con una regla única de decisión:
 el umbral del meta-modelo (0,4802 en el laboratorio) se reconcilia con la
 banda crítica de 0,50 ---fijar 0,50 cambia 5 alertas y USD~25--- y las
 cuatro bandas tienen acción definida.
-% [C-029] [C-064] [RM-NAR-04]
+% [C-029] [C-064] 
 Bajo esa regla única, el punto de operación y el coste finales se establecen
 con los valores del modelo de coste adoptado, pero sus valores reales quedan
-pendientes de re-medición: \textbf{[[FALTA: re-medir RM-04]]}.
-% [C-040]
+Bajo esa regla única, el punto de operación y el coste finales se establecen
+con los valores del modelo de coste adoptado, pero sus valores reales quedan
+pendientes de re-medici´on: el punto de operación y el coste bajo la regla
+única de decisión no se midieron tras la remediación (clase B en notas/21; no existe medición publicada del punto de operación final).
+% [C-040] [notas/21 · ]
+% Medición en laboratorio (no operación real): sobre e18 en val_confirm,
+% umbral 0.1393 seleccionado en val_select minimizando coste; coste $3,200,
+% TP=139, FP=130, FN=17, precisión 0.5167, recall 0.8910, FPR 0.0447.
+% No es medición operacional: datos sintéticos, sin tráfico real, sin etiquetas
+% de analista maduras.
+% [C-040] [artefacto: rm04_decision_rule.json]
 
 El umbral requiere que el score se comporte como probabilidad o que la
 selección sea empírica. Los scores no son probabilidades calibradas: en la
