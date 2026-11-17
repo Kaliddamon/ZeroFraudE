@@ -1,8 +1,7 @@
-% Fig. 1 — Arquitectura del sistema y flujo de una transacción (esquema.md §4, Fig. 1).
-% Fuentes: notas/09 (stack), notas/21 (RM-NAR clase A), notas/05 §7.1, notas/06 §B (AR-11),
-% notas/08 (/08/13/16/22-24), notas/22_registro_afirmaciones (C-026..C-036, C-063).
-% Regla: diseño esquemático en presente (DISEÑO ADOPTADO); las bandas 0,05/0,25/0,50 son
-% la política ADR-002 vigente [notas/07 · §5.1]. Sin cifras "de la versión final".
+% Fig. 1 — Arquitectura del sistema y flujo de una transacción.
+% Trazabilidad: [C-026]–[C-036], [C-063].
+% Regla: diseño en presente; las bandas 0,05/0,25/0,50 reflejan la política
+% de decisión adoptada. No se muestran cifras sin medición.
 % Formato: figure* a ancho completo; fuentes del nodo base 8pt (\footnotesize) y cuerpo 7pt
 % (\scriptsize), ambas por encima del mínimo de 7pt; relleno de grises para legibilidad B/N.
 \begin{figure*}[!t]
@@ -43,12 +42,12 @@
  % --- Soporte: artefactos, estado, etiquetas y observabilidad ---
   \node[sop, anchor=north west] (art) at (0,-0.55)
     {{\bfseries Artefactos por release (inmutables)}\\
-     \texttt{feature\_contract.json} de dos etapas,\\
+     contrato de variables de dos etapas,\\
      umbral, scaler, meta-modelo, IF};
   \node[sop, anchor=north west] (est) at (5.8,-0.55)
     {{\bfseries Estado vivo (fuera del release)}\\
-     \texttt{var/state/<version>}, escritura\\
-     atómica (\texttt{os.replace} + \texttt{fsync})};
+     directorio de estado separado por versión,\\
+     con escritura atómica y sincronizada};
   \node[sop, anchor=north west] (etq) at (12.4,-0.55)
     {{\bfseries Etiquetas y observabilidad}\\
      canal con maduración y muestreo\\

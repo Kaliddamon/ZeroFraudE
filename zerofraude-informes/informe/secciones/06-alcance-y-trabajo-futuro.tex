@@ -1,18 +1,18 @@
 % VIII. Alcance y trabajo futuro (limitaciones).
-% Fuentes: notas/21 (RM-NAR), notas/22_registro_afirmaciones (C-xxx),
-% notas/04 §8 (P-01..P-08).
+% Trazabilidad: IDs documentales junto a cada afirmación.
 \section{Alcance y trabajo futuro}
 
 Los resultados del laboratorio se obtienen sobre datos sintéticos con
 etiqueta determinista y una sola partición temporal, por lo que no se
-comparan con el estado del arte ni se generalizan a datos reales. Las
-mediciones post-remediación sobre \texttt{e18'} y \texttt{s08@e18'}
-(efecto de \texttt{is\_cold\_start}, Brier/ECE tras Platt) se ejecutaron
-en laboratorio pero su verificación en el release remediado sigue pendiente
-(clase B en notas/21; no existe artefacto de medición publicado que respalde los valores citados).
-% [C-044] [C-041] [notas/21 · /05]
+comparan con el estado del arte ni se generalizan a datos reales. Las cifras
+reportadas para las mediciones post-remediación de \texttt{e18'} y
+\texttt{s08@e18'} (efecto de \texttt{is\_cold\_start}, Brier/ECE tras
+Platt) no cuentan con mediciones publicadas que permitan verificarlas en el
+release remediado.
+% [C-044] [C-041]
 
-El ranking con costes derivados de medición en \texttt{val\_confirm}
+El ranking de laboratorio con costes derivados de medición en
+\texttt{val\_confirm}
 (coste por monto: FP = importe legítimo bloqueado, FN = importe del
 fraude omitido) sitúa a \texttt{s06@e18} primero (USD~6.043), seguido de
 \texttt{e18} (USD~8.768), \texttt{s08@e18} (USD~9.085),
@@ -23,12 +23,15 @@ fraude omitido) sitúa a \texttt{s06@e18} primero (USD~6.043), seguido de
 costo, no es una propiedad estable de los modelos.
 % [C-039] [C-061]
 
-Las siguientes verificaciones siguen pendientes de re-medición:
-Las siguientes verificaciones siguen pendientes de re-medición: paridad de
+Siguen pendientes estas verificaciones: paridad de
 semántica de velocity (no se midió; no existe artefacto publicado), punto de
 operación y coste bajo regla única (no se midió post-remediación), latencia
 p50/p95 de la cascada completa (no se midió post-remediación), capacidad de
 decisiones por segundo tras desacoplar trabajo bloqueante (medida solo en
 el servicio ML, no en el release integrado), y valores de referencia de
 drift, ratio FP y cold start en operación (no implementados en el servicio).
-% [C-038] [C-040] [C-042] [C-043] [C-045] [notas/21 · /04/18/20/21/22/24/25]
+Tampoco se verificó la ejecución integrada hasta el tablero: PostgreSQL no
+estuvo disponible en el entorno inicial y el perfil de prueba no mantuvo el
+backend activo, por lo que no se obtuvieron evidencias de persistencia ni
+capturas del tablero.
+% [C-038] [C-040] [C-042] [C-043] [C-045]

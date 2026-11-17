@@ -1,7 +1,5 @@
 % IV. Evolución de decisiones de modelado.
-% Fuentes: notas/20_genealogia (cadena de decisiones y [AUTOR-01..08]); notas/04 (FE-xxx);
-% notas/05 (A-xx); notas/01 (H-xxx); notas/02 (AUD-xx); notas/03 (D-xx);
-% notas/22_registro_afirmaciones (C-xxx); notas/21 (RM-NAR).
+% Trazabilidad: IDs documentales junto a cada afirmación.
 % Regla: solo razones [DOCUMENTADO] o [CONFIRMADO-AUTOR]; las [RECONSTRUIDA-PLAUSIBLE]
 % se formulan como hipótesis de diseño; las [NO SOSTENIBLE] se narran como refutadas.
 \section{Evolución de decisiones de modelado}
@@ -11,52 +9,49 @@
 Esta sección narra la cadena de decisiones desde el baseline \texttt{e01}
 (espejo del modelo productivo: LightGBM con 25 features) hasta la arquitectura
 final; la Fig.~\ref{fig:genealogia} resume la línea de tiempo.
-% [notas/02 · AUD-R13] [notas/20]
+% [AUD-R13]
 Para cada decisión se indican problema, alternativas, decisión adoptada y
 evidencia; lo no documentado se formula como hipótesis o se deja fuera.
 
 \subsection{Modelo base}
 El problema era puntuar transacciones tabulares con prevalencia de fraude de
 5,5 \%, inferencia económica en CPU y resultados interpretables.
-% [notas/20 §2a] [nota 09 · interpretabilidad]
+% [interpretabilidad]
 LightGBM fue la condición de partida del primer commit; el estudio la
 contrastó frente a la regresión logística (\texttt{e07}), inferior
 ($\Delta$PR-AUC $-0{,}1245$; IC $[-0{,}1691, -0{,}0792]$).
-% [AUTOR-01] [C-012] [notas/03 · D-03]
+% [AUTOR-01] [C-012] [D-03]
 
 \subsection{Señal auxiliar de anomalía}
 La decisión (ADR-001) fue introducir Isolation Forest (IF) como señal de
 escalada separada del score, no como término del score; la ablación la
 respalda: integrar \texttt{anomaly\_score} al score costó +USD~1.265 con
 +343 falsos positivos.
-% [notas/20 §2b] [notas/01 · H-03, H-04]
+% [H-03, H-04]
 
 \subsection{Perfiles de comportamiento}
 El problema era dar soporte a la adaptatividad presumida: comparar cada
 transacción contra el patrón propio del usuario; las alternativas eran
 features de velocity sin perfil agregado, reglas por usuario o no mantener
 estado.
-% [AUTOR-03] [notas/20 §2c]
+% [AUTOR-03]
 La decisión fue mantener perfiles por usuario con desviación comportamental;
 la medición posterior reclasificó su rol: la señal aislada es débil (PR-AUC
 0,4274) y añadirla al score base lo degradó, de modo que su valor se realiza
 como entrada del meta-modelo.
-% [notas/05 · A-05]
+% [A-05]
 
 \subsection{Velocity}
 El patrón de ráfaga concentraba el 48,05 \% del fraude; el estudio excluyó
 las features de velocity de \texttt{e18} por su razón declarada (no
 reproducibles en serving), refutada: el perfil se persiste y la semántica
 real del historial de serving borra el 78,57 \% de las ráfagas.
-% [notas/04 · FE-009, D-10] [C-016, C-017] [notas/06 · AR-05]
-Lo medido es que las features de velocity eran constantes cero en toda la
-validación, por el hueco de 15,77 días entre particiones; su efecto medible
-sobre PR-AUC y coste queda pendiente de re-medición:
-Lo medido es que las features de velocity eran constantes cero en toda la
-validaci´on, por el hueco de 15,77 días entre particiones; su efecto medible
-sobre PR-AUC y coste queda pendiente de re-medici´on: la paridad de semántica
-de velocity batch/serving no se verificó (clase B en notas/21; no existe artefacto de medición publicado que respalde una mejora).
-% [AUTOR-04] [C-038] [notas/21 · ]
+% [FE-009, D-10] [C-016, C-017] [AR-05]
+En la validación, las features de velocity fueron constantes en cero por el
+hueco de 15,77 días entre particiones; su efecto sobre PR-AUC y coste queda
+pendiente de re-medición. Tampoco se verificó la paridad semántica entre
+batch y serving, y no hay una medición publicada que respalde una mejora.
+% [AUTOR-04] [C-038]
 
 \subsection{Cold start}
 El flag nació como gestión de falsos positivos en usuarios nuevos; la
@@ -65,7 +60,7 @@ fraude 0,856 en \texttt{val\_confirm}) sino la fiabilidad del perfil; el
 segmento cold concentra el 66,5 \% del coste de \texttt{e18} con PR-AUC de
 0,6420 frente a 0,9400 en warm; la interpretación como factor de riesgo
 quedó refutada.
-% [AUTOR-06] [C-018] [notas/04 · D-13]
+% [AUTOR-06] [C-018] [D-13]
 La arquitectura final lo trata una sola vez: \texttt{is\_cold\_start} entra
 al vector del modelo base, el meta-modelo no lo re-pondera (doble conteo) y
 los pesos de fusión cold (0,85/0,15/0,00) se retiran del camino de decisión.
@@ -76,28 +71,28 @@ El estudio eliminó los target encodings del candidato final; la razón
 declarada (artefacto del generador sobre dispositivos nuevos) fue refutada:
 la causa es estructural (el 100 \% de las filas cambia de valor entre OOF y
 full-fit; el OOF barajado introduce información futura en el 81,2 \%).
-% [AUTOR-05] [C-015] [notas/04 · D-04, D-05, D-06]
+% [AUTOR-05] [C-015] [D-04, D-05, D-06]
 
 \subsection{Escalado de clases}
 Con prevalencia de 5,5 \% (16,76 negativos por positivo en
 \texttt{train\_fit}), el modelo sin reweighting (\texttt{e05}) fue inferior a
 \texttt{sqrt} y \texttt{auto} ($\Delta$PR-AUC $-0{,}0204$; $\Delta$coste
 +USD~1.050).
-% [notas/20 §2g] [C-011]
+% [C-011]
 El reweighting cambia el ranking y empeora la calibración
 (\texttt{e05} registró el Brier más bajo, 0,0189).
 % [C-019]
 La causalidad declarada ---que \texttt{auto} solo funciona con cold start y
 target encodings--- es una hipótesis post-hoc sobre un factorial incompleto
 y no se sostiene.
-% [notas/02 · AUD-D06] [AUTOR-07] [notas/20 §2g]
+% [AUD-D06] [AUTOR-07]
 
 \subsection{Elección de la arquitectura final}
 La elección se hizo contra la evidencia disponible: \texttt{e18},
 \texttt{s08@e18} y \texttt{s06@e18} son estadísticamente indistinguibles
 (6 de 6 intervalos pareados incluyen el cero), de modo que ni el PR-AUC ni
 el coste separan la decisión.
-% [C-006] [notas/03 · D-14]
+% [C-006] [D-14]
 Se adopta la cascada \texttt{s08@e18} con \texttt{is\_cold\_start} como
 entrada del base, por compatibilidad con la regla de decisión y
 criterios no económicos documentados;

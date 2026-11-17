@@ -1,36 +1,33 @@
 % V. Protocolo experimental y resultados.
-% Fuentes: notas/01 (H-01..H-15, §2 protocolo), notas/03 (D-01..D-18, auditoría estadística),
-% notas/02 (AUD-xx, verificación independiente), notas/04 (FE-001, etiqueta determinista),
-% notas/05 (A-xx), notas/22_registro_afirmaciones (C-xxx).
+% Trazabilidad: IDs documentales junto a cada afirmación.
 \section{Protocolo experimental y resultados}
 
 El estudio se ejecutó sobre un dataset sintético determinista de 51.058
 transacciones (2.808 fraudulentas, 5,5 \%; 4.999 usuarios), generado con
 semilla 42 y verificado por SHA-256.
-% [notas/01 · §2.1] [notas/06 · PR-37]
+% [PR-37]
 La partición temporal se fijó por percentiles 70/85: \texttt{train\_fit}
 (30.379 filas, 1.711 fraudes) para el ajuste, \texttt{train\_tail} (5.361),
 \texttt{val\_select} (4.595 filas, 226 fraudes) para la selección de umbrales
 y pesos, \texttt{val\_confirm} (3.064 filas, 156 fraudes) para la
 confirmación, y un test de 7.659 filas sellado; el hueco entre
 \texttt{train\_fit} y \texttt{val} es de 15,77 días.
-% [C-009] [notas/03 · D-02]
+% [C-009] [D-02]
 La etiqueta es función determinista de campos que el modelo lee
 (P(fraude$\mid$firma) $= 1{,}000$ en país inusual y dispositivo nuevo),
 condición que delimita la interpretación de todas las métricas.
-% [notas/04 · FE-001]
+% [FE-001]
 
 La regla de selección fue uniforme en las 34 corridas (18 supervisadas y 16
 de fusión): el umbral se eligió por minimización del coste estimado en
 \texttt{val\_select} ---nunca por F1 ni por PR-AUC aislado--- y
 \texttt{val\_confirm} se reservó para la evaluación.
-% [notas/01 §2.2, §10]
 La auditoría documentó dos matices que el registro adopta: la confirmación
 fue adaptativa y \texttt{val\_confirm} participó en la comparación final
 (la elección se re-enmarca como hipótesis), y con la regla aplicada
 \texttt{e18} habría sido el seleccionado en 2 de 300 replicados del
 bootstrap conjunto (curse of the winner).
-% [notas/03 · D-05, D-06]
+% [D-05, D-06]
 
 Frente al baseline \texttt{e01}, el candidato supervisado \texttt{e18} reduce
 el coste de USD~4.560 a USD~3.195 y el FPR de 0,1279 a 0,0444 (reducción del
@@ -43,11 +40,9 @@ $[+0{,}0094, +0{,}0669]$).
 La Tabla~\ref{tab:candidatos} resume los puntos de operación de los cuatro
 candidatos en esa partición.
 
-% Tabla I — puntos de operación de los candidatos (solo cifras de las notas, con ID).
-% Datos: notas/05 §3.2 (tabla de punto alcanzable: umbral, precision, recall, alertas y
-% coste de e01/e18/s06/s08); PR-AUC: e01 0,8162 [notas/01 · H-01], e18 0,8515 [notas/01],
-% s06 0,8588 [C-008], s08 0,8525 [notas/05 · §5.1 / A-14].
-% Prohibida la columna "fraudes perdidos vs baseline" (notas/22 · C-060).
+% Tabla I — puntos de operación de los candidatos, con IDs de trazabilidad.
+% Umbral, precision, recall, alertas y coste: [C-001]; PR-AUC: [H-01] [C-008] [A-14].
+% Prohibida la columna "fraudes perdidos vs baseline" (C-060).
 \begin{table}[!t]
 \caption{Candidatos en \texttt{val\_confirm} en el umbral elegido en
 \texttt{val\_select} (laboratorio; 3.064 filas, 156 fraudes). El coste y el
@@ -75,7 +70,7 @@ y test sellado en las 34 corridas (0 filas materializadas).
 La mejora de coste es robusta al esquema de remuestreo: por filas
 $[\$250, \$2.360]$, jackknife por usuario $[\$71, \$2.659]$ y bloques diarios
 $[\$30, \$3.050]$, positiva en 10/10 días.
-% [C-002] [notas/03 · D-11] [C-003]
+% [C-002] [D-11] [C-003]
 Con control de multiplicidad (max-T al 95 \%), ninguna de las 33
 comparaciones individuales conserva significación (sin corrección: 8/33 y 7/33);
 sí queda establecido que al menos una arquitectura de la familia mejora al
@@ -85,7 +80,7 @@ $[\$725, \$2.777]$ en coste).
 
 Entre los tres candidatos finales la comparación no resuelve (los seis
 intervalos pareados incluyen el cero; sección~IV).
-% [C-006] [notas/03 · D-14]
+% [C-006] [D-14]
 \texttt{s06@e18} registró el PR-AUC máximo (0,8588) y \texttt{s08@e18} el
 coste mínimo (USD~2.975); \texttt{e18} es el mejor supervisado de una sola
 etapa.
@@ -93,14 +88,14 @@ etapa.
 El techo de resolución de \texttt{val\_confirm} es de 0,01 en PR-AUC y
 USD~300 en coste (156 fraudes, unos 10 bloques diarios); diferencias
 menores no son interpretables.
-% [notas/03 · D-17, D-12]
+% [D-17, D-12]
 
 El rigor del proceso es verificable: validación por etapas y test sellado;
 una auditoría verificó unas 700 celdas numéricas con cero discrepancias; el
 guard de artefactos abortó la única mutación del release (sección~III).
-% [C-009] [notas/02 · AUD-I03] [C-005] [notas/02 · §1.1, R-04, R-05]
-% [notas/01 · H-11, H-12] [notas/06 · PR-37]
+% [C-009] [AUD-I03] [C-005] [R-04, R-05]
+% [H-11, H-12] [PR-37]
 Los resultados adversos se publicaron con su causa: la fusión por rangos ECDF
 destruyó el score ($\Delta$PR-AUC $-0{,}1422/-0{,}1543$); el resto se
 documenta en la sección~IV.
-% [C-013] [C-012] [notas/01 · H-03, H-04]
+% [C-013] [C-012] [H-03, H-04]

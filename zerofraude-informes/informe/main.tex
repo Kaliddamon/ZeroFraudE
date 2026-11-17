@@ -1,6 +1,6 @@
 % ZeroFraudE - Informe final (Proyecto Integrador I)
 % Formato: IEEEtran conference, maximo 6 paginas incluidas referencias.
-% Reglas del proyecto en AGENTS.md (raiz del repositorio).
+% Formato IEEEtran conference, máximo seis páginas incluidas las referencias.
 \documentclass[conference]{IEEEtran}
 
 % --- Paquetes base (sin alterar la geometria ni el interlineado de la clase) ---
@@ -20,7 +20,7 @@
 }
 
 % --- Etiquetas en espanol sin modificar la clase ---
-% [ANT] Idioma del informe: Resumen en espanol y Abstract en ingles (regla AGENTS.md).
+% [ANT] Idioma del informe: Resumen en español y Abstract en inglés.
 \renewcommand{\abstractname}{Resumen}
 \renewcommand{\IEEEkeywordsname}{Palabras clave}
 
@@ -35,8 +35,8 @@
 \title{Pipeline de ML para la Detecci\'on Adaptativa de Comportamiento Fraudulento en E-Commerce\\
 {\footnotesize ZeroFraudE --- Proyecto Integrador I}}
 
-% [ANT] Nombres, correos e institucion tomados de fuentes/anteproyecto.md.
-% La universidad se deduce del dominio institucional @udea.edu.co (Universidad de Antioquia, Medellin).
+% [ANT] Datos de autoría y afiliación del proyecto.
+% La afiliación se identifica por el dominio institucional @udea.edu.co.
 \author{
 \IEEEauthorblockN{Cristian S\'anchez Garc\'ia}
 \IEEEauthorblockA{Ingenier\'ia de Sistemas, Universidad de Antioquia\\
@@ -51,28 +51,27 @@ juan.posada13@udea.edu.co}
 
 \maketitle
 
-% [ANT] Resumen derivado del esquema (mensaje central + 4 aportes) y del propósito
-% del anteproyecto (fuentes/anteproyecto.md, ficha en notas/09).
+% [ANT] Resumen derivado del propósito y los aportes del proyecto.
 \begin{abstract}
 Este art\'iculo documenta el desarrollo y la auditor\'ia de ZeroFraudE, un
 sistema integrado de detecci\'on de fraude en comercio electr\'onico compuesto
 por una interfaz web, un backend transaccional y un motor de aprendizaje
 autom\'atico (Machine Learning, ML).
-% [nota 09 · RESUMEN/PLANTEAMIENTO]
+% [RESUMEN/PLANTEAMIENTO]
 El proyecto se plante\'o con una restricci\'on transversal de economicidad sin
 descuidar la eficiencia, y su evaluaci\'on se realiz\'o sobre datos
 sint\'eticos con etiqueta determinista, lo que impide comparar m\'etricas de
 precisi\'on con el estado del arte.
-% [nota 09 · H-02] [notas/01 · H-08] [notas/04 · FE-001]
+% [H-02] [H-08] [FE-001]
 El valor defendible del sistema no reside en dichas m\'etricas, sino en un
 proceso de decisi\'on auditable: cada cifra publicada lleva acotada su
 incertidumbre y cada decisi\'on de arquitectura queda registrada, refutada o
 marcada para re-medici\'on.
-% [notas/30 · MAT-06]
+% [MAT-06]
 Sobre esa base, el art\'iculo presenta: un candidato supervisado que reduce el
 coste estimado de \$4.560 a \$3.195 y la tasa de falsos positivos un 65,3 \%
 frente al baseline en la partici\'on de confirmaci\'on (laboratorio);
-% [C-001] [notas/02 · R-05/R-06]
+% [C-001] [R-05/R-06]
 un protocolo de validaci\'on temporal y estad\'istica con test sellado,
 bootstrap pareado y control de multiplicidad;
 % [C-005] [C-009]
@@ -83,14 +82,13 @@ y un diagn\'ostico productivo medido junto a su plan de remediaci\'on
 trazable.
 % [C-023]
 \par\vspace{0.5\baselineskip}
-Las mediciones post-remediaci´on sobre \texttt{e18'} y \texttt{s08@e18'}
-(efecto de \texttt{is\_cold\_start} como entrada del base, y recalibraci´on
-Platt con Brier/ECE) no est´an verificadas en el release remediado: quedan
-pendientes de re-medici´on en notas/21 y no existe artefacto de medici´on
-publicado que respalde los valores citados. El ranking con costes derivados
-de medici´on tambi´en sigue pendiente: el modelo de coste se declara supuesto
-explícito no validado, y los valores y el ranking reales no se midieron.
-% [C-044] [C-041] [C-039] [C-061] [notas/21]
+Siguen pendientes la verificación de las cifras reportadas para \texttt{e18'}
+y \texttt{s08@e18'} (entrada de \texttt{is\_cold\_start} y calibración
+Platt) y del ranking final de costes: no hay mediciones verificables de esas
+cifras en el release remediado y el modelo de coste sigue siendo un supuesto.
+Tampoco se verificó una ejecución integrada de extremo a extremo con
+evidencia del tablero.
+% [C-044] [C-041] [C-039] [C-061] [C-038]--[C-045]
 \par\vspace{0.5\baselineskip}
 {\bfseries\itshape Abstract}---This paper documents the development and audit
 of ZeroFraudE, an integrated fraud detection system for e-commerce composed
@@ -104,16 +102,16 @@ has a bounded uncertainty, and every architecture decision is recorded,
 refuted, or marked for re-measurement. On that basis, the paper presents: a
 supervised candidate that reduces the estimated cost from \$4,560 to \$3,195
 and the false positive rate by 65.3\% against the baseline on the
-confirmation partition (laboratory). Post-remediation measurements on
-\texttt{e18'} and \texttt{s08@e18'} remain pending (notes/21; no published
-measurement artifact supports the cited values). The ranking with
-measurement-derived costs also remains pending: the cost model is an
-explicit, unvalidated assumption, and the real values and ranking were not
-measured.
-% [C-044] [C-041] [C-039] [C-061] [notes/21]
+confirmation partition (laboratory). Verification of the figures reported
+for \texttt{e18'} and \texttt{s08@e18'} (the \texttt{is\_cold\_start} input
+and Platt calibration), and of the final cost ranking, remains pending:
+there are no verifiable measurements for these figures from the remediated
+release, and the cost model remains an assumption. An end-to-end integrated
+run with dashboard evidence was also not verified.
+% [C-044] [C-041] [C-039] [C-061] [C-038]--[C-045]
 \end{abstract}
 
-% [ANT] Palabras clave en espanol e Index Terms en ingles (esquema.md, seccion 3).
+% [ANT] Palabras clave en español e Index Terms en inglés.
 \begin{IEEEkeywords}
 Detecci\'on de fraude, comercio electr\'onico, gradient boosting,
 aprendizaje sensible al costo, validaci\'on temporal, fuga de datos,

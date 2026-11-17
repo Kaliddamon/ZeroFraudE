@@ -1,13 +1,14 @@
 % VIII. Conclusiones y alcance.
-% Fuentes: notas/09 (objetivos del anteproyecto, H-08), notas/22_registro_afirmaciones (C-xxx),
-% notas/30 (MAT-06), notas/04 §8 (P-01..P-08), notas/21 (RM-NAR).
+% Trazabilidad: IDs documentales junto a cada afirmación.
 \section{Conclusiones}
 
-Frente a los objetivos específicos del anteproyecto, el proyecto entrega los
-tres componentes previstos (interfaz web en React y TypeScript, backend
-transaccional en Java con Spring Boot y motor de ML en Python) operando de
-extremo a extremo y auditados en el release.
-% [nota 09 · OBJETIVOS] [notas/06]
+Frente a los objetivos específicos del anteproyecto, el proyecto implementa
+los tres componentes previstos (interfaz web en React y TypeScript, backend
+transaccional en Java con Spring Boot y motor de ML en Python). La ejecución
+integrada de extremo a extremo y la evidencia del tablero no se verificaron
+en el release final.
+% [C-038]--[C-045]
+% [OBJETIVOS]
 El motor adopta la cascada \texttt{s08@e18} por compatibilidad con la
 política de decisión, no por superioridad estadística, que no es separable.
 % [C-034]
@@ -15,12 +16,12 @@ La interpretabilidad exigida se sostiene en la explicabilidad del modelo
 base: SHAP~\cite{lundberg2017shap} explica el modelo que produce el score y
 se declara como tal en la cascada.
 % [C-069]
-La integración queda garantizada por un \texttt{feature\_contract.json}
+La integración entre componentes se apoya en un contrato de variables
 versionado por release que cubre las dos etapas y se valida al arrancar, y
 la validación declarada en términos genéricos queda concretada en un
 protocolo por etapas con test sellado, bootstrap pareado y control de
 multiplicidad.
-% [C-027] [nota 09 · H-08] [C-009] [C-005]
+% [C-027] [H-08] [C-009] [C-005]
 La restricción de economicidad se atiende por dos vías: el coste de la
 cascada no domina la latencia de decisión (el IF añade 7,69 ms y el
 meta-modelo 0,18 ms por decisión) y el modelo de coste queda como
@@ -32,17 +33,18 @@ comparables por evaluarse sobre datos sintéticos con etiqueta
 determinista--- sino un proceso de decisión auditable: cada cifra publicada
 lleva acotada su incertidumbre y cada decisión de arquitectura queda
 registrada, refutada o marcada para re-medición.
-% [notas/30 · MAT-06] [C-023]--[C-025]
+% [MAT-06] [C-023]--[C-025]
 
 Como alcance y trabajo futuro, el plan consiste en contrastar el sistema en
 datos reales con etiquetas maduras y muestreo propio (P-01--P-08), y
 re-verificar el shift OOF$\leftrightarrow$serving como condición previa a
-producci´on. Las mediciones post-remediaci´on sobre \texttt{e18'} y
-\texttt{s08@e18'} (efecto de \texttt{is\_cold\_start}, Brier/ECE tras
-Platt) se ejecutaron en laboratorio pero su verificaci´on en el release
-remediado sigue pendiente (clase B en notas/21; no existe artefacto de medici´on publicado que respalde los valores citados).
-% [C-044] [C-041] [notas/21 · /05]
-El ranking con costes derivados de medici´on en \texttt{val\_confirm} (coste
+producci´on. Las cifras reportadas para las mediciones post-remediaci´on de
+\texttt{e18'} y \texttt{s08@e18'} (efecto de \texttt{is\_cold\_start},
+Brier/ECE tras Platt) siguen pendientes de verificación en el release
+remediado, pues no cuentan con mediciones publicadas que las respalden.
+% [C-044] [C-041]
+El ranking de laboratorio con costes derivados de medici´on en
+\texttt{val\_confirm} (coste
 por monto: FP = importe legítimo bloqueado, FN = importe del fraude omitido)
 sitúa a \texttt{s06@e18} primero (USD~6.043), seguido de \texttt{e18}
 (USD~8.768), \texttt{s08@e18} (USD~9.085), \texttt{e18'} (USD~9.262),
@@ -51,12 +53,12 @@ declarado (FP=USD~5, FN=USD~150, control de consistencia) el ranking es
 distinto (\texttt{s08@e18} primero, USD~2.975): el orden depende de la
 función de costo, no es una propiedad estable de los modelos.
 % [C-039] [C-061]
-Las siguientes verificaciones siguen pendientes de re-medici´on: paridad de
+Siguen pendientes estas verificaciones: paridad de
 sem´antica de velocity (no se midió; no existe artefacto publicado), punto de
 operaci´on y coste bajo regla ´unica (no se midió post-remediaci´on), latencia
 p50/p95 de la cascada completa (no se midió post-remediaci´on; tuvo 100 errores en la corrida de evidencia), capacidad de decisiones por
 segundo tras desacoplar trabajo bloqueante (medida solo en el servicio ML,
 no en el release integrado), y valores de referencia de drift, ratio FP y
 cold start en operaci´on (no implementados en el servicio).
-% [C-038] [C-040] [C-042] [C-043] [C-045] [notas/21 · /04/18/20/21/22/24/25]
-% [C-031] [C-066] [C-067] [notas/04 §8 · P-01..P-08] [C-038]--[C-045]
+% [C-038] [C-040] [C-042] [C-043] [C-045]
+% [C-031] [C-066] [C-067] [P-01..P-08] [C-038]--[C-045]
