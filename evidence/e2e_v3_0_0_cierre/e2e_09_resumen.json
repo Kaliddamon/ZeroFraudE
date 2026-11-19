@@ -1,0 +1,115 @@
+{
+  "protocolo": "E2E cierre ZeroFraudE",
+  "inicio_utc": "2026-11-19T23:01:03.876633+00:00",
+  "artefactos_ml": "3.0.0",
+  "origen_datos": "fraud_detection_ml\\data\\raw\\synthetic_transactions.csv",
+  "etapas": {
+    "0_salud": {
+      "backend_actuator": {
+        "estado_http": 200,
+        "cuerpo": {
+          "status": "UP"
+        },
+        "latencia_ms": 97.467,
+        "observado_utc": "2026-11-19T23:01:03.974818+00:00"
+      },
+      "ml_health": {
+        "estado_http": 200,
+        "cuerpo": {
+          "status": "healthy",
+          "model_loaded": true
+        },
+        "latencia_ms": 6.398,
+        "observado_utc": "2026-11-19T23:01:03.981420+00:00"
+      },
+      "frontend": {
+        "estado_http": 200,
+        "cuerpo": {
+          "texto": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>ZeroFraudE — Detección de fraude</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-D8OztRvX.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-BqQ7JUdi.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
+        },
+        "latencia_ms": 6.502,
+        "observado_utc": "2026-11-19T23:01:03.988053+00:00"
+      }
+    },
+    "1_autenticacion": {
+      "estado_http": 200,
+      "latencia_ms": 417.091,
+      "observado_utc": "2026-11-19T23:01:04.407943+00:00",
+      "cuerpo": {
+        "tokenType": "Bearer",
+        "expiresIn": 86400,
+        "userId": "d81919e5-4af4-43ab-be39-5124285412ce",
+        "role": "ADMIN"
+      }
+    },
+    "2_recepcion_inferencia": {
+      "enviadas": 12,
+      "estados": [
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201,
+        201
+      ],
+      "analizadas": 12
+    },
+    "3_persistencia": {
+      "consultadas": 12,
+      "estados": [
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200,
+        200
+      ],
+      "ids": [
+        "8a5e9364-ef4a-4dcc-88fe-fad0c2aec70d",
+        "1d6c5101-1656-4d46-b4fb-1ecfc1154d31",
+        "3f5f89e9-7656-40dc-993c-389471387a4e",
+        "8fc2f106-37d2-4ec6-aa42-f05f4d53439a",
+        "b445457d-c8d1-4d63-8e57-6628fd2606a1",
+        "c108655a-e8d9-40f5-ad0f-808bd72445f6",
+        "702dabcc-00c3-492b-9f5e-8f5bd084416f",
+        "22bd5799-bc1c-4dd6-b20e-893857df7d00",
+        "5c4f508c-7679-4757-8f91-8a0d62b5bffd",
+        "11b31b28-6821-42cb-9ac3-9e54b95dab45",
+        "980fff26-86a7-41f9-8f0e-c979bc5c71dd",
+        "91d0da5a-cc3a-4c5c-8061-05420a40bb77"
+      ]
+    },
+    "4_alertas": {
+      "generadas_por_modelo": 12,
+      "estado_http_consulta": 200
+    },
+    "5_tablero": {
+      "estado_http": 200,
+      "periodo": {
+        "from": "2026-11-19T23:01:04Z",
+        "to": "2026-11-19T23:01:06.856926Z"
+      },
+      "total_transacciones": 12,
+      "distribucion_riesgo": {
+        "LOW": 0,
+        "MEDIUM": 0,
+        "HIGH": 0,
+        "CRITICAL": 12
+      }
+    }
+  },
+  "fin_utc": "2026-11-19T23:01:07.026030+00:00",
+  "resultado": "cadena completa verificada"
+}

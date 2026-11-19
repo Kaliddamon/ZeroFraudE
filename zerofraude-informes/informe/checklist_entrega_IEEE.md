@@ -2,17 +2,17 @@
 
 ## 1. Estado de marcadores pendientes (no ocultados)
 
-### [[FALTA]] restantes
-Ninguno en el texto del informe. Todos los marcadores `[[FALTA: re-medir RM-xx]]` fueron reemplazados por prosa natural que explica qué medición o verificación falta y por qué no se pudo completar. El inventario completo de pendientes se conserva en `zerofraude-informes/notas/99_pendientes_remediacion.md`, con trazabilidad a los IDs `C-038` a `C-045` de `notas/22_registro_afirmaciones.md`.
+### Contenido pendiente de verificación
+Ninguno en el texto del informe. Las mediciones no ejecutadas se describen en prosa académica directa, con la causa comprobada y la evidencia necesaria. El inventario completo de pendientes se conserva en `zerofraude-informes/notas/99_pendientes_remediacion.md`, con trazabilidad a los IDs `C-038` a `C-045` de `notas/22_registro_afirmaciones.md`.
 
 ### Etiquetas RM en fuentes LaTeX
 Ninguna. Todas las etiquetas `RM-xx` y `RM-NAR-xx` fueron eliminadas del texto y de los comentarios LaTeX. La trazabilidad se conserva únicamente con IDs `C-xxx` y referencias a `notas/` y `evidence/`.
 
-### [[NO VERIFICADA]]
-**Ninguno.** Todas las 9 referencias en refs.bib tienen DOI o URL abierta verificable.
+### Referencias pendientes de verificación
+**Ninguna.** Todas las 9 referencias en refs.bib tienen DOI o URL abierta verificable.
 
-### TODO
-**Ninguno.** Los matches encontrados en la búsqueda son falsos positivos (palabra "todo" en español común en comentarios).
+### Tareas pendientes de redacción
+**Ninguna.** El informe está completo y no contiene texto provisional.
 
 ---
 
@@ -126,14 +126,14 @@ IEEEtran no establece metadatos de Título/Autor en el PDF por defecto. Para agr
 | `refs.bib` con estilo IEEEtran | ✓ | `\bibliographystyle{IEEEtran}` |
 | Sin referencias no citadas | ✓ | 9 entradas, todas citadas |
 | Sin citas sin entrada bibliográfica | ✓ | 9 claves `\cite`, todas en refs.bib |
-| `[[NO VERIFICADA]]` solo si aplica | ✓ | Ninguna referencia sin verificar |
+| Referencias verificadas una por una | ✓ | Ninguna referencia sin verificar |
 
 ### Trazabilidad de cifras
 | Requisito | Estado | Evidencia |
 |-----------|--------|-----------|
 | Toda cifra con ID `% [C-xxx]` | ✓ | Todas las afirmaciones tienen comentario de trazabilidad |
 | ID de nota de origen citado | ✓ | Formato `% [C-xxx] [nota/ID]` |
-| `[[FALTA: ...]]` para cifras pendientes | ✓ | 0 marcadores en texto; pendientes en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045) |
+| Cifras pendientes descritas sin marcadores | ✓ | Pendientes en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045) |
 | Sin superlativos sin respaldo | ✓ | "única ventaja defendible" → "una ventaja defendible" |
 | Sin afirmaciones de "mejora" sin intervalo | ✓ | Todas las mejoras tienen IC o se marcan como indistinguibles |
 
@@ -145,7 +145,7 @@ IEEEtran no establece metadatos de Título/Autor en el PDF por defecto. Para agr
 El usuario debe verificar manualmente lo siguiente descargando la plantilla oficial desde https://www.ieee.org/conferences/publishing/templates.html:
 
 1. **Metadatos del PDF**: Título y autor no están incrustados. Verificar si el sistema de envío lo requiere.
-2. **Overfull hbox en URL de NeurIPS**: La URL de `ke2022sagemaker` (o `ke2017lightgbm`) excede el ancho de columna. Considerar acortar con `\url{}` o permitir que IEEE lo maneje en producción.
+2. **Overfull hbox en URL de NeurIPS**: La URL de `ke2017lightgbm` excede el ancho de columna. Considerar acortar con `\url{}` o permitir que IEEE lo maneje en producción.
 3. **Figuras en escala de grises**: Verificar visualmente que los rellenos gray!4/10/40 son distinguibles en blanco y negro.
 4. **Texto ≥ 7 pt impreso**: Verificar en el PDF impreso que `\scriptsize` (7 pt) es legible.
 5. **Captions "Fig. 1." y "TABLE I"**: Verificar que aparecen correctamente en el PDF renderizado (no solo en el código LaTeX).
@@ -172,6 +172,7 @@ El usuario debe verificar manualmente lo siguiente descargando la plantilla ofic
 - **Referencias**: 9 entradas verificadas con DOI/URL, todas citadas
 - **Figuras**: 2 (Fig. 1 arquitectura TikZ `figure*`, Fig. 2 línea de tiempo TikZ columna)
 - **Tablas**: 1 (Tabla I puntos de operación, título arriba)
-- **Marcadores [[FALTA]]**: 0 en el texto del informe; pendientes documentados en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045)
+- **Ejecución integrada**: verificada con artefactos `3.0.0` (recepción → inferencia → persistencia → tablero → alerta), con captura del tablero y medición de latencia/capacidad; evidencia en `evidence/e2e_v3_0_0_cierre/` (IDs C-074, C-075)
+- **Contenido pendiente**: descrito en prosa académica y documentado en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045), acotado al release remediado
 - **Metadatos PDF**: Título/Autor no incrustados (limitación IEEEtran, revisar manualmente)
-- **Commit**: `0f4ba5c` (rama master)
+- **Estado del repositorio**: rama `master`; el commit de cierre queda registrado en el historial de Git

@@ -1,0 +1,105 @@
+{
+  "transacciones_con_alerta": 7,
+  "ids_con_alerta": [
+    "5d01b07f-d4d4-4d97-8d7b-be189a9d0f09",
+    "14b63671-625a-4a50-b3e7-541aa82d10cc",
+    "a1bcd4fb-3b4f-483d-bff9-ecdc68e32136",
+    "84dbe58d-6a1d-46ed-996d-62459056de7f",
+    "d47fa717-6ae8-4387-b595-f55a2a462991",
+    "9b4b0e0a-fabf-44df-ab5e-82df447488cd",
+    "8661f4d6-ce65-42d0-a8c0-004f194c9ff5"
+  ],
+  "consulta_alertas": {
+    "estado_http": 200,
+    "cuerpo": {
+      "content": [
+        {
+          "alertId": "bbd7d5fe-5243-4ab9-81a9-b19f2fa1f56c",
+          "transactionId": "8661f4d6-ce65-42d0-a8c0-004f194c9ff5",
+          "severity": "HIGH",
+          "description": "High-risk transaction detected: fraud probability 0.47, risk score 0.47",
+          "status": "OPEN",
+          "createdAt": "2026-11-19T22:55:18.450097Z",
+          "riskScore": 0.4721,
+          "riskLevel": "HIGH"
+        },
+        {
+          "alertId": "2c105ca4-d2de-40bf-9f88-c7d1ed2ff481",
+          "transactionId": "9b4b0e0a-fabf-44df-ab5e-82df447488cd",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.71, risk score 0.71",
+          "status": "OPEN",
+          "createdAt": "2026-11-19T22:55:18.342830Z",
+          "riskScore": 0.7142,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "34d8ff61-c5f7-4ad0-a51c-8b56c68f4581",
+          "transactionId": "d47fa717-6ae8-4387-b595-f55a2a462991",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.81, risk score 0.81",
+          "status": "OPEN",
+          "createdAt": "2026-11-19T22:55:18.237261Z",
+          "riskScore": 0.8141,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "b865453f-ea09-4ef1-bbe3-d4e25a38de2d",
+          "transactionId": "84dbe58d-6a1d-46ed-996d-62459056de7f",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.69, risk score 0.69",
+          "status": "OPEN",
+          "createdAt": "2026-11-19T22:55:18.143276Z",
+          "riskScore": 0.6931,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "3bda9872-5fc7-4adc-b4c0-dc3b9d9fbd6f",
+          "transactionId": "a1bcd4fb-3b4f-483d-bff9-ecdc68e32136",
+          "severity": "HIGH",
+          "description": "High-risk transaction detected: fraud probability 0.39, risk score 0.39",
+          "status": "OPEN",
+          "createdAt": "2026-11-19T22:55:18.032454Z",
+          "riskScore": 0.3893,
+          "riskLevel": "HIGH"
+        },
+        {
+          "alertId": "ba5c92d0-8867-4646-a7fe-8439d2f6160d",
+          "transactionId": "14b63671-625a-4a50-b3e7-541aa82d10cc",
+          "severity": "HIGH",
+          "description": "High-risk transaction detected: fraud probability 0.33, risk score 0.33",
+          "status": "OPEN",
+          "createdAt": "2026-11-19T22:55:17.929233Z",
+          "riskScore": 0.3293,
+          "riskLevel": "HIGH"
+        },
+        {
+          "alertId": "829500bb-03ee-4844-9831-f4e567baf6e0",
+          "transactionId": "5d01b07f-d4d4-4d97-8d7b-be189a9d0f09",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.96, risk score 0.90",
+          "status": "OPEN",
+          "createdAt": "2026-11-19T22:55:17.703978Z",
+          "riskScore": 0.9043,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "d1eebc99-9c0b-4ef8-bb6d-6bb9bd380a66",
+          "transactionId": "b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+          "severity": "CRITICAL",
+          "description": "High risk transaction detected from usr_1001",
+          "status": "OPEN",
+          "createdAt": "2026-11-19T21:52:31.945977Z",
+          "riskScore": 0.87,
+          "riskLevel": "CRITICAL"
+        }
+      ],
+      "page": 0,
+      "size": 20,
+      "totalElements": 8,
+      "totalPages": 1
+    },
+    "latencia_ms": 192.939,
+    "observado_utc": "2026-11-19T22:55:19.395754+00:00"
+  }
+}

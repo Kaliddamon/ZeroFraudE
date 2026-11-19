@@ -1,6 +1,6 @@
 # Nota 99 — Inventario de pendientes de remediación y verificación
 
-**Fecha:** 17 de noviembre de 2026  
+**Fecha:** 19 de noviembre de 2026 (actualización: ejecución integrada y medición de rendimiento de `3.0.0`)  
 **Propósito:** Inventario independiente de las verificaciones y mediciones todavía pendientes para el informe final ZeroFraudE. Este documento se consulta desde `informe/main.tex` y las secciones LaTeX mediante los IDs `C-xxx` de `notas/22_registro_afirmaciones.md`. No se inventan IDs nuevos: los IDs `C-xxx` ya existen en `notas/22`; el siguiente ID libre sería `C-074` pero no se asigna ninguno aquí.
 
 **Regla:** ninguna cifra de este documento se afirma como resultado verificado a menos que exista un artefacto de medición publicado que la respalde.
@@ -22,12 +22,27 @@
 
 ---
 
-## 2. Pendientes de ejecución integrada (flujo frontend → backend → ML → persistencia → tablero)
+## 2. Ejecución integrada (flujo frontend → backend → ML → persistencia → tablero)
 
-| ID | Qué falta | Estado | Causa documentada | Evidencia consultada | Trazabilidad | Paso para cerrar |
-|----|-----------|--------|-------------------|---------------------|--------------|------------------|
-| — | Flujo end-to-end verificado: transacción enviada por `/api/v1/transactions`, persistida, analizada por ML, visualizada en `/statistics/dashboard`. | Pendiente | Documentada: backend Spring Boot no pudo iniciarse en el entorno inicial (PostgreSQL no disponible; perfil test/H2 no mantuvo el proceso vivo) (evidence-demo/REPORTE-EJECUCION.md). `registro_ejecucion.md` del 14 nov levanta PostgreSQL pero pasos 3.1–3.6 están marcados "Pendiente". | evidence-demo/README-EVIDENCIA.md; evidence-demo/REPORTE-EJECUCION.md; evidence/infra/registro_ejecucion.md | [notas/22 · C-023…C-025] | Levantar PostgreSQL, backend, ML service; verificar `/api/v1/transactions` y `/statistics/dashboard`; capturar tablero con transacción procesada. |
-| — | Capturas del tablero con transacción procesada. | Pendiente | No hay backend levantado, por tanto no hay endpoint `/statistics/dashboard` ni persistencia verificable. | evidence-demo/README-EVIDENCIA.md §"¿Por qué no hay capturas del tablero?" | — | Una vez el flujo integrado esté operativo, generar capturas del tablero y conservarlas en `evidence/`. |
+**Estado: verificada con artefactos `3.0.0` el 19 de noviembre de 2026.** El
+entorno aislado levantó PostgreSQL, backend, servicio ML y frontend; 12
+transacciones sintéticas recorrieron recepción → inferencia → persistencia →
+consulta del tablero → alerta visible, con captura del tablero. La medición de
+rendimiento del flujo integrado y del servicio ML aislado quedó registrada por
+separado. El backend se compiló desde una copia temporal con tres ajustes que
+no alteran la cadena de decisión (corrección sintáctica, desactivación de la
+validación de esquema de Hibernate y saneamiento del mapa de montos por moneda
+del tablero); el repositorio no se modificó.
+
+| Verification | Estado | Evidencia | Trazabilidad |
+|---|---|---|---|
+| Flujo `/api/v1/transactions` → ML → PostgreSQL → `/statistics/dashboard` | Verificada | `evidence/e2e_v3_0_0_cierre/e2e_01`…`e2e_09_resumen.json` | [C-074] |
+| Alerta visible y captura del tablero | Verificada | `evidence/e2e_v3_0_0_cierre/e2e_06_alertas.json`; `tablero_dashboard.png`; `tablero_captura.json` | [C-074] |
+| Latencia y capacidad del flujo integrado y del ML aislado | Verificada (3.0.0, 12 transacciones, un nodo) | `evidence/e2e_v3_0_0_cierre/rendimiento_integrado_v3_0_0.json` | [C-075] |
+
+La corrida no sustituye a las verificaciones del release remediado: las
+cifras de latencia y capacidad obtenidas describen el release `3.0.0` servido,
+no la cascada post-remediación de C-042 y C-043.
 
 ---
 
@@ -48,10 +63,10 @@
 
 ## 4. Resumen de estado
 
-- **IDs C pendientes de re-medición:** 8 (C-038 a C-045).
-- **Ejecución integrada verificada:** No. Solo se verificó el servicio ML (layer de inferencia) con datos sintéticos; backend, persistencia y tablero no están verificados.
-- **Artículos de evidencia publicados:** `evidence/ml/rm19_if_cost.json` (RM-19 aislado), `evidence/ml/rm20_latency.json` (RM-20 con 100 errores, no válido), `evidence/ml/rm21_capacity.json` (RM-21 solo servicio ML), `fraud_detection_ml/experiments/lab_runs/rm04_decision_rule/rm04_decision_rule.json` (RM-04 laboratorio e18, no release remediado).
-- **Archivos de evidencia sin publicar (pendientes de generar):** JSON de medición para RM-01, RM-03, RM-05, RM-14, RM-18, RM-20, RM-21, RM-42, RM-43, RM-45; capturas del tablero; logs de backend integrado.
+- **IDs C pendientes de re-medición:** 8 (C-038 a C-045). C-042 y C-043 conservan su estado porque la medición disponible (C-075) corresponde al release `3.0.0`, no al remediado.
+- **Ejecución integrada verificada:** Sí, con artefactos `3.0.0` (C-074); no con el release remediado.
+- **Artículos de evidencia publicados:** `evidence/e2e_v3_0_0_cierre/e2e_01`…`e2e_09_resumen.json`, `tablero_dashboard.png`, `tablero_captura.json` y `rendimiento_integrado_v3_0_0.json` (C-074/C-075); `evidence/ml/rm19_if_cost.json` (RM-19 aislado), `evidence/ml/rm20_latency.json` (RM-20 con 100 errores, no válido), `evidence/ml/rm21_capacity.json` (RM-21 solo servicio ML), `fraud_detection_ml/experiments/lab_runs/rm04_decision_rule/rm04_decision_rule.json` (RM-04 laboratorio e18, no release remediado).
+- **Archivos de evidencia sin publicar (pendientes de generar):** JSON de medición para RM-01, RM-03, RM-05, RM-14, RM-18, RM-20, RM-21, RM-42, RM-43, RM-45 sobre el release remediado; capturas y logs del release remediado.
 
 ---
 

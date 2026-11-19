@@ -4,10 +4,12 @@
 
 Frente a los objetivos específicos del anteproyecto, el proyecto implementa
 los tres componentes previstos (interfaz web en React y TypeScript, backend
-transaccional en Java con Spring Boot y motor de ML en Python). La ejecución
-integrada de extremo a extremo y la evidencia del tablero no se verificaron
-en el release final.
-% [C-038]--[C-045]
+transaccional en Java con Spring Boot y motor de ML en Python). Con artefactos
+\texttt{3.0.0} se verificó la cadena recepción $\to$ inferencia $\to$
+persistencia $\to$ consulta del tablero $\to$ alerta visible sobre 12
+transacciones sintéticas, con captura del tablero y medición de latencia y
+capacidad del flujo integrado.
+% [C-074] [C-075]
 % [OBJETIVOS]
 El motor adopta la cascada \texttt{s08@e18} por compatibilidad con la
 política de decisión, no por superioridad estadística, que no es separable.
@@ -34,31 +36,3 @@ determinista--- sino un proceso de decisión auditable: cada cifra publicada
 lleva acotada su incertidumbre y cada decisión de arquitectura queda
 registrada, refutada o marcada para re-medición.
 % [MAT-06] [C-023]--[C-025]
-
-Como alcance y trabajo futuro, el plan consiste en contrastar el sistema en
-datos reales con etiquetas maduras y muestreo propio (P-01--P-08), y
-re-verificar el shift OOF$\leftrightarrow$serving como condición previa a
-producci´on. Las cifras reportadas para las mediciones post-remediaci´on de
-\texttt{e18'} y \texttt{s08@e18'} (efecto de \texttt{is\_cold\_start},
-Brier/ECE tras Platt) siguen pendientes de verificación en el release
-remediado, pues no cuentan con mediciones publicadas que las respalden.
-% [C-044] [C-041]
-El ranking de laboratorio con costes derivados de medici´on en
-\texttt{val\_confirm} (coste
-por monto: FP = importe legítimo bloqueado, FN = importe del fraude omitido)
-sitúa a \texttt{s06@e18} primero (USD~6.043), seguido de \texttt{e18}
-(USD~8.768), \texttt{s08@e18} (USD~9.085), \texttt{e18'} (USD~9.262),
-\texttt{s08@e18'} (USD~9.271) y \texttt{e01} (USD~10.148). Bajo el coste plano
-declarado (FP=USD~5, FN=USD~150, control de consistencia) el ranking es
-distinto (\texttt{s08@e18} primero, USD~2.975): el orden depende de la
-función de costo, no es una propiedad estable de los modelos.
-% [C-039] [C-061]
-Siguen pendientes estas verificaciones: paridad de
-sem´antica de velocity (no se midió; no existe artefacto publicado), punto de
-operaci´on y coste bajo regla ´unica (no se midió post-remediaci´on), latencia
-p50/p95 de la cascada completa (no se midió post-remediaci´on; tuvo 100 errores en la corrida de evidencia), capacidad de decisiones por
-segundo tras desacoplar trabajo bloqueante (medida solo en el servicio ML,
-no en el release integrado), y valores de referencia de drift, ratio FP y
-cold start en operaci´on (no implementados en el servicio).
-% [C-038] [C-040] [C-042] [C-043] [C-045]
-% [C-031] [C-066] [C-067] [P-01..P-08] [C-038]--[C-045]

@@ -20,24 +20,27 @@ vector de features desde el estado del usuario, puntúa y devuelve el score y
 las señales auxiliares; el backend clasifica en bandas, decide la alerta y
 expone el resultado.
 
-El núcleo de ML es la cascada de dos etapas \texttt{s08@e18}: un modelo base
-LightGBM con 19 features, entre ellas \texttt{is\_cold\_start} como entrada
-real; una señal auxiliar de anomalía de Isolation Forest (IF) calculada en
-paralelo; y un meta-modelo logístico ajustado sobre predicciones fuera de
-muestra por bloques temporales (out-of-fold, OOF), que combina el logit del
-score base, la señal de anomalía, la desviación comportamental y el flag de
-cold start.
-% [AUTOR-DEC-B] [AUTOR-DEC-A] [C-034] [C-035] [A-04]
-La arquitectura persiste todos los artefactos de la cascada (scaler,
-regresión logística, detector de anomalías, umbral y contrato), a diferencia
-del artefacto de laboratorio, que no serializaba el meta-modelo.
-% [C-068] [PR-40]
+El servicio de inferencia del release \texttt{3.0.0} puntúa con un modelo base
+LightGBM cuyo contrato declara 25 variables; \texttt{is\_cold\_start} se calcula
+para las señales auxiliares y se elimina antes de la predicción, por lo que no
+es una entrada del modelo servido.
+% [ML-007] [C-044]
+La cascada \texttt{s08@e18}, que incorpora \texttt{is\_cold\_start} en la fusión
+de riesgo, y su variante de laboratorio \texttt{e18'} son configuraciones
+evaluadas experimentalmente; no sustituyen a los artefactos servidos en la
+corrida integrada que se describe en este informe.
+% [C-034] [C-044]
+Como decisión adoptada se conservan la señal auxiliar de anomalía de Isolation
+Forest (IF), calculada en paralelo, y un contrato de variables versionado por
+release que se valida al arrancar; la degradación declara fallback explícito y
+la ausencia del modelo base produce fallo duro.
+% [AUTOR-DEC-B] [C-068] [PR-40] [C-027] [C-028]
 
 El contrato de variables es único y versionado por release; cubre las dos
-etapas (19 features del base, entradas del meta-modelo, scaler, umbral y hash) y se
+etapas (variables del base, entradas del meta-modelo, scaler, umbral y hash) y se
 valida al arrancar; la política de arranque falla de forma dura si falta el
 modelo base y declara la degradación con fallback explícito.
-% [C-027] [C-028]
+% [C-027] [C-028] [C-068]
 Estas decisiones responden a defectos medidos sobre el release auditado: en
 él convivían tres contratos de variables (25, 19 y 21 columnas ---la documentación
 disponible presenta una contradicción interna 19 vs 21 que no se resolvió---) y
@@ -51,9 +54,10 @@ separado por versión, con escritura atómica y sincronizada, compartido entre
 réplicas mediante un registro de eventos
 \emph{append-only}.
 % [C-026] [C-033]
-La ventana de velocity comparte semántica entre entrenamiento y serving y el
-filtro anti-envenenamiento se limita al perfil agregado de desviación.
-% [C-030]
+La semántica compartida de velocity entre entrenamiento y serving, con el
+filtro anti-envenenamiento limitado al perfil agregado, es una decisión de
+diseño adoptada; su paridad no ha sido medida en un artefacto publicado.
+% [C-030] [C-038]
 Estas decisiones corrigen defectos medidos sobre el release auditado: el
 estado vivo ocupaba el 86,8 \% del release y, con cuatro escritores
 concurrentes, 231 de 240 lecturas fallaron.
@@ -77,10 +81,11 @@ regla de decisión; la comparación de candidatos no se apoya en él, y se
 ejecuta con los valores del modelo de coste adoptado.
 % [C-061] [C-039]
 
-La observabilidad cubre score base, meta, calibración, shift, cold start,
-prevalencia y drift (PSI por columna); el canal de etiquetas incorpora
-maduración y muestreo aleatorio de LOW/MEDIUM.
-% [C-032] [C-031]
+La observabilidad de score base, meta, calibración, shift, cold start,
+prevalencia y drift (PSI por columna), junto con el canal de etiquetas con
+maduración y muestreo de LOW/MEDIUM, es una decisión de diseño adoptada; el
+servicio desplegado expone solo contadores y percentiles básicos.
+% [C-032] [C-031] [C-045]
 
 Las magnitudes del release auditado fijan el punto de partida de la
 remediación: la latencia de decisión era de 121--173 ms de mediana (p95 de
@@ -89,12 +94,14 @@ a elemento, y una capacidad de 5--8 decisiones por segundo; el coste de la
 cascada no domina esa latencia (el IF añade 7,69 ms y el meta-modelo 0,18 ms
 por decisión).
 % [C-024] [AR-07, AR-08] [C-072]
-La latencia de la cascada completa tras la remediación y la capacidad de
-decisiones por segundo tras desacoplar el trabajo bloqueante no se midieron
-en este ciclo. El release auditado registraba 121--173 ms de mediana y 5--8
-decisiones por segundo; esos valores corresponden al estado previo a la
-remediación y no pueden atribuirse al release remediado sin nueva medición.
-% [C-042] [C-043]
+En este ciclo se midió el flujo integrado del release \texttt{3.0.0}: a
+concurrencia~1, p50 de 87,4~ms, p95 de 112,0~ms, 10,99 decisiones/s y 0~\%
+de errores; a concurrencia~10, p50 de 466,4~ms y 16,50 decisiones/s, también
+sin errores. El servicio ML aislado registró 47,2~ms de p50 y 20,48
+decisiones/s a concurrencia~1. Estas cifras describen el release servido y no
+pueden atribuirse al release remediado, cuya latencia y capacidad siguen sin
+medirse.
+% [C-075] [C-042] [C-043]
 Para el candidato \texttt{e18'} evaluado en laboratorio sobre
 \texttt{val\_confirm}, se reportaron PR-AUC 0,8384 frente a 0,8515 de
 \texttt{e18}, coste USD~3.400 frente a USD~3.195, precisión 0,2517 frente a

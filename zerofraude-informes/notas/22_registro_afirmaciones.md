@@ -1,4 +1,4 @@
-# Nota 22 — Registro de afirmaciones para el artículo (C-001…C-073)
+# Nota 22 — Registro de afirmaciones para el artículo (C-001…C-075)
 
 **Fuente base:** `notas/02`–`notas/08` (auditorías #1–#6 y roadmap), con las
 decisiones editoriales del autor del 2026-11-12 (`[AUTOR-DEC-B]` arquitectura
@@ -52,6 +52,8 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 | C-023 | "El estado vivo ocupa el 86,8 % del release; con cuatro escritores concurrentes, 231 de 240 lecturas fallaron." | Nota 06 AR-01/AR-02 | RESPALDADA |
 | C-024 | "La latencia de decisión es de 121–173 ms de mediana (p95 178–252 ms); el 61,8 % del tiempo es `pandas.to_datetime` y la capacidad es de 5–8 decisiones/s." | Nota 06 AR-07/AR-08 | RESPALDADA |
 | C-025 | "El historial de serving excluye el 6,79 % de las transacciones y borra el 78,57 % de las ráfagas, que son el 96,43 % del fraude." | Nota 06 AR-05 | RESPALDADA |
+| C-074 | "Con artefactos 3.0.0 se verificó la cadena recepción→inferencia→persistencia→tablero→alerta sobre 12 transacciones sintéticas, con captura del tablero." | `evidence/e2e_v3_0_0_cierre/e2e_09_resumen.json`; `e2e_07_tablero.json`; `tablero_dashboard.png` | RESPALDADA (corrida aislada, copia temporal del backend) |
+| C-075 | "Flujo integrado 3.0.0 a concurrencia 1: p50 87,4 ms, p95 112,0 ms, 10,99 dec/s, 0 % errores; ML aislado: p50 47,2 ms, 20,48 dec/s." | `evidence/e2e_v3_0_0_cierre/rendimiento_integrado_v3_0_0.json` | RESPALDADA (12 transacciones, un nodo, no prueba de carga de producción) |
 
 ## 2. DISEÑO ADOPTADO (C-026…C-035, C-068…C-071, C-073)
 
@@ -138,11 +140,11 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 
 ## 6. Conteo y uso
 
-- **Respaldadas**: 25 (C-001…C-025) + 5 nuevas (C-064…C-067, C-072) = **30**.
+- **Respaldadas**: 25 (C-001…C-025) + 5 nuevas (C-064…C-067, C-072) + 2 de cierre (C-074, C-075) = **32**.
 - **Diseño adoptado**: 11 (C-026…C-036) + 5 nuevas (C-068…C-071, C-073) = **16**.
 - **Pendientes de re-medición**: **8** (C-038…C-045).
 - **No usar**: **18** (C-046…C-063) + 5 agrupadas sin ID = **23**.
-- Total: **73** claims con ID + 5 agrupadas.
+- Total: **75** claims con ID + 5 agrupadas.
 
 **Recordatorio de redacción**: las afirmaciones DISEÑO ADOPTADO se escriben en
 presente de arquitectura ("el sistema separa…", "la política define…"), nunca
@@ -151,7 +153,7 @@ en el texto hasta que exista la medición.
 
 ---
 
-**IDs de trazabilidad emitidos en esta nota:** `[C-001]`…`[C-073]` y las cinco
+**IDs de trazabilidad emitidos en esta nota:** `[C-001]`…`[C-075]` y las cinco
 agrupadas de la sección 4. [INFERIDO] la agrupación por estado y los textos
 sugeridos; las cifras son [DOCUMENTADO] en las notas de origen con el ID
 indicado.

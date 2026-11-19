@@ -1,0 +1,34 @@
+{
+  "inicio_utc": "2026-11-19T23:01:29.113Z",
+  "url_inicial": "http://localhost:5173/login",
+  "pasos": [
+    {
+      "paso": "carga_login",
+      "url": "http://localhost:5173/login",
+      "titulo": "ZeroFraudE — Detección de fraude"
+    },
+    {
+      "paso": "login_redireccion",
+      "url": "http://localhost:5173/dashboard"
+    },
+    {
+      "paso": "captura_tablero",
+      "archivo": "tablero_dashboard.png"
+    }
+  ],
+  "encabezados": [
+    "Indicadores Principales de Rendimiento",
+    "Volumen Evaluado",
+    "Monto en Riesgo",
+    "Fraude Detectado",
+    "Alertas en Cola",
+    "Gráficos Analíticos",
+    "Evolución Transaccional (7 Días)",
+    "Distribución de Riesgo",
+    "Dispersión de Señales ML",
+    "Stream de Inferencia en Tiempo Real"
+  ],
+  "token_presente": true,
+  "errores_consola": [],
+  "fin_utc": "2026-11-19T23:01:34.782Z"
+}

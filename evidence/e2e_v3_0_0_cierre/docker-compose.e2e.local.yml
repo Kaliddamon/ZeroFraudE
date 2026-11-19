@@ -1,0 +1,111 @@
+# Entorno aislado para la corrida E2E de cierre.
+# Diferencias respecto a docker-compose.e2e.yml:
+#  - backend: contexto apunta a una copia temporal del codigo con una correccion
+#    sintactica (coma final en log.info) introducida por trabajo local previo.
+#    No hay cambios de comportamiento ni cambios en el repositorio.
+#  - frontend: copia temporal sin node_modules y con .env.production ajustado a la
+#    URL absoluta del proxy /api de nginx en la IP del host (el valor original
+#    contiene un placeholder que la guardia de compilacion rechaza).
+#  - ML: el puerto de host se cambia a 8100 porque el puerto 8000 ya estaba
+#    ocupado por un contenedor ajeno a esta corrida; el puerto interno sigue
+#    siendo 8000 y el backend continua usando ml-service:8000.
+#  - backend: se desactiva la validacion de esquema de Hibernate porque la
+#    migracion declara request_hash como CHAR(64) y la entidad lo espera VARCHAR;
+#    Flyway sigue aplicando las 14 migraciones. No cambia la cadena de decision.
+#  - backend: se sanea en la copia temporal el mapa de montos por moneda del
+#    tablero, que serializaba una clave nula y producia HTTP 500. Solo afecta
+#    a la serializacion de la respuesta, no a la decision ni a la persistencia.
+# Todo lo demas (artefactos 3.0.0, red y versiones) coincide con el compose original.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zf_cierre_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fraud_e2e
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5439:5432"
+    volumes:
+      - zf_cierre_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d fraud_e2e"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ml-service:
+    build:
+      context: ../../fraud_detection_ml
+      dockerfile: Dockerfile
+    container_name: zf_cierre_ml
+    restart: unless-stopped
+    ports:
+      - "8100:8000"
+    environment:
+      - MODEL_VERSION=3.0.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  backend:
+    build:
+      context: C:/Users/CRIST/AppData/Local/Temp/zf_backend_compila
+      dockerfile: Dockerfile
+    container_name: zf_cierre_backend
+    restart: unless-stopped
+    ports:
+      - "8085:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=none
+      - DB_URL=jdbc:postgresql://postgres:5432/fraud_e2e
+      - DB_USER=postgres
+      - DB_PASSWORD=postgres
+      - ML_SERVICE_URL=http://ml-service:8000
+      - JWT_SECRET=${JWT_SECRET:?Debe definirse JWT_SECRET antes de iniciar los servicios}
+      - DEV_ADMIN_EMAIL=${DEV_ADMIN_EMAIL:?Debe definirse DEV_ADMIN_EMAIL antes de iniciar los servicios}
+      - DEV_ADMIN_PASSWORD=${DEV_ADMIN_PASSWORD:?Debe definirse DEV_ADMIN_PASSWORD antes de iniciar los servicios}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8081/actuator/health || exit 1"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 45s
+
+  frontend:
+    build:
+      context: C:/Users/CRIST/AppData/Local/Temp/zf_frontend_compila
+      dockerfile: Dockerfile
+    container_name: zf_cierre_frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    environment:
+      - VITE_USE_MOCKS=false
+      - VITE_API_URL=http://192.168.0.11:5173/api/v1
+      - VITE_API_ALLOW_RELATIVE=true
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  zf_cierre_pgdata:
+
+networks:
+  default:
+    name: zf_cierre_net
+    driver: bridge

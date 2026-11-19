@@ -1,0 +1,381 @@
+[
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "44eb91b1-3297-41ea-ad76-c94fbc8c7c51",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "9132e956-5dca-4f57-a537-63701d31e01d",
+        "transactionId": "44eb91b1-3297-41ea-ad76-c94fbc8c7c51",
+        "fraudProbability": 0.1086,
+        "anomalyScore": 0.5692,
+        "behavioralDeviation": 0.3202,
+        "riskScore": 0.1086,
+        "riskLevel": "MEDIUM",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Transaction at unusual nighttime hour",
+          "Device associated with previous suspicious activity"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:17.190685305Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": false
+    },
+    "latencia_ms": 498.186,
+    "observado_utc": "2026-11-19T22:55:17.293260+00:00",
+    "idempotency_key": "797c49bc-72d4-4d95-ab5f-058e4a7eb7fd",
+    "indice": 0
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "68f72192-4bb1-4de6-854e-d33af1faa721",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "134940ee-7513-4a70-8a1f-c4f462c7db88",
+        "transactionId": "68f72192-4bb1-4de6-854e-d33af1faa721",
+        "fraudProbability": 0.1139,
+        "anomalyScore": 0.5307,
+        "behavioralDeviation": 0.3103,
+        "riskScore": 0.1139,
+        "riskLevel": "MEDIUM",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Transaction at unusual nighttime hour"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:17.365518930Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": false
+    },
+    "latencia_ms": 94.075,
+    "observado_utc": "2026-11-19T22:55:17.387589+00:00",
+    "idempotency_key": "24c65d58-854a-481a-8c48-1001a48ac128",
+    "indice": 1
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "50f378e7-4c1b-4306-85d3-0887d97e0195",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "3959a590-73ad-4bb8-959c-d409c2af49f4",
+        "transactionId": "50f378e7-4c1b-4306-85d3-0887d97e0195",
+        "fraudProbability": 0.0581,
+        "anomalyScore": 0.5341,
+        "behavioralDeviation": 0.3188,
+        "riskScore": 0.0581,
+        "riskLevel": "MEDIUM",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Transaction at unusual nighttime hour"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:17.468669069Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": false
+    },
+    "latencia_ms": 102.131,
+    "observado_utc": "2026-11-19T22:55:17.489944+00:00",
+    "idempotency_key": "ebe8d455-4c6f-40dc-989e-efba7a575698",
+    "indice": 2
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "879dfa9f-c23d-402a-966f-2ee1b2755cef",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "71174b2b-e02f-466e-a262-dda60b0444c8",
+        "transactionId": "879dfa9f-c23d-402a-966f-2ee1b2755cef",
+        "fraudProbability": 0.0572,
+        "anomalyScore": 0.5368,
+        "behavioralDeviation": 0.3103,
+        "riskScore": 0.0572,
+        "riskLevel": "MEDIUM",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Transaction at unusual nighttime hour"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:17.572458757Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": false
+    },
+    "latencia_ms": 102.188,
+    "observado_utc": "2026-11-19T22:55:17.592347+00:00",
+    "idempotency_key": "175c9f69-b6da-45af-817f-bef7495a37fc",
+    "indice": 3
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "5d01b07f-d4d4-4d97-8d7b-be189a9d0f09",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "a0cc90b5-2a3a-4fa4-8936-03b2bec149f5",
+        "transactionId": "5d01b07f-d4d4-4d97-8d7b-be189a9d0f09",
+        "fraudProbability": 0.964,
+        "anomalyScore": 0.5663,
+        "behavioralDeviation": 0.0,
+        "riskScore": 0.9043,
+        "riskLevel": "CRITICAL",
+        "explanations": [
+          "Transaction at unusual nighttime hour"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": true,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:17.694286964Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": true
+    },
+    "latencia_ms": 141.923,
+    "observado_utc": "2026-11-19T22:55:17.734536+00:00",
+    "idempotency_key": "d1e5434a-484d-414a-a641-607f5447d65a",
+    "indice": 4
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "fc5acb70-2124-421d-a061-9229c621f8f6",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "9e730463-9e09-4c8d-99cd-d5f0fc42cd9c",
+        "transactionId": "fc5acb70-2124-421d-a061-9229c621f8f6",
+        "fraudProbability": 0.1984,
+        "anomalyScore": 0.5207,
+        "behavioralDeviation": 0.3171,
+        "riskScore": 0.1984,
+        "riskLevel": "MEDIUM",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Transaction at unusual nighttime hour",
+          "Device associated with previous suspicious activity"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:17.828816018Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": false
+    },
+    "latencia_ms": 112.856,
+    "observado_utc": "2026-11-19T22:55:17.847631+00:00",
+    "idempotency_key": "d02c11d8-f51c-4b4a-83d4-1a2e7c5b111b",
+    "indice": 5
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "14b63671-625a-4a50-b3e7-541aa82d10cc",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "4b66a9ac-f88c-4556-b535-fa71a1fc2daa",
+        "transactionId": "14b63671-625a-4a50-b3e7-541aa82d10cc",
+        "fraudProbability": 0.3293,
+        "anomalyScore": 0.6989,
+        "behavioralDeviation": 0.3511,
+        "riskScore": 0.3293,
+        "riskLevel": "HIGH",
+        "explanations": [
+          "Transaction at unusual nighttime hour",
+          "Long period of inactivity before this transaction",
+          "Amount 1.9× above user average"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:17.926836712Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": true
+    },
+    "latencia_ms": 112.063,
+    "observado_utc": "2026-11-19T22:55:17.959916+00:00",
+    "idempotency_key": "d0985f6b-2ce5-451b-bf4e-01627aa410d8",
+    "indice": 6
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "a1bcd4fb-3b4f-483d-bff9-ecdc68e32136",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "56d89830-5f6d-42d2-9d7d-f9430cdc7845",
+        "transactionId": "a1bcd4fb-3b4f-483d-bff9-ecdc68e32136",
+        "fraudProbability": 0.3893,
+        "anomalyScore": 0.5285,
+        "behavioralDeviation": 0.3312,
+        "riskScore": 0.3893,
+        "riskLevel": "HIGH",
+        "explanations": [
+          "Transaction at unusual nighttime hour",
+          "Device associated with previous suspicious activity",
+          "Amount 1.0× above user average"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:18.029086323Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": true
+    },
+    "latencia_ms": 91.951,
+    "observado_utc": "2026-11-19T22:55:18.052093+00:00",
+    "idempotency_key": "5ce5d03f-457d-41ca-ac6a-131ff0681022",
+    "indice": 7
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "84dbe58d-6a1d-46ed-996d-62459056de7f",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "19b0f34f-facb-4ae0-b560-d0c93d5d8d0a",
+        "transactionId": "84dbe58d-6a1d-46ed-996d-62459056de7f",
+        "fraudProbability": 0.6931,
+        "anomalyScore": 0.5353,
+        "behavioralDeviation": 0.2028,
+        "riskScore": 0.6931,
+        "riskLevel": "CRITICAL",
+        "explanations": [
+          "Unusually high transaction amount",
+          "Device associated with previous suspicious activity",
+          "Transaction at unusual nighttime hour"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:18.140910266Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": true
+    },
+    "latencia_ms": 108.199,
+    "observado_utc": "2026-11-19T22:55:18.160559+00:00",
+    "idempotency_key": "4c80732c-335e-47ef-a6d5-4eaf94bd9113",
+    "indice": 8
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "d47fa717-6ae8-4387-b595-f55a2a462991",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "354eab6a-e306-4201-8566-e596ed1edcfc",
+        "transactionId": "d47fa717-6ae8-4387-b595-f55a2a462991",
+        "fraudProbability": 0.8141,
+        "anomalyScore": 0.5421,
+        "behavioralDeviation": 0.2257,
+        "riskScore": 0.8141,
+        "riskLevel": "CRITICAL",
+        "explanations": [
+          "Unusually high transaction amount",
+          "Device associated with previous suspicious activity",
+          "Transaction at unusual nighttime hour"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:18.234236883Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": true
+    },
+    "latencia_ms": 92.535,
+    "observado_utc": "2026-11-19T22:55:18.253303+00:00",
+    "idempotency_key": "2bc9de4f-b635-4de8-96f1-60d313a77f39",
+    "indice": 9
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "9b4b0e0a-fabf-44df-ab5e-82df447488cd",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "d230a8b7-be9c-47b2-ac43-5e5d15881320",
+        "transactionId": "9b4b0e0a-fabf-44df-ab5e-82df447488cd",
+        "fraudProbability": 0.7142,
+        "anomalyScore": 0.527,
+        "behavioralDeviation": 0.1912,
+        "riskScore": 0.7142,
+        "riskLevel": "CRITICAL",
+        "explanations": [
+          "Device associated with previous suspicious activity",
+          "Transaction at unusual nighttime hour",
+          "Unusually high transaction amount"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:18.340209617Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": true
+    },
+    "latencia_ms": 108.913,
+    "observado_utc": "2026-11-19T22:55:18.362480+00:00",
+    "idempotency_key": "57fc1f72-f121-487c-9207-2ea70042d732",
+    "indice": 10
+  },
+  {
+    "estado_http": 201,
+    "cuerpo": {
+      "transactionId": "8661f4d6-ce65-42d0-a8c0-004f194c9ff5",
+      "status": "ANALYZED",
+      "analysis": {
+        "analysisId": "58fff549-6987-4d08-95fe-26bc2da218d6",
+        "transactionId": "8661f4d6-ce65-42d0-a8c0-004f194c9ff5",
+        "fraudProbability": 0.4721,
+        "anomalyScore": 0.4731,
+        "behavioralDeviation": 0.1518,
+        "riskScore": 0.4721,
+        "riskLevel": "HIGH",
+        "explanations": [
+          "Transaction at unusual nighttime hour",
+          "Device associated with previous suspicious activity",
+          "Amount 1.8× above user average"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-19T22:55:18.447172216Z",
+        "analyzedBy": "e2e.cierre@frauddetection.local"
+      },
+      "alertGenerated": true
+    },
+    "latencia_ms": 112.775,
+    "observado_utc": "2026-11-19T22:55:18.475489+00:00",
+    "idempotency_key": "3e1f7645-a3f3-4ac3-9654-a7e8d7ffcd5e",
+    "indice": 11
+  }
+]

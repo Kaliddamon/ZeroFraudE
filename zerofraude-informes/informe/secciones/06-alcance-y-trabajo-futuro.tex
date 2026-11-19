@@ -2,36 +2,21 @@
 % Trazabilidad: IDs documentales junto a cada afirmación.
 \section{Alcance y trabajo futuro}
 
-Los resultados del laboratorio se obtienen sobre datos sintéticos con
-etiqueta determinista y una sola partición temporal, por lo que no se
-comparan con el estado del arte ni se generalizan a datos reales. Las cifras
-reportadas para las mediciones post-remediación de \texttt{e18'} y
-\texttt{s08@e18'} (efecto de \texttt{is\_cold\_start}, Brier/ECE tras
-Platt) no cuentan con mediciones publicadas que permitan verificarlas en el
-release remediado.
-% [C-044] [C-041]
-
-El ranking de laboratorio con costes derivados de medición en
-\texttt{val\_confirm}
-(coste por monto: FP = importe legítimo bloqueado, FN = importe del
-fraude omitido) sitúa a \texttt{s06@e18} primero (USD~6.043), seguido de
-\texttt{e18} (USD~8.768), \texttt{s08@e18} (USD~9.085),
-\texttt{e18'} (USD~9.262), \texttt{s08@e18'} (USD~9.271) y
-\texttt{e01} (USD~10.148). Bajo el coste plano declarado
-(FP=USD~5, FN=USD~150, control de consistencia) el ranking es distinto
-(\texttt{s08@e18} primero, USD~2.975): el orden depende de la función de
-costo, no es una propiedad estable de los modelos.
-% [C-039] [C-061]
-
-Siguen pendientes estas verificaciones: paridad de
-semántica de velocity (no se midió; no existe artefacto publicado), punto de
-operación y coste bajo regla única (no se midió post-remediación), latencia
-p50/p95 de la cascada completa (no se midió post-remediación), capacidad de
-decisiones por segundo tras desacoplar trabajo bloqueante (medida solo en
-el servicio ML, no en el release integrado), y valores de referencia de
-drift, ratio FP y cold start en operación (no implementados en el servicio).
-Tampoco se verificó la ejecución integrada hasta el tablero: PostgreSQL no
-estuvo disponible en el entorno inicial y el perfil de prueba no mantuvo el
-backend activo, por lo que no se obtuvieron evidencias de persistencia ni
-capturas del tablero.
+Los resultados de laboratorio usan datos sintéticos con etiqueta determinista
+y una sola partición temporal, por lo que no se comparan con el estado del arte
+ni se generalizan a datos reales; las cifras de \texttt{e18'} y
+\texttt{s08@e18'} (efecto de \texttt{is\_cold\_start}, Brier/ECE tras Platt)
+y el ranking con costes derivados de medición carecen de verificación en el
+release remediado, y el orden de candidatos depende de la función de coste.
+% [C-044] [C-041] [C-039] [C-061]
+La corrida integrada se ejecutó con artefactos \texttt{3.0.0} desde una copia
+temporal del backend con tres ajustes que no alteran la cadena de decisión
+(corrección sintáctica, validación de esquema desactivada y saneamiento del
+mapa de montos del tablero); la medición (p50 87,4~ms y 10,99 decisiones/s a
+concurrencia~1) describe ese release, no el remediado, y se limita a 12
+transacciones y un nodo.
+% [C-074] [C-075]
+Siguen pendientes la paridad de semántica de velocity, el punto de operación
+bajo regla única, la latencia y capacidad del release remediado y los valores
+de referencia de drift, ratio FP y cold start en operación.
 % [C-038] [C-040] [C-042] [C-043] [C-045]

@@ -1,0 +1,153 @@
+{
+  "contexto": {
+    "observado_utc": "2026-11-19T23:02:37.196950+00:00",
+    "release_modelo": "3.0.0",
+    "commit_repositorio": "21468aae7c188d69595310e25a4eda3ecc0d7917",
+    "backend_version": "1.0.0",
+    "frontend_version": "0.0.0",
+    "backend_puerto": 8085,
+    "frontend_puerto": 5173,
+    "ml_puerto": 8100,
+    "configuracion": {
+      "seed": "42",
+      "model_version": "3.0.0",
+      "velocity_windows_minutes": [
+        5,
+        60,
+        1440
+      ],
+      "cold_start_min_transactions": 5,
+      "coste_fp_fn_declarado": [
+        5,
+        150
+      ]
+    },
+    "digests_artefactos_3_0_0": {
+      "anomaly_model.joblib": "d1efbedee3263bdaa80afe123d6cbc568a316a2dcc7a3a0e1927032b5d574fd6",
+      "behavior_profiles.pkl": "6c43367e6586fe632b8105ff57454a47bb3d5d8de083e74e4c36f8a663069f95",
+      "encoder.joblib": "4776134ac742c8e48295583534445e157d10b4fa30ecadd2deada5c9db0135b7",
+      "feature_config.json": "0c7fadab68ba69082ee653dd6a60754c3311070f2797bb5d6cc6aeeceb2a8c6d",
+      "fraud_model.joblib": "89a5caa9b4c4ae069d41fc521671d0442a208e7b2b01ff0a61118c8f7bb9fb6c",
+      "imputer.joblib": "0a7af574c207686568f72fb3060a2c7d0dc1458812a7940236bd1674b782c812",
+      "metrics.json": "377297c2e0e52942ba0dce9e5f933d71605ca5a9e46b433c0a330cec797a2624",
+      "thresholds.json": "cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7"
+    },
+    "entorno_ejecucion": "Docker Compose aislado: PostgreSQL 16 alpine, Python 3.11 slim, Eclipse Temurin 21, Nginx alpine",
+    "calentamiento_peticiones": 5,
+    "repeticiones_por_nivel": 30,
+    "concurrencia": [
+      1,
+      5,
+      10
+    ],
+    "carga": "12 transacciones sinteticas derivadas del dataset con SHA-256 c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2; timestamp reobservado en la corrida E2E"
+  },
+  "inicio_utc": "2026-11-19T23:02:37.688877+00:00",
+  "integrado": [
+    {
+      "etiqueta": "POST /api/v1/transactions",
+      "concurrencia": 1,
+      "peticiones": 12,
+      "correctas": 12,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "201": 12
+      },
+      "latencia_p50_ms": 80.213,
+      "latencia_p95_ms": 88.78,
+      "latencia_min_ms": 68.747,
+      "latencia_max_ms": 89.657,
+      "tiempo_total_s": 0.984,
+      "rendimiento_decisiones_por_s": 12.199
+    },
+    {
+      "etiqueta": "POST /api/v1/transactions",
+      "concurrencia": 5,
+      "peticiones": 12,
+      "correctas": 12,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "201": 12
+      },
+      "latencia_p50_ms": 302.512,
+      "latencia_p95_ms": 393.496,
+      "latencia_min_ms": 190.451,
+      "latencia_max_ms": 421.695,
+      "tiempo_total_s": 0.786,
+      "rendimiento_decisiones_por_s": 15.259
+    },
+    {
+      "etiqueta": "POST /api/v1/transactions",
+      "concurrencia": 10,
+      "peticiones": 12,
+      "correctas": 12,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "201": 12
+      },
+      "latencia_p50_ms": 544.966,
+      "latencia_p95_ms": 637.839,
+      "latencia_min_ms": 274.419,
+      "latencia_max_ms": 681.343,
+      "tiempo_total_s": 0.76,
+      "rendimiento_decisiones_por_s": 15.791
+    }
+  ],
+  "ml_aislado": [
+    {
+      "etiqueta": "POST /predict",
+      "concurrencia": 1,
+      "peticiones": 12,
+      "correctas": 12,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "200": 12
+      },
+      "latencia_p50_ms": 45.527,
+      "latencia_p95_ms": 52.61,
+      "latencia_min_ms": 42.443,
+      "latencia_max_ms": 64.864,
+      "tiempo_total_s": 0.589,
+      "rendimiento_decisiones_por_s": 20.358
+    },
+    {
+      "etiqueta": "POST /predict",
+      "concurrencia": 5,
+      "peticiones": 12,
+      "correctas": 12,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "200": 12
+      },
+      "latencia_p50_ms": 284.923,
+      "latencia_p95_ms": 335.259,
+      "latencia_min_ms": 146.288,
+      "latencia_max_ms": 341.845,
+      "tiempo_total_s": 0.68,
+      "rendimiento_decisiones_por_s": 17.654
+    },
+    {
+      "etiqueta": "POST /predict",
+      "concurrencia": 10,
+      "peticiones": 12,
+      "correctas": 12,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "200": 12
+      },
+      "latencia_p50_ms": 415.813,
+      "latencia_p95_ms": 567.672,
+      "latencia_min_ms": 303.92,
+      "latencia_max_ms": 658.421,
+      "tiempo_total_s": 0.722,
+      "rendimiento_decisiones_por_s": 16.614
+    }
+  ],
+  "fin_utc": "2026-11-19T23:02:44.395050+00:00"
+}

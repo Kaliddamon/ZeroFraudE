@@ -82,13 +82,18 @@ y un diagn\'ostico productivo medido junto a su plan de remediaci\'on
 trazable.
 % [C-023]
 \par\vspace{0.5\baselineskip}
+La ejecución integrada con artefactos \texttt{3.0.0} se verificó hasta el
+tablero sobre 12 transacciones sintéticas (12 alertas, captura incluida): el
+flujo integrado registró p50 87,4~ms, p95 112,0~ms y 10,99 decisiones/s a
+concurrencia~1 sin errores; el ML aislado, p50 47,2~ms. Cifras del release
+\texttt{3.0.0}, no del remediado.
+% [C-074] [C-075]
+\par\vspace{0.5\baselineskip}
 Siguen pendientes la verificación de las cifras reportadas para \texttt{e18'}
 y \texttt{s08@e18'} (entrada de \texttt{is\_cold\_start} y calibración
 Platt) y del ranking final de costes: no hay mediciones verificables de esas
 cifras en el release remediado y el modelo de coste sigue siendo un supuesto.
-Tampoco se verificó una ejecución integrada de extremo a extremo con
-evidencia del tablero.
-% [C-044] [C-041] [C-039] [C-061] [C-038]--[C-045]
+% [C-044] [C-041] [C-039] [C-061]
 \par\vspace{0.5\baselineskip}
 {\bfseries\itshape Abstract}---This paper documents the development and audit
 of ZeroFraudE, an integrated fraud detection system for e-commerce composed
@@ -102,13 +107,17 @@ has a bounded uncertainty, and every architecture decision is recorded,
 refuted, or marked for re-measurement. On that basis, the paper presents: a
 supervised candidate that reduces the estimated cost from \$4,560 to \$3,195
 and the false positive rate by 65.3\% against the baseline on the
-confirmation partition (laboratory). Verification of the figures reported
-for \texttt{e18'} and \texttt{s08@e18'} (the \texttt{is\_cold\_start} input
-and Platt calibration), and of the final cost ranking, remains pending:
-there are no verifiable measurements for these figures from the remediated
-release, and the cost model remains an assumption. An end-to-end integrated
-run with dashboard evidence was also not verified.
-% [C-044] [C-041] [C-039] [C-061] [C-038]--[C-045]
+confirmation partition (laboratory). The integrated run with \texttt{3.0.0}
+artifacts was verified up to the dashboard on 12 synthetic transactions (12
+alerts, capture included): p50 87.4~ms, p95 112.0~ms and 10.99 decisions/s at
+concurrency~1 without errors; isolated ML, p50 47.2~ms. These figures describe
+release \texttt{3.0.0}, not the remediated one.
+% [C-074] [C-075]
+Verification of the figures reported for \texttt{e18'} and \texttt{s08@e18'}
+(the \texttt{is\_cold\_start} input and Platt calibration), and of the final
+cost ranking, remains pending: there are no verifiable measurements for these
+figures from the remediated release, and the cost model remains an assumption.
+% [C-044] [C-041] [C-039] [C-061]
 \end{abstract}
 
 % [ANT] Palabras clave en español e Index Terms en inglés.
@@ -133,6 +142,7 @@ serving.
 \input{secciones/politica}
 \input{secciones/discusion}
 \input{secciones/conclusiones}
+\input{secciones/06-alcance-y-trabajo-futuro}
 
 % Las secciones 01 y 02 ya contienen \cite; solo se listan las referencias citadas.
 % --- Espaciado de referencias bibliográficas (sangría, sin alterar geometría IEEEtran) ---

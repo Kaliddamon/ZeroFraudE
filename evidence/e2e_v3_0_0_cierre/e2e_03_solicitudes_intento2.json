@@ -1,0 +1,114 @@
+{
+  "descripcion": "Filas fraudulentas del dataset sintetico; timestamp fijado al instante de la corrida",
+  "timestamp_usado": "2026-11-19T22:58:12+00:00",
+  "solicitudes": [
+    {
+      "externalUserId": "U02797",
+      "amount": 18.07,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "GB",
+      "deviceId": "D06611",
+      "merchantId": "M0067",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U04514",
+      "amount": 6.47,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "ES",
+      "deviceId": "D01979",
+      "merchantId": "M0420",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U04666",
+      "amount": 35.46,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "US",
+      "deviceId": "D01228",
+      "merchantId": "M0042",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U01248",
+      "amount": 27.74,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "US",
+      "deviceId": "D02830",
+      "merchantId": "M0255",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U03876",
+      "amount": 815.27,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "FR",
+      "deviceId": "D00277",
+      "merchantId": "M0273",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U04751",
+      "amount": 72.05,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "FR",
+      "deviceId": "D_NEW_953218",
+      "merchantId": "M0311",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U03556",
+      "amount": 551.69,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "MX",
+      "deviceId": "D05783",
+      "merchantId": "M0453",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U04721",
+      "amount": 50.84,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "CO",
+      "deviceId": "D_NEW_274318",
+      "merchantId": "M0475",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U03046",
+      "amount": 171.54,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "GB",
+      "deviceId": "D08329",
+      "merchantId": "M0181",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U03046",
+      "amount": 206.47,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "GB",
+      "deviceId": "D08329",
+      "merchantId": "M0390",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U03046",
+      "amount": 153.98,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "GB",
+      "deviceId": "D08329",
+      "merchantId": "M0020",
+      "currency": "USD"
+    },
+    {
+      "externalUserId": "U03046",
+      "amount": 93.89,
+      "timestamp": "2026-11-19T22:58:12+00:00",
+      "country": "GB",
+      "deviceId": "D08329",
+      "merchantId": "M0279",
+      "currency": "USD"
+    }
+  ]
+}

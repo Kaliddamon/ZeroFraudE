@@ -1,0 +1,14 @@
+{
+  "estado_http": 500,
+  "cuerpo": {
+    "timestamp": "2026-11-19T22:58:15.306152811Z",
+    "status": 500,
+    "error": "INTERNAL_ERROR",
+    "message": "An unexpected error occurred. Please try again later.",
+    "path": "/api/v1/statistics/dashboard",
+    "requestId": "req-b4e00fd2",
+    "details": []
+  },
+  "latencia_ms": 309.766,
+  "observado_utc": "2026-11-19T22:58:15.318676+00:00"
+}

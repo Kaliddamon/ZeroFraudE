@@ -30,9 +30,9 @@
      y genera las alertas};
   \node[comp, anchor=south west] (ml) at (12.4,0)
     {{\bfseries Servicio ML (Python)}\\
-     base LightGBM (19 features, con\\
-     \texttt{is\_cold\_start}) $\rightarrow$ meta-modelo\\
-     logístico OOF (logit base + anomalía\\
+     diseño de laboratorio: base LightGBM\\
+     $\rightarrow$ meta-modelo logístico OOF\\
+     (logit base + anomalía\\
      + desviación + cold); IF en paralelo};
  % --- Flujo de una transacción ---
   \draw[flecha] ([yshift=6pt]fe.east)  -- node[above, rot]{transacción} ([yshift=6pt]be.west);
@@ -60,6 +60,8 @@
 \end{tikzpicture}
 \caption{Arquitectura de ZeroFraudE y flujo de una transacción. Las bandas cortan
 en $0{,}05/0{,}25/0{,}50$; el estado de serving vive fuera del release y el
-contrato de features de dos etapas se valida al arrancar el servicio.}
+contrato de features de dos etapas se valida al arrancar el servicio. El
+servicio \texttt{3.0.0} desplegado usa 25 variables sin \texttt{is\_cold\_start}
+como entrada del modelo.}
 \label{fig:arquitectura}
 \end{figure*}
