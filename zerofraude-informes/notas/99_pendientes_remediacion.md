@@ -61,6 +61,18 @@ La corrida no sustituye a las verificaciones del release remediado: las
 cifras de latencia y capacidad obtenidas describen el release `3.0.0` servido,
 no la cascada post-remediación de C-042 y C-043.
 
+**Revisión de trazabilidad del 20 de noviembre de 2026.** Al contrastar el
+informe con los artefactos se detectó que las cifras de C-075 (p50 87,4 ms,
+p95 112,0 ms, 10,99 dec/s; ML 47,2 ms) no coincidían con
+`rendimiento_integrado_v3_0_0.json`, que registra 80,213 ms, 88,78 ms,
+12,199 dec/s y 45,527 ms. Se corrigieron C-075, el resumen y el abstract,
+`arquitectura.tex` y `06-alcance-y-trabajo-futuro.tex` con los valores del
+artefacto. También se precisaron dos redacciones: las 24 transacciones
+*recibieron la banda CRITICAL* (no «24 bandas CRITICAL») y las cinco alertas
+diurnas fueron cuatro CRITICAL y una HIGH (no «repartidas entre las cuatro
+bandas»). El resumen y el abstract pasan a explicitar las dos corridas, la
+inicial de 12 transacciones y la mixta de 24, con sus capturas de tablero.
+
 ---
 
 ## 3. Pendientes de medición de tarjetas RM clase B adicionales

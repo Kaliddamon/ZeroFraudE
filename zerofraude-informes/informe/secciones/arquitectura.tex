@@ -89,14 +89,13 @@ a elemento, y una capacidad de 5--8 decisiones por segundo; el coste de la
 cascada no domina esa latencia (el IF añade 7,69 ms y el meta-modelo 0,18 ms
 por decisión).
 % [C-024] [AR-07, AR-08] [C-072]
-En este ciclo se midió el flujo integrado del release \texttt{3.0.0}: a
-concurrencia~1, p50 de 87,4~ms, p95 de 112,0~ms, 10,99 decisiones/s y 0~\%
-de errores; a concurrencia~10, p50 de 466,4~ms y 16,50 decisiones/s, también
-sin errores. El servicio ML aislado registró 47,2~ms de p50 y 20,48
-decisiones/s a concurrencia~1. Estas cifras describen el release servido y no
-pueden atribuirse al release remediado, cuya latencia y capacidad siguen sin
-medirse.
-% [C-075] [C-042] [C-043]
+En este ciclo, el flujo integrado de \texttt{3.0.0} registró a concurrencia~1
+p50 80,2~ms, p95 88,8~ms, 12,20 dec/s y 0~\% de errores; a concurrencia~10,
+p50 545,0~ms y 15,79 dec/s, sin errores; el ML aislado, p50 45,5~ms y 20,36
+dec/s. Con carga mixta (12+12) a concurrencia~1: p50 113,8~ms y 8,32 dec/s,
+sin errores. Cifras del release servido, no del remediado, cuya latencia y
+capacidad siguen sin medirse.
+% [C-075] [C-078] [C-042] [C-043]
 Para el candidato \texttt{e18'} evaluado en laboratorio sobre
 \texttt{val\_confirm}, se reportaron PR-AUC 0,8384 frente a 0,8515 de
 \texttt{e18}, coste USD~3.400 frente a USD~3.195, precisión 0,2517 frente a

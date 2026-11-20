@@ -29,12 +29,12 @@ features sin señal, frente a un 20,65 \% con señal causal defendible.
 Por eso este informe no compara su PR-AUC con el estado del arte.
 
 El mismo efecto aparece en el servicio desplegado: con el timestamp de la
-corrida (01:11 UTC, nocturno), 12 filas fraudulentas y 12 no fraudulentas dieron
-24 bandas CRITICAL y scores solapados; las explicaciones no fraudulentas
-inclu\'ian ``unusual nighttime hour'' (\texttt{is\_night} para hora $\geq 22$ o
-$\leq 5$). Con timestamp diurno (14:00 UTC), las no fraudulentas puntuaron LOW
-sin alertas (0,0004--0,0207) y las fraudulentas generaron cinco alertas,
-repartidas entre las cuatro bandas. El contraste es consistente con la etiqueta
+corrida (01:11 UTC, nocturno), 12 filas fraudulentas y 12 no fraudulentas
+recibieron la banda CRITICAL y presentaron scores solapados; las explicaciones
+no fraudulentas inclu\'ian ``unusual nighttime hour'' (\texttt{is\_night} para
+hora $\geq 22$ o $\leq 5$). Con timestamp diurno (14:00 UTC), las no fraudulentas
+puntuaron LOW sin alertas (0,0004--0,0207) y las fraudulentas generaron cinco
+alertas: cuatro CRITICAL y una HIGH. El contraste es consistente con la etiqueta
 determinista y no estima una tasa de falsos positivos.
 % [C-074] [C-076] [C-077] [FE-014]
 

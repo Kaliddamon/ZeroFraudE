@@ -18,15 +18,12 @@ La etiqueta es función determinista de campos que el modelo lee
 condición que delimita la interpretación de todas las métricas.
 % [FE-001]
 
-La regla de selección fue uniforme en las 34 corridas (18 supervisadas y 16
-de fusión): el umbral se eligió por minimización del coste estimado en
-\texttt{val\_select} ---nunca por F1 ni por PR-AUC aislado--- y
-\texttt{val\_confirm} se reservó para la evaluación.
-La auditoría documentó dos matices que el registro adopta: la confirmación
-fue adaptativa y \texttt{val\_confirm} participó en la comparación final
-(la elección se re-enmarca como hipótesis), y con la regla aplicada
-\texttt{e18} habría sido el seleccionado en 2 de 300 replicados del
-bootstrap conjunto (curse of the winner).
+La regla fue uniforme en las 34 corridas (18 supervisadas y 16 de fusión):
+el umbral minimizó el coste en \texttt{val\_select} ---nunca F1 ni PR-AUC
+aislado--- y \texttt{val\_confirm} se reservó para evaluar. La auditoría
+documentó dos matices: la confirmación fue adaptativa y \texttt{val\_confirm}
+participó en la comparación final (hipótesis), y \texttt{e18} habría sido
+seleccionado en 2 de 300 replicados bootstrap (curse of the winner).
 % [D-05, D-06]
 
 Frente al baseline \texttt{e01}, el candidato supervisado \texttt{e18} reduce

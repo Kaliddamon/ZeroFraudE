@@ -12,10 +12,10 @@ release remediado, y el orden de candidatos depende de la función de coste.
 La corrida integrada se ejecutó con artefactos \texttt{3.0.0} desde una copia
 temporal del backend con tres ajustes que no alteran la cadena de decisión
 (corrección sintáctica, validación de esquema desactivada y saneamiento del
-mapa de montos del tablero); la medición (p50 87,4~ms y 10,99 decisiones/s a
-concurrencia~1) describe ese release, no el remediado, y se limita a 12
-transacciones y un nodo.
-% [C-074] [C-075]
+mapa de montos del tablero); la medición (p50 80,2~ms y 12,20 decisiones/s a
+concurrencia~1) describe ese release, no el remediado, y se limita a un nodo y
+a lotes de 12 y 24 transacciones.
+% [C-074] [C-075] [C-078]
 La corrida mixta no estima falsos positivos: la franja nocturna actu\'o como
 disparador determinista y la sensibilidad diurna es una sola corrida.
 % [C-076] [C-077]

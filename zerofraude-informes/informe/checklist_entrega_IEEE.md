@@ -79,7 +79,7 @@ pdflatex main.tex → bibtex main → pdflatex main.tex ×2
 | Páginas | 6 | Máximo 6 incl. referencias | ✓ |
 | Tamaño de página | 612 × 792 pts (US Letter) | US Letter | ✓ |
 | Rotación | 0 | 0 | ✓ |
-| Tamaño archivo | 228,852 bytes | — | — |
+| Tamaño archivo | 237,030 bytes | — | — |
 | Productor | MiKTeX pdfTeX-1.40.29 | — | — |
 | Fuentes incrustadas | Todas (14 fuentes, emb=yes) | Todas incrustadas | ✓ |
 | Metadatos Título | No establecido | Recomendado | ⚠️ Pendiente manual |
@@ -173,7 +173,8 @@ El usuario debe verificar manualmente lo siguiente descargando la plantilla ofic
 - **Figuras**: 2 (Fig. 1 arquitectura TikZ `figure*`, Fig. 2 línea de tiempo TikZ columna)
 - **Tablas**: 1 (Tabla I puntos de operación, título arriba)
 - **Ejecución integrada**: verificada con artefactos `3.0.0` (recepción → inferencia → persistencia → tablero → alerta), con captura del tablero y medición de latencia/capacidad; evidencia en `evidence/e2e_v3_0_0_cierre/` (IDs C-074, C-075)
-- **Carga mixta**: 12 filas fraudulentas y 12 no fraudulentas; con timestamp nocturno de corrida las 24 resultaron CRITICAL (confusor `is_night`), y con timestamp diurno las no fraudulentas puntuaron LOW sin alertas y las fraudulentas generaron cinco alertas; captura del tablero y medición de carga mixta en `evidence/e2e_v3_0_0_cierre/mixto/` (IDs C-076, C-077, C-078). No se interpreta como estimación de falsos positivos.
+- **Carga mixta**: 12 filas fraudulentas y 12 no fraudulentas; con timestamp nocturno de corrida las 24 recibieron la banda CRITICAL (confusor `is_night`), y con timestamp diurno las no fraudulentas puntuaron LOW sin alertas y las fraudulentas generaron cinco alertas (cuatro CRITICAL y una HIGH); captura del tablero y medición de carga mixta en `evidence/e2e_v3_0_0_cierre/mixto/` (IDs C-076, C-077, C-078). No se interpreta como estimación de falsos positivos.
+- **Revisión de trazabilidad (20-11-2026)**: las cifras de rendimiento de C-075 se corrigieron a los valores del artefacto `rendimiento_integrado_v3_0_0.json` (p50 80,2 ms, p95 88,8 ms, 12,20 dec/s; ML 45,5 ms) en resumen, abstract, `arquitectura.tex`, `06-alcance-y-trabajo-futuro.tex` y `notas/22`. El resumen y el abstract explicitan las dos corridas (12 y 24 transacciones) y sus capturas. Registro en `notas/99_pendientes_remediacion.md`.
 - **Contenido pendiente**: descrito en prosa académica y documentado en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045), acotado al release remediado
 - **Metadatos PDF**: Título/Autor no incrustados (limitación IEEEtran, revisar manualmente)
 - **Estado del repositorio**: rama `master`; el commit de cierre queda registrado en el historial de Git
