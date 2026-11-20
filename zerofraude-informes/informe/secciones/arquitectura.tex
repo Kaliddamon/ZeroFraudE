@@ -36,11 +36,6 @@ release que se valida al arrancar; la degradación declara fallback explícito y
 la ausencia del modelo base produce fallo duro.
 % [AUTOR-DEC-B] [C-068] [PR-40] [C-027] [C-028]
 
-El contrato de variables es único y versionado por release; cubre las dos
-etapas (variables del base, entradas del meta-modelo, scaler, umbral y hash) y se
-valida al arrancar; la política de arranque falla de forma dura si falta el
-modelo base y declara la degradación con fallback explícito.
-% [C-027] [C-028] [C-068]
 Estas decisiones responden a defectos medidos sobre el release auditado: en
 él convivían tres contratos de variables (25, 19 y 21 columnas ---la documentación
 disponible presenta una contradicción interna 19 vs 21 que no se resolvió---) y

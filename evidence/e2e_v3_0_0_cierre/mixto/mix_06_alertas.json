@@ -1,0 +1,227 @@
+{
+  "por_clase": [
+    {
+      "clase_dataset": "fraude",
+      "alertas_generadas": 12,
+      "enviadas": 12
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "alertas_generadas": 12,
+      "enviadas": 12
+    }
+  ],
+  "consulta_alertas": {
+    "estado_http": 200,
+    "cuerpo": {
+      "content": [
+        {
+          "alertId": "50fad372-772f-4ed9-b21e-245a6542ce38",
+          "transactionId": "7cf6f5f4-8de7-4d0b-89fd-024eb1d66c64",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:32.607967Z",
+          "riskScore": 0.9915,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "c04dc95c-28fe-41ed-b50b-e5024f264344",
+          "transactionId": "8b76df8f-fbf4-45d1-a3e1-43e784efc09e",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:32.477394Z",
+          "riskScore": 0.9948,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "11488294-8f35-4c47-a382-7e67203f6154",
+          "transactionId": "cc87142a-f0e0-4c57-92f7-c657510a6e09",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:32.346541Z",
+          "riskScore": 0.9901,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "a7e3de3c-92b8-4d74-9b99-34d9073d5d27",
+          "transactionId": "580bba8b-9b07-4dcc-93ab-b502e4ce1f85",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:32.239393Z",
+          "riskScore": 0.993,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "62ef26e3-d8f8-4cc8-ba36-376fb99b99e5",
+          "transactionId": "9a45b6bd-d40a-4714-9669-38fc520aaac7",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.92, risk score 0.92",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:32.138374Z",
+          "riskScore": 0.9227,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "f8054d30-0176-4fd5-ab06-8a54f75560e5",
+          "transactionId": "3503fd6a-02c4-46fc-ad07-0abbe963b21e",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:32.034643Z",
+          "riskScore": 0.9949,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "1037669e-267c-459b-97f1-e2d748f93832",
+          "transactionId": "2535b708-4037-4071-b6ef-81c8ee60d0cc",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.98, risk score 0.98",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:31.908921Z",
+          "riskScore": 0.9768,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "1010b02a-34a1-4faf-bcb3-609993ad5c20",
+          "transactionId": "a3fc34d9-acdb-4b6a-92ff-f9148ed620d2",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:31.809895Z",
+          "riskScore": 0.993,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "303f0e69-0985-41dd-b1b3-efcdeeb69bec",
+          "transactionId": "39d341b4-67a4-4f3f-9c8d-4420820f20d3",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:31.705388Z",
+          "riskScore": 0.9904,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "8ca51af8-ccad-4ada-91fe-1e8fca789172",
+          "transactionId": "f45024bb-dbab-469c-8762-4e148ad2a739",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.93, risk score 0.93",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:31.564754Z",
+          "riskScore": 0.9296,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "154218af-b10e-4f90-9f9b-ec284028e9e6",
+          "transactionId": "682c61ed-e7cd-4bb1-b44a-e6bb01f5dfdf",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:31.405457Z",
+          "riskScore": 0.9931,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "e7fd6c1a-b571-4274-b50b-7df1665560a2",
+          "transactionId": "dfe5218f-9c68-4c92-8701-25359874169e",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:31.260650Z",
+          "riskScore": 0.9923,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "002013ac-bab8-4f6b-95bb-34fcb49fa11e",
+          "transactionId": "34533378-f667-476c-a306-00968d308882",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:31.139987Z",
+          "riskScore": 0.9895,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "601e47b3-0576-4614-a611-429dfed40418",
+          "transactionId": "1b42624f-7583-4dfb-8534-2645a37f4f85",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:31.033758Z",
+          "riskScore": 0.9937,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "50c2f86b-63ee-4aea-b518-660f8d2d5f1a",
+          "transactionId": "6a4a409e-8b64-4a90-888a-69409a11ca69",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 1.00, risk score 1.00",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:30.925079Z",
+          "riskScore": 0.9962,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "a8e599a6-09ad-41fa-8ffb-5332c664f482",
+          "transactionId": "27f09412-9b03-4794-872f-4c26acb755fc",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:30.816220Z",
+          "riskScore": 0.9939,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "c75093cb-e152-4996-a107-c63eee7bbca9",
+          "transactionId": "2dda318a-d255-43fb-905d-3e6d037b6bbc",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:30.710482Z",
+          "riskScore": 0.9862,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "ab18b533-76e4-4a08-9804-655a94d3d1e2",
+          "transactionId": "8d6718c4-7d69-44e4-b125-307ac1f0f017",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 1.00, risk score 1.00",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:30.602808Z",
+          "riskScore": 0.998,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "5901090e-99f5-4bf6-948a-4f1d37322e03",
+          "transactionId": "e6aee251-9dc6-4a8c-9e0f-fc6b2afd3372",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.99, risk score 0.99",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:30.496197Z",
+          "riskScore": 0.9858,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "1d7ae5b7-44fd-4dd3-9db3-46ff286f176f",
+          "transactionId": "dc6a484a-c378-4a2a-bdb6-845b591d0b07",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 1.00, risk score 0.93",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:11:30.380600Z",
+          "riskScore": 0.931,
+          "riskLevel": "CRITICAL"
+        }
+      ],
+      "page": 0,
+      "size": 20,
+      "totalElements": 153,
+      "totalPages": 8
+    },
+    "latencia_ms": 105.523,
+    "observado_utc": "2026-11-20T01:11:33.354618+00:00"
+  }
+}

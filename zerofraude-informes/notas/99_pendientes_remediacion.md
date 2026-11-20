@@ -1,7 +1,7 @@
 # Nota 99 — Inventario de pendientes de remediación y verificación
 
-**Fecha:** 19 de noviembre de 2026 (actualización: ejecución integrada y medición de rendimiento de `3.0.0`)  
-**Propósito:** Inventario independiente de las verificaciones y mediciones todavía pendientes para el informe final ZeroFraudE. Este documento se consulta desde `informe/main.tex` y las secciones LaTeX mediante los IDs `C-xxx` de `notas/22_registro_afirmaciones.md`. No se inventan IDs nuevos: los IDs `C-xxx` ya existen en `notas/22`; el siguiente ID libre sería `C-074` pero no se asigna ninguno aquí.
+**Fecha:** 20 de noviembre de 2026 (actualización: ejecución integrada, carga mixta y medición de rendimiento de `3.0.0`)  
+**Propósito:** Inventario independiente de las verificaciones y mediciones todavía pendientes para el informe final ZeroFraudE. Este documento se consulta desde `informe/main.tex` y las secciones LaTeX mediante los IDs `C-xxx` de `notas/22_registro_afirmaciones.md`. Los IDs `C-074`…`C-078` fueron emitidos en `notas/22`; el siguiente ID libre sería `C-079` y no se asigna ninguno aquí.
 
 **Regla:** ninguna cifra de este documento se afirma como resultado verificado a menos que exista un artefacto de medición publicado que la respalde.
 
@@ -39,6 +39,23 @@ del tablero); el repositorio no se modificó.
 | Flujo `/api/v1/transactions` → ML → PostgreSQL → `/statistics/dashboard` | Verificada | `evidence/e2e_v3_0_0_cierre/e2e_01`…`e2e_09_resumen.json` | [C-074] |
 | Alerta visible y captura del tablero | Verificada | `evidence/e2e_v3_0_0_cierre/e2e_06_alertas.json`; `tablero_dashboard.png`; `tablero_captura.json` | [C-074] |
 | Latencia y capacidad del flujo integrado y del ML aislado | Verificada (3.0.0, 12 transacciones, un nodo) | `evidence/e2e_v3_0_0_cierre/rendimiento_integrado_v3_0_0.json` | [C-075] |
+| Carga mixta (12 fraude + 12 no fraude) con timestamp de la corrida | Verificada (3.0.0): 24 analizadas, 24 CRITICAL, 24 alertas; rangos de score solapados | `evidence/e2e_v3_0_0_cierre/mixto/mix_09_resumen.json`; `mix_04_respuestas.json` | [C-076] |
+| Sensibilidad con timestamp diurno (14:00 UTC) | Verificada (3.0.0): no fraude 12 LOW / 0 alertas; fraude 5 LOW, 2 MEDIUM, 1 HIGH, 4 CRITICAL / 5 alertas | `evidence/e2e_v3_0_0_cierre/mixto/mixd_09_resumen.json`; `mixd_04_respuestas.json` | [C-077] |
+| Tablero con la mezcla acumulada | Verificada: captura del tablero, 0 errores de consola | `evidence/e2e_v3_0_0_cierre/mixto/mix_tablero_dashboard.png`; `mix_tablero_captura.json` | [C-077] |
+| Medición de rendimiento con carga mixta | Verificada (3.0.0, 24 transacciones, un nodo, estado acumulado) | `evidence/e2e_v3_0_0_cierre/mixto/rendimiento_mixto_v3_0_0.json` | [C-078] |
+
+Dos acotaciones sobre la evidencia mixta. Primero, en la corrida con timestamp de
+la corrida (01:11 UTC) la franja es nocturna y `is_night` es un disparador
+determinista del generador (`transaction_features.py` define `is_night` para
+horas ≥22 o ≤5); todas las explicaciones de las filas no fraudulentas incluyen
+"unusual nighttime hour". Por tanto, esas 24 transacciones no conservan la
+condición bajo la que se generó la etiqueta `is_fraud=0` de origen y el resultado
+no estima una tasa de falsos positivos. Segundo, en la sensibilidad diurna se
+acotó la ventana del tablero al timestamp impuesto (14:00–14:00:30 UTC); el
+campo `riskDistribution` se calcula sobre `analyzedAt` (hora real de análisis,
+01:13 UTC) y por eso aparece en cero, mientras `totalTransactions` (24) y
+`alertedTransactions` (5) sí corresponden a la ventana impuesta. La evidencia
+por clase se toma de las respuestas y la persistencia, no de esa agregación.
 
 La corrida no sustituye a las verificaciones del release remediado: las
 cifras de latencia y capacidad obtenidas describen el release `3.0.0` servido,
@@ -65,7 +82,8 @@ no la cascada post-remediación de C-042 y C-043.
 
 - **IDs C pendientes de re-medición:** 8 (C-038 a C-045). C-042 y C-043 conservan su estado porque la medición disponible (C-075) corresponde al release `3.0.0`, no al remediado.
 - **Ejecución integrada verificada:** Sí, con artefactos `3.0.0` (C-074); no con el release remediado.
-- **Artículos de evidencia publicados:** `evidence/e2e_v3_0_0_cierre/e2e_01`…`e2e_09_resumen.json`, `tablero_dashboard.png`, `tablero_captura.json` y `rendimiento_integrado_v3_0_0.json` (C-074/C-075); `evidence/ml/rm19_if_cost.json` (RM-19 aislado), `evidence/ml/rm20_latency.json` (RM-20 con 100 errores, no válido), `evidence/ml/rm21_capacity.json` (RM-21 solo servicio ML), `fraud_detection_ml/experiments/lab_runs/rm04_decision_rule/rm04_decision_rule.json` (RM-04 laboratorio e18, no release remediado).
+- **Carga mixta verificada:** Sí, con artefactos `3.0.0` (C-076 y C-077); una corrida nocturna con confusor documentado y una sensibilidad diurna. No se interpreta como estimación de falsos positivos.
+- **Artículos de evidencia publicados:** `evidence/e2e_v3_0_0_cierre/e2e_01`…`e2e_09_resumen.json`, `tablero_dashboard.png`, `tablero_captura.json` y `rendimiento_integrado_v3_0_0.json` (C-074/C-075); `evidence/e2e_v3_0_0_cierre/mixto/mix_01`…`mix_09_resumen.json`, `mixd_01`…`mixd_09_resumen.json`, `mix_tablero_dashboard.png`, `mix_tablero_captura.json` y `rendimiento_mixto_v3_0_0.json` (C-076/C-077/C-078); `evidence/ml/rm19_if_cost.json` (RM-19 aislado), `evidence/ml/rm20_latency.json` (RM-20 con 100 errores, no válido), `evidence/ml/rm21_capacity.json` (RM-21 solo servicio ML), `fraud_detection_ml/experiments/lab_runs/rm04_decision_rule/rm04_decision_rule.json` (RM-04 laboratorio e18, no release remediado).
 - **Archivos de evidencia sin publicar (pendientes de generar):** JSON de medición para RM-01, RM-03, RM-05, RM-14, RM-18, RM-20, RM-21, RM-42, RM-43, RM-45 sobre el release remediado; capturas y logs del release remediado.
 
 ---

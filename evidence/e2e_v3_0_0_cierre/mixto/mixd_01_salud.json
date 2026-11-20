@@ -1,0 +1,27 @@
+{
+  "backend_actuator": {
+    "estado_http": 200,
+    "cuerpo": {
+      "status": "UP"
+    },
+    "latencia_ms": 132.616,
+    "observado_utc": "2026-11-20T01:13:24.222089+00:00"
+  },
+  "ml_health": {
+    "estado_http": 200,
+    "cuerpo": {
+      "status": "healthy",
+      "model_loaded": true
+    },
+    "latencia_ms": 12.764,
+    "observado_utc": "2026-11-20T01:13:24.235068+00:00"
+  },
+  "frontend": {
+    "estado_http": 200,
+    "cuerpo": {
+      "texto": "<!doctype html>\n<html lang=\"es\">\n  <head>\n    <meta charset=\"UTF-8\" />\n    <link rel=\"icon\" type=\"image/svg+xml\" href=\"/favicon.svg\" />\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\" />\n    <title>ZeroFraudE — Detección de fraude</title>\n    <script type=\"module\" crossorigin src=\"/assets/index-D8OztRvX.js\"></script>\n    <link rel=\"stylesheet\" crossorigin href=\"/assets/index-BqQ7JUdi.css\">\n  </head>\n  <body>\n    <div id=\"root\"></div>\n  </body>\n</html>\n"
+    },
+    "latencia_ms": 14.331,
+    "observado_utc": "2026-11-20T01:13:24.249693+00:00"
+  }
+}

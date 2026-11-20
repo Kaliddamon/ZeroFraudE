@@ -3,7 +3,7 @@
 ## 1. Estado de marcadores pendientes (no ocultados)
 
 ### Contenido pendiente de verificación
-Ninguno en el texto del informe. Las mediciones no ejecutadas se describen en prosa académica directa, con la causa comprobada y la evidencia necesaria. El inventario completo de pendientes se conserva en `zerofraude-informes/notas/99_pendientes_remediacion.md`, con trazabilidad a los IDs `C-038` a `C-045` de `notas/22_registro_afirmaciones.md`.
+Ninguno en el texto del informe. Las mediciones no ejecutadas se describen en prosa académica directa, con la causa comprobada y la evidencia necesaria. El inventario completo de pendientes se conserva en `zerofraude-informes/notas/99_pendientes_remediacion.md`, con trazabilidad a los IDs `C-038` a `C-045` de `notas/22_registro_afirmaciones.md`. La evidencia mixta nueva (IDs `C-076` a `C-078`) está registrada en `notas/22` y `notas/99`, y se conserva en `evidence/e2e_v3_0_0_cierre/mixto/` sin sobrescribir la corrida anterior.
 
 ### Etiquetas RM en fuentes LaTeX
 Ninguna. Todas las etiquetas `RM-xx` y `RM-NAR-xx` fueron eliminadas del texto y de los comentarios LaTeX. La trazabilidad se conserva únicamente con IDs `C-xxx` y referencias a `notas/` y `evidence/`.
@@ -79,7 +79,7 @@ pdflatex main.tex → bibtex main → pdflatex main.tex ×2
 | Páginas | 6 | Máximo 6 incl. referencias | ✓ |
 | Tamaño de página | 612 × 792 pts (US Letter) | US Letter | ✓ |
 | Rotación | 0 | 0 | ✓ |
-| Tamaño archivo | 209,081 bytes | — | — |
+| Tamaño archivo | 228,852 bytes | — | — |
 | Productor | MiKTeX pdfTeX-1.40.29 | — | — |
 | Fuentes incrustadas | Todas (14 fuentes, emb=yes) | Todas incrustadas | ✓ |
 | Metadatos Título | No establecido | Recomendado | ⚠️ Pendiente manual |
@@ -173,6 +173,7 @@ El usuario debe verificar manualmente lo siguiente descargando la plantilla ofic
 - **Figuras**: 2 (Fig. 1 arquitectura TikZ `figure*`, Fig. 2 línea de tiempo TikZ columna)
 - **Tablas**: 1 (Tabla I puntos de operación, título arriba)
 - **Ejecución integrada**: verificada con artefactos `3.0.0` (recepción → inferencia → persistencia → tablero → alerta), con captura del tablero y medición de latencia/capacidad; evidencia en `evidence/e2e_v3_0_0_cierre/` (IDs C-074, C-075)
+- **Carga mixta**: 12 filas fraudulentas y 12 no fraudulentas; con timestamp nocturno de corrida las 24 resultaron CRITICAL (confusor `is_night`), y con timestamp diurno las no fraudulentas puntuaron LOW sin alertas y las fraudulentas generaron cinco alertas; captura del tablero y medición de carga mixta en `evidence/e2e_v3_0_0_cierre/mixto/` (IDs C-076, C-077, C-078). No se interpreta como estimación de falsos positivos.
 - **Contenido pendiente**: descrito en prosa académica y documentado en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045), acotado al release remediado
 - **Metadatos PDF**: Título/Autor no incrustados (limitación IEEEtran, revisar manualmente)
 - **Estado del repositorio**: rama `master`; el commit de cierre queda registrado en el historial de Git

@@ -1,0 +1,142 @@
+{
+  "contexto": {
+    "observado_utc": "2026-11-20T01:14:53.581699+00:00",
+    "release_modelo": "3.0.0",
+    "commit_repositorio": "6202c3f52739925709346cd74cd5bbc6e93a5c5a",
+    "backend_version": "1.0.0",
+    "frontend_version": "0.0.0",
+    "backend_puerto": 8085,
+    "frontend_puerto": 5173,
+    "ml_puerto": 8100,
+    "digests_artefactos_3_0_0": {
+      "anomaly_model.joblib": "d1efbedee3263bdaa80afe123d6cbc568a316a2dcc7a3a0e1927032b5d574fd6",
+      "behavior_profiles.pkl": "6c43367e6586fe632b8105ff57454a47bb3d5d8de083e74e4c36f8a663069f95",
+      "encoder.joblib": "4776134ac742c8e48295583534445e157d10b4fa30ecadd2deada5c9db0135b7",
+      "feature_config.json": "0c7fadab68ba69082ee653dd6a60754c3311070f2797bb5d6cc6aeeceb2a8c6d",
+      "fraud_model.joblib": "89a5caa9b4c4ae069d41fc521671d0442a208e7b2b01ff0a61118c8f7bb9fb6c",
+      "imputer.joblib": "0a7af574c207686568f72fb3060a2c7d0dc1458812a7940236bd1674b782c812",
+      "metrics.json": "377297c2e0e52942ba0dce9e5f933d71605ca5a9e46b433c0a330cec797a2624",
+      "thresholds.json": "cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7"
+    },
+    "calentamiento_peticiones": 5,
+    "repeticiones_por_nivel": 30,
+    "concurrencia": [
+      1,
+      5,
+      10
+    ],
+    "carga": "24 transacciones sinteticas (12 is_fraud=1 y 12 is_fraud=0) del dataset con SHA-256 c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2"
+  },
+  "composicion_carga": {
+    "fraude": 12,
+    "no_fraude": 12
+  },
+  "inicio_utc": "2026-11-20T01:14:54.273109+00:00",
+  "integrado": [
+    {
+      "etiqueta": "POST /api/v1/transactions",
+      "concurrencia": 1,
+      "peticiones": 24,
+      "correctas": 24,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "201": 24
+      },
+      "latencia_p50_ms": 113.789,
+      "latencia_p95_ms": 151.524,
+      "latencia_min_ms": 88.599,
+      "latencia_max_ms": 196.835,
+      "tiempo_total_s": 2.884,
+      "rendimiento_decisiones_por_s": 8.322
+    },
+    {
+      "etiqueta": "POST /api/v1/transactions",
+      "concurrencia": 5,
+      "peticiones": 24,
+      "correctas": 24,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "201": 24
+      },
+      "latencia_p50_ms": 473.93,
+      "latencia_p95_ms": 558.203,
+      "latencia_min_ms": 305.776,
+      "latencia_max_ms": 615.096,
+      "tiempo_total_s": 2.336,
+      "rendimiento_decisiones_por_s": 10.274
+    },
+    {
+      "etiqueta": "POST /api/v1/transactions",
+      "concurrencia": 10,
+      "peticiones": 24,
+      "correctas": 24,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "201": 24
+      },
+      "latencia_p50_ms": 844.491,
+      "latencia_p95_ms": 6523.265,
+      "latencia_min_ms": 398.26,
+      "latencia_max_ms": 6572.371,
+      "tiempo_total_s": 6.946,
+      "rendimiento_decisiones_por_s": 3.455
+    }
+  ],
+  "ml_aislado": [
+    {
+      "etiqueta": "POST /predict",
+      "concurrencia": 1,
+      "peticiones": 24,
+      "correctas": 24,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "200": 24
+      },
+      "latencia_p50_ms": 95.996,
+      "latencia_p95_ms": 133.498,
+      "latencia_min_ms": 64.517,
+      "latencia_max_ms": 148.624,
+      "tiempo_total_s": 2.421,
+      "rendimiento_decisiones_por_s": 9.912
+    },
+    {
+      "etiqueta": "POST /predict",
+      "concurrencia": 5,
+      "peticiones": 24,
+      "correctas": 24,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "200": 24
+      },
+      "latencia_p50_ms": 401.276,
+      "latencia_p95_ms": 641.79,
+      "latencia_min_ms": 252.013,
+      "latencia_max_ms": 845.122,
+      "tiempo_total_s": 2.183,
+      "rendimiento_decisiones_por_s": 10.992
+    },
+    {
+      "etiqueta": "POST /predict",
+      "concurrencia": 10,
+      "peticiones": 24,
+      "correctas": 24,
+      "errores": 0,
+      "tasa_error_pct": 0.0,
+      "estados_http": {
+        "200": 24
+      },
+      "latencia_p50_ms": 680.704,
+      "latencia_p95_ms": 934.58,
+      "latencia_min_ms": 453.617,
+      "latencia_max_ms": 1058.024,
+      "tiempo_total_s": 1.866,
+      "rendimiento_decisiones_por_s": 12.862
+    }
+  ],
+  "fin_utc": "2026-11-20T01:15:16.659605+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "estado_http": 200,
+  "latencia_ms": 991.29,
+  "observado_utc": "2026-11-20T01:13:25.243598+00:00",
+  "cuerpo": {
+    "tokenType": "Bearer",
+    "expiresIn": 86400,
+    "userId": "d81919e5-4af4-43ab-be39-5124285412ce",
+    "role": "ADMIN"
+  }
+}

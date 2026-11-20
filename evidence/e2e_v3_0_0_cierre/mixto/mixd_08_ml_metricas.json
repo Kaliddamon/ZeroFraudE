@@ -1,0 +1,45 @@
+{
+  "estado_http": 200,
+  "cuerpo": {
+    "service": {
+      "started_at": "2026-11-19T23:00:24.603056+00:00",
+      "uptime_seconds": 7986.5
+    },
+    "requests": {
+      "total": 264,
+      "successful": 264,
+      "errors_inference": 0,
+      "errors_unavailable": 0,
+      "success_rate_pct": 100.0
+    },
+    "risk_level_distribution": {
+      "LOW": {
+        "count": 17,
+        "pct": 6.44
+      },
+      "MEDIUM": {
+        "count": 2,
+        "pct": 0.76
+      },
+      "HIGH": {
+        "count": 1,
+        "pct": 0.38
+      },
+      "CRITICAL": {
+        "count": 244,
+        "pct": 92.42
+      }
+    },
+    "latency": {
+      "p50_ms": 68.436,
+      "p95_ms": 382.411,
+      "min_ms": 35.155,
+      "max_ms": 802.714,
+      "mean_ms": 140.404,
+      "sample_size": 264,
+      "window_max": 1000
+    }
+  },
+  "latencia_ms": 11.661,
+  "observado_utc": "2026-11-20T01:13:31.111900+00:00"
+}

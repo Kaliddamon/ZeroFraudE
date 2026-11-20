@@ -6,12 +6,10 @@
 
 \input{figuras/fig-genealogia}
 
-Esta sección narra la cadena de decisiones desde el baseline \texttt{e01}
-(espejo del modelo productivo: LightGBM con 25 features) hasta la arquitectura
-final; la Fig.~\ref{fig:genealogia} resume la línea de tiempo.
+La cadena va del baseline \texttt{e01} (LightGBM con 25 features) a la
+arquitectura final (Fig.~\ref{fig:genealogia}); cada decisión registra problema,
+alternativas, adopción y evidencia, y lo no documentado se formula como hipótesis.
 % [AUD-R13]
-Para cada decisión se indican problema, alternativas, decisión adoptada y
-evidencia; lo no documentado se formula como hipótesis o se deja fuera.
 
 \subsection{Modelo base}
 El problema era puntuar transacciones tabulares con prevalencia de fraude de
@@ -79,13 +77,10 @@ Con prevalencia de 5,5 \% (16,76 negativos por positivo en
 \texttt{sqrt} y \texttt{auto} ($\Delta$PR-AUC $-0{,}0204$; $\Delta$coste
 +USD~1.050).
 % [C-011]
-El reweighting cambia el ranking y empeora la calibración
-(\texttt{e05} registró el Brier más bajo, 0,0189).
-% [C-019]
-La causalidad declarada ---que \texttt{auto} solo funciona con cold start y
-target encodings--- es una hipótesis post-hoc sobre un factorial incompleto
-y no se sostiene.
-% [AUD-D06] [AUTOR-07]
+El reweighting cambia el ranking y empeora la calibración (Brier mínimo en
+\texttt{e05}, 0,0189); la causalidad declarada sobre \texttt{auto} es una
+hipótesis post-hoc sobre un factorial incompleto.
+% [C-019] [AUD-D06] [AUTOR-07]
 
 \subsection{Elección de la arquitectura final}
 La elección se hizo contra la evidencia disponible: \texttt{e18},

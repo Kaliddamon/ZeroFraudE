@@ -22,11 +22,8 @@ menores que la semianchura jackknife del $\Delta$coste (USD~419), de modo
 que ningún escenario separa estadísticamente a los candidatos, mientras que
 los tres superan al baseline en los 8 escenarios evaluados.
 % [CR-07, CR-08] [CR-09]
-Por eso la comparación de arquitecturas no se apoya solo en el coste
-(sección~IV). El análisis de sensibilidad en \texttt{val\_confirm} muestra
-que el orden de candidatos depende de la función de coste y no es una
-propiedad estable de los modelos; su verificación en el release remediado
-sigue pendiente.
+El orden de candidatos depende de la función de coste, no es propiedad estable
+de los modelos, y su verificación en el release remediado sigue pendiente.
 % [C-039]
 
 La política de bandas vigente durante el estudio (ADR-002) cortaba en 0,05,
@@ -69,12 +66,9 @@ umbral se elige por minimización empírica del coste en
 umbrales~\cite{niculescumizil2005predicting}.
 % [CR-12] [C-067]
 
-La capacidad de revisión se midió con precision@K: en $K=250$,
-\texttt{s08@e18} registra 0,556 y \texttt{e18} 0,544 (diferencia de tres
-transacciones de las 156; el contraste no resuelve).
-El volumen de alertas es estable entre candidatos (268--361 por 10 días) y
-escala linealmente; a 30.640 transacciones por día, \texttt{e18} generaría
-2.080 alertas diarias.
+En precision@K con $K=250$, \texttt{s08@e18} registra 0,556 y \texttt{e18} 0,544
+(tres transacciones de 156; contraste no resuelve); el volumen de alertas
+(268--361 por 10 días) escala linealmente con el volumen.
 % [CR-21]
 La adopción se apoya en la continuidad operativa: \texttt{s08@e18} comparte
 el 87,8 \% de sus alertas con \texttt{e18} (Jaccard 0,878).

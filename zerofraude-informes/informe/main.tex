@@ -68,19 +68,12 @@ proceso de decisi\'on auditable: cada cifra publicada lleva acotada su
 incertidumbre y cada decisi\'on de arquitectura queda registrada, refutada o
 marcada para re-medici\'on.
 % [MAT-06]
-Sobre esa base, el art\'iculo presenta: un candidato supervisado que reduce el
-coste estimado de \$4.560 a \$3.195 y la tasa de falsos positivos un 65,3 \%
-frente al baseline en la partici\'on de confirmaci\'on (laboratorio);
-% [C-001] [R-05/R-06]
-un protocolo de validaci\'on temporal y estad\'istica con test sellado,
-bootstrap pareado y control de multiplicidad;
-% [C-005] [C-009]
-la adopci\'on de una arquitectura de fusi\'on en cascada por compatibilidad
-con la pol\'itica de decisi\'on,
-% [C-034]
-y un diagn\'ostico productivo medido junto a su plan de remediaci\'on
-trazable.
-% [C-023]
+Sobre esa base se presentan un candidato supervisado que reduce el coste de
+\$4.560 a \$3.195 y el FPR un 65,3 \% frente al baseline (laboratorio), un
+protocolo con test sellado, bootstrap pareado y control de multiplicidad, la
+cascada adoptada por compatibilidad con la pol\'itica de decisi\'on y un
+diagn\'ostico productivo con su plan de remediaci\'on trazable.
+% [C-001] [R-05/R-06] [C-005] [C-009] [C-034] [C-023]
 \par\vspace{0.5\baselineskip}
 La ejecución integrada con artefactos \texttt{3.0.0} se verificó hasta el
 tablero sobre 12 transacciones sintéticas (12 alertas, captura incluida): el
@@ -88,6 +81,12 @@ flujo integrado registró p50 87,4~ms, p95 112,0~ms y 10,99 decisiones/s a
 concurrencia~1 sin errores; el ML aislado, p50 47,2~ms. Cifras del release
 \texttt{3.0.0}, no del remediado.
 % [C-074] [C-075]
+\par\vspace{0.5\baselineskip}
+La corrida mixta produjo 24 bandas CRITICAL con el timestamp de ejecución
+(nocturno, disparador determinista); con timestamp diurno, 12 filas no
+fraudulentas puntuaron LOW sin alertas y 12 fraudulentas generaron cinco. No
+estima una tasa de falsos positivos.
+% [C-076] [C-077]
 \par\vspace{0.5\baselineskip}
 Siguen pendientes la verificación de las cifras reportadas para \texttt{e18'}
 y \texttt{s08@e18'} (entrada de \texttt{is\_cold\_start} y calibración
@@ -104,15 +103,19 @@ data with a deterministic label, which prevents comparing accuracy metrics
 against the state of the art. The defensible value of the system does not lie
 in such metrics, but in an auditable decision process: every published figure
 has a bounded uncertainty, and every architecture decision is recorded,
-refuted, or marked for re-measurement. On that basis, the paper presents: a
-supervised candidate that reduces the estimated cost from \$4,560 to \$3,195
-and the false positive rate by 65.3\% against the baseline on the
-confirmation partition (laboratory). The integrated run with \texttt{3.0.0}
-artifacts was verified up to the dashboard on 12 synthetic transactions (12
-alerts, capture included): p50 87.4~ms, p95 112.0~ms and 10.99 decisions/s at
-concurrency~1 without errors; isolated ML, p50 47.2~ms. These figures describe
-release \texttt{3.0.0}, not the remediated one.
+refuted, or marked for re-measurement. A supervised candidate reduces the
+estimated cost from \$4,560 to \$3,195 and the FPR by 65.3\% (laboratory). The
+\texttt{3.0.0} integrated run reached the dashboard on 12 synthetic transactions
+(12 alerts, capture included): p50 87.4~ms, p95 112.0~ms, 10.99 decisions/s,
+no errors; isolated ML, p50 47.2~ms. Figures describe release \texttt{3.0.0}.
 % [C-074] [C-075]
+\par\vspace{0.5\baselineskip}
+With a mixed load, 24 CRITICAL bands appeared at the run hour (nighttime, a
+deterministic trigger); with a daytime timestamp, the 12 non-fraudulent rows
+scored LOW with no alerts and the 12 fraudulent ones raised five. This does not
+estimate a false-positive rate.
+% [C-076] [C-077]
+\par\vspace{0.5\baselineskip}
 Verification of the figures reported for \texttt{e18'} and \texttt{s08@e18'}
 (the \texttt{is\_cold\_start} input and Platt calibration), and of the final
 cost ranking, remains pending: there are no verifiable measurements for these

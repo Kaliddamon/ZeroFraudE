@@ -16,6 +16,9 @@ mapa de montos del tablero); la medición (p50 87,4~ms y 10,99 decisiones/s a
 concurrencia~1) describe ese release, no el remediado, y se limita a 12
 transacciones y un nodo.
 % [C-074] [C-075]
+La corrida mixta no estima falsos positivos: la franja nocturna actu\'o como
+disparador determinista y la sensibilidad diurna es una sola corrida.
+% [C-076] [C-077]
 Siguen pendientes la paridad de semántica de velocity, el punto de operación
 bajo regla única, la latencia y capacidad del release remediado y los valores
 de referencia de drift, ratio FP y cold start en operación.

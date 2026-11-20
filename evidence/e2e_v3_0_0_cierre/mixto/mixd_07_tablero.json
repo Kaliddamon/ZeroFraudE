@@ -1,0 +1,72 @@
+{
+  "estado_http": 200,
+  "cuerpo": {
+    "period": {
+      "from": "2026-11-19T14:00:00Z",
+      "to": "2026-11-19T14:00:30Z"
+    },
+    "totalTransactions": 24,
+    "analyzedTransactions": 24,
+    "alertedTransactions": 5,
+    "fraudConfirmed": 0,
+    "fraudRate": 0.0,
+    "alertRate": 0.2083,
+    "averageRiskScore": 0.0,
+    "riskDistribution": {
+      "LOW": 0,
+      "MEDIUM": 0,
+      "HIGH": 0,
+      "CRITICAL": 0
+    },
+    "openAlerts": 158,
+    "riskTrend": [
+      {
+        "date": "2026-11-13",
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      {
+        "date": "2026-11-14",
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      {
+        "date": "2026-11-15",
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      {
+        "date": "2026-11-16",
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      {
+        "date": "2026-11-17",
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      {
+        "date": "2026-11-18",
+        "high": 0,
+        "medium": 0,
+        "low": 0
+      },
+      {
+        "date": "2026-11-19",
+        "high": 129,
+        "medium": 10,
+        "low": 1
+      }
+    ],
+    "amountsByCurrency": {},
+    "confirmedFraudAmountsByCurrency": {},
+    "analysisCoverage": 1.0
+  },
+  "latencia_ms": 266.656,
+  "observado_utc": "2026-11-20T01:13:31.097885+00:00"
+}

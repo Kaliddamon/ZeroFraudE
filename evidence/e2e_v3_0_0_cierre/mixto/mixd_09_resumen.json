@@ -1,0 +1,152 @@
+{
+  "protocolo": "E2E cierre ZeroFraudE (carga mixta fraud/no-fraud)",
+  "inicio_utc": "2026-11-20T01:13:24.088670+00:00",
+  "artefactos_ml": "3.0.0",
+  "origen_datos": "fraud_detection_ml\\data\\raw\\synthetic_transactions.csv",
+  "criterio_seleccion": "primeras 12 filas de is_fraud==1 y primeras 12 de is_fraud==0, en orden del CSV",
+  "timestamp_impuesto_por_entorno": true,
+  "etapas": {
+    "0_salud": {
+      "backend_actuator": 200,
+      "ml_health": 200,
+      "frontend": 200
+    },
+    "2_recepcion_inferencia": {
+      "por_clase": [
+        {
+          "clase_dataset": "fraude",
+          "enviadas": 12,
+          "estados_http": {
+            "201": 12
+          },
+          "analizadas": 12,
+          "distribucion_riesgo": {
+            "LOW": 5,
+            "CRITICAL": 4,
+            "HIGH": 1,
+            "MEDIUM": 2
+          },
+          "alertas_generadas": 5,
+          "score_min": 0.0014,
+          "score_max": 0.9633,
+          "versiones_modelo": {
+            "3.0.0": 12
+          }
+        },
+        {
+          "clase_dataset": "no_fraude",
+          "enviadas": 12,
+          "estados_http": {
+            "201": 12
+          },
+          "analizadas": 12,
+          "distribucion_riesgo": {
+            "LOW": 12
+          },
+          "alertas_generadas": 0,
+          "score_min": 0.0004,
+          "score_max": 0.0207,
+          "versiones_modelo": {
+            "3.0.0": 12
+          }
+        }
+      ]
+    },
+    "3_persistencia": {
+      "por_clase": [
+        {
+          "clase_dataset": "fraude",
+          "consultadas": 12,
+          "estados": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "clase_dataset": "no_fraude",
+          "consultadas": 12,
+          "estados": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ]
+        }
+      ],
+      "ids": [
+        "f7167c5a-d196-46e0-b089-37c25192b5cb",
+        "18abbfab-3e5d-4e42-bcfe-c7eb1202e285",
+        "bf648904-8fac-4af4-b3d4-d283bfd3fbac",
+        "d00178bf-8680-459d-809c-ff15a8a93c09",
+        "4e263282-82e0-4251-9699-39480a6e2122",
+        "547445e2-02ac-4a6e-b739-1628817d1a9a",
+        "702f2539-2e7e-444c-a1af-3f98f110fbff",
+        "837e1c6a-58a7-44f4-bc7a-c6dd3d72ee92",
+        "f05dff98-fc14-4f49-b577-04e87ab2072e",
+        "1fcbaf64-ed82-4994-916d-be2bf6cabd1a",
+        "fdddd6e8-69b5-4345-9ed8-391d453fb6f2",
+        "11357334-9a7d-4e42-b62c-2a32f9f8032c",
+        "78a79d15-3cfb-4972-ab2c-0612b466b136",
+        "304f272a-d521-4b59-a9f4-4ccce9454ef7",
+        "46c0f8dc-fbc4-419d-8454-2089752ad866",
+        "80b87fb0-6fe6-406d-a58c-016e3827e96d",
+        "d23e0db7-9878-4bf5-8225-f70beae4a360",
+        "08ff645a-3015-42b3-87d4-95bd2b16ccc0",
+        "c3068371-651a-4c41-8cd6-b7fe2255881c",
+        "66c0d827-0d88-4972-9bb2-b51eb6a9d186",
+        "5ac4f173-377a-4184-a488-2ea24bf362df",
+        "8a670953-15eb-4f61-93fc-69ef9306acf7",
+        "1b809e63-5ec8-4217-81d6-5d2d62cd9a7b",
+        "b44b2e2e-90a7-4f92-b2bc-c21ae10322ff"
+      ]
+    },
+    "4_alertas": {
+      "por_clase": [
+        {
+          "clase_dataset": "fraude",
+          "generadas_por_modelo": 5
+        },
+        {
+          "clase_dataset": "no_fraude",
+          "generadas_por_modelo": 0
+        }
+      ],
+      "estado_http_consulta": 200
+    },
+    "5_tablero": {
+      "estado_http": 200,
+      "ventana_to_impuesta": true,
+      "periodo": {
+        "from": "2026-11-19T14:00:00Z",
+        "to": "2026-11-19T14:00:30Z"
+      },
+      "total_transacciones": 24,
+      "distribucion_riesgo": {
+        "LOW": 0,
+        "MEDIUM": 0,
+        "HIGH": 0,
+        "CRITICAL": 0
+      }
+    }
+  },
+  "fin_utc": "2026-11-20T01:13:31.113734+00:00",
+  "resultado": "cadena completa verificada"
+}

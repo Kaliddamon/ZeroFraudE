@@ -1,0 +1,147 @@
+{
+  "protocolo": "E2E cierre ZeroFraudE (carga mixta fraud/no-fraud)",
+  "inicio_utc": "2026-11-20T01:11:27.319506+00:00",
+  "artefactos_ml": "3.0.0",
+  "origen_datos": "fraud_detection_ml\\data\\raw\\synthetic_transactions.csv",
+  "criterio_seleccion": "primeras 12 filas de is_fraud==1 y primeras 12 de is_fraud==0, en orden del CSV",
+  "etapas": {
+    "0_salud": {
+      "backend_actuator": 200,
+      "ml_health": 200,
+      "frontend": 200
+    },
+    "2_recepcion_inferencia": {
+      "por_clase": [
+        {
+          "clase_dataset": "fraude",
+          "enviadas": 12,
+          "estados_http": {
+            "201": 12
+          },
+          "analizadas": 12,
+          "distribucion_riesgo": {
+            "CRITICAL": 12
+          },
+          "alertas_generadas": 12,
+          "score_min": 0.9565,
+          "score_max": 0.9985,
+          "versiones_modelo": {
+            "3.0.0": 12
+          }
+        },
+        {
+          "clase_dataset": "no_fraude",
+          "enviadas": 12,
+          "estados_http": {
+            "201": 12
+          },
+          "analizadas": 12,
+          "distribucion_riesgo": {
+            "CRITICAL": 12
+          },
+          "alertas_generadas": 12,
+          "score_min": 0.9227,
+          "score_max": 0.9949,
+          "versiones_modelo": {
+            "3.0.0": 12
+          }
+        }
+      ]
+    },
+    "3_persistencia": {
+      "por_clase": [
+        {
+          "clase_dataset": "fraude",
+          "consultadas": 12,
+          "estados": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ]
+        },
+        {
+          "clase_dataset": "no_fraude",
+          "consultadas": 12,
+          "estados": [
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200,
+            200
+          ]
+        }
+      ],
+      "ids": [
+        "8f098ab9-ac5b-42ed-84e8-1717a3228f97",
+        "48231841-2b0b-449f-9788-7c0de52c4b1e",
+        "f1c90f72-f1a4-4fd1-9337-11ef26749158",
+        "d2526e20-e2d3-40d6-b873-c698e32a3f25",
+        "dc6a484a-c378-4a2a-bdb6-845b591d0b07",
+        "e6aee251-9dc6-4a8c-9e0f-fc6b2afd3372",
+        "8d6718c4-7d69-44e4-b125-307ac1f0f017",
+        "2dda318a-d255-43fb-905d-3e6d037b6bbc",
+        "27f09412-9b03-4794-872f-4c26acb755fc",
+        "6a4a409e-8b64-4a90-888a-69409a11ca69",
+        "1b42624f-7583-4dfb-8534-2645a37f4f85",
+        "34533378-f667-476c-a306-00968d308882",
+        "dfe5218f-9c68-4c92-8701-25359874169e",
+        "682c61ed-e7cd-4bb1-b44a-e6bb01f5dfdf",
+        "f45024bb-dbab-469c-8762-4e148ad2a739",
+        "39d341b4-67a4-4f3f-9c8d-4420820f20d3",
+        "a3fc34d9-acdb-4b6a-92ff-f9148ed620d2",
+        "2535b708-4037-4071-b6ef-81c8ee60d0cc",
+        "3503fd6a-02c4-46fc-ad07-0abbe963b21e",
+        "9a45b6bd-d40a-4714-9669-38fc520aaac7",
+        "580bba8b-9b07-4dcc-93ab-b502e4ce1f85",
+        "cc87142a-f0e0-4c57-92f7-c657510a6e09",
+        "8b76df8f-fbf4-45d1-a3e1-43e784efc09e",
+        "7cf6f5f4-8de7-4d0b-89fd-024eb1d66c64"
+      ]
+    },
+    "4_alertas": {
+      "por_clase": [
+        {
+          "clase_dataset": "fraude",
+          "generadas_por_modelo": 12
+        },
+        {
+          "clase_dataset": "no_fraude",
+          "generadas_por_modelo": 12
+        }
+      ],
+      "estado_http_consulta": 200
+    },
+    "5_tablero": {
+      "estado_http": 200,
+      "periodo": {
+        "from": "2026-11-20T01:11:28Z",
+        "to": "2026-11-20T01:11:33.356606Z"
+      },
+      "total_transacciones": 24,
+      "distribucion_riesgo": {
+        "LOW": 0,
+        "MEDIUM": 0,
+        "HIGH": 0,
+        "CRITICAL": 24
+      }
+    }
+  },
+  "fin_utc": "2026-11-20T01:11:33.649405+00:00",
+  "resultado": "cadena completa verificada"
+}

@@ -1,0 +1,343 @@
+{
+  "descripcion": "Carga mixta: 12 filas fraudulentas y 12 no fraudulentas del dataset sintetico; timestamp fijado al instante de la corrida",
+  "timestamp_usado": "2026-11-20T01:11:28+00:00",
+  "criterio": "primeras 12 filas de is_fraud==1 y primeras 12 de is_fraud==0, en orden del CSV",
+  "solicitudes": [
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000000",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U02797",
+        "amount": 18.07,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "GB",
+        "deviceId": "D06611",
+        "merchantId": "M0067",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000001",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U04514",
+        "amount": 6.47,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "ES",
+        "deviceId": "D01979",
+        "merchantId": "M0420",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000002",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U04666",
+        "amount": 35.46,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "US",
+        "deviceId": "D01228",
+        "merchantId": "M0042",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000003",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U01248",
+        "amount": 27.74,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "US",
+        "deviceId": "D02830",
+        "merchantId": "M0255",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000008",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U03876",
+        "amount": 815.27,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "FR",
+        "deviceId": "D00277",
+        "merchantId": "M0273",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000147",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U04751",
+        "amount": 72.05,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "FR",
+        "deviceId": "D_NEW_953218",
+        "merchantId": "M0311",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000157",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U03556",
+        "amount": 551.69,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "MX",
+        "deviceId": "D05783",
+        "merchantId": "M0453",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000305",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U04721",
+        "amount": 50.84,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "CO",
+        "deviceId": "D_NEW_274318",
+        "merchantId": "M0475",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000314",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U03046",
+        "amount": 171.54,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "GB",
+        "deviceId": "D08329",
+        "merchantId": "M0181",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000315",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U03046",
+        "amount": 206.47,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "GB",
+        "deviceId": "D08329",
+        "merchantId": "M0390",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000316",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U03046",
+        "amount": 153.98,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "GB",
+        "deviceId": "D08329",
+        "merchantId": "M0020",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "fraude",
+      "id_fuente": "TX0000317",
+      "etiqueta_fuente": 1,
+      "cuerpo": {
+        "externalUserId": "U03046",
+        "amount": 93.89,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "GB",
+        "deviceId": "D08329",
+        "merchantId": "M0279",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000004",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U01040",
+        "amount": 12.78,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "US",
+        "deviceId": "D09752",
+        "merchantId": "M0224",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000005",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U01634",
+        "amount": 73.32,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "DE",
+        "deviceId": "D09204",
+        "merchantId": "M0372",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000006",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U03553",
+        "amount": 0.5,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "US",
+        "deviceId": "D07532",
+        "merchantId": "M0031",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000007",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U02846",
+        "amount": 70.48,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "MX",
+        "deviceId": "D07258",
+        "merchantId": "M0464",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000009",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U00556",
+        "amount": 36.47,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "ES",
+        "deviceId": "D03237",
+        "merchantId": "M0086",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000010",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U03848",
+        "amount": 12.48,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "GB",
+        "deviceId": "D05425",
+        "merchantId": "M0109",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000011",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U02263",
+        "amount": 101.74,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "BR",
+        "deviceId": "D08547",
+        "merchantId": "M0384",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000012",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U04037",
+        "amount": 0.5,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "GB",
+        "deviceId": "D08877",
+        "merchantId": "M0261",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000013",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U02163",
+        "amount": 90.68,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "BR",
+        "deviceId": "D06006",
+        "merchantId": "M0271",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000014",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U01105",
+        "amount": 32.33,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "BR",
+        "deviceId": "D09506",
+        "merchantId": "M0018",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000015",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U04067",
+        "amount": 45.36,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "FR",
+        "deviceId": "D07660",
+        "merchantId": "M0169",
+        "currency": "USD"
+      }
+    },
+    {
+      "clase_dataset": "no_fraude",
+      "id_fuente": "TX0000016",
+      "etiqueta_fuente": 0,
+      "cuerpo": {
+        "externalUserId": "U02138",
+        "amount": 202.56,
+        "timestamp": "2026-11-20T01:11:28+00:00",
+        "country": "BR",
+        "deviceId": "D01884",
+        "merchantId": "M0233",
+        "currency": "USD"
+      }
+    }
+  ]
+}

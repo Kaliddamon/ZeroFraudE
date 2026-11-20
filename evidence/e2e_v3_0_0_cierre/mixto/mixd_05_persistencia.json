@@ -1,0 +1,908 @@
+[
+  {
+    "transactionId": "f7167c5a-d196-46e0-b089-37c25192b5cb",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "f7167c5a-d196-46e0-b089-37c25192b5cb",
+      "externalUserId": "U02797",
+      "amount": 18.07,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "GB",
+      "deviceId": "D06611",
+      "merchantId": "M0067",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:25.652030Z",
+      "analysis": {
+        "analysisId": "98b6f318-2083-4551-a4fb-7ea7837bf560",
+        "transactionId": "f7167c5a-d196-46e0-b089-37c25192b5cb",
+        "fraudProbability": 0.0047,
+        "anomalyScore": 0.2916,
+        "behavioralDeviation": 0.3202,
+        "riskScore": 0.0047,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Device associated with previous suspicious activity",
+          "High-risk merchant category"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:25.900172Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 32.331,
+    "observado_utc": "2026-11-20T01:13:30.055340+00:00"
+  },
+  {
+    "transactionId": "18abbfab-3e5d-4e42-bcfe-c7eb1202e285",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "18abbfab-3e5d-4e42-bcfe-c7eb1202e285",
+      "externalUserId": "U04514",
+      "amount": 6.47,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "ES",
+      "deviceId": "D01979",
+      "merchantId": "M0420",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:25.952950Z",
+      "analysis": {
+        "analysisId": "859d3f7d-890c-489a-b33d-4d44ba7aa687",
+        "transactionId": "18abbfab-3e5d-4e42-bcfe-c7eb1202e285",
+        "fraudProbability": 0.002,
+        "anomalyScore": 0.2597,
+        "behavioralDeviation": 0.3103,
+        "riskScore": 0.002,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:26.068382Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 32.102,
+    "observado_utc": "2026-11-20T01:13:30.087685+00:00"
+  },
+  {
+    "transactionId": "bf648904-8fac-4af4-b3d4-d283bfd3fbac",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "bf648904-8fac-4af4-b3d4-d283bfd3fbac",
+      "externalUserId": "U04666",
+      "amount": 35.46,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "US",
+      "deviceId": "D01228",
+      "merchantId": "M0042",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:26.103428Z",
+      "analysis": {
+        "analysisId": "c5d453ba-2bf5-48e1-9d5e-f5c39b2c6adb",
+        "transactionId": "bf648904-8fac-4af4-b3d4-d283bfd3fbac",
+        "fraudProbability": 0.0017,
+        "anomalyScore": 0.1545,
+        "behavioralDeviation": 0.1188,
+        "riskScore": 0.0017,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:26.242863Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 34.23,
+    "observado_utc": "2026-11-20T01:13:30.122158+00:00"
+  },
+  {
+    "transactionId": "d00178bf-8680-459d-809c-ff15a8a93c09",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "d00178bf-8680-459d-809c-ff15a8a93c09",
+      "externalUserId": "U01248",
+      "amount": 27.74,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "US",
+      "deviceId": "D02830",
+      "merchantId": "M0255",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:26.275936Z",
+      "analysis": {
+        "analysisId": "9e1d55ba-9008-4107-a692-4d68fe771401",
+        "transactionId": "d00178bf-8680-459d-809c-ff15a8a93c09",
+        "fraudProbability": 0.0014,
+        "anomalyScore": 0.1875,
+        "behavioralDeviation": 0.1103,
+        "riskScore": 0.0014,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:26.401404Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 34.749,
+    "observado_utc": "2026-11-20T01:13:30.157111+00:00"
+  },
+  {
+    "transactionId": "4e263282-82e0-4251-9699-39480a6e2122",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "4e263282-82e0-4251-9699-39480a6e2122",
+      "externalUserId": "U03876",
+      "amount": 815.27,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "FR",
+      "deviceId": "D00277",
+      "merchantId": "M0273",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:26.447756Z",
+      "analysis": {
+        "analysisId": "953b94f7-9a29-4f29-b4b1-34253f76859f",
+        "transactionId": "4e263282-82e0-4251-9699-39480a6e2122",
+        "fraudProbability": 0.9633,
+        "anomalyScore": 0.3295,
+        "behavioralDeviation": 0.0,
+        "riskScore": 0.8682,
+        "riskLevel": "CRITICAL",
+        "explanations": [
+          "Unusual transaction pattern detected"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": true,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:26.588683Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 25.998,
+    "observado_utc": "2026-11-20T01:13:30.183312+00:00"
+  },
+  {
+    "transactionId": "547445e2-02ac-4a6e-b739-1628817d1a9a",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "547445e2-02ac-4a6e-b739-1628817d1a9a",
+      "externalUserId": "U04751",
+      "amount": 72.05,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "FR",
+      "deviceId": "D_NEW_953218",
+      "merchantId": "M0311",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:26.638504Z",
+      "analysis": {
+        "analysisId": "05b89e49-ae0b-4830-a6b9-137deab69e2a",
+        "transactionId": "547445e2-02ac-4a6e-b739-1628817d1a9a",
+        "fraudProbability": 0.022,
+        "anomalyScore": 0.1474,
+        "behavioralDeviation": 0.1171,
+        "riskScore": 0.022,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Device associated with previous suspicious activity"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:26.869568Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 93.736,
+    "observado_utc": "2026-11-20T01:13:30.277977+00:00"
+  },
+  {
+    "transactionId": "702f2539-2e7e-444c-a1af-3f98f110fbff",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "702f2539-2e7e-444c-a1af-3f98f110fbff",
+      "externalUserId": "U03556",
+      "amount": 551.69,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "MX",
+      "deviceId": "D05783",
+      "merchantId": "M0453",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:26.929494Z",
+      "analysis": {
+        "analysisId": "9767db9e-2257-4ec5-9c05-8b7e3b57660d",
+        "transactionId": "702f2539-2e7e-444c-a1af-3f98f110fbff",
+        "fraudProbability": 0.3161,
+        "anomalyScore": 0.5142,
+        "behavioralDeviation": 0.1511,
+        "riskScore": 0.3161,
+        "riskLevel": "HIGH",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Amount 1.9× above user average"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:27.133543Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 34.527,
+    "observado_utc": "2026-11-20T01:13:30.312698+00:00"
+  },
+  {
+    "transactionId": "837e1c6a-58a7-44f4-bc7a-c6dd3d72ee92",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "837e1c6a-58a7-44f4-bc7a-c6dd3d72ee92",
+      "externalUserId": "U04721",
+      "amount": 50.84,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "CO",
+      "deviceId": "D_NEW_274318",
+      "merchantId": "M0475",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:27.176278Z",
+      "analysis": {
+        "analysisId": "96147a1e-5f19-44d3-92d7-555bcd8e58a1",
+        "transactionId": "837e1c6a-58a7-44f4-bc7a-c6dd3d72ee92",
+        "fraudProbability": 0.0743,
+        "anomalyScore": 0.1528,
+        "behavioralDeviation": 0.1312,
+        "riskScore": 0.0743,
+        "riskLevel": "MEDIUM",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Device associated with previous suspicious activity",
+          "Amount 1.0× above user average"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:27.377702Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 27.572,
+    "observado_utc": "2026-11-20T01:13:30.340518+00:00"
+  },
+  {
+    "transactionId": "f05dff98-fc14-4f49-b577-04e87ab2072e",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "f05dff98-fc14-4f49-b577-04e87ab2072e",
+      "externalUserId": "U03046",
+      "amount": 171.54,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "GB",
+      "deviceId": "D08329",
+      "merchantId": "M0181",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:27.413487Z",
+      "analysis": {
+        "analysisId": "ebf14594-b731-4451-8386-416a90b6b362",
+        "transactionId": "f05dff98-fc14-4f49-b577-04e87ab2072e",
+        "fraudProbability": 0.8248,
+        "anomalyScore": 0.3889,
+        "behavioralDeviation": 0.4028,
+        "riskScore": 0.8248,
+        "riskLevel": "CRITICAL",
+        "explanations": [
+          "Unusually high transaction amount",
+          "Device associated with previous suspicious activity"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:27.527258Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 31.444,
+    "observado_utc": "2026-11-20T01:13:30.372212+00:00"
+  },
+  {
+    "transactionId": "1fcbaf64-ed82-4994-916d-be2bf6cabd1a",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "1fcbaf64-ed82-4994-916d-be2bf6cabd1a",
+      "externalUserId": "U03046",
+      "amount": 206.47,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "GB",
+      "deviceId": "D08329",
+      "merchantId": "M0390",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:27.572571Z",
+      "analysis": {
+        "analysisId": "f2e5a239-44cb-47da-bcb2-4243b4842a4e",
+        "transactionId": "1fcbaf64-ed82-4994-916d-be2bf6cabd1a",
+        "fraudProbability": 0.909,
+        "anomalyScore": 0.4065,
+        "behavioralDeviation": 0.4257,
+        "riskScore": 0.909,
+        "riskLevel": "CRITICAL",
+        "explanations": [
+          "Unusually high transaction amount",
+          "Device associated with previous suspicious activity"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:27.704739Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 42.509,
+    "observado_utc": "2026-11-20T01:13:30.415041+00:00"
+  },
+  {
+    "transactionId": "fdddd6e8-69b5-4345-9ed8-391d453fb6f2",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "fdddd6e8-69b5-4345-9ed8-391d453fb6f2",
+      "externalUserId": "U03046",
+      "amount": 153.98,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "GB",
+      "deviceId": "D08329",
+      "merchantId": "M0020",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:27.764759Z",
+      "analysis": {
+        "analysisId": "db3578b1-90fc-4d87-b186-31c82397ee32",
+        "transactionId": "fdddd6e8-69b5-4345-9ed8-391d453fb6f2",
+        "fraudProbability": 0.7018,
+        "anomalyScore": 0.3768,
+        "behavioralDeviation": 0.3912,
+        "riskScore": 0.7018,
+        "riskLevel": "CRITICAL",
+        "explanations": [
+          "Unusually high transaction amount",
+          "Device associated with previous suspicious activity"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:27.944077Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 40.757,
+    "observado_utc": "2026-11-20T01:13:30.456242+00:00"
+  },
+  {
+    "transactionId": "11357334-9a7d-4e42-b62c-2a32f9f8032c",
+    "clase_dataset": "fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "11357334-9a7d-4e42-b62c-2a32f9f8032c",
+      "externalUserId": "U03046",
+      "amount": 93.89,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "GB",
+      "deviceId": "D08329",
+      "merchantId": "M0279",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:27.980204Z",
+      "analysis": {
+        "analysisId": "2ecdceec-16a2-47cf-904c-ad7725f71dcd",
+        "transactionId": "11357334-9a7d-4e42-b62c-2a32f9f8032c",
+        "fraudProbability": 0.191,
+        "anomalyScore": 0.2702,
+        "behavioralDeviation": 0.3518,
+        "riskScore": 0.191,
+        "riskLevel": "MEDIUM",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Amount 1.8× above user average",
+          "Device associated with previous suspicious activity"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:28.104348Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 35.175,
+    "observado_utc": "2026-11-20T01:13:30.491668+00:00"
+  },
+  {
+    "transactionId": "78a79d15-3cfb-4972-ab2c-0612b466b136",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "78a79d15-3cfb-4972-ab2c-0612b466b136",
+      "externalUserId": "U01040",
+      "amount": 12.78,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "US",
+      "deviceId": "D09752",
+      "merchantId": "M0224",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:28.156654Z",
+      "analysis": {
+        "analysisId": "27928f4d-45c0-4c3d-b70e-7480bce53a1e",
+        "transactionId": "78a79d15-3cfb-4972-ab2c-0612b466b136",
+        "fraudProbability": 0.0032,
+        "anomalyScore": 0.1838,
+        "behavioralDeviation": 0.1086,
+        "riskScore": 0.0032,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:28.272884Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 34.04,
+    "observado_utc": "2026-11-20T01:13:30.525923+00:00"
+  },
+  {
+    "transactionId": "304f272a-d521-4b59-a9f4-4ccce9454ef7",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "304f272a-d521-4b59-a9f4-4ccce9454ef7",
+      "externalUserId": "U01634",
+      "amount": 73.32,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "DE",
+      "deviceId": "D09204",
+      "merchantId": "M0372",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:28.321699Z",
+      "analysis": {
+        "analysisId": "ef33055d-1411-4c14-9063-df5d886b5b45",
+        "transactionId": "304f272a-d521-4b59-a9f4-4ccce9454ef7",
+        "fraudProbability": 0.0072,
+        "anomalyScore": 0.2353,
+        "behavioralDeviation": 0.3465,
+        "riskScore": 0.0072,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Amount 1.2× above user average"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:28.499476Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 19.315,
+    "observado_utc": "2026-11-20T01:13:30.545474+00:00"
+  },
+  {
+    "transactionId": "46c0f8dc-fbc4-419d-8454-2089752ad866",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "46c0f8dc-fbc4-419d-8454-2089752ad866",
+      "externalUserId": "U03553",
+      "amount": 0.5,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "US",
+      "deviceId": "D07532",
+      "merchantId": "M0031",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:28.551006Z",
+      "analysis": {
+        "analysisId": "bdb8c349-c9d0-49eb-8f76-2d36d499d5f9",
+        "transactionId": "46c0f8dc-fbc4-419d-8454-2089752ad866",
+        "fraudProbability": 0.0005,
+        "anomalyScore": 0.2817,
+        "behavioralDeviation": 0.3113,
+        "riskScore": 0.0005,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "High-risk merchant category"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:28.685460Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 20.222,
+    "observado_utc": "2026-11-20T01:13:30.565904+00:00"
+  },
+  {
+    "transactionId": "80b87fb0-6fe6-406d-a58c-016e3827e96d",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "80b87fb0-6fe6-406d-a58c-016e3827e96d",
+      "externalUserId": "U02846",
+      "amount": 70.48,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "MX",
+      "deviceId": "D07258",
+      "merchantId": "M0464",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:28.722066Z",
+      "analysis": {
+        "analysisId": "760ef820-d864-4ea9-9f87-ead5c6950e03",
+        "transactionId": "80b87fb0-6fe6-406d-a58c-016e3827e96d",
+        "fraudProbability": 0.0037,
+        "anomalyScore": 0.1536,
+        "behavioralDeviation": 0.1124,
+        "riskScore": 0.0037,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:28.831687Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 21.944,
+    "observado_utc": "2026-11-20T01:13:30.588051+00:00"
+  },
+  {
+    "transactionId": "d23e0db7-9878-4bf5-8225-f70beae4a360",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "d23e0db7-9878-4bf5-8225-f70beae4a360",
+      "externalUserId": "U00556",
+      "amount": 36.47,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "ES",
+      "deviceId": "D03237",
+      "merchantId": "M0086",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:28.862392Z",
+      "analysis": {
+        "analysisId": "d1ede5ff-ed60-4b5f-8ae9-3a04b67843bf",
+        "transactionId": "d23e0db7-9878-4bf5-8225-f70beae4a360",
+        "fraudProbability": 0.0037,
+        "anomalyScore": 0.2374,
+        "behavioralDeviation": 0.3386,
+        "riskScore": 0.0037,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Amount 1.4× above user average"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:28.977526Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 19.592,
+    "observado_utc": "2026-11-20T01:13:30.607834+00:00"
+  },
+  {
+    "transactionId": "08ff645a-3015-42b3-87d4-95bd2b16ccc0",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "08ff645a-3015-42b3-87d4-95bd2b16ccc0",
+      "externalUserId": "U03848",
+      "amount": 12.48,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "GB",
+      "deviceId": "D05425",
+      "merchantId": "M0109",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:29.009507Z",
+      "analysis": {
+        "analysisId": "e73abf55-c156-4ce9-86db-0972c3b31eec",
+        "transactionId": "08ff645a-3015-42b3-87d4-95bd2b16ccc0",
+        "fraudProbability": 0.0053,
+        "anomalyScore": 0.1751,
+        "behavioralDeviation": 0.121,
+        "riskScore": 0.0053,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Device associated with previous suspicious activity"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:29.105245Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 19.217,
+    "observado_utc": "2026-11-20T01:13:30.627240+00:00"
+  },
+  {
+    "transactionId": "c3068371-651a-4c41-8cd6-b7fe2255881c",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "c3068371-651a-4c41-8cd6-b7fe2255881c",
+      "externalUserId": "U02263",
+      "amount": 101.74,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "BR",
+      "deviceId": "D08547",
+      "merchantId": "M0384",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:29.133811Z",
+      "analysis": {
+        "analysisId": "ad1ff524-1157-4f82-855e-531e62e6b54f",
+        "transactionId": "c3068371-651a-4c41-8cd6-b7fe2255881c",
+        "fraudProbability": 0.0177,
+        "anomalyScore": 0.2706,
+        "behavioralDeviation": 0.3417,
+        "riskScore": 0.0177,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Amount 1.4× above user average"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:29.254195Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 20.485,
+    "observado_utc": "2026-11-20T01:13:30.647913+00:00"
+  },
+  {
+    "transactionId": "66c0d827-0d88-4972-9bb2-b51eb6a9d186",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "66c0d827-0d88-4972-9bb2-b51eb6a9d186",
+      "externalUserId": "U04037",
+      "amount": 0.5,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "GB",
+      "deviceId": "D08877",
+      "merchantId": "M0261",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:29.288562Z",
+      "analysis": {
+        "analysisId": "e3d2549d-cde8-4969-b32a-edfe57428c56",
+        "transactionId": "66c0d827-0d88-4972-9bb2-b51eb6a9d186",
+        "fraudProbability": 0.0004,
+        "anomalyScore": 0.2979,
+        "behavioralDeviation": 0.3137,
+        "riskScore": 0.0004,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:29.381066Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 21.759,
+    "observado_utc": "2026-11-20T01:13:30.669910+00:00"
+  },
+  {
+    "transactionId": "5ac4f173-377a-4184-a488-2ea24bf362df",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "5ac4f173-377a-4184-a488-2ea24bf362df",
+      "externalUserId": "U02163",
+      "amount": 90.68,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "BR",
+      "deviceId": "D06006",
+      "merchantId": "M0271",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:29.425262Z",
+      "analysis": {
+        "analysisId": "af866039-4a7d-4fa8-a78f-f4cb8e4d1b14",
+        "transactionId": "5ac4f173-377a-4184-a488-2ea24bf362df",
+        "fraudProbability": 0.0087,
+        "anomalyScore": 0.2461,
+        "behavioralDeviation": 0.3485,
+        "riskScore": 0.0087,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Amount 1.3× above user average"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:29.544491Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 19.394,
+    "observado_utc": "2026-11-20T01:13:30.689480+00:00"
+  },
+  {
+    "transactionId": "8a670953-15eb-4f61-93fc-69ef9306acf7",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "8a670953-15eb-4f61-93fc-69ef9306acf7",
+      "externalUserId": "U01105",
+      "amount": 32.33,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "BR",
+      "deviceId": "D09506",
+      "merchantId": "M0018",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:29.587528Z",
+      "analysis": {
+        "analysisId": "50ca9dfb-40df-41aa-aab6-b65e2c6c101e",
+        "transactionId": "8a670953-15eb-4f61-93fc-69ef9306acf7",
+        "fraudProbability": 0.0035,
+        "anomalyScore": 0.2213,
+        "behavioralDeviation": 0.313,
+        "riskScore": 0.0035,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:29.688147Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 22.28,
+    "observado_utc": "2026-11-20T01:13:30.711974+00:00"
+  },
+  {
+    "transactionId": "1b809e63-5ec8-4217-81d6-5d2d62cd9a7b",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "1b809e63-5ec8-4217-81d6-5d2d62cd9a7b",
+      "externalUserId": "U04067",
+      "amount": 45.36,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "FR",
+      "deviceId": "D07660",
+      "merchantId": "M0169",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:29.789537Z",
+      "analysis": {
+        "analysisId": "9e07e1cf-2414-4d57-954e-d48e47d2a0f0",
+        "transactionId": "1b809e63-5ec8-4217-81d6-5d2d62cd9a7b",
+        "fraudProbability": 0.0049,
+        "anomalyScore": 0.2262,
+        "behavioralDeviation": 0.3229,
+        "riskScore": 0.0049,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:29.873016Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 29.975,
+    "observado_utc": "2026-11-20T01:13:30.742187+00:00"
+  },
+  {
+    "transactionId": "b44b2e2e-90a7-4f92-b2bc-c21ae10322ff",
+    "clase_dataset": "no_fraude",
+    "estado_http": 200,
+    "cuerpo": {
+      "transactionId": "b44b2e2e-90a7-4f92-b2bc-c21ae10322ff",
+      "externalUserId": "U02138",
+      "amount": 202.56,
+      "timestamp": "2026-11-19T14:00:00Z",
+      "country": "BR",
+      "deviceId": "D01884",
+      "merchantId": "M0233",
+      "currency": "USD",
+      "analysisStatus": "ANALYZED",
+      "createdAt": "2026-11-20T01:13:29.904677Z",
+      "analysis": {
+        "analysisId": "dc3602a6-88a2-47a3-a379-7bfd0ee41e89",
+        "transactionId": "b44b2e2e-90a7-4f92-b2bc-c21ae10322ff",
+        "fraudProbability": 0.0207,
+        "anomalyScore": 0.3427,
+        "behavioralDeviation": 0.3485,
+        "riskScore": 0.0207,
+        "riskLevel": "LOW",
+        "explanations": [
+          "Long period of inactivity before this transaction",
+          "Amount 1.2× above user average"
+        ],
+        "modelVersion": "3.0.0",
+        "anomalyAlert": false,
+        "isColdStart": false,
+        "modelContractVersion": null,
+        "analyzedAt": "2026-11-20T01:13:29.992118Z",
+        "analyzedBy": "d81919e5-4af4-43ab-be39-5124285412ce"
+      }
+    },
+    "latencia_ms": 21.94,
+    "observado_utc": "2026-11-20T01:13:30.764333+00:00"
+  }
+]
