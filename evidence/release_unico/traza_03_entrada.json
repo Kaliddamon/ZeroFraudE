@@ -1,0 +1,18 @@
+{
+  "descripcion": "Fila sintetica fraudulenta del dataset versionado; identificador de correlacion unico",
+  "dataset": "fraud_detection_ml\\data\\raw\\synthetic_transactions.csv",
+  "sha256_dataset": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+  "fila_indice": 0,
+  "fila_es_fraude": 1,
+  "idempotency_key": "ZFREL-D12AEF69B9",
+  "timestamp_usado": "2026-11-20T02:54:38+00:00",
+  "entrada": {
+    "externalUserId": "ZFREL-D12AEF69B9",
+    "amount": 18.07,
+    "timestamp": "2026-11-20T02:54:38+00:00",
+    "country": "GB",
+    "deviceId": "D06611",
+    "merchantId": "M0067",
+    "currency": "USD"
+  }
+}

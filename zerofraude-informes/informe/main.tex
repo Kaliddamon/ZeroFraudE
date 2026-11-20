@@ -75,24 +75,25 @@ cascada adoptada por compatibilidad con la pol\'itica de decisi\'on y un
 diagn\'ostico productivo con su plan de remediaci\'on trazable.
 % [C-001] [R-05/R-06] [C-005] [C-009] [C-034] [C-023]
 \par\vspace{0.5\baselineskip}
-La ejecución integrada con \texttt{3.0.0} verificó recepción $\to$ inferencia
-$\to$ persistencia $\to$ tablero $\to$ alerta en dos corridas (12 transacciones
-fraudulentas y 12+12 mixtas), con captura del tablero. La inicial registró 12
-alertas, p50 80,2~ms, p95 88,8~ms y 12,20 decisiones/s a concurrencia~1 sin
-errores; ML aislado, p50 45,5~ms. Con carga mixta: p50 113,8~ms y 8,32
-decisiones/s, sin errores. Cifras del release servido, no del remediado.
-% [C-074] [C-075] [C-076] [C-078]
+La versión verificada se construyó desde el repositorio real, sin copias
+temporales ni mocks, con base de datos limpia, 15 migraciones aplicadas desde
+cero y validación de esquema activa; el manifiesto registra los digests de
+imagen y los hashes de los artefactos servidos. Sobre esa única huella se
+correlacionó una transacción sintética desde la recepción (201) hasta la
+alerta abierta y su visualización en el tablero y en el detalle de la interfaz,
+con el mismo identificador, versión \texttt{3.0.0}, banda CRITICAL, score
+0,8979 y explicaciones SHAP.
+% [C-079] [C-080] [C-081]
 \par\vspace{0.5\baselineskip}
-Con el timestamp nocturno de ejecución, las 24 transacciones mixtas recibieron
-la banda CRITICAL; con timestamp diurno, las 12 no fraudulentas puntuaron LOW
-sin alertas y las 12 fraudulentas generaron cinco. No estima falsos positivos.
-% [C-076] [C-077]
-\par\vspace{0.5\baselineskip}
-Siguen pendientes la verificación de las cifras reportadas para \texttt{e18'}
-y \texttt{s08@e18'} (entrada de \texttt{is\_cold\_start} y calibración
-Platt) y del ranking final de costes: no hay mediciones verificables de esas
-cifras en el release remediado y el modelo de coste sigue siendo un supuesto.
-% [C-044] [C-041] [C-039] [C-061]
+Sin cambiar el código entre la traza y la medición, se empleó base limpia por
+nivel, 20 solicitudes de calentamiento no medidas y 240 solicitudes por
+concurrencia (3 $\times$ 80, declaradas = ejecutadas), con cuantil por
+interpolación lineal. Se completaron 720 solicitudes sin errores: p50/p95 de
+67,8/88,9~ms a concurrencia~1 (14,20 decisiones/s), 238,5/322,1~ms a 5
+(20,11 dec/s) y 463,6/686,1~ms a 10 (20,75 dec/s). Describen un solo nodo y
+ese volumen, no la capacidad de producción. Las nueve referencias se
+verificaron por DOI o URL abierta.
+% [C-082] [C-083]
 \par\vspace{0.5\baselineskip}
 {\bfseries\itshape Abstract}---This paper documents the development and audit
 of ZeroFraudE, an integrated fraud detection system for e-commerce composed
@@ -105,25 +106,23 @@ in such metrics, but in an auditable decision process: every published figure
 has a bounded uncertainty, and every architecture decision is recorded,
 refuted, or marked for re-measurement. A supervised candidate reduces the
 estimated cost from \$4,560 to \$3,195 and the FPR by 65.3\% (laboratory). The
-\texttt{3.0.0} verified reception $\to$ inference $\to$ persistence $\to$
-dashboard $\to$ alert in two runs (12 fraudulent and 12+12 mixed transactions),
-with a dashboard capture. The initial run raised 12 alerts: p50 80.2~ms,
-p95 88.8~ms, 12.20 decisions/s at concurrency~1, no errors; isolated ML,
-p50 45.5~ms. With a mixed load: p50 113.8~ms, 8.32 decisions/s, no errors.
-Figures describe the served release.
-% [C-074] [C-075] [C-076] [C-078]
+verified build was produced from the real repository, with no temporary copies
+or mocks, a clean database, 15 migrations applied from scratch and schema
+validation enabled; the manifest records image digests and artifact hashes. On
+that single fingerprint, one synthetic transaction was correlated from
+reception (201) to an open alert and its presentation in the dashboard and in
+the detail drawer, sharing the same identifier, version \texttt{3.0.0},
+CRITICAL band, score 0.8979 and SHAP explanations.
+% [C-079] [C-080] [C-081]
 \par\vspace{0.5\baselineskip}
-At the nighttime run timestamp, all 24 mixed transactions received the CRITICAL
-band; with a daytime timestamp, the 12 non-fraudulent rows scored LOW with no
-alerts and the 12 fraudulent ones raised five. This does not estimate a
-false-positive rate.
-% [C-076] [C-077]
-\par\vspace{0.5\baselineskip}
-Verification of the figures reported for \texttt{e18'} and \texttt{s08@e18'}
-(the \texttt{is\_cold\_start} input and Platt calibration), and of the final
-cost ranking, remains pending: there are no verifiable measurements for these
-figures from the remediated release, and the cost model remains an assumption.
-% [C-044] [C-041] [C-039] [C-061]
+Without changing the code between tracing and measurement, a clean database per
+level, 20 unmeasured warm-up requests and 240 requests per concurrency
+(3 $\times$ 80, declared = executed) were used, with linear-interpolation
+quantiles. All 720 requests completed without errors: p50/p95 of 67.8/88.9~ms at
+concurrency~1 (14.20 decisions/s), 238.5/322.1~ms at 5 (20.11 dec/s) and
+463.6/686.1~ms at 10 (20.75 dec/s). These describe one node at this volume, not
+production capacity. All nine references were verified by DOI or open URL.
+% [C-082] [C-083]
 \end{abstract}
 
 % [ANT] Palabras clave en español e Index Terms en inglés.

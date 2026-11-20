@@ -2,24 +2,13 @@
 % Trazabilidad: IDs documentales junto a cada afirmación.
 \section{Alcance y trabajo futuro}
 
-Los resultados de laboratorio usan datos sintéticos con etiqueta determinista
-y una sola partición temporal, por lo que no se comparan con el estado del arte
-ni se generalizan a datos reales; las cifras de \texttt{e18'} y
-\texttt{s08@e18'} (efecto de \texttt{is\_cold\_start}, Brier/ECE tras Platt)
-y el ranking con costes derivados de medición carecen de verificación en el
-release remediado, y el orden de candidatos depende de la función de coste.
-% [C-044] [C-041] [C-039] [C-061]
-La corrida integrada se ejecutó con artefactos \texttt{3.0.0} desde una copia
-temporal del backend con tres ajustes que no alteran la cadena de decisión
-(corrección sintáctica, validación de esquema desactivada y saneamiento del
-mapa de montos del tablero); la medición (p50 80,2~ms y 12,20 decisiones/s a
-concurrencia~1) describe ese release, no el remediado, y se limita a un nodo y
-a lotes de 12 y 24 transacciones.
-% [C-074] [C-075] [C-078]
-La corrida mixta no estima falsos positivos: la franja nocturna actu\'o como
-disparador determinista y la sensibilidad diurna es una sola corrida.
-% [C-076] [C-077]
-Siguen pendientes la paridad de semántica de velocity, el punto de operación
-bajo regla única, la latencia y capacidad del release remediado y los valores
-de referencia de drift, ratio FP y cold start en operación.
-% [C-038] [C-040] [C-042] [C-043] [C-045]
+Los resultados usan datos sintéticos con etiqueta determinista y una sola
+partición temporal: no son comparables con el estado del arte ni generalizables
+a datos reales. Siguen sin verificación en el remediado las cifras de
+\texttt{e18'} y \texttt{s08@e18'}, el ranking por coste, el punto de operación,
+la paridad de velocity y las referencias de deriva, falsos positivos y arranque
+en frío. La corrida integrada describe un nodo y 240 solicitudes por nivel: no
+estima capacidad de producción ni tasa de falsos positivos. El trabajo futuro
+prioriza datos reales con etiquetas maduras, cerrar esas verificaciones y medir
+bajo carga sostenida y múltiples réplicas.
+% [C-038] [C-039] [C-040] [C-041] [C-044] [C-045] [C-061] [C-076] [C-077] [C-082]

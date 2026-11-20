@@ -1,4 +1,4 @@
-# Nota 22 — Registro de afirmaciones para el artículo (C-001…C-078)
+# Nota 22 — Registro de afirmaciones para el artículo (C-001…C-084)
 
 **Fuente base:** `notas/02`–`notas/08` (auditorías #1–#6 y roadmap), con las
 decisiones editoriales del autor del 2026-11-12 (`[AUTOR-DEC-B]` arquitectura
@@ -23,7 +23,7 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 
 ---
 
-## 1. RESPALDADAS (C-001…C-025, C-064…C-067, C-072, C-074…C-078)
+## 1. RESPALDADAS (C-001…C-025, C-064…C-067, C-072, C-074…C-084)
 
 | ID | Texto sugerido para el artículo | Fuente (nota y §) | Estado |
 |---|---|---|---|
@@ -57,6 +57,12 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 | C-076 | "Corrida mixta 3.0.0 con 12 filas fraudulentas y 12 no fraudulentas y timestamp fijado a la hora de la corrida (01:11 UTC): las 24 transacciones fueron CRITICAL y generaron 24 alertas; los rangos de score se solaparon (fraude 0,9565–0,9985; no fraude 0,9227–0,9949) y todas las explicaciones no fraudulentas incluyeron 'unusual nighttime hour'." | `evidence/e2e_v3_0_0_cierre/mixto/mix_09_resumen.json`; `mix_04_respuestas.json`; `mix_06_alertas.json` | RESPALDADA (corrida aislada; `is_night` = hora ≥22 o ≤5, `transaction_features.py`/`feature_pipeline.py`) |
 | C-077 | "Con el mismo conjunto mixto y timestamp diurno impuesto (2026-11-19T14:00 UTC), las 12 filas no fraudulentas puntuaron LOW sin alertas (score 0,0004–0,0207); las 12 fraudulentas presentaron 5 LOW, 2 MEDIUM, 1 HIGH y 4 CRITICAL, con 5 alertas (score 0,0014–0,9633). Cadena recepción→persistencia→alerta verificada en las 24." | `evidence/e2e_v3_0_0_cierre/mixto/mixd_09_resumen.json`; `mixd_04_respuestas.json`; `mix_tablero_dashboard.png`; `mix_tablero_captura.json` | RESPALDADA (sensibilidad de una sola corrida; no estima tasa de falsos positivos) |
 | C-078 | "Medición con carga mixta (12+12) y artefactos 3.0.0: integrado a concurrencia 1 p50 113,8 ms, p95 151,5 ms, 8,32 dec/s y 0 % errores; a concurrencia 10 p50 844,5 ms, p95 6.523,3 ms y 3,46 dec/s; ML aislado a concurrencia 1 p50 96,0 ms." | `evidence/e2e_v3_0_0_cierre/mixto/rendimiento_mixto_v3_0_0.json` | RESPALDADA (no comparable directamente con C-075: mismo entorno con estado acumulado; una sola repetición) |
+| C-079 | "El release único se construyó desde el repositorio real (sin copias temporales ni mocks), con PostgreSQL limpio, 15 migraciones Flyway aplicadas desde cero y Hibernate `ddl-auto=validate` sin override; los digests de imágenes, hashes de artefactos y el hash del diff de fuentes quedan registrados." | `evidence/release_unico/traza_00_manifiesto.json`, `traza_01_salud.json`, logs de `zf_release_backend` (V15) | RESPALDADA (corrida de cierre 20-11-2026) |
+| C-080 | "Traza de una transacción sintética (`e8947787-e9df-4930-92b2-ff92e85b64b7`, correlación `ZFREL-D12AEF69B9`): recepción 201 → ANALYZED → persistencia 200 → banda CRITICAL (score 0,8979, modelo 3.0.0, explicaciones presentes) → alerta OPEN vinculada por id → tablero 200 sin clave de moneda nula." | `evidence/release_unico/traza_03_entrada.json` … `traza_09_correlacion.json` | RESPALDADA (misma corrida que C-079) |
+| C-081 | "La interfaz mostró la transacción de C-080 en la tabla y en el drawer de detalle con el mismo id, banda CRITICAL, versión v3.0.0, alerta OPEN, probabilidad de fraude y explicabilidad SHAP; sin skeleton y con 0 errores de consola." | `evidence/release_unico/verificar_ui.mjs`, `traza_ui_verificacion.json`, `traza_ui_lista.png`, `traza_ui_detalle.png` | RESPALDADA (captura centrada en la transacción; no contador agregado) |
+| C-082 | "Rendimiento del mismo release, sin cambios de código: base limpia y 20 solicitudes de calentamiento no medidas por nivel; 240 solicitudes por nivel (3 réplicas de 80, declaradas=ejecutadas), cuantil con interpolación lineal R tipo 7, 0 errores. Concurrencia 1: p50 67,776 ms, p95 88,881 ms, 14,20 dec/s. Concurrencia 5: p50 238,501 ms, p95 322,144 ms, 20,11 dec/s. Concurrencia 10: p50 463,607 ms, p95 686,057 ms, 20,754 dec/s." | `evidence/release_unico/rendimiento_00_metodo.json`, `rendimiento_01_resultados.json`, `rendimiento_02_crudos.json` | RESPALDADA (n=240 por nivel, un nodo; no estima capacidad de producción) |
+| C-083 | "Las 9 entradas de `refs.bib` están verificadas por DOI (Crossref) o URL abierta (NeurIPS, arXiv, AWS)." | `evidence/release_unico/verificacion_referencias.md` | RESPALDADA (20-11-2026) |
+| C-084 | "El release único incorporó correcciones acotadas sobre el árbol de trabajo: coma final en `TransactionService`, saneamiento de claves de moneda en `StatisticsService` con test de regresión, migración V15, guard de build alineado con URLs relativas, `.dockerignore` y `.env.production` con API relativa; `mvn clean test` 112 pruebas en verde y `npm run build` correcto." | `fraud-detection-backend/src/...`, `fraud-detection-frontend/scripts/check-build-env.mjs`, `%TEMP%\zf_mvn.log`, salida de `npm run build` | RESPALDADA (verificación local previa a la corrida) |
 
 ## 2. DISEÑO ADOPTADO (C-026…C-035, C-068…C-071, C-073)
 
@@ -143,11 +149,11 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 
 ## 6. Conteo y uso
 
-- **Respaldadas**: 25 (C-001…C-025) + 5 nuevas (C-064…C-067, C-072) + 2 de cierre (C-074, C-075) + 3 de carga mixta (C-076…C-078) = **35**.
+- **Respaldadas**: 25 (C-001…C-025) + 5 nuevas (C-064…C-067, C-072) + 2 de cierre (C-074, C-075) + 3 de carga mixta (C-076…C-078) + 6 de release único (C-079…C-084) = **41**.
 - **Diseño adoptado**: 11 (C-026…C-036) + 5 nuevas (C-068…C-071, C-073) = **16**.
 - **Pendientes de re-medición**: **8** (C-038…C-045).
 - **No usar**: **18** (C-046…C-063) + 5 agrupadas sin ID = **23**.
-- Total: **78** claims con ID + 5 agrupadas.
+- Total: **84** claims con ID + 5 agrupadas.
 
 **Recordatorio de redacción**: las afirmaciones DISEÑO ADOPTADO se escriben en
 presente de arquitectura ("el sistema separa…", "la política define…"), nunca
@@ -156,7 +162,7 @@ en el texto hasta que exista la medición.
 
 ---
 
-**IDs de trazabilidad emitidos en esta nota:** `[C-001]`…`[C-078]` y las cinco
+**IDs de trazabilidad emitidos en esta nota:** `[C-001]`…`[C-084]` y las cinco
 agrupadas de la sección 4. [INFERIDO] la agrupación por estado y los textos
 sugeridos; las cifras son [DOCUMENTADO] en las notas de origen con el ID
 indicado.

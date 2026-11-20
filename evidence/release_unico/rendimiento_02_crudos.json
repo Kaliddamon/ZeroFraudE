@@ -1,0 +1,3608 @@
+{
+  "1": [
+    {
+      "latencia_ms": 74.411,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 69.019,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 88.227,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 68.785,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.695,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.65,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 76.971,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 69.438,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 76.684,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.156,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 63.907,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 273.703,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 75.079,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 84.293,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 71.851,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 64.511,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 73.604,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 79.618,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 92.658,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 86.289,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 87.252,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.185,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 86.03,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 64.36,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.03,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.568,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 61.385,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.469,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 70.941,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 65.493,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 65.157,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 64.476,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 65.216,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 65.38,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 65.003,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.859,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.643,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 62.284,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.384,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.218,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.07,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 104.003,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.697,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 82.516,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 63.471,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 58.175,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 68.496,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 86.03,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 131.397,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 73.919,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 80.248,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 68.803,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 77.006,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 103.035,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 73.852,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.8,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 97.306,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 81.228,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 79.995,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 73.337,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.553,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 74.174,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 74.219,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 65.767,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 75.319,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 89.885,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.573,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.785,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 88.017,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 60.572,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.148,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 75.92,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 62.517,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 60.863,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 60.1,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.004,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 73.067,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 60.312,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 82.433,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 74.047,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 74.283,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 59.517,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 61.765,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 58.15,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 81.264,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 68.423,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 88.396,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 64.956,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 55.546,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.959,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 88.855,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.46,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 71.872,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 63.049,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 95.569,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.413,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.254,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 65.582,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 62.619,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 71.491,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 79.763,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 62.6,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.788,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 77.779,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 79.354,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 77.578,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 85.567,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 89.377,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 70.854,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 64.01,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.677,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.112,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.487,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 100.271,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 63.082,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 71.808,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 57.431,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.386,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.225,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.765,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 87.278,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 63.35,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 70.818,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 59.5,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 77.63,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 84.116,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 59.05,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 74.291,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.28,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 87.817,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 92.399,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 71.099,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 62.534,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 65.454,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 69.281,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 63.079,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 58.306,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 54.33,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 58.486,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 56.156,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 55.392,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 69.251,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 61.331,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 60.146,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.993,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 60.69,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 58.598,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 62.411,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 62.916,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 58.511,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 61.968,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.612,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 76.001,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 55.848,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 56.99,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.082,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 74.08,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 73.935,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 68.017,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 71.778,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 57.562,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 73.809,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 61.439,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 50.33,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 54.061,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 55.356,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 53.424,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 56.909,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 75.074,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 56.824,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 71.486,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 82.622,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 56.581,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 57.067,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 64.311,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 73.123,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 53.099,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 53.821,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 53.5,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 56.0,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 57.854,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 61.139,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 66.623,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 76.924,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.602,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.478,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 80.205,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 63.876,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.236,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 64.254,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 75.67,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 100.449,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 63.162,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 57.102,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 74.237,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.478,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.193,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 61.251,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 71.291,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 69.005,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 56.278,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 60.138,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 59.823,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 62.45,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 68.865,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 65.098,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 55.057,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 68.148,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 55.906,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 53.305,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 65.803,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 57.769,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 57.828,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.691,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 53.362,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 84.315,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 63.458,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.767,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 52.912,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 54.531,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 78.569,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 62.903,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 56.813,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 55.641,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 55.027,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 61.577,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 57.645,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 71.1,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 61.99,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 53.742,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 55.159,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 61.071,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 67.858,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 72.018,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 80.266,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 68.485,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 74.407,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 57.528,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 58.509,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 59.684,
+      "estado_http": 201,
+      "detalle_error": ""
+    }
+  ],
+  "5": [
+    {
+      "latencia_ms": 152.459,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 197.416,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 292.924,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 297.031,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 312.573,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 186.852,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 213.219,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 223.34,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 556.634,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 540.9,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 515.003,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 442.786,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 426.645,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 180.328,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 213.377,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 218.56,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 318.65,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 258.351,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 170.441,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 254.37,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 333.261,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 209.266,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 251.055,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 290.334,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 171.796,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 200.888,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 203.867,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 179.344,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 179.974,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 226.912,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 254.255,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 273.099,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 212.063,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 251.492,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 248.458,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 235.295,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 262.592,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 224.93,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 268.694,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 243.483,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 243.029,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 268.692,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 289.822,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 302.98,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 198.052,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 322.054,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 231.489,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 205.183,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 177.549,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 202.312,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 217.319,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 217.766,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 217.785,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 206.206,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 200.756,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 253.372,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 289.705,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 213.373,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 194.35,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 291.815,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 160.209,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 163.388,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 224.024,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 269.742,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 270.96,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 238.846,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 193.122,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 217.219,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 227.813,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 247.603,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 253.16,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 222.944,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 211.849,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 195.902,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 218.23,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 302.741,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 299.709,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 214.042,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 278.162,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 215.208,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 169.052,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 177.751,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 279.17,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 278.315,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 286.421,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 196.408,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 215.967,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 222.845,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 292.644,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 317.217,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 247.588,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 218.201,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 222.339,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 206.212,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 197.5,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 268.132,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 283.945,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 260.51,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 238.717,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 219.342,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 201.951,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 232.723,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 216.293,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 192.064,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 275.035,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 187.037,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 214.952,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 235.895,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 247.5,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 188.257,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 259.86,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 358.414,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 213.64,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 240.863,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 250.472,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 226.271,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 191.19,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 188.694,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 203.562,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 270.634,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 244.449,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 183.488,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 262.227,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 219.88,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 210.52,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 219.613,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 216.111,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 202.032,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 252.416,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 223.489,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 214.38,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 255.826,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 323.609,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 357.578,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 265.979,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 266.449,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 271.629,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 270.69,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 189.086,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 269.538,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 276.766,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 225.683,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 295.636,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 302.374,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 226.563,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 322.067,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 189.467,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 186.837,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 255.99,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 230.185,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 244.566,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 234.891,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 240.82,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 239.216,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 227.823,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 239.192,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 241.799,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 247.871,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 228.12,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 184.4,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 216.844,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 237.902,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 287.114,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 286.542,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 302.782,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 185.287,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 294.216,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 247.344,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 260.306,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 281.57,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 199.864,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 257.502,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 229.202,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 261.809,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 230.763,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 265.297,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 192.164,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 198.041,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 304.734,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 240.526,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 321.89,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 278.697,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 285.046,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 290.605,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 284.066,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 299.992,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 238.285,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 253.81,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 291.123,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 335.586,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 360.886,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 293.002,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 305.261,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 261.786,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 229.505,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 277.694,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 347.489,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 281.501,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 223.509,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 230.166,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 197.799,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 239.106,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 188.961,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 313.924,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 271.077,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 204.493,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 197.974,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 227.226,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 218.134,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 200.159,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 284.824,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 246.257,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 252.341,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 193.98,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 279.192,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 180.671,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 183.919,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 245.907,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 286.445,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 206.461,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 153.025,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 302.012,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 182.796,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 166.524,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 229.808,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 279.946,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 239.471,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 259.232,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 204.999,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 225.076,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 272.229,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 219.244,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 230.761,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 228.991,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 228.895,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 272.862,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 239.095,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 233.461,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 169.932,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 170.104,
+      "estado_http": 201,
+      "detalle_error": ""
+    }
+  ],
+  "10": [
+    {
+      "latencia_ms": 338.837,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 352.502,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 361.775,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 387.807,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 439.812,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 698.258,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 716.334,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 716.317,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 718.134,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 686.734,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 701.595,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 650.292,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 602.489,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 680.008,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 1047.523,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 554.794,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 561.597,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 423.436,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 763.312,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 476.746,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 822.171,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 600.366,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 598.649,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 588.468,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 393.844,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 667.973,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 316.047,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 540.493,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 369.41,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 362.701,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 411.3,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 386.987,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 507.461,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 464.606,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 575.171,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 586.029,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 414.858,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 491.815,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 597.961,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 493.2,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 556.359,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 508.364,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 410.992,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 382.202,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 450.917,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 433.837,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 485.138,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 551.89,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 428.545,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 352.568,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 470.088,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 463.233,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 494.025,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 468.352,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 475.275,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 514.415,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 479.077,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 465.449,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 444.804,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 470.324,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 432.065,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 609.321,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 401.174,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 441.225,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 377.892,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 469.736,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 427.514,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 510.931,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 449.133,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 394.71,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 441.241,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 600.539,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 513.659,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 482.302,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 476.946,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 512.756,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 314.932,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 360.364,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 360.244,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 392.916,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 202.274,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 219.967,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 326.68,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 423.755,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 519.837,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 524.031,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 345.685,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 594.076,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 650.161,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 481.925,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 686.021,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 691.21,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 306.032,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 456.732,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 417.629,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 467.03,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 400.083,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 351.007,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 453.347,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 469.729,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 370.075,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 449.844,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 500.695,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 492.891,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 380.024,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 325.285,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 514.468,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 533.659,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 570.615,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 515.616,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 516.625,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 698.671,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 567.614,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 542.228,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 407.301,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 433.212,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 408.665,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 409.453,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 359.689,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 411.109,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 393.498,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 416.169,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 447.958,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 463.985,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 557.373,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 310.409,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 497.901,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 505.633,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 480.029,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 397.612,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 594.244,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 423.625,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 381.314,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 388.122,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 528.886,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 271.693,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 395.503,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 423.11,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 591.34,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 592.683,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 613.955,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 530.508,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 381.51,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 533.016,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 421.549,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 429.055,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 238.414,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 265.195,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 425.019,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 552.38,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 534.051,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 498.173,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 496.466,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 487.091,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 385.492,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 491.462,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 519.969,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 410.296,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 225.337,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 100.577,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 343.97,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 419.45,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 455.681,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 459.508,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 462.25,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 462.959,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 503.2,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 526.913,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 622.052,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 621.774,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 312.173,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 389.462,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 302.438,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 465.0,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 397.3,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 479.539,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 482.77,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 470.914,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 314.71,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 468.488,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 482.296,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 616.088,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 537.321,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 401.804,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 460.99,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 473.563,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 378.496,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 496.327,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 538.662,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 315.219,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 350.299,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 500.486,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 402.211,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 649.91,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 501.844,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 477.437,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 370.77,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 471.044,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 295.1,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 620.312,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 345.969,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 396.284,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 449.951,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 450.308,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 642.91,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 560.576,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 721.924,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 426.177,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 459.172,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 394.586,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 646.63,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 447.916,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 479.339,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 483.593,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 476.233,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 452.26,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 472.744,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 437.63,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 509.624,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 447.242,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 522.419,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 393.646,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 408.423,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 577.191,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 312.829,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 397.62,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 453.998,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 409.095,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 395.389,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 378.431,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 435.092,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 446.735,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 552.741,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 469.528,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 375.955,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 375.57,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 463.981,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 436.265,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 442.493,
+      "estado_http": 201,
+      "detalle_error": ""
+    },
+    {
+      "latencia_ms": 270.721,
+      "estado_http": 201,
+      "detalle_error": ""
+    }
+  ]
+}

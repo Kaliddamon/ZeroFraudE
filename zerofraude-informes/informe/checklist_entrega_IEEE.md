@@ -79,7 +79,7 @@ pdflatex main.tex → bibtex main → pdflatex main.tex ×2
 | Páginas | 6 | Máximo 6 incl. referencias | ✓ |
 | Tamaño de página | 612 × 792 pts (US Letter) | US Letter | ✓ |
 | Rotación | 0 | 0 | ✓ |
-| Tamaño archivo | 237,030 bytes | — | — |
+| Tamaño archivo | 236,547 bytes | — | — |
 | Productor | MiKTeX pdfTeX-1.40.29 | — | — |
 | Fuentes incrustadas | Todas (14 fuentes, emb=yes) | Todas incrustadas | ✓ |
 | Metadatos Título | No establecido | Recomendado | ⚠️ Pendiente manual |
@@ -89,7 +89,7 @@ pdflatex main.tex → bibtex main → pdflatex main.tex ×2
 IEEEtran no establece metadatos de Título/Autor en el PDF por defecto. Para agregarlos se requeriría `\usepackage[pdftex]{hyperref}` con configuración de `\hypersetup{pdftitle=..., pdfauthor=...}`. Esto no altera la geometría de IEEEtran, pero no se ha agregado para evitar riesgos de compilación. **Debe revisarse manualmente** si el sistema de envío de la conferencia requiere metadatos en el PDF.
 
 ### Advertencias de compilación
-- **Overfull hbox (77.31 pt)**: URL larga de NeurIPS en la referencia `ke2017lightgbm` (cosmético, no afecta páginas ni legibilidad).
+- **Overfull hbox (26.95 pt)**: URL larga de AWS en la referencia `aws2022sagemaker` (presente antes del cierre; cosmético, no afecta páginas ni legibilidad).
 - **Underfull hbox/vbox**: Dos underfull menores de bajo badness (cosméticos, no afectan calidad visual).
 - **Citas sin resolver**: Ninguna (`??` no aparece en el PDF).
 - **Referencias no usadas**: Ninguna (todas las 9 entradas de refs.bib están citadas).
@@ -172,9 +172,10 @@ El usuario debe verificar manualmente lo siguiente descargando la plantilla ofic
 - **Referencias**: 9 entradas verificadas con DOI/URL, todas citadas
 - **Figuras**: 2 (Fig. 1 arquitectura TikZ `figure*`, Fig. 2 línea de tiempo TikZ columna)
 - **Tablas**: 1 (Tabla I puntos de operación, título arriba)
-- **Ejecución integrada**: verificada con artefactos `3.0.0` (recepción → inferencia → persistencia → tablero → alerta), con captura del tablero y medición de latencia/capacidad; evidencia en `evidence/e2e_v3_0_0_cierre/` (IDs C-074, C-075)
-- **Carga mixta**: 12 filas fraudulentas y 12 no fraudulentas; con timestamp nocturno de corrida las 24 recibieron la banda CRITICAL (confusor `is_night`), y con timestamp diurno las no fraudulentas puntuaron LOW sin alertas y las fraudulentas generaron cinco alertas (cuatro CRITICAL y una HIGH); captura del tablero y medición de carga mixta en `evidence/e2e_v3_0_0_cierre/mixto/` (IDs C-076, C-077, C-078). No se interpreta como estimación de falsos positivos.
-- **Revisión de trazabilidad (20-11-2026)**: las cifras de rendimiento de C-075 se corrigieron a los valores del artefacto `rendimiento_integrado_v3_0_0.json` (p50 80,2 ms, p95 88,8 ms, 12,20 dec/s; ML 45,5 ms) en resumen, abstract, `arquitectura.tex`, `06-alcance-y-trabajo-futuro.tex` y `notas/22`. El resumen y el abstract explicitan las dos corridas (12 y 24 transacciones) y sus capturas. Registro en `notas/99_pendientes_remediacion.md`.
+- **Ejecución integrada**: verificada sobre una única huella construida desde el repositorio real, sin copias ni mocks, con 15 migraciones y validación de esquema activa; una transacción sintética se correlacionó desde la recepción hasta la alerta abierta y su detalle en la interfaz (IDs C-079, C-080, C-081), con manifiesto de digests y hashes en `evidence/release_unico/traza_00_manifiesto.json`.
+- **Rendimiento**: la misma huella se midió sin cambios de código, con base limpia y 20 solicitudes de calentamiento excluidas por nivel, 240 solicitudes por concurrencia y cuantil por interpolación lineal; p50/p95 de 67,8/88,9 ms a 1 (14,20 dec/s), 238,5/322,1 ms a 5 (20,11 dec/s) y 463,6/686,1 ms a 10 (20,75 dec/s), sin errores (ID C-082).
+- **Referencias**: Auditadas el 20-11-2026 por DOI/Crossref y URL abierta; registro en `evidence/release_unico/verificacion_referencias.md` (ID C-083).
+- **Carga mixta (evidencia anterior)**: 12 filas fraudulentas y 12 no fraudulentas; con timestamp nocturno de corrida las 24 recibieron la banda CRITICAL (confusor `is_night`), y con timestamp diurno las no fraudulentas puntuaron LOW sin alertas y las fraudulentas generaron cinco alertas. No se interpreta como estimación de falsos positivos (IDs C-076, C-077, C-078); el resumen y el abstract usan la corrida de cierre, no esta serie.
 - **Contenido pendiente**: descrito en prosa académica y documentado en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045), acotado al release remediado
 - **Metadatos PDF**: Título/Autor no incrustados (limitación IEEEtran, revisar manualmente)
 - **Estado del repositorio**: rama `master`; el commit de cierre queda registrado en el historial de Git

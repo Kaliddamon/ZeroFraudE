@@ -1,0 +1,49 @@
+{
+  "transactionId": "e8947787-e9df-4930-92b2-ff92e85b64b7",
+  "enviada_por_modelo": true,
+  "consultada": {
+    "estado_http": 200,
+    "cuerpo": {
+      "content": [
+        {
+          "alertId": "afff0a79-3f35-45b3-a6f7-584497a0c6fd",
+          "transactionId": "e8947787-e9df-4930-92b2-ff92e85b64b7",
+          "severity": "CRITICAL",
+          "description": "High-risk transaction detected: fraud probability 0.97, risk score 0.90",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T02:54:38.729025Z",
+          "riskScore": 0.8979,
+          "riskLevel": "CRITICAL"
+        },
+        {
+          "alertId": "d1eebc99-9c0b-4ef8-bb6d-6bb9bd380a66",
+          "transactionId": "b1eebc99-9c0b-4ef8-bb6d-6bb9bd380a22",
+          "severity": "CRITICAL",
+          "description": "High risk transaction detected from usr_1001",
+          "status": "OPEN",
+          "createdAt": "2026-11-20T01:54:25.768657Z",
+          "riskScore": 0.87,
+          "riskLevel": "CRITICAL"
+        }
+      ],
+      "page": 0,
+      "size": 100,
+      "totalElements": 2,
+      "totalPages": 1
+    },
+    "latencia_ms": 94.355,
+    "observado_utc": "2026-11-20T02:54:38.984853+00:00"
+  },
+  "alertas_asociadas": [
+    {
+      "alertId": "afff0a79-3f35-45b3-a6f7-584497a0c6fd",
+      "transactionId": "e8947787-e9df-4930-92b2-ff92e85b64b7",
+      "severity": "CRITICAL",
+      "description": "High-risk transaction detected: fraud probability 0.97, risk score 0.90",
+      "status": "OPEN",
+      "createdAt": "2026-11-20T02:54:38.729025Z",
+      "riskScore": 0.8979,
+      "riskLevel": "CRITICAL"
+    }
+  ]
+}

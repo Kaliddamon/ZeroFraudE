@@ -1,0 +1,95 @@
+# Release unico verificado: construccion desde el repositorio real, sin copias
+# temporales, sin mocks y sin override de SPRING_JPA_HIBERNATE_DDL_AUTO.
+# El perfil dev mantiene ddl-auto=validate (application.yml) y Flyway aplica
+# las migraciones versionadas antes de que Hibernate valide el esquema.
+# Las credenciales se inyectan desde el entorno del proceso que ejecuta compose;
+# este archivo no contiene secretos.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: zf_release_pg
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: fraud_release
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Definir DB_PASSWORD}
+    ports:
+      - "5440:5432"
+    volumes:
+      - zf_release_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d fraud_release"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  ml-service:
+    build:
+      context: ../../fraud_detection_ml
+      dockerfile: Dockerfile
+    container_name: zf_release_ml
+    restart: unless-stopped
+    ports:
+      - "8101:8000"
+    environment:
+      - MODEL_VERSION=3.0.0
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+
+  backend:
+    build:
+      context: ../../fraud-detection-backend
+      dockerfile: Dockerfile
+    container_name: zf_release_backend
+    restart: unless-stopped
+    ports:
+      - "8086:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=dev
+      - DB_URL=jdbc:postgresql://postgres:5432/fraud_release
+      - DB_USER=postgres
+      - DB_PASSWORD=${DB_PASSWORD:?Definir DB_PASSWORD}
+      - ML_SERVICE_URL=http://ml-service:8000
+      - JWT_SECRET=${JWT_SECRET:?Definir JWT_SECRET}
+      - DEV_ADMIN_EMAIL=${DEV_ADMIN_EMAIL:?Definir DEV_ADMIN_EMAIL}
+      - DEV_ADMIN_PASSWORD=${DEV_ADMIN_PASSWORD:?Definir DEV_ADMIN_PASSWORD}
+      - CORS_ALLOWED_ORIGINS=http://localhost:5174
+    depends_on:
+      postgres:
+        condition: service_healthy
+      ml-service:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://localhost:8081/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 45s
+
+  frontend:
+    build:
+      context: ../../fraud-detection-frontend
+      dockerfile: Dockerfile
+    container_name: zf_release_frontend
+    restart: unless-stopped
+    ports:
+      - "5174:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+
+volumes:
+  zf_release_pgdata:
+
+networks:
+  default:
+    name: zf_release_net
+    driver: bridge

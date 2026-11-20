@@ -1,0 +1,20 @@
+{
+  "transaction_id": "e8947787-e9df-4930-92b2-ff92e85b64b7",
+  "correlacion": "ZFREL-D12AEF69B9",
+  "external_user_id_entrada": "ZFREL-D12AEF69B9",
+  "correlacion_persistida": true,
+  "recepcion_201": true,
+  "estado_analizado": true,
+  "persistencia_200": true,
+  "persistencia_analizada": true,
+  "banda": "CRITICAL",
+  "score": 0.8979,
+  "modelo_servido": "3.0.0",
+  "explicaciones_presentes": true,
+  "alerta_generada": true,
+  "alerta_asociada_por_id": true,
+  "tablero_200": true,
+  "sin_clave_moneda_nula": true,
+  "fin_utc": "2026-11-20T02:54:39.218542+00:00",
+  "cadena_completa": true
+}

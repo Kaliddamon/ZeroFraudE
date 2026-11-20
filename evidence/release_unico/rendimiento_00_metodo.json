@@ -1,0 +1,37 @@
+{
+  "inicio_utc": "2026-11-20T02:57:06.297808+00:00",
+  "release": "release_unico",
+  "commit_head": "ca7c897a1efaf33684d0ad10f00f09ed2ce96619",
+  "sha256_script": "c776a6325d92196e42b07c1dbaac6d573e1fdcdbbde5b006a365e2ae5dbe6779",
+  "sha256_dataset": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+  "sha256_compose": "fc8c9492c5e782409cc482e5f24b4834818fadb52cd895c56ee641cf655a2147",
+  "misma_huella_que_traza": "sin cambios de codigo ni de imagenes entre ejecutar_traza.py y este script",
+  "base": "volumen PostgreSQL descartado y recreado antes de cada nivel",
+  "calentamiento": {
+    "solicitudes_por_nivel": 20,
+    "incluidas_en_medicion": false,
+    "proposito": "descartar coste de JIT, pool de conexiones y primera inferencia"
+  },
+  "diseno": {
+    "concurrencias": [
+      1,
+      5,
+      10
+    ],
+    "replicas": 3,
+    "solicitudes_por_replica": 80,
+    "repeticiones_declaradas_por_nivel": 240,
+    "criterio": "repeticiones declaradas == solicitudes medidas por nivel"
+  },
+  "carga": {
+    "origen": "fraud_detection_ml\\data\\raw\\synthetic_transactions.csv",
+    "tipo": "filas fraudulentas del dataset sintetico, con externalUserId unico por solicitud",
+    "timestamp": "2026-11-20T02:57:06+00:00",
+    "operacion": "POST /api/v1/transactions (recepcion + inferencia ML + persistencia + alerta)",
+    "estado_acumulado": "cada nivel parte de una base limpia; dentro del nivel se acumula estado"
+  },
+  "cuantiles": "interpolacion lineal entre ordenes estadisticos (R tipo 7 / numpy.percentile)",
+  "throughput": "solicitudes con respuesta (exitosas o no) / segundos de pared del nivel",
+  "interpretacion": "n=240 por nivel permite describir la distribucion observada; no constituye un estimador de capacidad de produccion ni garantiza estabilidad de p95 bajo cargas sostenidas o datos reales",
+  "credenciales": "inyectadas por entorno; no registradas"
+}

@@ -93,3 +93,15 @@ artefactos abortó la única mutación del release (sección~III).
 La fusión por rangos ECDF destruyó el score ($\Delta$PR-AUC
 $-0{,}1422/-0{,}1543$); el resto se documenta en la sección~IV.
 % [C-013] [C-012] [H-03, H-04]
+
+\subsection{Verificación del release servido}
+
+Sobre la huella de la sección~III se registró una transacción sintética
+correlacionada: recepción~201, \texttt{ANALYZED}, persistencia~200 con el mismo
+\texttt{externalUserId}, banda CRITICAL (score~0,8979, modelo~\texttt{3.0.0},
+explicaciones presentes), alerta abierta vinculada por \texttt{transactionId} y
+tablero~200 sin claves de moneda nulas. La interfaz mostró esa transacción en la
+tabla y en el drawer con el mismo identificador, banda, versión y alerta, sin
+estado de carga ni errores de consola. El árbol se midió después con 240
+solicitudes por concurrencia (sección~III).
+% [C-079] [C-080] [C-081] [C-082]

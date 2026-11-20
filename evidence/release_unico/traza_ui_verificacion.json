@@ -1,0 +1,34 @@
+{
+  "inicio_utc": "2026-11-20T02:56:43.343Z",
+  "transaction_id": "e8947787-e9df-4930-92b2-ff92e85b64b7",
+  "correlacion": "ZFREL-D12AEF69B9",
+  "pasos": [
+    {
+      "paso": "carga_login",
+      "url": "http://localhost:5174/login"
+    },
+    {
+      "paso": "captura_detalle",
+      "archivo": "traza_ui_detalle.png"
+    }
+  ],
+  "comprobaciones": {
+    "login_redireccion": true,
+    "fila_transaccion_visible": true,
+    "id_en_tabla": "e8947787-e9df-4930-92b2-ff92e85b64b7\t19 Nov 2026, 21:54\t\nZFREL-D12AEF69B9\nGB\n\t$18.07\t\nSCORE DE RIESGO\n0.90\n\t\nRiesgo Crítico",
+    "sin_skeleton": true,
+    "drawer_id_coincide": true,
+    "drawer_banda": true,
+    "drawer_version": true,
+    "drawer_alerta": true,
+    "drawer_score": true,
+    "drawer_explicabilidad": true,
+    "sin_error_carga": true,
+    "sin_404": true
+  },
+  "texto_drawer": "e8947787-e9df-4930-92b2-ff92e85b64b7\nRiesgo Critico\nALERTA: OPEN\n\nInferencia v3.0.0\n\nINFORMACION COMERCIAL\nMONTO Y DIVISA\n$18.07 USD\nFecha y Hora\n20 nov 2026, 2:54:38 UTC\nCliente\nZFREL-D12AEF69B9\nComercio\nM0067\nCanal\nNo disponible\nTarjeta\nNo disponible\nPais / Dispositivo\nGB · D06611\nIP de Origen\nNo disponible\nEVALUACION DE RIESGO\nBanda: CRITICAL\n90%\nSCORE CONSOLIDADO\n\nNivel clasificado: CRITICAL\n\n1. Machine Learning\n96.9%\nProbabilidad de fraude\nScore continuo: 0.9694\n2. Analisis de Anomalias\n49.3%\nScore de atipicidad: 0.4925\nPatron Regular\n3. Analisis Conductual\n0.0%\nDesviacion historica\nComportamiento Habitual\nEXPLICACION DEL MODELO\nInterpretabilidad SHAP & Factores de Riesgo\nPerfil conductual de ZFREL-D12AEF69B9\nConsultar Perfil\nFactores determinantes emitidos por el modelo\nLenguaje natural\nFRECUENCIA TRANSACCIONAL\nFactor 1\n\nTransaction at unusual nighttime hour\n\nUSO DEL DISPOSITIVO\nFactor 2\n\nDevice associated with previous suspicious activity\n\nNota de Transparencia XAI: El modelo ML entrega factores de decision consolidados en lenguaje natural para analistas. El desglose porcentual exacto por variable (TreeSHAP) se habilitara una vez que el contrato backend exponga las magnitudes escalares de atribucion individual (Dependencia ML/Backend).\n\nAlerta Abierta Existente\nMarcar Alerta como Revisada\nCerrar",
+  "token_presente": true,
+  "errores_consola": [],
+  "todo_verificado": true,
+  "fin_utc": "2026-11-20T02:56:49.312Z"
+}
