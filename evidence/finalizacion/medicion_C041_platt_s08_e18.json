@@ -117,6 +117,10 @@
       },
       "criterio": "before coincide exacto; after Brier < 1e-5 y ECE < 1e-3 (diferencia por tolerancia del solver lbfgs)",
       "coincide_metodo": true
-    }
+    },
+    "score_distributions_file": "evidence/finalizacion/RM-05/distribucion_scores.json",
+    "calibrator_file": "evidence/finalizacion/RM-05/platt_s08_e18.joblib",
+    "calibrator_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+    "score_distribution_diagnostic": "val_confirm calibrado: 2799/3064 (91.35%) en bin [0,0.1); bins [0.6,1] vacíos según la medición. La transformación concentra scores bajos; es diagnóstico y requiere validación de shift/serving antes de promoción."
   }
 }

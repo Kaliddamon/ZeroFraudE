@@ -143,14 +143,15 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 - **Brecha restante:** no existe JSON de medición del punto de operación del candidato `s08@e18` en el release remediado con la regla única alineada.
 - **Siguiente acción única:** medir y publicar el punto de operación de `s08@e18` bajo la regla única en el release remediado, con umbral fijado solo en `val_select`.
 
-### C-041 — Brier/ECE del `s08` final tras Platt
+### C-041 — Calibración Platt de `s08@e18`
 
-- **Criterio:** ajustar Platt exclusivamente en `val_select` del candidato final `s08@e18` (19 features) y evaluar Brier/ECE en `val_confirm`, sin usar el test.
-- **Evidencia exacta:** medición ejecutada `evidence/finalizacion/medicion_C041_platt_s08_e18.json`, calculada desde `lab_runs/s08_meta_logistic_oof__63aa74ef74ed/predictions_val.csv`. El método se identificó reproduciendo `lab_runs/s08_meta_logistic_oof__aacc31fd66ba/rm05_platt.json`: `LogisticRegression(C=1.0)` sobre score crudo; «antes» coincide exacto y «después» difiere 2,3e−7 en Brier por tolerancia del solver.
-- **Hash/versión:** dataset `c031d4b8…`; config candidato `bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066`; semilla 42; git `3654cb0…`; Python 3.14.3 / scikit-learn 1.9.0 del venv. SHA-256 del JSON: `494671f51822558691369fbde8b3d7cec61cfddd21fd0bb8932bfbb66199cb5d`.
-- **Alcance medido:** `val_select` 4.595 filas / 226 fraudes; `val_confirm` 3.064 / 156. Brier 0,042935624679956444 → 0,02390566059000845; ECE 0,054433687575846545 → 0,016014060556363924. Platt a=5,3678543658746705, b=−5,303467052034632. PR-AUC 0,8525123091244563 y ROC-AUC 0,9761467040524814 invariantes. Test sin usar; umbral no reajustado mirando `val_confirm`.
-- **Brecha restante:** ninguna para este criterio. La medición es diagnóstica: no implica que el servicio aplique Platt (decisión de arquitectura separada).
-- **Siguiente acción única:** usar estos valores en la nota de calibración cuando se autorice editar notas, citando el JSON ejecutado.
+- **Estado:** **CERRADO para medición diagnóstica del candidato exacto**; no constituye promoción a producción.
+- **Candidato y protocolo:** `s08_meta_logistic_oof__63aa74ef74ed`, manifiesto canónico `s08@e18` con 19 features; config `bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066`; dataset SHA-256 `c031d4b8…`; Platt `LogisticRegression(C=1.0)` sobre score crudo, ajustado una sola vez con 4.595 filas de `val_select`. Parámetros fijados: a=5,3678543658746705, b=−5,303467052034632. Confirmación existente de 3.064 filas, 156 fraudes; test sellado no usado y umbral no reajustado.
+- **Métricas existentes:** Brier 0,042935624679956444 → 0,02390566059000845; ECE 0,054433687575846545 → 0,016014060556363924 (10 bins de anchura igual en [0,1]); PR-AUC 0,8525123091244563 antes y después; ROC-AUC 0,9761467040524814 invariante.
+- **Distribución y diagnóstico:** las distribuciones raw y calibrada por `val_select`/`val_confirm`, cuantiles e histogramas se registran en `evidence/finalizacion/RM-05/distribucion_scores.json`, desde las predicciones persistidas con hash verificado. En `val_confirm`, 2.799/3.064 scores calibrados (91,35 %) caen en [0,0,1); los bins [0,6,1] están vacíos y el máximo es 0,5161. La calibración comprime el rango hacia scores bajos; no se probaron calibradores sucesivos.
+- **Persistencia:** `evidence/finalizacion/RM-05/platt_s08_e18.joblib`, SHA-256 `7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb`. El servicio de contenedor incluye scikit-learn y joblib en `requirements.txt`; el artefacto se cargó en ese entorno de laboratorio y `predict_proba` reprodujo la transformación fijada. No hay evidencia de que el servicio real cargue/aplique este calibrador.
+- **Hashes y evidencia:** medición `evidence/finalizacion/medicion_C041_platt_s08_e18.json` (actualizada con rutas de persistencia/distribución); predicciones base SHA-256 `295883458ae40183d9b388a00fc579bd74a92f6eed36c78a388dfeec70b175bb`. Script reproducible: `evidence/finalizacion/RM-05/persistir_platt_rm05.py`.
+- **Condición de promoción pendiente:** validar el shift de score entre OOF y el camino real de serving y decidir/implementar si el runtime aplica Platt. La caída de ECE no resuelve por sí sola esa condición.
 
 ### C-042 — Latencia de la cascada completa
 
