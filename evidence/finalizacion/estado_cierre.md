@@ -33,7 +33,7 @@
 | C-042 | **BLOQUEADO_DEPENDENCIA_RUNTIME** | Falta persistir e integrar el meta-modelo `s08@e18`; preflight sin solicitudes en `RM-20/` |
 | C-043 | **CERRADO para release y alcance medidos** | C-082: backend+ML, release 3.0.0, 240 solicitudes a concurrencias 1/5/10; `s08@e18` no integrado |
 | C-044 | **CERRADO** | Efecto incremental medido en factorial velocity 24 h × `is_cold_start`; coste sigue siendo supuesto |
-| C-045 | BLOQUEADO_INPUT_EXTERNO | No hay datos operativos con etiquetas maduras, cobertura ni denominadores reales |
+| C-045 | **Instrumentación PARCIAL; baseline BLOQUEADO_INPUT_EXTERNO** | Agregado backend compilado; faltan tráfico y etiquetas operativas representativas |
 
 ---
 
@@ -185,12 +185,11 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 
 ### C-045 — Referencias operativas
 
-- **Criterio:** valores de referencia de drift, prevalencia, ratio FP y cold start en operación, con periodo, denominadores y cobertura conocidos.
-- **Evidencia exacta:** `zerofraude-informes/notas/18_referencias_operativas_drift_prevalencia_fp_cold_start.md` (§1: no hay tráfico operativo, `fraud_analyses` sin columna de etiqueta confirmada, `/metrics` con 4 contadores y 5 percentiles; §5: trece `[[FALTA]]`). Auditoría #6 AR-10.
-- **Hash/versión:** sin artefacto operativo versionado; el lote sintético `c031d4b8…` y la traza `evidence/release_unico/` están explícitamente excluidos como sustituto.
-- **Alcance medido:** instrumentación en código (18 campos en `fraud_analyses`, `AlertService.reviewAlert`, `StatisticsController`, `/metrics`) sin filas reales de operación.
-- **Brecha restante:** no hay etiquetas maduras, cobertura de revisión, denominadores reales ni serie operativa. Es un dato externo que el repositorio no puede generar; instrumentar código no sustituye a recoger datos.
-- **Siguiente acción única:** instrumentar drift, prevalencia, ratio FP y cold start en `/metrics` y recoger una ventana operativa de 30 días con etiquetas maduradas a 7 días antes de publicar referencias.
+- **Criterio:** establecer referencias operativas de drift, prevalencia, FPR y cold start con periodo, denominadores, madurez y cobertura conocidos.
+- **Instrumentación implementada:** `GET /api/v1/statistics/operational-observability` agrega solo registros LIVE, sin IDs/PII: transacciones recibidas/analizadas/no analizadas, cobertura, cold start true/false/unknown, histograma de score, bandas, versiones, disponibilidad de señales, decisiones/cobertura de revisión. Las tasas con denominador cero y métricas no calculables se devuelven nulas. Los timestamps y denominadores exactos, sesgo de alertas y limitaciones de drift se describen en `evidence/finalizacion/RM-22-25/instrumentacion_y_baseline.md`.
+- **Validación:** `mvn -q -DskipTests compile` desde `fraud-detection-backend/` terminó con código 0. No se ejecutaron pruebas. La compilación acredita código, no despliegue.
+- **Baseline:** **BLOQUEADO_INPUT_EXTERNO**. La búsqueda del repositorio no encontró filas de operación con etiquetas maduras. El dataset sintético y C-082/E2E no se usan como sustitutos. Prevalencia, FPR poblacional, madurez de etiquetas e índices de drift permanecen nulos/no calculados; las decisiones de alerta no representan muestra de población porque las alertas se limitan a bandas seleccionadas.
+- **Próximo insumo:** extracto LIVE con denominadores reconciliables, cobertura por banda, labels maduros representativos (incluida población no alertada o muestreo probabilístico), fechas/regla de maduración aprobadas y baseline versionado de score/features. No se toma “7 días” de la nota 18 como regla acordada.
 
 ---
 
@@ -206,10 +205,11 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 
 ## 5. Estado de edición
 
-- No se han modificado `zerofraude-informes/notas/` ni `zerofraude-informes/informe/`.
+- No se han modificado `zerofraude-informes/notas/` ni `zerofraude-informes/informe/`; su consolidación queda para Prompt 9.
 - No se han modificado archivos de `zerofraude-informes/fuentes/`.
 - No se han reajustado umbrales mirando `val_confirm`; no se ha usado el test sellado.
 - No se instalaron paquetes ni se cambiaron versiones; no se añadió una suite de pruebas nueva.
 - Código modificado para RM-01: `fraud_detection_ml/src/features/temporal_features.py`, `src/behavioral/profile.py`, `src/behavioral/profiler.py` y `src/inference/service.py`; copias y hashes antes/después en `evidence/finalizacion/RM-01/`.
 - Artefactos nuevos en `evidence/finalizacion/RM-01/`: `config_e18.yaml`, `verificar_paridad.py`, `comparar_corridas.py`, `paridad_velocity.json`, `comparacion_controlada.json`, `comparacion_features.csv`, `cambios_velocity_train.csv`, `discrepancias_serving_antes.csv`, `lab_runs_antes/` y `lab_runs_despues/`.
+- C-045: agregado de observabilidad en `fraud-detection-backend/` y especificación `evidence/finalizacion/RM-22-25/instrumentacion_y_baseline.md`; los cambios ajenos preexistentes del backend no forman parte del alcance deliberado.
 - Otros artefactos de esta carpeta, creados en tareas anteriores: `evidence/finalizacion/estado_cierre.md`, `evidence/finalizacion/manifiesto_candidato.md` y `evidence/finalizacion/medicion_C041_platt_s08_e18.json`.
