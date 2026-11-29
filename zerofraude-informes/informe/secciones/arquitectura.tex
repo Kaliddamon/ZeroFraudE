@@ -48,10 +48,14 @@ del propio artefacto (\texttt{behavior\_profiles.pkl}, cuyo hash se registra en
 el manifiesto): no está separado del modelo ni se comparte mediante un registro
 de eventos. La separación del estado en un directorio por versión, con
 escritura atómica y registro \emph{append-only} entre réplicas, es una decisión
-de diseño adoptada para el remediado, no una propiedad del release medido; la
-paridad de la semántica de velocity entre entrenamiento y serving, con el filtro
-anti-envenenamiento limitado al perfil agregado, permanece como hipótesis sin
-medir en un artefacto publicado `[[FALTA: re-medir RM-01]]`.
+de diseño adoptada para el remediado, no una propiedad del release medido. La
+semántica de velocity quedó igualada y verificada en la medición controlada
+(dataset sintético canónico, candidato \texttt{e18}, \texttt{val\_select} y
+\texttt{val\_confirm}, coste supuesto FP=USD~5/FN=USD~150): 0/30.379 filas y
+0/182.274 pares sin diferencia batch/serving con historial no vacío. Los
+perfiles publicados siguen cayendo al fallback \texttt{recent\_*}; su
+reconstrucción para despliegue queda pendiente
+`[[FALTA: reconstrucción de perfiles y verificación en serving]]`.
 % [C-023] [C-026] [C-030] [C-033] [C-038] [C-079]
 Estas decisiones corrigen defectos medidos sobre el release auditado: el
 estado vivo ocupaba el 86,8 \% del release y, con cuatro escritores
@@ -77,27 +81,26 @@ El backend declara una política de indisponibilidad: la transacción no
 analizada se marca, se alerta al operador y el reintento tiene presupuesto
 de tiempo.
 % [AR-09]
-El modelo de coste (USD~5 por falso positivo y USD~150 por fraude no
-detectado) se declara como supuesto explícito, versionado y separado de la
-regla de decisión; la comparación de candidatos no se apoya en él, y se
-ejecuta con los valores del modelo de coste adoptado.
+El modelo de coste (FP=USD~5, FN=USD~150) se empleó para seleccionar umbrales
+en laboratorio y se declara como supuesto no validado, sin derivación
+operativa `[[FALTA: costes de negocio verificados]]`.
 % [C-061] [C-039]
 
 La observabilidad ampliada ---score base y meta, calibración, shift, cold
 start, prevalencia y PSI por columna, con canal de etiquetas maduradas--- es una
-decisión de diseño adoptada. El código servido expone en \texttt{/metrics}
-contadores de solicitudes, distribución de bandas y p50/p95 sobre una ventana
-de 1000 muestras; no pública esas señales `[[FALTA: re-medir RM-22/24/25]]`.
-La corrida registró ese endpoint con una sola inferencia y su distribución de
-bandas.
-% [C-032] [C-031] [C-045] [C-082]
+decisión de diseño adoptada. El agregado
+\texttt{GET} \url{/api/v1/statistics/operational-observability} está
+implementado y compilado: solo registros LIVE, sin identificadores, con coberturas y
+denominadores conocidos; la cobertura de features y la etiqueta madura se
+devuelven como no calculables, nunca como cero. No constituye una línea base
+`[[FALTA: línea base con tráfico y etiquetas maduras]]`.
+% [C-032] [C-031] [C-045]
 
 Las magnitudes del release auditado fijan el punto de partida de la
 remediación: la latencia de decisión era de 121--173 ms de mediana (p95 de
 178--252 ms), con el 61,8 \% del tiempo en la conversión de fechas elemento
-a elemento, y una capacidad de 5--8 decisiones por segundo; el coste de la
-cascada no domina esa latencia (el IF añade 7,69 ms y el meta-modelo 0,18 ms
-por decisión) `[[FALTA: re-medir RM-18/RM-20]]`.
+a elemento, y una capacidad de 5--8 decisiones por segundo; el IF añadía 7,69 ms
+y el meta-modelo 0,18 ms por decisión.
 % [C-024] [AR-07, AR-08] [C-072]
 El flujo integrado de \texttt{3.0.0}, medido sobre el mismo release de la
 traza y sin cambios de código intermedios, registró 0~\% de errores en 720
@@ -105,22 +108,23 @@ solicitudes: a concurrencia~1, p50 67,8~ms, p95 88,9~ms y 14,20 dec/s; a 5,
 p50 238,5~ms, p95 322,1~ms y 20,11 dec/s; a 10, p50 463,6~ms, p95 686,1~ms y
 20,75 dec/s. Cada nivel partió de una base limpia, con 20 solicitudes de
 calentamiento excluidas y 240 medidas (3 $\times$ 80), y el cuantil se calculó
-por interpolación lineal `[[FALTA: re-medir RM-21]]`.
-% [C-082]
-Para el candidato \texttt{e18'} evaluado en laboratorio sobre
-\texttt{val\_confirm}, se reportaron PR-AUC 0,8384 frente a 0,8515 de
-\texttt{e18}, coste USD~3.400 frente a USD~3.195, precisión 0,2517 frente a
-0,5187 y recall 0,9487 frente a 0,8910. Por tanto, \texttt{e18'} no supera a
-\texttt{e18} en esa partición; estas cifras no están verificadas para el
-release remediado.
+por interpolación lineal; este es el alcance C-043.
+% [C-082] [C-043]
+En la ruta aislada de laboratorio, con \texttt{s08@e18} cargado en un runtime
+independiente de \texttt{app.py} y 240 solicitudes por nivel en concurrencia
+1/5/10, el p50 con Platt desactivado fue de 4.802,5/22.830,7/45.574,4~ms; con
+Platt activado, de 4.696,5/24.605,2/44.682,7~ms. Hubo 14 timeouts a
+concurrencia~10 y no hay SLO aprobado: no se emite juicio de aceptabilidad ni
+se traslada la cifra al camino productivo.
+% [C-042]
+El brazo factorial sin velocity~24~h y con \texttt{is\_cold\_start} registró en
+\texttt{val\_confirm} PR-AUC 0,8384, precisión 0,2517 y recall 0,9487, con
+coste supuesto USD~3.400 (dataset sintético; FP=USD~5/FN=USD~150 no validado).
+No es un efecto aislado de \texttt{is\_cold\_start}.
 % [C-044]
-El meta-modelo se calibra con Platt sobre \texttt{val\_select} y se evalúa en
-\texttt{val\_confirm} (nunca usada para ajustar). Para \texttt{e18'} se
-reportaron en laboratorio Brier de 0,1845 a 0,0338 y ECE de 0,2766 a 0,0403
-tras Platt (10 bins sobre $[0,1]$), sin alterar el ranking (PR-AUC 0,8320);
-estos valores tampoco están verificados para el release remediado
-`[[FALTA: re-medir RM-05]]`.
-% [C-041]
-La re-verificación del shift
-OOF$\leftrightarrow$serving es condición previa declarada para producción.
-% [C-067] [C-041] [C-066]
+El calibrador Platt de \texttt{s08@e18} (19 features, ajustado en
+\texttt{val\_select}, confirmado en \texttt{val\_confirm}) redujo Brier de
+0,042936 a 0,023906 y ECE de 0,054434 a 0,016014 sin alterar PR-AUC (0,852512).
+Es diagnóstico: no hay evidencia de carga en el servicio ni de cierre del shift
+OOF$\leftrightarrow$serving `[[FALTA: promoción a runtime y shift verificados]]`.
+% [C-041] [C-067]

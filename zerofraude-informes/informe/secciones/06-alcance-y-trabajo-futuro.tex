@@ -3,8 +3,13 @@
 \section{Alcance y trabajo futuro}
 
 Las métricas de modelo son de laboratorio sintético, no generalizables a
-tráfico real. C-038/C-044 son mediciones controladas; C-040/C-041, diagnósticos
-de `s08@e18` no servido. C-082 mide release 3.0.0 en un nodo y prueba breve,
-no carga sostenida ni `s08@e18`. Costes y baseline operativa requieren datos
-externos maduros; la instrumentación agregada no constituye una línea base.
+tráfico real. C-038 y C-044 son mediciones controladas sobre el dataset
+sintético con coste supuesto FP=USD~5/FN=USD~150; C-040 y C-041 son diagnósticos
+de \texttt{s08@e18} no servido, con decisión de política pendiente. C-042 quedó
+medido con el candidato cargado en un \emph{runtime} aislado, sin SLO aprobado
+ni integración en \texttt{app.py}; C-043 se cierra solo para el release
+\texttt{3.0.0} y el alcance C-082 (un nodo, 240 solicitudes por nivel). C-039 y
+la línea base de C-045 siguen bloqueados por datos externos; la instrumentación
+agregada no constituye una línea base. La reconstrucción de perfiles y el shift
+OOF$\leftrightarrow$serving permanecen como trabajo futuro separado.
 % [C-038] [C-039] [C-040] [C-041] [C-042] [C-043] [C-044] [C-045] [C-061] [C-076] [C-077] [C-082]

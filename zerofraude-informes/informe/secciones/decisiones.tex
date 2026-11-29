@@ -46,9 +46,11 @@ reproducibles en serving), refutada: el perfil se persiste y la semántica
 real del historial de serving borra el 78,57 \% de las ráfagas.
 % [FE-009, D-10] [C-016, C-017] [AR-05]
 La auditoría controlada igualó la semántica de historial entre batch y serving
-y verificó paridad; el efecto se midió en el dataset sintético con la misma
-partición temporal, semilla y configuración. El resultado se limita a ese
-protocolo y no demuestra rendimiento operacional.
+y verificó 0/30.379 filas y 0/182.274 pares de diferencia con historial no
+vacío; el efecto se midió en el dataset sintético canónico, con candidato
+\texttt{e18}, \texttt{val\_select}/\texttt{val\_confirm}, semilla y configuración
+comunes y coste supuesto FP=USD~5/FN=USD~150. El resultado se limita a ese
+protocolo; la reconstrucción de perfiles para despliegue queda aparte.
 % [AUTOR-04] [C-038]
 
 \subsection{Cold start}
@@ -63,8 +65,11 @@ La arquitectura final lo trata una sola vez: \texttt{is\_cold\_start} entra
 al vector del modelo base, el meta-modelo no lo re-pondera (doble conteo) y
 los pesos de fusión cold (0,85/0,15/0,00) se retiran del camino de decisión.
 La ablación factorial encontró un efecto de cold start dependiente de incluir
-las tres features de velocity de 24 h; no establece una mejora universal ni
-cambia la decisión editorial.
+las tres features de velocity de 24 h (con ellas, $\Delta$PR-AUC $+0{,}042373$
+y coste supuesto $-100$~USD; sin ellas, $-0{,}003476$ y $+245$~USD), sobre el
+dataset sintético, \texttt{val\_select}/\texttt{val\_confirm} y coste
+FP=USD~5/FN=USD~150 no validado. No establece una mejora universal ni cambia la
+decisión editorial.
 % [C-035] [AUTOR-DEC-A] [C-044]
 
 \subsection{Target encoding}
@@ -93,6 +98,6 @@ el coste separan la decisión.
 % [C-006] [D-14]
 Se adopta la cascada \texttt{s08@e18} con \texttt{is\_cold\_start} como
 entrada del base, por compatibilidad con la regla de decisión y
-criterios no económicos documentados;
-\texttt{s06} no se promueve con los números publicados.
-% [AUTOR-DEC-B] [AUTOR-DEC-A] [C-034] [C-064] [C-073]
+criterios no económicos documentados; no está integrada en el release
+\texttt{3.0.0} medido. \texttt{s06} no se promueve con los números publicados.
+% [AUTOR-DEC-B] [AUTOR-DEC-A] [C-034] [C-064] [C-073] [C-042]

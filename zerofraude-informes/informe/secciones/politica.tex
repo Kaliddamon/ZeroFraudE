@@ -6,22 +6,34 @@
 La política de decisión convierte el score en acciones: una función de coste
 elige el punto de operación y unas bandas de riesgo asignan la acción.
 
-El supuesto FP=$5/FN=$150 carece de derivación operativa y el ranking
-económico depende de él. No se localizaron tiempos de revisión, pérdidas netas,
-recuperaciones ni acciones por banda verificables; no se afirma un coste
-empresarial validado.
+El supuesto FP=USD~5/FN=USD~150, sin derivación operativa, se usó para elegir
+umbrales en laboratorio sobre el dataset sintético: selección en
+\texttt{val\_select} y confirmación en \texttt{val\_confirm}. No hay tiempos de
+revisión, bloqueos legítimos, pérdidas netas ni acciones por banda verificables;
+no se afirma un coste empresarial validado
+`[[FALTA: paquete operativo RM-03-DATOS-01]]`.
 % [C-039] [C-061] [CR-01, CR-02, CR-07]
 
-Serving alerta HIGH/CRITICAL para revisión; LOW/MEDIUM no alertan y no existe
-bloqueo automático. El umbral crudo 0,4802 pertenece a un análisis previo y
-no debe mezclarse con la regla calibrada posterior.
-% [C-029] [C-063] [C-064]
-En \texttt{s08@e18}, el umbral Platt único se seleccionó en \texttt{val\_select}; en
-\texttt{val\_confirm} obtuvo precisión 0,4930, recall 0,9038 y FPR 0,04986. El coste
-USD~2.975 conserva FP=$5/FN=$150 como supuesto. El umbral cae en MEDIUM, que
-serving no alerta: es una medición de laboratorio, no una política desplegada.
+Serving clasifica el score crudo con las bandas 3.1.1 y alerta HIGH/CRITICAL
+para revisión; LOW/MEDIUM no alertan y no existe bloqueo automático. La regla
+calibrada no gobierna el servicio: es diagnóstico de laboratorio. El umbral
+crudo 0,4802 pertenece a un análisis previo y no debe mezclarse con la regla
+calibrada posterior.
+% [C-029] [C-063] [C-064] [C-040]
+
+Para \texttt{s08@e18}, Platt se ajustó una sola vez en \texttt{val\_select} y se
+confirmó una vez en \texttt{val\_confirm} (3.064 filas, 156 fraudes): con score
+calibrado $\geq 0{,}06146311185902115$ se obtuvieron 286 alertas, precisión
+0,4930, recall 0,9038, FPR 0,04986, PR-AUC 0,852512, Brier 0,023906 y coste
+supuesto USD~2.975. El umbral cae en MEDIUM, que serving no alerta; por
+monotonicidad equivale a 0,4801885266 en score crudo del mismo \emph{run}. La
+ficha única ofrece dos opciones a Producto/Riesgo, con Finanzas, y el estado es
+`BLOQUEADO\_DECISION\_PRODUCTO`: no se ha modificado umbral, acción ni contrato.
 % [C-040] [C-039]
-Platt se ajustó una vez para el candidato congelado; la confirmación mejora
-Brier/ECE y conserva PR-AUC, con concentración de scores en valores bajos.
-Es diagnóstico de laboratorio, no prueba de calibración en serving ni promoción.
+
+La calibración redujo Brier y ECE y conservó el ranking en ese candidato, pero
+no demuestra aplicación en \emph{runtime} ni cierra el shift
+OOF$\leftrightarrow$serving. La promoción al \emph{runtime} y la validación del
+shift se registran por separado y siguen pendientes
+`[[FALTA: promoción y shift verificados]]`.
 % [C-041] [C-067]

@@ -3,7 +3,7 @@
 ## 1. Estado de marcadores pendientes (no ocultados)
 
 ### Contenido pendiente de verificación
-Los costes operativos y la línea base de prevalencia, FPR y drift siguen pendientes de insumos externos (C-039, C-045). La latencia de `s08@e18` servido sigue bloqueada por integración del meta-modelo (C-042). C-043 se cierra solo para release 3.0.0 y el alcance C-082; C-038 y C-044 son resultados controlados sintéticos; C-040 y C-041 son diagnósticos de laboratorio, sin promoción a producción. El inventario y próximos insumos están en `notas/99_pendientes_remediacion.md` y `evidence/finalizacion/estado_cierre.md`. La evidencia mixta C-076…C-078 se conserva como sensibilidad, no estimación de falsos positivos.
+Los costes operativos y la línea base de prevalencia, FPR y drift siguen en `BLOQUEADO_INPUT_EXTERNO` (C-039 y baseline de C-045). C-042 tiene la medición técnica cerrada con `s08@e18` cargado en un runtime aislado de laboratorio, pero el camino de `FraudDetectionService`/`app.py` conserva `BLOQUEADO_DEPENDENCIA_RUNTIME`. C-040 cerró su medición y mantiene `BLOQUEADO_DECISION_PRODUCTO`; C-041 separa el diagnóstico Platt cerrado de la promoción y el shift pendientes. C-043 se cierra solo para release 3.0.0 y el alcance C-082; C-038 y C-044 son resultados controlados sintéticos con coste supuesto. La instrumentación de C-045 es parcial y no constituye línea base. Cada cifra declara dataset, candidato, partición y etiqueta de coste; el inventario y los próximos insumos están en `notas/99_pendientes_remediacion.md` y `evidence/finalizacion/estado_cierre.md`. La evidencia mixta C-076…C-078 se conserva como sensibilidad, no estimación de falsos positivos.
 
 ### Etiquetas RM en fuentes LaTeX
 Ninguna. Todas las etiquetas `RM-xx` y `RM-NAR-xx` fueron eliminadas del texto y de los comentarios LaTeX. La trazabilidad se conserva únicamente con IDs `C-xxx` y referencias a `notas/` y `evidence/`.
@@ -73,13 +73,13 @@ Ninguna. Todas las etiquetas `RM-xx` y `RM-NAR-xx` fueron eliminadas del texto y
 pdflatex main.tex → bibtex main → pdflatex main.tex ×2
 ```
 
-### Métricas del PDF (ZeroFraudE_informe.pdf)
+### Métricas del PDF (main.pdf, compilado desde `zerofraude-informes/informe/`)
 | Propiedad | Valor | Requisito IEEE | Estado |
 |-----------|-------|----------------|--------|
 | Páginas | 6 | Máximo 6 incl. referencias | ✓ |
 | Tamaño de página | 612 × 792 pts (US Letter) | US Letter | ✓ |
 | Rotación | 0 | 0 | ✓ |
-| Tamaño archivo | 236,547 bytes | — | — |
+| Tamaño archivo | 234.474 bytes (`pdfinfo`, compilación de esta consolidación) | — | — |
 | Productor | MiKTeX pdfTeX-1.40.29 | — | — |
 | Fuentes incrustadas | Todas (14 fuentes, emb=yes) | Todas incrustadas | ✓ |
 | Metadatos Título | No establecido | Recomendado | ⚠️ Pendiente manual |
@@ -133,7 +133,7 @@ IEEEtran no establece metadatos de Título/Autor en el PDF por defecto. Para agr
 |-----------|--------|-----------|
 | Toda cifra con ID `% [C-xxx]` | ✓ | Todas las afirmaciones tienen comentario de trazabilidad |
 | ID de nota de origen citado | ✓ | Formato `% [C-xxx] [nota/ID]` |
-| Cifras pendientes descritas sin marcadores | ✓ | Prosa acotada y trazada; insumos faltantes en notas/99 y estado común (C-039, C-042, C-045) |
+| Cifras pendientes descritas sin marcadores | ✓ | Prosa acotada y trazada; `BLOQUEADO_INPUT_EXTERNO` (C-039, baseline C-045), `BLOQUEADO_DECISION_PRODUCTO` (C-040) y `BLOQUEADO_DEPENDENCIA_RUNTIME` (C-042, camino productivo) en notas/99 y estado común; C-042 medido solo en runtime aislado |
 | Sin superlativos sin respaldo | ✓ | "única ventaja defendible" → "una ventaja defendible" |
 | Sin afirmaciones de "mejora" sin intervalo | ✓ | Todas las mejoras tienen IC o se marcan como indistinguibles |
 
@@ -154,7 +154,8 @@ El usuario debe verificar manualmente lo siguiente descargando la plantilla ofic
 ### Archivos de entrega
 | Archivo | Ruta | Descripción |
 |---------|------|-------------|
-| PDF del informe | `zerofraude-informes/informe/ZeroFraudE_informe.pdf` | Versión compilada, 6 páginas, US Letter |
+| PDF verificado de esta consolidación | `zerofraude-informes/informe/main.pdf` | Compilado el 29-11-2026 desde `main.tex`, 6 páginas, US Letter, 234.474 bytes (`pdfinfo`) |
+| Copia de entrega previa | `zerofraude-informes/informe/ZeroFraudE_informe.pdf` | 6 páginas, US Letter, 236.547 bytes; generada el 19-11-2026, no refleja esta consolidación: actualizarla manualmente antes del envío |
 | Fuentes ZIP | `zerofraude-informes/informe/ZeroFraudE_informe_sources.zip` | main.tex, secciones/, figuras/, refs.bib |
 | Checklist | Este documento | Cumplimiento IEEE y items pendientes |
 
@@ -176,6 +177,6 @@ El usuario debe verificar manualmente lo siguiente descargando la plantilla ofic
 - **Rendimiento**: la misma huella se midió sin cambios de código, con base limpia y 20 solicitudes de calentamiento excluidas por nivel, 240 solicitudes por concurrencia y cuantil por interpolación lineal; p50/p95 de 67,8/88,9 ms a 1 (14,20 dec/s), 238,5/322,1 ms a 5 (20,11 dec/s) y 463,6/686,1 ms a 10 (20,75 dec/s), sin errores (ID C-082).
 - **Referencias**: Auditadas el 20-11-2026 por DOI/Crossref y URL abierta; registro en `evidence/release_unico/verificacion_referencias.md` (ID C-083).
 - **Carga mixta (evidencia anterior)**: 12 filas fraudulentas y 12 no fraudulentas; con timestamp nocturno de corrida las 24 recibieron la banda CRITICAL (confusor `is_night`), y con timestamp diurno las no fraudulentas puntuaron LOW sin alertas y las fraudulentas generaron cinco alertas. No se interpreta como estimación de falsos positivos (IDs C-076, C-077, C-078); el resumen y el abstract usan la corrida de cierre, no esta serie.
-- **Contenido pendiente**: costes operativos y baseline de observabilidad requieren insumos externos; latencia de s08 requiere integración. C-038, C-040, C-041, C-043 y C-044 tienen solo el alcance de laboratorio/release explicitado en el registro común.
+- **Contenido pendiente**: costes operativos y baseline de observabilidad requieren insumos externos (C-039, C-045); la política de C-040 espera decisión A/B; la promoción y el shift de C-041 siguen separados y pendientes; el camino productivo de C-042 conserva `BLOQUEADO_DEPENDENCIA_RUNTIME`. C-038, C-040, C-041, C-042, C-043 y C-044 tienen solo el alcance de laboratorio/runtime aislado/release explicitado en el registro común.
 - **Metadatos PDF**: Título/Autor no incrustados (limitación IEEEtran, revisar manualmente)
 - **Estado del repositorio**: rama `master`; el commit de cierre queda registrado en el historial de Git

@@ -5,6 +5,7 @@
 **Fuente de verdad:** repositorio y artefactos existentes, no el historial del chat.
 **Regla:** una corrida, nota o JSON existente no cierra por sí sola; se compara su alcance con el criterio de cierre. Las corridas fallidas se conservan, se etiquetan como fallidas y no se usan como resultado.
 **Unidad de porcentaje:** toda discrepancia se expresa con numerador, denominador y unidad (`filas` = transacciones; `pares` = transacción × feature de velocity).
+**Convención de cifras:** cada cifra publicada declara dataset, candidato, partición y etiqueta de coste. El dataset canónico es `fraud_detection_ml/data/raw/synthetic_transactions.csv` (SHA-256 `c031d4b8…`) cuando no se indique otro; la etiqueta de coste es `supuesto FP=USD~5 / FN=USD~150, no validado por C-039` o `no aplica` para mediciones sin importes. Ninguna cifra de latencia lleva etiqueta de coste.
 **Estado terminal de la decisión C-040 (política de serving):** `decisión externa pendiente` (`BLOQUEADO_DECISION_PRODUCTO`). No existe decisión aplicada; el servicio no se ha modificado. Registro único: `evidence/finalizacion/RM-04/decision_producto_pendiente.md`. Los demás estados blocked del archivo (C-039, C-042, C-045) son dependencias propias, no decisiones alternativas de C-040.
 
 ---
@@ -27,11 +28,11 @@
 
 | ID | Clasificación | Brecha que impide cerrar |
 |---|---|---|
-| C-038 | **CERRADO** | Ninguna para el criterio de medición controlada; queda documentado el trabajo de despliegue de perfiles descrito en §2.5. |
+| C-038 | **CERRADO** | Ninguna para el criterio de medición controlada; reconstrucción de perfiles/fallback de serving pendiente si aún aplica al despliegue (§2.5). |
 | C-039 | **BLOQUEADO_INPUT_EXTERNO** | Sin datos operativos nuevos en la búsqueda única del 29-11-2026; solicitud única `RM-03-DATOS-01` en `RM-03/inputs_negocio_requeridos.md` |
 | C-040 | **MEDICIÓN CERRADA; `BLOQUEADO_DECISION_PRODUCTO`** | Decisión A/B pendiente de Producto/Riesgo (Finanzas para coste); ficha única emitida; política de serving sin cambiar |
 | C-041 | **CERRADO** | Ninguna para el criterio declarado |
-| C-042 | **CERRADO para medición técnica en laboratorio** | Sin brecha para la medición aislada; sin SLO aprobado y sin decisión de política productiva |
+| C-042 | **CERRADO para medición técnica con `s08@e18` cargado en runtime aislado; `BLOQUEADO_DEPENDENCIA_RUNTIME` para el camino productivo** | Sin brecha para la medición aislada; integración en `FraudDetectionService`/`app.py` no realizada y sin SLO aprobado |
 | C-043 | **CERRADO para release y alcance medidos** | C-082: backend+ML, release 3.0.0, 240 solicitudes a concurrencias 1/5/10; `s08@e18` no integrado |
 | C-044 | **CERRADO** | Efecto incremental medido en factorial velocity 24 h × `is_cold_start`; coste sigue siendo supuesto |
 | C-045 | **Instrumentación PARCIAL; baseline BLOQUEADO_INPUT_EXTERNO** | Agregados LIVE verificados en código; feature coverage y etiqueta madura no calculables; faltan tráfico y etiquetas operativas representativas |
@@ -158,8 +159,8 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 
 ### C-042 — Latencia de la cascada final
 
-- **Estado:** **CERRADO para la medición técnica de `s08@e18` en la ruta aislada de laboratorio**. No promueve el candidato ni evalúa calidad predictiva.
-- **Criterio cumplido:** ruta completa `POST /predict` → preparación de features → modelo base → Isolation Forest → meta-modelo → Platt opcional → política de referencia → serialización → HTTP, con manifiesto único `s08_e18_lab/0.1.0` SHA-256 `27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8`. `app.py` no registra esta ruta; `production_policy_active=false`.
+- **Estado:** **CERRADO para la medición técnica con `s08@e18` cargado en un runtime aislado de laboratorio** (`INTEGRADO_EN_LAB`). No promueve el candidato, no evalúa calidad predictiva y no equivale a integración productiva. El camino de `FraudDetectionService`/`app.py` conserva el bloqueo exacto `BLOQUEADO_DEPENDENCIA_RUNTIME`.
+- **Criterio cumplido:** ruta completa `POST /predict` → preparación de features → modelo base → Isolation Forest → meta-modelo → Platt opcional → política de referencia → serialización → HTTP, con manifiesto único `s08_e18_lab/0.1.0` SHA-256 `27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8`. La carga se ejecutó en `servidor_s08_lab.py` con `lab_s08_runtime.py`; `app.py` no registra esta ruta y `production_policy_active=false`. El estimador meta exacto ya estaba persistido en `runs_root/fusion_studies/<base_run_id>/`; el preflight anterior `preflight_bloqueo.json` revisó solo la carpeta del run candidato (`runtime_loads_meta_model=false`, `candidate_run_dir_contains_persisted_meta_model=false`, `requests_sent=0`) y su `reason_to_stop` literal se conserva: «No ejecutar una carga sobre e18/3.0.0: no satisface el criterio s08@e18. Reanudar solo después de persistir e integrar el meta-modelo exacto y publicar manifiesto de hashes». Ese bloqueo sigue vigente para servir por `FraudDetectionService`.
 - **Preflight:** `evidence/finalizacion/RM-20/medicion_s08/preflight_s08.json` registró `passed=true` y `benchmark_requests_sent=0` antes de autorizar la carga. Confirmó base `a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47`, IF `7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c`, meta `cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915`, módulo `8cc5cd4eac95e8d4249d8fbc6a6551da26e6558138ad892e295e96ad116ac69c`, 19 features y 4 entradas del meta en orden, y versiones del entorno.
 - **Diseño ejecutado:** 20 calentamientos excluidos y 240 solicitudes medidas por concurrencia 1/5/10, en dos configuraciones separadas sin cambiar parámetros: Platt desactivado y Platt activado. Un proceso de servidor por configuración, crudos y logs conservados. La corrida válida no requirió reintentos.
 - **Resultados HTTP** (percentiles y máximo sobre respuestas `200`; timeouts contados aparte):
@@ -176,7 +177,8 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 - **Desglose observado:** la mayor contribución al p50 provino de la preparación de features y sus señales auxiliares: 2.371,706/2.353,523 ms en concurrencia 1 y 17.154,588/16.392,118 ms en concurrencia 10 con Platt desactivado. El coste mediano de Platt fue 0,314/0,308/0,280 ms en concurrencias 1/5/10. Base, IF, meta-modelo, política, serialización, p95 y máximo por componente están en `resultados_s08.json`; el resumen validado está en `resultado_medicion_s08.md`.
 - **Timeouts y límites:** los 14 timeouts son `ReadTimeout` del cliente a 60 s en concurrencia 10; no hubo otros errores HTTP. El máximo observado no caracteriza la cola por encima de 60 s. No hay SLO aprobado, por lo que no se declara aceptabilidad. La medición no estima capacidad de producción, no usa etiquetas y no reporta precisión ni PR-AUC. No se reutilizó la latencia de `e18`/3.0.0 ni la corrida RM-20 fallida.
 - **Incidencias conservadas:** los fallos por URL relativa en `httpx` y la ejecución intermedia sin solicitudes HTTP quedan en `incidencias_s08.json`, `*_FALLIDO_URL.json` y sus logs. La reanudación única se ejecutó tras corregir y verificar la URL absoluta con una solicitud técnica fuera de los niveles medidos.
-- **Pendiente externo:** Producto/Riesgo debe decidir si integra Platt y la política productiva. Esa decisión no altera el cierre de esta medición técnica.
+- **Evidencia de integración y medición:** `evidence/finalizacion/RM-20/integracion_s08/resultado_integracion_s08.md` (`INTEGRADO_EN_LAB`, `SHIFT_OOF_SERVING_GRAVE` como impedimento de promoción) y `evidence/finalizacion/RM-20/medicion_s08/` (`metodo_s08.json`, `manifest_s08.json`, `resultados_s08.json`, `crudos_s08.json`, `resultado_medicion_s08.md`). La ruta aislada reprodujo 240/240 filas de `val_select` contra `predictions_val.csv` (sin etiquetas; `max_abs_diff = 1.1102230246251565e-16`).
+- **Pendiente externo, distinto del bloqueo de integración:** Producto/Riesgo debe decidir si integra Platt y la política productiva (C-040). Esa decisión no altera el cierre de la medición técnica ni el estado `BLOQUEADO_DEPENDENCIA_RUNTIME` del camino productivo.
 
 ### C-043 — Capacidad integrada backend + ML
 
@@ -212,7 +214,7 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 
 | Artefacto | Estado | Uso |
 |---|---|---|
-| `evidence/ml/rm20_latency.json` | Fallida: 100 errores | Excluida de C-042; no se usa para afirmar latencia |
+| `evidence/evidence/ml/rm20_latency.json` (ruta verificada; el estado anterior decía `evidence/ml/rm20_latency.json`) | Fallida: 100 errores | Excluida de C-042; no se usa para afirmar latencia |
 | `evidence/finalizacion/RM-20/medicion_s08/*_FALLIDO_URL.json` y `fallo_*` | Fallidas: URL relativa en `httpx`; cero solicitudes HTTP de benchmark | Conservadas; excluidas de las cifras de C-042 |
 | `python` global sin metadatos de LightGBM | Fallida: `PackageNotFoundError` | Excluida como intérprete de laboratorio; no invalida las mediciones del venv |
 | `evidence/finalizacion/RM-01/discrepancias_serving_antes.csv` | Sin filas por diseño | No es una corrida fallida: refleja 0 diferencias en la validación con historial solo `train_fit` (§2.4) |
@@ -221,14 +223,17 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 
 ## 5. Estado de edición
 
-- Prompt 9: notas 22 y 99, las secciones LaTeX `decisiones`, `politica`, `06-alcance-y-trabajo-futuro` y checklist de entrega actualizados para reflejar alcance por ID. Compilación final MiKTeX: `pdflatex` → `bibtex` → `pdflatex` ×2; `pdfinfo main.pdf`: 6 páginas (US Letter), dentro del máximo.
+- Consolidación del 29-11-2026: se editaron `zerofraude-informes/notas/22_registro_afirmaciones.md`, `notas/99_pendientes_remediacion.md`, las secciones LaTeX que describen arquitectura, decisiones, política y alcance (`secciones/arquitectura.tex`, `decisiones.tex`, `politica.tex`, `06-alcance-y-trabajo-futuro.tex`), `informe/checklist_entrega_IEEE.md` y este archivo. No se tocó `main.tex` ni la clase/geometría IEEEtran.
+- Verificación de rutas previa a la edición: se comprobó la existencia de los artefactos citados. Se corregieron tres rutas de `notas/99` (`rm19_if_cost.json`, `rm20_latency.json`, `rm21_capacity.json`) y una de este archivo (`rm20_latency.json`): los archivos están en `evidence/evidence/ml/`, no en `evidence/ml/`. No se inventó ningún artefacto ausente.
+- Compilación final desde `zerofraude-informes/informe/`: `pdflatex main.tex` → `bibtex main` → `pdflatex main.tex` ×2. `pdfinfo main.pdf`: **6 páginas**, 612 × 792 pts (US Letter), 234.474 bytes, dentro del máximo; sin citas sin resolver. No hizo falta recortar contenido ni tocar el formato.
 - No se han modificado archivos de `zerofraude-informes/fuentes/`.
-- No se han reajustado umbrales mirando `val_confirm`; no se ha usado el test sellado.
+- No se han reajustado umbrales mirando `val_confirm`; no se ha usado el test sellado; no se han repetido las mediciones C-038, C-043 ni C-044; no se ha vuelto a entrenar `s08@e18` ni a recalibrar Platt.
 - No se instalaron paquetes ni se cambiaron versiones; no se añadió una suite de pruebas nueva.
-- Código modificado para RM-01: `fraud_detection_ml/src/features/temporal_features.py`, `src/behavioral/profile.py`, `src/behavioral/profiler.py` y `src/inference/service.py`; copias y hashes antes/después en `evidence/finalizacion/RM-01/`.
-- Artefactos nuevos en `evidence/finalizacion/RM-01/`: `config_e18.yaml`, `verificar_paridad.py`, `comparar_corridas.py`, `paridad_velocity.json`, `comparacion_controlada.json`, `comparacion_features.csv`, `cambios_velocity_train.csv`, `discrepancias_serving_antes.csv`, `lab_runs_antes/` y `lab_runs_despues/`.
-- C-045: agregado de observabilidad en `fraud-detection-backend/` (`OperationalObservabilityService`, DTO y repositorio), contrato en `evidence/finalizacion/RM-22-25/instrumentacion_y_baseline.md` y ficha única de insumo en `evidence/finalizacion/RM-22-25/ficha_unica_insumo_operativo.md`; los cambios ajenos preexistentes del backend no forman parte del alcance deliberado. No se editó el artículo.
-- C-039: plantilla `evidence/finalizacion/RM-03/inputs_negocio_requeridos.md` actualizada con la solicitud única `RM-03-DATOS-01`, la búsqueda única del 29-11-2026 y los criterios AC-01…AC-11; notas 22/99 y artículo sin editar.
-- C-040: ficha única `evidence/finalizacion/RM-04/decision_producto_pendiente.md` emitida con `BLOQUEADO_DECISION_PRODUCTO`; dos opciones (A/B) y solicitud de aprobación de acciones. No se integró el calibrador, no se cambiaron bandas ni acciones del servicio, no se recalibró Platt, no se releyeron etiquetas de `val_confirm` para elegir regla y no se editó el artículo.
-- C-042: ruta aislada, preflight, método, resultados, crudos, logs e incidencias en `evidence/finalizacion/RM-20/medicion_s08/`; resumen ejecutivo en `resultado_medicion_s08.md`. No se modificaron `notas/` ni el artículo.
-- Otros artefactos de esta carpeta, creados en tareas anteriores: `evidence/finalizacion/estado_cierre.md`, `evidence/finalizacion/manifiesto_candidato.md` y `evidence/finalizacion/medicion_C041_platt_s08_e18.json`.
+- Código modificado en tareas anteriores para RM-01: `fraud_detection_ml/src/features/temporal_features.py`, `src/behavioral/profile.py`, `src/behavioral/profiler.py` y `src/inference/service.py`; copias y hashes antes/después en `evidence/finalizacion/RM-01/`.
+- Artefactos de RM-01: `config_e18.yaml`, `verificar_paridad.py`, `comparar_corridas.py`, `paridad_velocity.json`, `comparacion_controlada.json`, `comparacion_features.csv`, `cambios_velocity_train.csv`, `discrepancias_serving_antes.csv`, `lab_runs_antes/` y `lab_runs_despues/`.
+- C-045: agregado de observabilidad en `fraud-detection-backend/` (`OperationalObservabilityService`, DTO y repositorio), contrato en `evidence/finalizacion/RM-22-25/instrumentacion_y_baseline.md` y ficha única de insumo en `evidence/finalizacion/RM-22-25/ficha_unica_insumo_operativo.md`; los cambios ajenos preexistentes del backend no forman parte del alcance deliberado de esta consolidación.
+- C-039: `evidence/finalizacion/RM-03/inputs_negocio_requeridos.md` conserva la solicitud única `RM-03-DATOS-01`, la búsqueda única del 29-11-2026 y los criterios AC-01…AC-11; las notas 22/99 y el artículo se editaron solo para reflejar el bloqueo y su alcance.
+- C-040: `evidence/finalizacion/RM-04/decision_producto_pendiente.md` conserva `BLOQUEADO_DECISION_PRODUCTO`; dos opciones (A/B) y solicitud de aprobación de acciones. No se integró el calibrador, no se cambiaron bandas ni acciones del servicio, no se recalibró Platt ni se releyeron etiquetas de `val_confirm` para elegir regla.
+- C-042: ruta aislada, preflight, método, resultados, crudos, logs e incidencias en `evidence/finalizacion/RM-20/medicion_s08/` e integración en `RM-20/integracion_s08/`; el bloqueo exacto del camino productivo se conserva en `RM-20/preflight_bloqueo.json` y `metodo_y_bloqueo.md`.
+- Otros artefactos de esta carpeta, creados en tareas anteriores: `evidence/finalizacion/manifiesto_candidato.md` y `evidence/finalizacion/medicion_C041_platt_s08_e18.json`.
+- Commit de la consolidación: únicamente los ocho archivos editados aquí; se excluyen cambios preexistentes y cualquier archivo de `zerofraude-informes/fuentes/`.
