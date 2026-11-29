@@ -1,0 +1,116 @@
+{
+  "id": "C-042/RM-20 preflight medicion_s08",
+  "started_utc": "2026-11-29T19:26:10.967389+00:00",
+  "finished_utc": "2026-11-29T19:26:23.138162+00:00",
+  "passed": true,
+  "benchmark_authorized": true,
+  "artifact_dir": "fraud_detection_ml\\artifacts\\s08_e18_lab_0.1.0",
+  "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+  "runtime_module_sha256": "8cc5cd4eac95e8d4249d8fbc6a6551da26e6558138ad892e295e96ad116ac69c",
+  "preflight_script_sha256": "71e1223fe6daa70bf58dfc27f5e34e22b5976005f5b92654cb7b1eb150bc45a4",
+  "fixtures_sha256": "afa104373d8338927fb8b6776f7764c4d12717666507bd8ca5d6b961e1522036",
+  "git_head": "3fa583fd535b0ac10b7a715576670ff5b2d07bb0",
+  "environment": {
+    "python": "3.14.3",
+    "sklearn": "1.9.0",
+    "lightgbm": "4.7.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.2",
+    "joblib": "1.5.3",
+    "scipy": "1.18.1"
+  },
+  "platform": "Windows-11-10.0.26300-SP0",
+  "checks": [
+    {
+      "check": "manifest.sha256",
+      "ok": true,
+      "detail": "declarado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8 real=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8"
+    },
+    {
+      "check": "artifact_version",
+      "ok": true,
+      "detail": "valor=s08_e18_lab/0.1.0"
+    },
+    {
+      "check": "identidad_candidato",
+      "ok": true,
+      "detail": "run_id y config_hash del manifiesto"
+    },
+    {
+      "check": "hashes_de_artefactos",
+      "ok": true,
+      "detail": "15 archivos verificados; discrepancias=[]"
+    },
+    {
+      "check": "hash_del_codigo",
+      "ok": true,
+      "detail": "declarado=8cc5cd4eac95e8d4249d8fbc6a6551da26e6558138ad892e295e96ad116ac69c real=8cc5cd4eac95e8d4249d8fbc6a6551da26e6558138ad892e295e96ad116ac69c"
+    },
+    {
+      "check": "imagen_entorno_versiones",
+      "ok": true,
+      "detail": "versiones reales={'python': '3.14.3', 'sklearn': '1.9.0', 'lightgbm': '4.7.0', 'pandas': '3.0.5', 'numpy': '2.5.2', 'joblib': '1.5.3', 'scipy': '1.18.1'}; discrepancias={}"
+    },
+    {
+      "check": "politica_inactiva",
+      "ok": true,
+      "detail": "production_policy_active=false en raiz y en policy"
+    },
+    {
+      "check": "calibrador_desactivado",
+      "ok": true,
+      "detail": "enabled=False"
+    },
+    {
+      "check": "carga_runtime",
+      "ok": true,
+      "detail": "error=None"
+    },
+    {
+      "check": "componentes_cargados",
+      "ok": true,
+      "detail": "{\"base_type\": \"LightGBMFraudModel\", \"base_is_lightgbm\": true, \"base_feature_names\": [\"amount_log\", \"hour_sin\", \"hour_cos\", \"day_of_week\", \"is_weekend\", \"is_night\", \"user_avg_amount_30d\", \"user_std_amount_30d\", \"amount_z_score\", \"amount_ratio_to_avg\", \"is_new_device\", \"is_new_country\", \"is_new_merchant\", \"user_tx_count_30d\", \"days_since_last_tx\", \"tx_count_24h\", \"unique_merchants_24h\", \"unique_countries_24h\", \"is_cold_start\"], \"if_type\": \"FraudAnomalyDetector\", \"if_is_detector\": true, \"meta_type\": \"Pipeline\", \"meta_steps\": [\"scaler\", \"logistic\"], \"meta_n_features_in\": 4}"
+    },
+    {
+      "check": "orden_de_features_del_modelo_base",
+      "ok": true,
+      "detail": "n=19"
+    },
+    {
+      "check": "orden_de_features_del_contrato",
+      "ok": true,
+      "detail": "19 features en orden declarado"
+    },
+    {
+      "check": "orden_de_entradas_meta",
+      "ok": true,
+      "detail": "4 entradas en orden declarado"
+    },
+    {
+      "check": "fixture_sin_etiquetas",
+      "ok": true,
+      "detail": "campos inesperados=[]"
+    },
+    {
+      "check": "solicitud_tecnica_unica",
+      "ok": true,
+      "detail": "error=None"
+    }
+  ],
+  "probe_request": {
+    "transaction_id": "TX0035740",
+    "base_feature_count": 19,
+    "base_feature_order_ok": true,
+    "meta_input_order_ok": true,
+    "matrix_shape": [
+      1,
+      19
+    ],
+    "meta_score": 0.24185364678290308,
+    "calibrator_enabled": false,
+    "production_policy_active": false
+  },
+  "probe_error": null,
+  "benchmark_requests_sent": 0,
+  "note": "Sin benchmark, sin etiquetas, sin SLO. Si passed=false no se envian solicitudes de carga."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "C-042/RM-20 medicion_s08",
+  "started_utc": "2026-11-29T19:31:58.772260+00:00",
+  "candidate": {
+    "name": "s08@e18",
+    "run_id": "s08_meta_logistic_oof__63aa74ef74ed",
+    "config_hash": "bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066",
+    "base_run_id": "e18_conf_full_hygiene__96463c5d184b",
+    "base_config_hash": "96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c",
+    "dataset_sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+    "seed": 42,
+    "git_sha_of_experiment": "3654cb001a030754b8759e2d604e08243aa3d666"
+  },
+  "artifact_version": "s08_e18_lab/0.1.0",
+  "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+  "runtime_module_sha256": "8cc5cd4eac95e8d4249d8fbc6a6551da26e6558138ad892e295e96ad116ac69c",
+  "server_script_sha256": "694c0ebcc874724729cfd64301b9ce5eefad3e546f979a57e457d84dcfa8cdce",
+  "benchmark_script_sha256": "f05d81923562e7f46cdf6cdfc04d773e60a3894a2bd1fc6b0b583185a7609647",
+  "fixtures_sha256": "afa104373d8338927fb8b6776f7764c4d12717666507bd8ca5d6b961e1522036",
+  "preflight_sha256": "8bd6596f4f555a0c21f3a31ab4cd76993f41a427f19d69d93b10768753e53f67",
+  "git_head": "3fa583fd535b0ac10b7a715576670ff5b2d07bb0",
+  "code_and_images": {
+    "nota": "runtime local de laboratorio; sin imagen Docker. Se fijan versiones del interprete y dependencias como huella de entorno.",
+    "versions": {
+      "python": "3.14.3",
+      "sklearn": "1.9.0",
+      "lightgbm": "4.7.0",
+      "pandas": "3.0.5",
+      "numpy": "2.5.2",
+      "joblib": "1.5.3",
+      "scipy": "1.18.1"
+    },
+    "platform": "Windows-11-10.0.26300-SP0"
+  },
+  "diseno": {
+    "calentamiento_por_nivel": 20,
+    "calentamiento_incluido": false,
+    "solicitudes_por_nivel": 240,
+    "concurrencias": [
+      1,
+      5,
+      10
+    ],
+    "cuantiles": "numpy.percentile, interpolacion lineal (R tipo 7)",
+    "throughput": "respuestas recibidas (exitosas o no) / segundos de pared del nivel medido",
+    "timeout_cliente_s": 60.0,
+    "una_configuracion_por_corrida": "un proceso de servidor por configuracion, sin cambios de codigo ni artefactos dentro de la corrida"
+  },
+  "ruta": "HTTP POST /predict -> lab_s08_runtime.predict -> features(19) -> base -> IF -> meta(4 entradas) -> [Platt opcional] -> politica(referencia inactiva) -> serializacion -> HTTP",
+  "etiquetas": "ninguna; fixtures sin columnas de etiqueta",
+  "slo": "no definido; no se emite juicio de aceptabilidad",
+  "interpretacion": "n=240 por nivel describe la distribucion observada en este entorno; no estima capacidad de produccion ni estabilidad bajo carga sostenida"
+}

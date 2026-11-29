@@ -1,0 +1,47 @@
+{
+  "n_train": 30379,
+  "train_start": "2023-01-01T01:37:29+00:00",
+  "train_end": "2023-03-31T13:17:24+00:00",
+  "feature_list": [
+    "amount_log",
+    "hour_sin",
+    "hour_cos",
+    "day_of_week",
+    "is_weekend",
+    "is_night",
+    "user_avg_amount_30d",
+    "user_std_amount_30d",
+    "amount_z_score",
+    "amount_ratio_to_avg",
+    "is_new_device",
+    "is_new_country",
+    "is_new_merchant",
+    "user_tx_count_30d",
+    "days_since_last_tx",
+    "tx_count_24h",
+    "unique_merchants_24h",
+    "unique_countries_24h",
+    "is_cold_start"
+  ],
+  "extras": [
+    "is_cold_start"
+  ],
+  "use_scaler": false,
+  "encoder_smoothing": 10.0,
+  "window_days": 30,
+  "train_devices": 5491,
+  "history_file": "train_velocity_history.csv",
+  "history_columns": [
+    "user_id",
+    "timestamp",
+    "amount",
+    "merchant_id",
+    "country"
+  ],
+  "transformers": {
+    "imputer": "imputer.joblib",
+    "encoder": "encoder.joblib",
+    "profiler": "behavior_profiles.pkl",
+    "scaler": null
+  }
+}

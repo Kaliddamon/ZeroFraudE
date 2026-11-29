@@ -1,0 +1,57 @@
+{
+  "id": "C-042/RM-20 incidencias medicion_s08",
+  "reglas_aplicadas": "maximo un reintento tras documentar y corregir causa de infraestructura; artefactos fallidos conservados; cero solicitudes HTTP de benchmark en los intentos fallidos",
+  "intentos_fallidos": [
+    {
+      "config": "calibracion_desactivada",
+      "intento": 1,
+      "causa": "InfrastructureError: health no disponible tras 90.0s: UnsupportedProtocol: Request URL is missing an 'http://' or 'https://' protocol",
+      "diagnostico": "El cliente usaba '/health' relativo con httpx.Client sin base_url. El servidor arranco; no se envio ninguna solicitud a /predict.",
+      "solicitudes_http_predict": 0,
+      "artefactos_conservados": [
+        "fallo_calibracion_desactivada_intento_1.json",
+        "servidor_calibracion_desactivada_intento_1.log"
+      ]
+    },
+    {
+      "config": "calibracion_desactivada",
+      "intento": 2,
+      "causa": "Misma causa: el reintento automatico cambio de puerto sin corregir la URL del cliente.",
+      "diagnostico": "No se cuenta como el reintento permitido porque no hubo correccion previa; se conserva unicamente como evidencia.",
+      "solicitudes_http_predict": 0,
+      "artefactos_conservados": [
+        "fallo_calibracion_desactivada_intento_2.json",
+        "servidor_calibracion_desactivada_intento_2.log"
+      ]
+    },
+    {
+      "config": "ambas",
+      "intento": "ejecucion_intermedia",
+      "causa": "240 errores por nivel: UnsupportedProtocol en client.post('/predict', ...) por URL relativa.",
+      "diagnostico": "Los health checks pasaron y el servidor cargo los hashes correctos, pero ninguna solicitud llego a /predict; por eso p50/p95/max quedaron nulos y no hay resultado de latencia valido.",
+      "solicitudes_http_predict": 0,
+      "artefactos_conservados": [
+        "metodo_s08_FALLIDO_URL.json",
+        "resultados_s08_FALLIDO_URL.json",
+        "crudos_s08_FALLIDO_URL.json",
+        "servidor_calibracion_desactivada_intento_1_*.log",
+        "servidor_calibracion_activada_intento_1_*.log"
+      ]
+    }
+  ],
+  "correcciones_aplicadas": [
+    "_wait_health(client, base_url) usa URL absoluta http://127.0.0.1:<puerto>/health",
+    "_send(client, base_url, ...) usa URL absoluta http://127.0.0.1:<puerto>/predict",
+    "Reintento automatico desactivado; cualquier reanudacion se ejecuta manualmente tras corregir la causa",
+    "Anadido run_tag a logs y artefactos de fallo para no sobrescribir evidencia"
+  ],
+  "verificacion_previa_a_la_reanudacion": {
+    "smoke_request": "POST http://127.0.0.1:8770/predict con fixture sin etiqueta",
+    "status": 200,
+    "log": "smoke_server.log",
+    "nota": "Solicitud tecnica de verificacion; no incluida en ningun nivel de la medicion"
+  },
+  "reanudacion_permitida": 1,
+  "estado_reanudacion": "ejecutada despues de las correcciones; sin cambios de codigo de modelo, manifiesto, hashes ni parametros",
+  "nota": "No se reintentara de nuevo: cualquier nuevo fallo se registrara como BLOQUEADO_DEPENDENCIA_RUNTIME o incidencia de infraestructura sin reintento adicional."
+}

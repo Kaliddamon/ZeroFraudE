@@ -1,0 +1,44 @@
+{
+  "id": "C-042/RM-20 integracion_s08",
+  "artifact_dir": "fraud_detection_ml\\artifacts\\s08_e18_lab_0.1.0",
+  "artifact_version": "s08_e18_lab/0.1.0",
+  "created": true,
+  "overwrote_existing": false,
+  "release_3_0_0_digest_before": "47b9724226527f1039d9d949b1bec0c851a6905de3b3dc572346a9908ddabc15",
+  "release_3_0_0_digest_after": "47b9724226527f1039d9d949b1bec0c851a6905de3b3dc572346a9908ddabc15",
+  "release_3_0_0_unchanged": true,
+  "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+  "files": {
+    "anomaly_model.joblib": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c",
+    "base_run.json": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce",
+    "behavior_profiles.pkl": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14",
+    "candidate_run.json": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668",
+    "encoder.joblib": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294",
+    "feature_config.json": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7",
+    "fraud_model.joblib": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47",
+    "imputer.joblib": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e",
+    "meta_model.joblib": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915",
+    "meta_model.json": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563",
+    "oof_predictions.csv": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd",
+    "platt_s08_e18.joblib": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+    "policy.json": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120",
+    "signals_val.csv": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8",
+    "train_velocity_history.csv": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e"
+  },
+  "if_reconstruction": {
+    "max_abs_diff": 1.1102230246251565e-16,
+    "allclose_atol_1e-12": true,
+    "n_fit_legit": 28668,
+    "x_fit_shape": [
+      30379,
+      19
+    ],
+    "x_val_shape": [
+      7659,
+      19
+    ]
+  },
+  "calibrator_enabled": false,
+  "runtime_module_sha256": "8cc5cd4eac95e8d4249d8fbc6a6551da26e6558138ad892e295e96ad116ac69c",
+  "manifest_patch": "Declaracion explicita production_policy_active=false y hash final del modulo de runtime; archivos de modelo sin cambios."
+}

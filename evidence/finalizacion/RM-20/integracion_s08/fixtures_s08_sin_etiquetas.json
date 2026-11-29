@@ -1,0 +1,2162 @@
+[
+  {
+    "transaction_id": "TX0035740",
+    "user_id": "U01014",
+    "amount": 32.08,
+    "timestamp": "2023-04-16 07:51:32+00:00",
+    "country": "BR",
+    "device_id": "D06234",
+    "merchant_id": "M0473"
+  },
+  {
+    "transaction_id": "TX0035741",
+    "user_id": "U00902",
+    "amount": 59.43,
+    "timestamp": "2023-04-16 07:54:26+00:00",
+    "country": "BR",
+    "device_id": "D02915",
+    "merchant_id": "M0227"
+  },
+  {
+    "transaction_id": "TX0035742",
+    "user_id": "U02126",
+    "amount": 101.29,
+    "timestamp": "2023-04-16 08:02:55+00:00",
+    "country": "FR",
+    "device_id": "D06605",
+    "merchant_id": "M0326"
+  },
+  {
+    "transaction_id": "TX0035743",
+    "user_id": "U01239",
+    "amount": 41.92,
+    "timestamp": "2023-04-16 08:07:15+00:00",
+    "country": "GB",
+    "device_id": "D02316",
+    "merchant_id": "M0311"
+  },
+  {
+    "transaction_id": "TX0035744",
+    "user_id": "U00670",
+    "amount": 40.06,
+    "timestamp": "2023-04-16 08:07:22+00:00",
+    "country": "MX",
+    "device_id": "D07621",
+    "merchant_id": "M0243"
+  },
+  {
+    "transaction_id": "TX0035745",
+    "user_id": "U04323",
+    "amount": 30.31,
+    "timestamp": "2023-04-16 08:22:55+00:00",
+    "country": "ES",
+    "device_id": "D02688",
+    "merchant_id": "M0299"
+  },
+  {
+    "transaction_id": "TX0035746",
+    "user_id": "U03286",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 08:22:56+00:00",
+    "country": "US",
+    "device_id": "D08258",
+    "merchant_id": "M0026"
+  },
+  {
+    "transaction_id": "TX0035747",
+    "user_id": "U01181",
+    "amount": 60.2,
+    "timestamp": "2023-04-16 08:26:11+00:00",
+    "country": "CO",
+    "device_id": "D01311",
+    "merchant_id": "M0464"
+  },
+  {
+    "transaction_id": "TX0035748",
+    "user_id": "U03961",
+    "amount": 170.29,
+    "timestamp": "2023-04-16 08:26:22+00:00",
+    "country": "CO",
+    "device_id": "D02413",
+    "merchant_id": "M0488"
+  },
+  {
+    "transaction_id": "TX0035749",
+    "user_id": "U03512",
+    "amount": 57.55,
+    "timestamp": "2023-04-16 08:28:29+00:00",
+    "country": "GB",
+    "device_id": "D05657",
+    "merchant_id": "M0132"
+  },
+  {
+    "transaction_id": "TX0035750",
+    "user_id": "U02959",
+    "amount": 18.22,
+    "timestamp": "2023-04-16 08:33:20+00:00",
+    "country": "CO",
+    "device_id": "D04874",
+    "merchant_id": "M0361"
+  },
+  {
+    "transaction_id": "TX0035751",
+    "user_id": "U02112",
+    "amount": 43.29,
+    "timestamp": "2023-04-16 08:34:36+00:00",
+    "country": "FR",
+    "device_id": "D00488",
+    "merchant_id": "M0117"
+  },
+  {
+    "transaction_id": "TX0035752",
+    "user_id": "U00300",
+    "amount": 20.68,
+    "timestamp": "2023-04-16 08:39:55+00:00",
+    "country": "MX",
+    "device_id": "D03406",
+    "merchant_id": "M0181"
+  },
+  {
+    "transaction_id": "TX0035753",
+    "user_id": "U00731",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 09:07:12+00:00",
+    "country": "FR",
+    "device_id": "D05789",
+    "merchant_id": "M0114"
+  },
+  {
+    "transaction_id": "TX0035754",
+    "user_id": "U01290",
+    "amount": 50.55,
+    "timestamp": "2023-04-16 09:12:05+00:00",
+    "country": "BR",
+    "device_id": "D02501",
+    "merchant_id": "M0387"
+  },
+  {
+    "transaction_id": "TX0035755",
+    "user_id": "U00590",
+    "amount": 71.44,
+    "timestamp": "2023-04-16 09:14:08+00:00",
+    "country": "DE",
+    "device_id": "D09697",
+    "merchant_id": "M0450"
+  },
+  {
+    "transaction_id": "TX0035756",
+    "user_id": "U03264",
+    "amount": 25.83,
+    "timestamp": "2023-04-16 09:16:18+00:00",
+    "country": "US",
+    "device_id": "D08851",
+    "merchant_id": "M0187"
+  },
+  {
+    "transaction_id": "TX0035757",
+    "user_id": "U00624",
+    "amount": 104.07,
+    "timestamp": "2023-04-16 09:16:26+00:00",
+    "country": "ES",
+    "device_id": "D06026",
+    "merchant_id": "M0374"
+  },
+  {
+    "transaction_id": "TX0035758",
+    "user_id": "U02381",
+    "amount": 56.08,
+    "timestamp": "2023-04-16 09:20:15+00:00",
+    "country": "MX",
+    "device_id": "D03235",
+    "merchant_id": "M0294"
+  },
+  {
+    "transaction_id": "TX0035759",
+    "user_id": "U00234",
+    "amount": 40.43,
+    "timestamp": "2023-04-16 09:20:57+00:00",
+    "country": "ES",
+    "device_id": "D07170",
+    "merchant_id": "M0273"
+  },
+  {
+    "transaction_id": "TX0035760",
+    "user_id": "U03416",
+    "amount": 44.59,
+    "timestamp": "2023-04-16 09:22:55+00:00",
+    "country": "MX",
+    "device_id": "D01293",
+    "merchant_id": "M0139"
+  },
+  {
+    "transaction_id": "TX0035761",
+    "user_id": "U03561",
+    "amount": 35.88,
+    "timestamp": "2023-04-16 09:27:32+00:00",
+    "country": "US",
+    "device_id": "D01819",
+    "merchant_id": "M0135"
+  },
+  {
+    "transaction_id": "TX0035762",
+    "user_id": "U04978",
+    "amount": 171.12,
+    "timestamp": "2023-04-16 09:28:51+00:00",
+    "country": "US",
+    "device_id": "D03678",
+    "merchant_id": "M0395"
+  },
+  {
+    "transaction_id": "TX0035763",
+    "user_id": "U04257",
+    "amount": 39.65,
+    "timestamp": "2023-04-16 09:31:03+00:00",
+    "country": "ES",
+    "device_id": "D05598",
+    "merchant_id": "M0108"
+  },
+  {
+    "transaction_id": "TX0035764",
+    "user_id": "U00504",
+    "amount": 35.66,
+    "timestamp": "2023-04-16 09:31:49+00:00",
+    "country": "MX",
+    "device_id": "D08858",
+    "merchant_id": "M0211"
+  },
+  {
+    "transaction_id": "TX0035765",
+    "user_id": "U03421",
+    "amount": 58.11,
+    "timestamp": "2023-04-16 09:33:26+00:00",
+    "country": "GB",
+    "device_id": "D08397",
+    "merchant_id": "M0317"
+  },
+  {
+    "transaction_id": "TX0035766",
+    "user_id": "U00717",
+    "amount": 169.08,
+    "timestamp": "2023-04-16 09:39:04+00:00",
+    "country": "MX",
+    "device_id": "D04237",
+    "merchant_id": "M0001"
+  },
+  {
+    "transaction_id": "TX0035767",
+    "user_id": "U04556",
+    "amount": 188.57,
+    "timestamp": "2023-04-16 09:42:56+00:00",
+    "country": "GB",
+    "device_id": "D02960",
+    "merchant_id": "M0472"
+  },
+  {
+    "transaction_id": "TX0035768",
+    "user_id": "U04506",
+    "amount": 43.31,
+    "timestamp": "2023-04-16 09:47:41+00:00",
+    "country": "CO",
+    "device_id": "D07752",
+    "merchant_id": "M0158"
+  },
+  {
+    "transaction_id": "TX0035769",
+    "user_id": "U02064",
+    "amount": 78.85,
+    "timestamp": "2023-04-16 09:48:45+00:00",
+    "country": "DE",
+    "device_id": "D01136",
+    "merchant_id": "M0108"
+  },
+  {
+    "transaction_id": "TX0035770",
+    "user_id": "U04214",
+    "amount": 69.87,
+    "timestamp": "2023-04-16 09:49:14+00:00",
+    "country": "ES",
+    "device_id": "D00808",
+    "merchant_id": "M0374"
+  },
+  {
+    "transaction_id": "TX0035771",
+    "user_id": "U03918",
+    "amount": 70.45,
+    "timestamp": "2023-04-16 09:53:55+00:00",
+    "country": "FR",
+    "device_id": "D06947",
+    "merchant_id": "M0261"
+  },
+  {
+    "transaction_id": "TX0035772",
+    "user_id": "U04788",
+    "amount": 95.97,
+    "timestamp": "2023-04-16 09:55:57+00:00",
+    "country": "CO",
+    "device_id": "D01737",
+    "merchant_id": "M0047"
+  },
+  {
+    "transaction_id": "TX0035773",
+    "user_id": "U03387",
+    "amount": 32.23,
+    "timestamp": "2023-04-16 09:58:08+00:00",
+    "country": "MX",
+    "device_id": "D08228",
+    "merchant_id": "M0201"
+  },
+  {
+    "transaction_id": "TX0035774",
+    "user_id": "U02730",
+    "amount": 9.5,
+    "timestamp": "2023-04-16 10:01:52+00:00",
+    "country": "ES",
+    "device_id": "D03027",
+    "merchant_id": "M0194"
+  },
+  {
+    "transaction_id": "TX0035775",
+    "user_id": "U00186",
+    "amount": 7.51,
+    "timestamp": "2023-04-16 10:03:50+00:00",
+    "country": "FR",
+    "device_id": "D08146",
+    "merchant_id": "M0404"
+  },
+  {
+    "transaction_id": "TX0035776",
+    "user_id": "U01261",
+    "amount": 42.3,
+    "timestamp": "2023-04-16 10:05:11+00:00",
+    "country": "CO",
+    "device_id": "D02736",
+    "merchant_id": "M0475"
+  },
+  {
+    "transaction_id": "TX0035777",
+    "user_id": "U00646",
+    "amount": 416.6,
+    "timestamp": "2023-04-16 10:06:58+00:00",
+    "country": "US",
+    "device_id": "D01036",
+    "merchant_id": "M0084"
+  },
+  {
+    "transaction_id": "TX0035778",
+    "user_id": "U03595",
+    "amount": 47.52,
+    "timestamp": "2023-04-16 10:08:08+00:00",
+    "country": "ES",
+    "device_id": "D08761",
+    "merchant_id": "M0100"
+  },
+  {
+    "transaction_id": "TX0035779",
+    "user_id": "U04905",
+    "amount": 32.66,
+    "timestamp": "2023-04-16 10:11:50+00:00",
+    "country": "ES",
+    "device_id": "D03891",
+    "merchant_id": "M0123"
+  },
+  {
+    "transaction_id": "TX0035780",
+    "user_id": "U03695",
+    "amount": 89.84,
+    "timestamp": "2023-04-16 10:17:12+00:00",
+    "country": "DE",
+    "device_id": "D06805",
+    "merchant_id": "M0333"
+  },
+  {
+    "transaction_id": "TX0035781",
+    "user_id": "U03121",
+    "amount": 51.34,
+    "timestamp": "2023-04-16 10:18:18+00:00",
+    "country": "BR",
+    "device_id": "D07784",
+    "merchant_id": "M0127"
+  },
+  {
+    "transaction_id": "TX0035782",
+    "user_id": "U01910",
+    "amount": 1381.05,
+    "timestamp": "2023-04-16 10:20:39+00:00",
+    "country": "MX",
+    "device_id": "D04840",
+    "merchant_id": "M0448"
+  },
+  {
+    "transaction_id": "TX0035783",
+    "user_id": "U00820",
+    "amount": 4.08,
+    "timestamp": "2023-04-16 10:27:51+00:00",
+    "country": "US",
+    "device_id": "D03190",
+    "merchant_id": "M0251"
+  },
+  {
+    "transaction_id": "TX0035784",
+    "user_id": "U03736",
+    "amount": 5190.09,
+    "timestamp": "2023-04-16 10:32:07+00:00",
+    "country": "MX",
+    "device_id": "D03335",
+    "merchant_id": "M0466"
+  },
+  {
+    "transaction_id": "TX0035785",
+    "user_id": "U01871",
+    "amount": 118.65,
+    "timestamp": "2023-04-16 10:39:43+00:00",
+    "country": "MX",
+    "device_id": "D08449",
+    "merchant_id": "M0034"
+  },
+  {
+    "transaction_id": "TX0035786",
+    "user_id": "U04264",
+    "amount": 55.74,
+    "timestamp": "2023-04-16 10:40:29+00:00",
+    "country": "GB",
+    "device_id": "D05173",
+    "merchant_id": "M0399"
+  },
+  {
+    "transaction_id": "TX0035787",
+    "user_id": "U04834",
+    "amount": 49.72,
+    "timestamp": "2023-04-16 10:40:57+00:00",
+    "country": "CO",
+    "device_id": "D04842",
+    "merchant_id": "M0228"
+  },
+  {
+    "transaction_id": "TX0035788",
+    "user_id": "U04980",
+    "amount": 221.32,
+    "timestamp": "2023-04-16 10:45:36+00:00",
+    "country": "CO",
+    "device_id": "D08208",
+    "merchant_id": "M0338"
+  },
+  {
+    "transaction_id": "TX0035789",
+    "user_id": "U02109",
+    "amount": 24.49,
+    "timestamp": "2023-04-16 10:55:08+00:00",
+    "country": "US",
+    "device_id": "D08568",
+    "merchant_id": "M0059"
+  },
+  {
+    "transaction_id": "TX0035790",
+    "user_id": "U01062",
+    "amount": 72.59,
+    "timestamp": "2023-04-16 10:56:31+00:00",
+    "country": "FR",
+    "device_id": "D09554",
+    "merchant_id": "M0169"
+  },
+  {
+    "transaction_id": "TX0035791",
+    "user_id": "U03314",
+    "amount": 244.37,
+    "timestamp": "2023-04-16 10:56:49+00:00",
+    "country": "MX",
+    "device_id": "D04195",
+    "merchant_id": "M0152"
+  },
+  {
+    "transaction_id": "TX0035792",
+    "user_id": "U03180",
+    "amount": 38.77,
+    "timestamp": "2023-04-16 11:01:00+00:00",
+    "country": "BR",
+    "device_id": "D01443",
+    "merchant_id": "M0055"
+  },
+  {
+    "transaction_id": "TX0035793",
+    "user_id": "U04205",
+    "amount": 159.33,
+    "timestamp": "2023-04-16 11:06:35+00:00",
+    "country": "FR",
+    "device_id": "D02582",
+    "merchant_id": "M0215"
+  },
+  {
+    "transaction_id": "TX0035794",
+    "user_id": "U02072",
+    "amount": 47.51,
+    "timestamp": "2023-04-16 11:08:31+00:00",
+    "country": "US",
+    "device_id": "D09576",
+    "merchant_id": "M0164"
+  },
+  {
+    "transaction_id": "TX0035795",
+    "user_id": "U00862",
+    "amount": 8.16,
+    "timestamp": "2023-04-16 11:10:01+00:00",
+    "country": "US",
+    "device_id": "D07608",
+    "merchant_id": "M0333"
+  },
+  {
+    "transaction_id": "TX0035796",
+    "user_id": "U02190",
+    "amount": 55.07,
+    "timestamp": "2023-04-16 11:18:09+00:00",
+    "country": "GB",
+    "device_id": "D08756",
+    "merchant_id": "M0122"
+  },
+  {
+    "transaction_id": "TX0035797",
+    "user_id": "U01761",
+    "amount": 18.55,
+    "timestamp": "2023-04-16 11:19:37+00:00",
+    "country": "FR",
+    "device_id": "D06178",
+    "merchant_id": "M0385"
+  },
+  {
+    "transaction_id": "TX0035798",
+    "user_id": "U02508",
+    "amount": 49.55,
+    "timestamp": "2023-04-16 11:20:55+00:00",
+    "country": "CO",
+    "device_id": "D05174",
+    "merchant_id": "M0468"
+  },
+  {
+    "transaction_id": "TX0035799",
+    "user_id": "U02340",
+    "amount": 34.64,
+    "timestamp": "2023-04-16 11:22:51+00:00",
+    "country": "MX",
+    "device_id": "D08421",
+    "merchant_id": "M0439"
+  },
+  {
+    "transaction_id": "TX0035800",
+    "user_id": "U04497",
+    "amount": 70.07,
+    "timestamp": "2023-04-16 11:23:20+00:00",
+    "country": "ES",
+    "device_id": "D03525",
+    "merchant_id": "M0020"
+  },
+  {
+    "transaction_id": "TX0035801",
+    "user_id": "U04817",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 11:23:54+00:00",
+    "country": "MX",
+    "device_id": "D01040",
+    "merchant_id": "M0411"
+  },
+  {
+    "transaction_id": "TX0035802",
+    "user_id": "U03673",
+    "amount": 67.76,
+    "timestamp": "2023-04-16 11:25:22+00:00",
+    "country": "ES",
+    "device_id": "D08535",
+    "merchant_id": "M0408"
+  },
+  {
+    "transaction_id": "TX0035803",
+    "user_id": "U03648",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 11:27:27+00:00",
+    "country": "GB",
+    "device_id": "D06690",
+    "merchant_id": "M0475"
+  },
+  {
+    "transaction_id": "TX0035804",
+    "user_id": "U04112",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 11:28:13+00:00",
+    "country": "ES",
+    "device_id": "D02178",
+    "merchant_id": "M0231"
+  },
+  {
+    "transaction_id": "TX0035805",
+    "user_id": "U03313",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 11:28:31+00:00",
+    "country": "FR",
+    "device_id": "D03042",
+    "merchant_id": "M0192"
+  },
+  {
+    "transaction_id": "TX0035806",
+    "user_id": "U01139",
+    "amount": 27.64,
+    "timestamp": "2023-04-16 11:29:10+00:00",
+    "country": "ES",
+    "device_id": "D04884",
+    "merchant_id": "M0195"
+  },
+  {
+    "transaction_id": "TX0035807",
+    "user_id": "U04418",
+    "amount": 125.28,
+    "timestamp": "2023-04-16 11:30:30+00:00",
+    "country": "BR",
+    "device_id": "D02316",
+    "merchant_id": "M0147"
+  },
+  {
+    "transaction_id": "TX0035808",
+    "user_id": "U00843",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 11:32:07+00:00",
+    "country": "ES",
+    "device_id": "D01603",
+    "merchant_id": "M0139"
+  },
+  {
+    "transaction_id": "TX0035809",
+    "user_id": "U00898",
+    "amount": 5.76,
+    "timestamp": "2023-04-16 11:35:04+00:00",
+    "country": "GB",
+    "device_id": "D02025",
+    "merchant_id": "M0112"
+  },
+  {
+    "transaction_id": "TX0035810",
+    "user_id": "U02516",
+    "amount": 105.02,
+    "timestamp": "2023-04-16 11:36:04+00:00",
+    "country": "MX",
+    "device_id": "D00437",
+    "merchant_id": "M0101"
+  },
+  {
+    "transaction_id": "TX0035811",
+    "user_id": "U02104",
+    "amount": 79.59,
+    "timestamp": "2023-04-16 11:40:58+00:00",
+    "country": "FR",
+    "device_id": "D06367",
+    "merchant_id": "M0440"
+  },
+  {
+    "transaction_id": "TX0035812",
+    "user_id": "U03199",
+    "amount": 75.7,
+    "timestamp": "2023-04-16 11:41:31+00:00",
+    "country": "ES",
+    "device_id": "D03711",
+    "merchant_id": "M0176"
+  },
+  {
+    "transaction_id": "TX0035813",
+    "user_id": "U00884",
+    "amount": 89.21,
+    "timestamp": "2023-04-16 11:42:00+00:00",
+    "country": "GB",
+    "device_id": "D09015",
+    "merchant_id": "M0207"
+  },
+  {
+    "transaction_id": "TX0035814",
+    "user_id": "U02699",
+    "amount": 133.79,
+    "timestamp": "2023-04-16 11:42:10+00:00",
+    "country": "US",
+    "device_id": "D07895",
+    "merchant_id": "M0030"
+  },
+  {
+    "transaction_id": "TX0035815",
+    "user_id": "U00036",
+    "amount": 29.07,
+    "timestamp": "2023-04-16 11:42:47+00:00",
+    "country": "ES",
+    "device_id": "D08042",
+    "merchant_id": "M0336"
+  },
+  {
+    "transaction_id": "TX0035816",
+    "user_id": "U04815",
+    "amount": 46.87,
+    "timestamp": "2023-04-16 11:44:30+00:00",
+    "country": "US",
+    "device_id": "D02533",
+    "merchant_id": "M0158"
+  },
+  {
+    "transaction_id": "TX0035817",
+    "user_id": "U02576",
+    "amount": 64.12,
+    "timestamp": "2023-04-16 11:45:12+00:00",
+    "country": "MX",
+    "device_id": "D03969",
+    "merchant_id": "M0036"
+  },
+  {
+    "transaction_id": "TX0035818",
+    "user_id": "U03936",
+    "amount": 93.84,
+    "timestamp": "2023-04-16 11:45:27+00:00",
+    "country": "ES",
+    "device_id": "D00489",
+    "merchant_id": "M0147"
+  },
+  {
+    "transaction_id": "TX0035819",
+    "user_id": "U03430",
+    "amount": 39.63,
+    "timestamp": "2023-04-16 11:47:24+00:00",
+    "country": "GB",
+    "device_id": "D09548",
+    "merchant_id": "M0174"
+  },
+  {
+    "transaction_id": "TX0035820",
+    "user_id": "U02822",
+    "amount": 35.1,
+    "timestamp": "2023-04-16 11:50:54+00:00",
+    "country": "DE",
+    "device_id": "D03437",
+    "merchant_id": "M0215"
+  },
+  {
+    "transaction_id": "TX0035821",
+    "user_id": "U00677",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 11:51:38+00:00",
+    "country": "CO",
+    "device_id": "D04851",
+    "merchant_id": "M0353"
+  },
+  {
+    "transaction_id": "TX0035822",
+    "user_id": "U00343",
+    "amount": 39.16,
+    "timestamp": "2023-04-16 11:53:57+00:00",
+    "country": "BR",
+    "device_id": "D09742",
+    "merchant_id": "M0355"
+  },
+  {
+    "transaction_id": "TX0035823",
+    "user_id": "U01062",
+    "amount": 77.0,
+    "timestamp": "2023-04-16 11:56:47+00:00",
+    "country": "FR",
+    "device_id": "D03787",
+    "merchant_id": "M0350"
+  },
+  {
+    "transaction_id": "TX0035824",
+    "user_id": "U02606",
+    "amount": 16.3,
+    "timestamp": "2023-04-16 12:00:19+00:00",
+    "country": "MX",
+    "device_id": "D07079",
+    "merchant_id": "M0220"
+  },
+  {
+    "transaction_id": "TX0035825",
+    "user_id": "U00893",
+    "amount": 139.29,
+    "timestamp": "2023-04-16 12:02:17+00:00",
+    "country": "ES",
+    "device_id": "D07310",
+    "merchant_id": "M0046"
+  },
+  {
+    "transaction_id": "TX0035826",
+    "user_id": "U00579",
+    "amount": 73.65,
+    "timestamp": "2023-04-16 12:04:04+00:00",
+    "country": "MX",
+    "device_id": "D09270",
+    "merchant_id": "M0022"
+  },
+  {
+    "transaction_id": "TX0035827",
+    "user_id": "U04941",
+    "amount": 35.35,
+    "timestamp": "2023-04-16 12:07:25+00:00",
+    "country": "FR",
+    "device_id": "D09016",
+    "merchant_id": "M0451"
+  },
+  {
+    "transaction_id": "TX0035828",
+    "user_id": "U02132",
+    "amount": 14.31,
+    "timestamp": "2023-04-16 12:12:39+00:00",
+    "country": "GB",
+    "device_id": "D05991",
+    "merchant_id": "M0351"
+  },
+  {
+    "transaction_id": "TX0035829",
+    "user_id": "U04489",
+    "amount": 53.09,
+    "timestamp": "2023-04-16 12:12:49+00:00",
+    "country": "CO",
+    "device_id": "D06456",
+    "merchant_id": "M0457"
+  },
+  {
+    "transaction_id": "TX0035830",
+    "user_id": "U01263",
+    "amount": 33.18,
+    "timestamp": "2023-04-16 12:15:02+00:00",
+    "country": "MX",
+    "device_id": "D08193",
+    "merchant_id": "M0461"
+  },
+  {
+    "transaction_id": "TX0035831",
+    "user_id": "U01859",
+    "amount": 36.65,
+    "timestamp": "2023-04-16 12:15:34+00:00",
+    "country": "GB",
+    "device_id": "D02966",
+    "merchant_id": "M0036"
+  },
+  {
+    "transaction_id": "TX0035832",
+    "user_id": "U00509",
+    "amount": 432.09,
+    "timestamp": "2023-04-16 12:19:14+00:00",
+    "country": "MX",
+    "device_id": "D03404",
+    "merchant_id": "M0165"
+  },
+  {
+    "transaction_id": "TX0035833",
+    "user_id": "U03761",
+    "amount": 127.95,
+    "timestamp": "2023-04-16 12:21:35+00:00",
+    "country": "CO",
+    "device_id": "D06980",
+    "merchant_id": "M0212"
+  },
+  {
+    "transaction_id": "TX0035834",
+    "user_id": "U00360",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 12:24:17+00:00",
+    "country": "MX",
+    "device_id": "D05708",
+    "merchant_id": "M0320"
+  },
+  {
+    "transaction_id": "TX0035835",
+    "user_id": "U04623",
+    "amount": 33.17,
+    "timestamp": "2023-04-16 12:24:18+00:00",
+    "country": "DE",
+    "device_id": "D04810",
+    "merchant_id": "M0363"
+  },
+  {
+    "transaction_id": "TX0035836",
+    "user_id": "U01120",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 12:24:26+00:00",
+    "country": "US",
+    "device_id": "D05701",
+    "merchant_id": "M0002"
+  },
+  {
+    "transaction_id": "TX0035837",
+    "user_id": "U02326",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 12:25:10+00:00",
+    "country": "FR",
+    "device_id": "D09624",
+    "merchant_id": "M0184"
+  },
+  {
+    "transaction_id": "TX0035838",
+    "user_id": "U04717",
+    "amount": 35.39,
+    "timestamp": "2023-04-16 12:25:17+00:00",
+    "country": "DE",
+    "device_id": "D07953",
+    "merchant_id": "M0115"
+  },
+  {
+    "transaction_id": "TX0035839",
+    "user_id": "U00422",
+    "amount": 82.95,
+    "timestamp": "2023-04-16 12:25:54+00:00",
+    "country": "ES",
+    "device_id": "D01726",
+    "merchant_id": "M0190"
+  },
+  {
+    "transaction_id": "TX0035840",
+    "user_id": "U04200",
+    "amount": 46.43,
+    "timestamp": "2023-04-16 12:37:03+00:00",
+    "country": "GB",
+    "device_id": "D05383",
+    "merchant_id": "M0458"
+  },
+  {
+    "transaction_id": "TX0035841",
+    "user_id": "U00704",
+    "amount": 49.31,
+    "timestamp": "2023-04-16 12:37:41+00:00",
+    "country": "GB",
+    "device_id": "D03805",
+    "merchant_id": "M0042"
+  },
+  {
+    "transaction_id": "TX0035842",
+    "user_id": "U04062",
+    "amount": 38.44,
+    "timestamp": "2023-04-16 12:39:30+00:00",
+    "country": "US",
+    "device_id": "D05051",
+    "merchant_id": "M0420"
+  },
+  {
+    "transaction_id": "TX0035843",
+    "user_id": "U01597",
+    "amount": 39.31,
+    "timestamp": "2023-04-16 12:39:39+00:00",
+    "country": "US",
+    "device_id": "D09413",
+    "merchant_id": "M0182"
+  },
+  {
+    "transaction_id": "TX0035844",
+    "user_id": "U04367",
+    "amount": 305.68,
+    "timestamp": "2023-04-16 12:43:35+00:00",
+    "country": "BR",
+    "device_id": "D09382",
+    "merchant_id": "M0042"
+  },
+  {
+    "transaction_id": "TX0035845",
+    "user_id": "U00909",
+    "amount": 70.79,
+    "timestamp": "2023-04-16 12:44:46+00:00",
+    "country": "FR",
+    "device_id": "D01012",
+    "merchant_id": "M0406"
+  },
+  {
+    "transaction_id": "TX0035846",
+    "user_id": "U00735",
+    "amount": 29.4,
+    "timestamp": "2023-04-16 12:45:42+00:00",
+    "country": "US",
+    "device_id": "D03682",
+    "merchant_id": "M0243"
+  },
+  {
+    "transaction_id": "TX0035847",
+    "user_id": "U01873",
+    "amount": 47.93,
+    "timestamp": "2023-04-16 12:47:00+00:00",
+    "country": "DE",
+    "device_id": "D03893",
+    "merchant_id": "M0151"
+  },
+  {
+    "transaction_id": "TX0035848",
+    "user_id": "U02234",
+    "amount": 23.9,
+    "timestamp": "2023-04-16 12:48:20+00:00",
+    "country": "DE",
+    "device_id": "D07868",
+    "merchant_id": "M0083"
+  },
+  {
+    "transaction_id": "TX0035849",
+    "user_id": "U04410",
+    "amount": 11.41,
+    "timestamp": "2023-04-16 12:48:44+00:00",
+    "country": "CO",
+    "device_id": "D02141",
+    "merchant_id": "M0403"
+  },
+  {
+    "transaction_id": "TX0035850",
+    "user_id": "U01583",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 12:55:58+00:00",
+    "country": "DE",
+    "device_id": "D07154",
+    "merchant_id": "M0042"
+  },
+  {
+    "transaction_id": "TX0035851",
+    "user_id": "U04027",
+    "amount": 48.01,
+    "timestamp": "2023-04-16 12:56:11+00:00",
+    "country": "MX",
+    "device_id": "D05481",
+    "merchant_id": "M0204"
+  },
+  {
+    "transaction_id": "TX0035852",
+    "user_id": "U00501",
+    "amount": 16.95,
+    "timestamp": "2023-04-16 13:00:34+00:00",
+    "country": "MX",
+    "device_id": "D08535",
+    "merchant_id": "M0339"
+  },
+  {
+    "transaction_id": "TX0035853",
+    "user_id": "U03824",
+    "amount": 22.63,
+    "timestamp": "2023-04-16 13:01:04+00:00",
+    "country": "MX",
+    "device_id": "D08997",
+    "merchant_id": "M0169"
+  },
+  {
+    "transaction_id": "TX0035854",
+    "user_id": "U04675",
+    "amount": 5.42,
+    "timestamp": "2023-04-16 13:01:06+00:00",
+    "country": "ES",
+    "device_id": "D04885",
+    "merchant_id": "M0232"
+  },
+  {
+    "transaction_id": "TX0035855",
+    "user_id": "U03782",
+    "amount": 56.67,
+    "timestamp": "2023-04-16 13:01:53+00:00",
+    "country": "FR",
+    "device_id": "D07029",
+    "merchant_id": "M0316"
+  },
+  {
+    "transaction_id": "TX0035856",
+    "user_id": "U04271",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 13:03:58+00:00",
+    "country": "ES",
+    "device_id": "D07269",
+    "merchant_id": "M0430"
+  },
+  {
+    "transaction_id": "TX0035857",
+    "user_id": "U03092",
+    "amount": 46.54,
+    "timestamp": "2023-04-16 13:08:24+00:00",
+    "country": "BR",
+    "device_id": "D02094",
+    "merchant_id": "M0154"
+  },
+  {
+    "transaction_id": "TX0035858",
+    "user_id": "U03907",
+    "amount": 449.51,
+    "timestamp": "2023-04-16 13:09:01+00:00",
+    "country": "DE",
+    "device_id": "D07991",
+    "merchant_id": "M0007"
+  },
+  {
+    "transaction_id": "TX0035859",
+    "user_id": "U01078",
+    "amount": 55.27,
+    "timestamp": "2023-04-16 13:09:34+00:00",
+    "country": "CO",
+    "device_id": "D03959",
+    "merchant_id": "M0101"
+  },
+  {
+    "transaction_id": "TX0035860",
+    "user_id": "U02921",
+    "amount": 64.57,
+    "timestamp": "2023-04-16 13:11:32+00:00",
+    "country": "FR",
+    "device_id": "D05992",
+    "merchant_id": "M0131"
+  },
+  {
+    "transaction_id": "TX0035861",
+    "user_id": "U01765",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 13:11:41+00:00",
+    "country": "MX",
+    "device_id": "D02188",
+    "merchant_id": "M0372"
+  },
+  {
+    "transaction_id": "TX0035862",
+    "user_id": "U00991",
+    "amount": 30.7,
+    "timestamp": "2023-04-16 13:13:48+00:00",
+    "country": "CO",
+    "device_id": "D07307",
+    "merchant_id": "M0046"
+  },
+  {
+    "transaction_id": "TX0035863",
+    "user_id": "U00906",
+    "amount": 22.01,
+    "timestamp": "2023-04-16 13:14:04+00:00",
+    "country": "DE",
+    "device_id": "D_NEW_572007",
+    "merchant_id": "M0017"
+  },
+  {
+    "transaction_id": "TX0035864",
+    "user_id": "U02897",
+    "amount": 90.09,
+    "timestamp": "2023-04-16 13:14:33+00:00",
+    "country": "DE",
+    "device_id": "D06467",
+    "merchant_id": "M0415"
+  },
+  {
+    "transaction_id": "TX0035865",
+    "user_id": "U01878",
+    "amount": 80.28,
+    "timestamp": "2023-04-16 13:16:18+00:00",
+    "country": "GB",
+    "device_id": "D01234",
+    "merchant_id": "M0254"
+  },
+  {
+    "transaction_id": "TX0035866",
+    "user_id": "U00787",
+    "amount": 34.13,
+    "timestamp": "2023-04-16 13:20:31+00:00",
+    "country": "DE",
+    "device_id": "D04130",
+    "merchant_id": "M0102"
+  },
+  {
+    "transaction_id": "TX0035867",
+    "user_id": "U03534",
+    "amount": 88.95,
+    "timestamp": "2023-04-16 13:21:24+00:00",
+    "country": "GB",
+    "device_id": "D02360",
+    "merchant_id": "M0164"
+  },
+  {
+    "transaction_id": "TX0035868",
+    "user_id": "U04795",
+    "amount": 26.79,
+    "timestamp": "2023-04-16 13:23:45+00:00",
+    "country": "GB",
+    "device_id": "D03148",
+    "merchant_id": "M0210"
+  },
+  {
+    "transaction_id": "TX0035869",
+    "user_id": "U02652",
+    "amount": 86.92,
+    "timestamp": "2023-04-16 13:28:17+00:00",
+    "country": "ES",
+    "device_id": "D04341",
+    "merchant_id": "M0410"
+  },
+  {
+    "transaction_id": "TX0035870",
+    "user_id": "U04671",
+    "amount": 30.1,
+    "timestamp": "2023-04-16 13:29:15+00:00",
+    "country": "DE",
+    "device_id": "D01013",
+    "merchant_id": "M0183"
+  },
+  {
+    "transaction_id": "TX0035871",
+    "user_id": "U02260",
+    "amount": 165.49,
+    "timestamp": "2023-04-16 13:32:04+00:00",
+    "country": "DE",
+    "device_id": "D07329",
+    "merchant_id": "M0484"
+  },
+  {
+    "transaction_id": "TX0035872",
+    "user_id": "U02915",
+    "amount": 51.95,
+    "timestamp": "2023-04-16 13:33:06+00:00",
+    "country": "US",
+    "device_id": "D00616",
+    "merchant_id": "M0058"
+  },
+  {
+    "transaction_id": "TX0035873",
+    "user_id": "U03467",
+    "amount": 64.46,
+    "timestamp": "2023-04-16 13:34:06+00:00",
+    "country": "BR",
+    "device_id": "D03686",
+    "merchant_id": "M0148"
+  },
+  {
+    "transaction_id": "TX0035874",
+    "user_id": "U02308",
+    "amount": 101.05,
+    "timestamp": "2023-04-16 13:38:17+00:00",
+    "country": "ES",
+    "device_id": "D09469",
+    "merchant_id": "M0317"
+  },
+  {
+    "transaction_id": "TX0035875",
+    "user_id": "U02255",
+    "amount": 26.29,
+    "timestamp": "2023-04-16 13:41:23+00:00",
+    "country": "GB",
+    "device_id": "D01294",
+    "merchant_id": "M0070"
+  },
+  {
+    "transaction_id": "TX0035876",
+    "user_id": "U00693",
+    "amount": 103.71,
+    "timestamp": "2023-04-16 13:41:29+00:00",
+    "country": "GB",
+    "device_id": "D08692",
+    "merchant_id": "M0136"
+  },
+  {
+    "transaction_id": "TX0035877",
+    "user_id": "U02220",
+    "amount": 10.42,
+    "timestamp": "2023-04-16 13:43:16+00:00",
+    "country": "FR",
+    "device_id": "D02588",
+    "merchant_id": "M0453"
+  },
+  {
+    "transaction_id": "TX0035878",
+    "user_id": "U02953",
+    "amount": 38.0,
+    "timestamp": "2023-04-16 13:43:33+00:00",
+    "country": "US",
+    "device_id": "D02021",
+    "merchant_id": "M0053"
+  },
+  {
+    "transaction_id": "TX0035879",
+    "user_id": "U00957",
+    "amount": 77.56,
+    "timestamp": "2023-04-16 13:47:42+00:00",
+    "country": "MX",
+    "device_id": "D04722",
+    "merchant_id": "M0271"
+  },
+  {
+    "transaction_id": "TX0035880",
+    "user_id": "U01393",
+    "amount": 23.97,
+    "timestamp": "2023-04-16 13:48:14+00:00",
+    "country": "BR",
+    "device_id": "D00340",
+    "merchant_id": "M0269"
+  },
+  {
+    "transaction_id": "TX0035881",
+    "user_id": "U03540",
+    "amount": 172.3,
+    "timestamp": "2023-04-16 13:49:26+00:00",
+    "country": "GB",
+    "device_id": "D03662",
+    "merchant_id": "M0054"
+  },
+  {
+    "transaction_id": "TX0035882",
+    "user_id": "U03372",
+    "amount": 64.7,
+    "timestamp": "2023-04-16 13:49:39+00:00",
+    "country": "ES",
+    "device_id": "D05525",
+    "merchant_id": "M0411"
+  },
+  {
+    "transaction_id": "TX0035883",
+    "user_id": "U00961",
+    "amount": 63.12,
+    "timestamp": "2023-04-16 13:50:28+00:00",
+    "country": "DE",
+    "device_id": "D04534",
+    "merchant_id": "M0038"
+  },
+  {
+    "transaction_id": "TX0035884",
+    "user_id": "U01811",
+    "amount": 25.61,
+    "timestamp": "2023-04-16 13:52:41+00:00",
+    "country": "FR",
+    "device_id": "D07859",
+    "merchant_id": "M0253"
+  },
+  {
+    "transaction_id": "TX0035885",
+    "user_id": "U02563",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 13:56:44+00:00",
+    "country": "MX",
+    "device_id": "D08238",
+    "merchant_id": "M0203"
+  },
+  {
+    "transaction_id": "TX0035886",
+    "user_id": "U04277",
+    "amount": 139.83,
+    "timestamp": "2023-04-16 13:57:23+00:00",
+    "country": "DE",
+    "device_id": "D00204",
+    "merchant_id": "M0292"
+  },
+  {
+    "transaction_id": "TX0035887",
+    "user_id": "U02420",
+    "amount": 6.81,
+    "timestamp": "2023-04-16 13:58:29+00:00",
+    "country": "MX",
+    "device_id": "D09860",
+    "merchant_id": "M0333"
+  },
+  {
+    "transaction_id": "TX0035888",
+    "user_id": "U03672",
+    "amount": 83.56,
+    "timestamp": "2023-04-16 14:02:10+00:00",
+    "country": "DE",
+    "device_id": "D03931",
+    "merchant_id": "M0424"
+  },
+  {
+    "transaction_id": "TX0035889",
+    "user_id": "U00795",
+    "amount": 85.44,
+    "timestamp": "2023-04-16 14:03:50+00:00",
+    "country": "ES",
+    "device_id": "D01881",
+    "merchant_id": "M0432"
+  },
+  {
+    "transaction_id": "TX0035890",
+    "user_id": "U04463",
+    "amount": 86.08,
+    "timestamp": "2023-04-16 14:04:03+00:00",
+    "country": "GB",
+    "device_id": "D01817",
+    "merchant_id": "M0361"
+  },
+  {
+    "transaction_id": "TX0035891",
+    "user_id": "U03350",
+    "amount": 41.68,
+    "timestamp": "2023-04-16 14:06:06+00:00",
+    "country": "FR",
+    "device_id": "D06687",
+    "merchant_id": "M0134"
+  },
+  {
+    "transaction_id": "TX0035892",
+    "user_id": "U04417",
+    "amount": 122.02,
+    "timestamp": "2023-04-16 14:07:16+00:00",
+    "country": "GB",
+    "device_id": "D03166",
+    "merchant_id": "M0237"
+  },
+  {
+    "transaction_id": "TX0035893",
+    "user_id": "U01317",
+    "amount": 68.88,
+    "timestamp": "2023-04-16 14:08:33+00:00",
+    "country": "BR",
+    "device_id": "D01555",
+    "merchant_id": "M0057"
+  },
+  {
+    "transaction_id": "TX0035894",
+    "user_id": "U04538",
+    "amount": 48.53,
+    "timestamp": "2023-04-16 14:10:49+00:00",
+    "country": "ES",
+    "device_id": "D02591",
+    "merchant_id": "M0483"
+  },
+  {
+    "transaction_id": "TX0035895",
+    "user_id": "U00655",
+    "amount": 679.15,
+    "timestamp": "2023-04-16 14:12:02+00:00",
+    "country": "DE",
+    "device_id": "D07055",
+    "merchant_id": "M0477"
+  },
+  {
+    "transaction_id": "TX0035896",
+    "user_id": "U04458",
+    "amount": 15.94,
+    "timestamp": "2023-04-16 14:12:18+00:00",
+    "country": "US",
+    "device_id": "D01870",
+    "merchant_id": "M0171"
+  },
+  {
+    "transaction_id": "TX0035897",
+    "user_id": "U04500",
+    "amount": 40.04,
+    "timestamp": "2023-04-16 14:13:33+00:00",
+    "country": "GB",
+    "device_id": "D00520",
+    "merchant_id": "M0250"
+  },
+  {
+    "transaction_id": "TX0035898",
+    "user_id": "U01150",
+    "amount": 30.14,
+    "timestamp": "2023-04-16 14:14:12+00:00",
+    "country": "BR",
+    "device_id": "D04332",
+    "merchant_id": "M0121"
+  },
+  {
+    "transaction_id": "TX0035899",
+    "user_id": "U03938",
+    "amount": 41.28,
+    "timestamp": "2023-04-16 14:14:28+00:00",
+    "country": "BR",
+    "device_id": "D02640",
+    "merchant_id": "M0103"
+  },
+  {
+    "transaction_id": "TX0035900",
+    "user_id": "U01875",
+    "amount": 55.49,
+    "timestamp": "2023-04-16 14:15:15+00:00",
+    "country": "CO",
+    "device_id": "D04820",
+    "merchant_id": "M0371"
+  },
+  {
+    "transaction_id": "TX0035901",
+    "user_id": "U04456",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 14:16:12+00:00",
+    "country": "GB",
+    "device_id": "D01745",
+    "merchant_id": "M0263"
+  },
+  {
+    "transaction_id": "TX0035902",
+    "user_id": "U02378",
+    "amount": 7.55,
+    "timestamp": "2023-04-16 14:16:21+00:00",
+    "country": "CO",
+    "device_id": "D00588",
+    "merchant_id": "M0292"
+  },
+  {
+    "transaction_id": "TX0035903",
+    "user_id": "U04033",
+    "amount": 13.06,
+    "timestamp": "2023-04-16 14:16:21+00:00",
+    "country": "CO",
+    "device_id": "D05607",
+    "merchant_id": "M0195"
+  },
+  {
+    "transaction_id": "TX0035904",
+    "user_id": "U00125",
+    "amount": 35.17,
+    "timestamp": "2023-04-16 14:19:28+00:00",
+    "country": "US",
+    "device_id": "D00268",
+    "merchant_id": "M0091"
+  },
+  {
+    "transaction_id": "TX0035905",
+    "user_id": "U00057",
+    "amount": 75.37,
+    "timestamp": "2023-04-16 14:20:46+00:00",
+    "country": "BR",
+    "device_id": "D01935",
+    "merchant_id": "M0008"
+  },
+  {
+    "transaction_id": "TX0035906",
+    "user_id": "U01306",
+    "amount": 16.35,
+    "timestamp": "2023-04-16 14:21:46+00:00",
+    "country": "CO",
+    "device_id": "D07882",
+    "merchant_id": "M0306"
+  },
+  {
+    "transaction_id": "TX0035907",
+    "user_id": "U04706",
+    "amount": 18.14,
+    "timestamp": "2023-04-16 14:22:20+00:00",
+    "country": "BR",
+    "device_id": "D02379",
+    "merchant_id": "M0470"
+  },
+  {
+    "transaction_id": "TX0035908",
+    "user_id": "U02188",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 14:26:34+00:00",
+    "country": "DE",
+    "device_id": "D02548",
+    "merchant_id": "M0367"
+  },
+  {
+    "transaction_id": "TX0035909",
+    "user_id": "U02791",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 14:26:58+00:00",
+    "country": "MX",
+    "device_id": "D02926",
+    "merchant_id": "M0368"
+  },
+  {
+    "transaction_id": "TX0035910",
+    "user_id": "U04249",
+    "amount": 15.54,
+    "timestamp": "2023-04-16 14:27:48+00:00",
+    "country": "ES",
+    "device_id": "D04911",
+    "merchant_id": "M0313"
+  },
+  {
+    "transaction_id": "TX0035911",
+    "user_id": "U03183",
+    "amount": 52.16,
+    "timestamp": "2023-04-16 14:29:38+00:00",
+    "country": "FR",
+    "device_id": "D09968",
+    "merchant_id": "M0391"
+  },
+  {
+    "transaction_id": "TX0035912",
+    "user_id": "U03213",
+    "amount": 306.31,
+    "timestamp": "2023-04-16 14:35:40+00:00",
+    "country": "MX",
+    "device_id": "D00051",
+    "merchant_id": "M0452"
+  },
+  {
+    "transaction_id": "TX0035913",
+    "user_id": "U01482",
+    "amount": 46.5,
+    "timestamp": "2023-04-16 14:35:50+00:00",
+    "country": "MX",
+    "device_id": "D00613",
+    "merchant_id": "M0487"
+  },
+  {
+    "transaction_id": "TX0035914",
+    "user_id": "U03594",
+    "amount": 199.43,
+    "timestamp": "2023-04-16 14:36:52+00:00",
+    "country": "US",
+    "device_id": "D03859",
+    "merchant_id": "M0428"
+  },
+  {
+    "transaction_id": "TX0035915",
+    "user_id": "U04717",
+    "amount": 90.98,
+    "timestamp": "2023-04-16 14:41:04+00:00",
+    "country": "DE",
+    "device_id": "D07953",
+    "merchant_id": "M0428"
+  },
+  {
+    "transaction_id": "TX0035916",
+    "user_id": "U02408",
+    "amount": 64.72,
+    "timestamp": "2023-04-16 14:42:03+00:00",
+    "country": "FR",
+    "device_id": "D01482",
+    "merchant_id": "M0209"
+  },
+  {
+    "transaction_id": "TX0035917",
+    "user_id": "U02637",
+    "amount": 115.56,
+    "timestamp": "2023-04-16 14:44:29+00:00",
+    "country": "US",
+    "device_id": "D09822",
+    "merchant_id": "M0372"
+  },
+  {
+    "transaction_id": "TX0035918",
+    "user_id": "U01181",
+    "amount": 79.49,
+    "timestamp": "2023-04-16 14:46:00+00:00",
+    "country": "CO",
+    "device_id": "D01311",
+    "merchant_id": "M0311"
+  },
+  {
+    "transaction_id": "TX0035919",
+    "user_id": "U02182",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 14:46:49+00:00",
+    "country": "CO",
+    "device_id": "D09378",
+    "merchant_id": "M0160"
+  },
+  {
+    "transaction_id": "TX0035920",
+    "user_id": "U00194",
+    "amount": 8.72,
+    "timestamp": "2023-04-16 14:47:37+00:00",
+    "country": "FR",
+    "device_id": "D03484",
+    "merchant_id": "M0465"
+  },
+  {
+    "transaction_id": "TX0035921",
+    "user_id": "U02731",
+    "amount": 22.79,
+    "timestamp": "2023-04-16 14:48:27+00:00",
+    "country": "BR",
+    "device_id": "D01309",
+    "merchant_id": "M0204"
+  },
+  {
+    "transaction_id": "TX0035922",
+    "user_id": "U03208",
+    "amount": 125.98,
+    "timestamp": "2023-04-16 14:53:53+00:00",
+    "country": "ES",
+    "device_id": "D02651",
+    "merchant_id": "M0029"
+  },
+  {
+    "transaction_id": "TX0035923",
+    "user_id": "U02281",
+    "amount": 22.38,
+    "timestamp": "2023-04-16 14:55:55+00:00",
+    "country": "DE",
+    "device_id": "D00310",
+    "merchant_id": "M0316"
+  },
+  {
+    "transaction_id": "TX0035924",
+    "user_id": "U04675",
+    "amount": 35.02,
+    "timestamp": "2023-04-16 14:57:41+00:00",
+    "country": "US",
+    "device_id": "D04885",
+    "merchant_id": "M0427"
+  },
+  {
+    "transaction_id": "TX0035925",
+    "user_id": "U02018",
+    "amount": 16.72,
+    "timestamp": "2023-04-16 14:58:09+00:00",
+    "country": "GB",
+    "device_id": "D04776",
+    "merchant_id": "M0297"
+  },
+  {
+    "transaction_id": "TX0035926",
+    "user_id": "U04163",
+    "amount": 111.06,
+    "timestamp": "2023-04-16 15:02:29+00:00",
+    "country": "BR",
+    "device_id": "D09604",
+    "merchant_id": "M0208"
+  },
+  {
+    "transaction_id": "TX0035927",
+    "user_id": "U03010",
+    "amount": 109.69,
+    "timestamp": "2023-04-16 15:02:57+00:00",
+    "country": "US",
+    "device_id": "D04247",
+    "merchant_id": "M0011"
+  },
+  {
+    "transaction_id": "TX0035928",
+    "user_id": "U02483",
+    "amount": 60.12,
+    "timestamp": "2023-04-16 15:06:17+00:00",
+    "country": "MX",
+    "device_id": "D00905",
+    "merchant_id": "M0399"
+  },
+  {
+    "transaction_id": "TX0035929",
+    "user_id": "U02087",
+    "amount": 13.61,
+    "timestamp": "2023-04-16 15:07:14+00:00",
+    "country": "MX",
+    "device_id": "D08566",
+    "merchant_id": "M0244"
+  },
+  {
+    "transaction_id": "TX0035930",
+    "user_id": "U03009",
+    "amount": 68.67,
+    "timestamp": "2023-04-16 15:09:19+00:00",
+    "country": "DE",
+    "device_id": "D01086",
+    "merchant_id": "M0468"
+  },
+  {
+    "transaction_id": "TX0035931",
+    "user_id": "U04520",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 15:09:39+00:00",
+    "country": "US",
+    "device_id": "D05276",
+    "merchant_id": "M0321"
+  },
+  {
+    "transaction_id": "TX0035932",
+    "user_id": "U01136",
+    "amount": 46.79,
+    "timestamp": "2023-04-16 15:10:28+00:00",
+    "country": "MX",
+    "device_id": "D03548",
+    "merchant_id": "M0157"
+  },
+  {
+    "transaction_id": "TX0035933",
+    "user_id": "U01731",
+    "amount": 12.58,
+    "timestamp": "2023-04-16 15:18:13+00:00",
+    "country": "CO",
+    "device_id": "D02911",
+    "merchant_id": "M0120"
+  },
+  {
+    "transaction_id": "TX0035934",
+    "user_id": "U04508",
+    "amount": 119.08,
+    "timestamp": "2023-04-16 15:18:31+00:00",
+    "country": "CO",
+    "device_id": "D06972",
+    "merchant_id": "M0411"
+  },
+  {
+    "transaction_id": "TX0035935",
+    "user_id": "U04308",
+    "amount": 35.69,
+    "timestamp": "2023-04-16 15:18:32+00:00",
+    "country": "BR",
+    "device_id": "D03055",
+    "merchant_id": "M0185"
+  },
+  {
+    "transaction_id": "TX0035936",
+    "user_id": "U03302",
+    "amount": 21.28,
+    "timestamp": "2023-04-16 15:21:41+00:00",
+    "country": "BR",
+    "device_id": "D07020",
+    "merchant_id": "M0401"
+  },
+  {
+    "transaction_id": "TX0035937",
+    "user_id": "U04286",
+    "amount": 83.66,
+    "timestamp": "2023-04-16 15:22:54+00:00",
+    "country": "BR",
+    "device_id": "D00023",
+    "merchant_id": "M0227"
+  },
+  {
+    "transaction_id": "TX0035938",
+    "user_id": "U02207",
+    "amount": 55.76,
+    "timestamp": "2023-04-16 15:24:07+00:00",
+    "country": "GB",
+    "device_id": "D05363",
+    "merchant_id": "M0466"
+  },
+  {
+    "transaction_id": "TX0035939",
+    "user_id": "U01805",
+    "amount": 104.41,
+    "timestamp": "2023-04-16 15:25:51+00:00",
+    "country": "BR",
+    "device_id": "D02680",
+    "merchant_id": "M0096"
+  },
+  {
+    "transaction_id": "TX0035940",
+    "user_id": "U03455",
+    "amount": 18.54,
+    "timestamp": "2023-04-16 15:28:47+00:00",
+    "country": "FR",
+    "device_id": "D06646",
+    "merchant_id": "M0288"
+  },
+  {
+    "transaction_id": "TX0035941",
+    "user_id": "U02113",
+    "amount": 53.23,
+    "timestamp": "2023-04-16 15:33:40+00:00",
+    "country": "BR",
+    "device_id": "D06277",
+    "merchant_id": "M0322"
+  },
+  {
+    "transaction_id": "TX0035942",
+    "user_id": "U03929",
+    "amount": 104.65,
+    "timestamp": "2023-04-16 15:36:55+00:00",
+    "country": "MX",
+    "device_id": "D09018",
+    "merchant_id": "M0085"
+  },
+  {
+    "transaction_id": "TX0035943",
+    "user_id": "U00056",
+    "amount": 90.57,
+    "timestamp": "2023-04-16 15:38:41+00:00",
+    "country": "FR",
+    "device_id": "D01565",
+    "merchant_id": "M0382"
+  },
+  {
+    "transaction_id": "TX0035944",
+    "user_id": "U02055",
+    "amount": 40.07,
+    "timestamp": "2023-04-16 15:42:27+00:00",
+    "country": "CO",
+    "device_id": "D08447",
+    "merchant_id": "M0448"
+  },
+  {
+    "transaction_id": "TX0035945",
+    "user_id": "U03123",
+    "amount": 334.96,
+    "timestamp": "2023-04-16 15:43:08+00:00",
+    "country": "DE",
+    "device_id": "D02438",
+    "merchant_id": "M0430"
+  },
+  {
+    "transaction_id": "TX0035946",
+    "user_id": "U03890",
+    "amount": 189.77,
+    "timestamp": "2023-04-16 15:44:32+00:00",
+    "country": "FR",
+    "device_id": "D05783",
+    "merchant_id": "M0118"
+  },
+  {
+    "transaction_id": "TX0035947",
+    "user_id": "U00848",
+    "amount": 142.21,
+    "timestamp": "2023-04-16 15:46:17+00:00",
+    "country": "FR",
+    "device_id": "D05363",
+    "merchant_id": "M0160"
+  },
+  {
+    "transaction_id": "TX0035948",
+    "user_id": "U02580",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 15:49:46+00:00",
+    "country": "FR",
+    "device_id": "D05231",
+    "merchant_id": "M0379"
+  },
+  {
+    "transaction_id": "TX0035949",
+    "user_id": "U04876",
+    "amount": 31.24,
+    "timestamp": "2023-04-16 15:51:03+00:00",
+    "country": "ES",
+    "device_id": "D04843",
+    "merchant_id": "M0144"
+  },
+  {
+    "transaction_id": "TX0035950",
+    "user_id": "U01589",
+    "amount": 35.4,
+    "timestamp": "2023-04-16 15:54:22+00:00",
+    "country": "US",
+    "device_id": "D06977",
+    "merchant_id": "M0489"
+  },
+  {
+    "transaction_id": "TX0035951",
+    "user_id": "U02753",
+    "amount": 11.68,
+    "timestamp": "2023-04-16 15:57:00+00:00",
+    "country": "GB",
+    "device_id": "D09661",
+    "merchant_id": "M0045"
+  },
+  {
+    "transaction_id": "TX0035952",
+    "user_id": "U04704",
+    "amount": 146.69,
+    "timestamp": "2023-04-16 15:58:06+00:00",
+    "country": "ES",
+    "device_id": "D02089",
+    "merchant_id": "M0043"
+  },
+  {
+    "transaction_id": "TX0035953",
+    "user_id": "U03530",
+    "amount": 15.49,
+    "timestamp": "2023-04-16 16:01:18+00:00",
+    "country": "DE",
+    "device_id": "D04980",
+    "merchant_id": "M0207"
+  },
+  {
+    "transaction_id": "TX0035954",
+    "user_id": "U02709",
+    "amount": 21.14,
+    "timestamp": "2023-04-16 16:04:52+00:00",
+    "country": "CO",
+    "device_id": "D04682",
+    "merchant_id": "M0004"
+  },
+  {
+    "transaction_id": "TX0035955",
+    "user_id": "U04542",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 16:14:23+00:00",
+    "country": "CO",
+    "device_id": "D07306",
+    "merchant_id": "M0099"
+  },
+  {
+    "transaction_id": "TX0035956",
+    "user_id": "U00399",
+    "amount": 30.54,
+    "timestamp": "2023-04-16 16:15:29+00:00",
+    "country": "DE",
+    "device_id": "D00807",
+    "merchant_id": "M0031"
+  },
+  {
+    "transaction_id": "TX0035957",
+    "user_id": "U02314",
+    "amount": 37.7,
+    "timestamp": "2023-04-16 16:16:01+00:00",
+    "country": "CO",
+    "device_id": "D08969",
+    "merchant_id": "M0204"
+  },
+  {
+    "transaction_id": "TX0035958",
+    "user_id": "U00660",
+    "amount": 84.12,
+    "timestamp": "2023-04-16 16:16:15+00:00",
+    "country": "ES",
+    "device_id": "D02428",
+    "merchant_id": "M0425"
+  },
+  {
+    "transaction_id": "TX0035960",
+    "user_id": "U03961",
+    "amount": 164.62,
+    "timestamp": "2023-04-16 16:17:16+00:00",
+    "country": "CO",
+    "device_id": "D02413",
+    "merchant_id": "M0190"
+  },
+  {
+    "transaction_id": "TX0035959",
+    "user_id": "U00626",
+    "amount": 68.65,
+    "timestamp": "2023-04-16 16:17:16+00:00",
+    "country": "US",
+    "device_id": "D00823",
+    "merchant_id": "M0167"
+  },
+  {
+    "transaction_id": "TX0035961",
+    "user_id": "U03358",
+    "amount": 0.5,
+    "timestamp": "2023-04-16 16:18:44+00:00",
+    "country": "FR",
+    "device_id": "D06483",
+    "merchant_id": "M0291"
+  },
+  {
+    "transaction_id": "TX0035962",
+    "user_id": "U02813",
+    "amount": 6.22,
+    "timestamp": "2023-04-16 16:18:52+00:00",
+    "country": "CO",
+    "device_id": "D06130",
+    "merchant_id": "M0292"
+  },
+  {
+    "transaction_id": "TX0035963",
+    "user_id": "U04992",
+    "amount": 16.01,
+    "timestamp": "2023-04-16 16:19:40+00:00",
+    "country": "DE",
+    "device_id": "D09659",
+    "merchant_id": "M0009"
+  },
+  {
+    "transaction_id": "TX0035964",
+    "user_id": "U01869",
+    "amount": 161.09,
+    "timestamp": "2023-04-16 16:20:55+00:00",
+    "country": "GB",
+    "device_id": "D06804",
+    "merchant_id": "M0391"
+  },
+  {
+    "transaction_id": "TX0035965",
+    "user_id": "U04849",
+    "amount": 53.65,
+    "timestamp": "2023-04-16 16:24:43+00:00",
+    "country": "FR",
+    "device_id": "D04431",
+    "merchant_id": "M0229"
+  },
+  {
+    "transaction_id": "TX0035966",
+    "user_id": "U02135",
+    "amount": 32.73,
+    "timestamp": "2023-04-16 16:27:03+00:00",
+    "country": "US",
+    "device_id": "D02913",
+    "merchant_id": "M0037"
+  },
+  {
+    "transaction_id": "TX0035967",
+    "user_id": "U04603",
+    "amount": 35.26,
+    "timestamp": "2023-04-16 16:27:09+00:00",
+    "country": "DE",
+    "device_id": "D00052",
+    "merchant_id": "M0307"
+  },
+  {
+    "transaction_id": "TX0035968",
+    "user_id": "U01628",
+    "amount": 39.92,
+    "timestamp": "2023-04-16 16:27:23+00:00",
+    "country": "US",
+    "device_id": "D08896",
+    "merchant_id": "M0110"
+  },
+  {
+    "transaction_id": "TX0035969",
+    "user_id": "U00386",
+    "amount": 143.87,
+    "timestamp": "2023-04-16 16:28:08+00:00",
+    "country": "CO",
+    "device_id": "D09839",
+    "merchant_id": "M0286"
+  },
+  {
+    "transaction_id": "TX0035970",
+    "user_id": "U00925",
+    "amount": 7.34,
+    "timestamp": "2023-04-16 16:35:24+00:00",
+    "country": "GB",
+    "device_id": "D03498",
+    "merchant_id": "M0460"
+  },
+  {
+    "transaction_id": "TX0035971",
+    "user_id": "U01096",
+    "amount": 81.83,
+    "timestamp": "2023-04-16 16:36:25+00:00",
+    "country": "US",
+    "device_id": "D05714",
+    "merchant_id": "M0431"
+  },
+  {
+    "transaction_id": "TX0035972",
+    "user_id": "U00687",
+    "amount": 85.69,
+    "timestamp": "2023-04-16 16:39:20+00:00",
+    "country": "FR",
+    "device_id": "D08102",
+    "merchant_id": "M0194"
+  },
+  {
+    "transaction_id": "TX0035973",
+    "user_id": "U00809",
+    "amount": 29.35,
+    "timestamp": "2023-04-16 16:40:32+00:00",
+    "country": "US",
+    "device_id": "D00959",
+    "merchant_id": "M0199"
+  },
+  {
+    "transaction_id": "TX0035974",
+    "user_id": "U01785",
+    "amount": 13.31,
+    "timestamp": "2023-04-16 16:42:34+00:00",
+    "country": "GB",
+    "device_id": "D06939",
+    "merchant_id": "M0183"
+  },
+  {
+    "transaction_id": "TX0035975",
+    "user_id": "U03961",
+    "amount": 169.88,
+    "timestamp": "2023-04-16 16:42:43+00:00",
+    "country": "CO",
+    "device_id": "D02413",
+    "merchant_id": "M0417"
+  },
+  {
+    "transaction_id": "TX0035976",
+    "user_id": "U01143",
+    "amount": 40.41,
+    "timestamp": "2023-04-16 16:43:28+00:00",
+    "country": "CO",
+    "device_id": "D02295",
+    "merchant_id": "M0255"
+  },
+  {
+    "transaction_id": "TX0035977",
+    "user_id": "U02682",
+    "amount": 22.23,
+    "timestamp": "2023-04-16 16:45:38+00:00",
+    "country": "CO",
+    "device_id": "D08429",
+    "merchant_id": "M0278"
+  },
+  {
+    "transaction_id": "TX0035978",
+    "user_id": "U04422",
+    "amount": 37.13,
+    "timestamp": "2023-04-16 16:49:48+00:00",
+    "country": "CO",
+    "device_id": "D04441",
+    "merchant_id": "M0466"
+  },
+  {
+    "transaction_id": "TX0035979",
+    "user_id": "U03914",
+    "amount": 4.17,
+    "timestamp": "2023-04-16 17:04:17+00:00",
+    "country": "BR",
+    "device_id": "D05431",
+    "merchant_id": "M0356"
+  }
+]

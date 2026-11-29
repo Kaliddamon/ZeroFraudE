@@ -1,0 +1,626 @@
+{
+  "id": "C-042/RM-20 resultados_s08",
+  "configs": [
+    {
+      "config": {
+        "name": "calibracion_desactivada",
+        "calibration_enabled": false,
+        "port": 8765,
+        "attempt": 1
+      },
+      "health": {
+        "ready": true,
+        "artifact_version": "s08_e18_lab/0.1.0",
+        "calibration_enabled": false,
+        "base_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47",
+        "if_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c",
+        "meta_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915",
+        "calibrator_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+        "base_features_count": 19,
+        "base_feature_order": [
+          "amount_log",
+          "hour_sin",
+          "hour_cos",
+          "day_of_week",
+          "is_weekend",
+          "is_night",
+          "user_avg_amount_30d",
+          "user_std_amount_30d",
+          "amount_z_score",
+          "amount_ratio_to_avg",
+          "is_new_device",
+          "is_new_country",
+          "is_new_merchant",
+          "user_tx_count_30d",
+          "days_since_last_tx",
+          "tx_count_24h",
+          "unique_merchants_24h",
+          "unique_countries_24h",
+          "is_cold_start"
+        ],
+        "meta_inputs": [
+          "logit(fraud_probability)",
+          "anomaly_score",
+          "behavioral_deviation",
+          "is_cold_start"
+        ],
+        "production_policy_active": false
+      },
+      "levels": {
+        "1": {
+          "concurrency": 1,
+          "warmup_requests": 20,
+          "warmup_included_in_metrics": false,
+          "measured_requests": 240,
+          "wall_seconds": 0.055601999862119555,
+          "throughput_rps": 4316.391507412431,
+          "errors": 240,
+          "timeouts": 0,
+          "http_latency": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "feature_preparation_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "base_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "if_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "auxiliary_signals_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "meta_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "policy_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "calibration_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "total_predict_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "serialization_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "server_total_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          }
+        },
+        "5": {
+          "concurrency": 5,
+          "warmup_requests": 20,
+          "warmup_included_in_metrics": false,
+          "measured_requests": 240,
+          "wall_seconds": 0.07228600000962615,
+          "throughput_rps": 3320.1449792219764,
+          "errors": 240,
+          "timeouts": 0,
+          "http_latency": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "feature_preparation_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "base_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "if_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "auxiliary_signals_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "meta_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "policy_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "calibration_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "total_predict_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "serialization_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "server_total_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          }
+        },
+        "10": {
+          "concurrency": 10,
+          "warmup_requests": 20,
+          "warmup_included_in_metrics": false,
+          "measured_requests": 240,
+          "wall_seconds": 0.04932430014014244,
+          "throughput_rps": 4865.755810383545,
+          "errors": 240,
+          "timeouts": 0,
+          "http_latency": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "feature_preparation_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "base_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "if_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "auxiliary_signals_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "meta_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "policy_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "calibration_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "total_predict_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "serialization_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "server_total_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          }
+        }
+      },
+      "server_log": "evidence\\finalizacion\\RM-20\\medicion_s08\\servidor_calibracion_desactivada_intento_1_20261129T193158Z.log"
+    },
+    {
+      "config": {
+        "name": "calibracion_activada",
+        "calibration_enabled": true,
+        "port": 8766,
+        "attempt": 1
+      },
+      "health": {
+        "ready": true,
+        "artifact_version": "s08_e18_lab/0.1.0",
+        "calibration_enabled": true,
+        "base_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47",
+        "if_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c",
+        "meta_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915",
+        "calibrator_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+        "base_features_count": 19,
+        "base_feature_order": [
+          "amount_log",
+          "hour_sin",
+          "hour_cos",
+          "day_of_week",
+          "is_weekend",
+          "is_night",
+          "user_avg_amount_30d",
+          "user_std_amount_30d",
+          "amount_z_score",
+          "amount_ratio_to_avg",
+          "is_new_device",
+          "is_new_country",
+          "is_new_merchant",
+          "user_tx_count_30d",
+          "days_since_last_tx",
+          "tx_count_24h",
+          "unique_merchants_24h",
+          "unique_countries_24h",
+          "is_cold_start"
+        ],
+        "meta_inputs": [
+          "logit(fraud_probability)",
+          "anomaly_score",
+          "behavioral_deviation",
+          "is_cold_start"
+        ],
+        "production_policy_active": false
+      },
+      "levels": {
+        "1": {
+          "concurrency": 1,
+          "warmup_requests": 20,
+          "warmup_included_in_metrics": false,
+          "measured_requests": 240,
+          "wall_seconds": 0.08891630009748042,
+          "throughput_rps": 2699.1676412185843,
+          "errors": 240,
+          "timeouts": 0,
+          "http_latency": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "feature_preparation_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "base_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "if_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "auxiliary_signals_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "meta_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "policy_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "calibration_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "total_predict_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "serialization_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "server_total_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          }
+        },
+        "5": {
+          "concurrency": 5,
+          "warmup_requests": 20,
+          "warmup_included_in_metrics": false,
+          "measured_requests": 240,
+          "wall_seconds": 0.09336050017736852,
+          "throughput_rps": 2570.6803149516363,
+          "errors": 240,
+          "timeouts": 0,
+          "http_latency": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "feature_preparation_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "base_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "if_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "auxiliary_signals_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "meta_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "policy_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "calibration_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "total_predict_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "serialization_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "server_total_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          }
+        },
+        "10": {
+          "concurrency": 10,
+          "warmup_requests": 20,
+          "warmup_included_in_metrics": false,
+          "measured_requests": 240,
+          "wall_seconds": 0.08432190003804862,
+          "throughput_rps": 2846.235674145206,
+          "errors": 240,
+          "timeouts": 0,
+          "http_latency": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "feature_preparation_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "base_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "if_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "auxiliary_signals_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "meta_model_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "policy_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "calibration_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "total_predict_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "serialization_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          },
+          "server_total_ms": {
+            "n": 0,
+            "p50_ms": null,
+            "p95_ms": null,
+            "max_ms": null,
+            "mean_ms": null
+          }
+        }
+      },
+      "server_log": "evidence\\finalizacion\\RM-20\\medicion_s08\\servidor_calibracion_activada_intento_1_20261129T193158Z.log"
+    }
+  ],
+  "reintentos": []
+}

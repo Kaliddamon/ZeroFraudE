@@ -1,0 +1,10 @@
+{
+  "config": {
+    "name": "calibracion_desactivada",
+    "enabled": false,
+    "port": 8765
+  },
+  "attempt": 1,
+  "error": "InfrastructureError: health no disponible tras 90.0s: UnsupportedProtocol: Request URL is missing an 'http://' or 'https://' protocol.",
+  "preserved": true
+}

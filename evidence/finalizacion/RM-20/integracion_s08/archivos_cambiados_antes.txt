@@ -1,0 +1,157 @@
+﻿ M docs/README.md
+ M docs/calidad/pruebas.md
+ M fraud-detection-backend/pom.xml
+ M fraud-detection-backend/src/main/java/com/frauddetection/FraudDetectionApplication.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/config/SecurityConfig.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/controller/AuthController.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/controller/TransactionController.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/domain/Alert.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/domain/FraudAnalysis.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/domain/Transaction.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/domain/User.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/dto/response/AlertDetailResponse.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/dto/response/AlertResponse.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/dto/response/DashboardStatisticsResponse.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/dto/response/ErrorResponse.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/dto/response/FraudAnalysisResponse.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/dto/response/TransactionCreateResponse.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/dto/response/TransactionDetailResponse.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/dto/response/TransactionSummaryResponse.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/exception/GlobalExceptionHandler.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/mapper/AlertMapper.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/mapper/FraudAnalysisMapper.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/mapper/TransactionMapper.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/ml/dto/MLPredictionResult.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/repository/UserRepository.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/security/JwtAuthFilter.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/security/JwtService.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/service/AuthService.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/service/StatisticsService.java
+ M fraud-detection-backend/src/main/java/com/frauddetection/service/TransactionService.java
+ M fraud-detection-backend/src/main/resources/application-dev.yml
+ M fraud-detection-backend/src/test/java/com/frauddetection/exception/GlobalExceptionHandlerTest.java
+ M fraud-detection-backend/src/test/java/com/frauddetection/mapper/MapperTest.java
+ M fraud-detection-backend/src/test/java/com/frauddetection/service/StatisticsServiceTest.java
+ M fraud-detection-backend/src/test/java/com/frauddetection/service/TransactionServiceTest.java
+ M fraud-detection-frontend/package.json
+ M fraud-detection-frontend/src/components/ml/FraudScatterPlot.tsx
+ M fraud-detection-frontend/src/components/ml/TransactionDetailDrawer.test.tsx
+ M fraud-detection-frontend/src/components/ml/TransactionDetailDrawer.tsx
+ M fraud-detection-frontend/src/main.tsx
+ M fraud-detection-frontend/src/pages/AlertCenter.tsx
+ M fraud-detection-frontend/src/pages/DashboardPage.tsx
+ M fraud-detection-frontend/src/pages/TransactionExplorer.tsx
+ M fraud-detection-frontend/src/test/setup.ts
+ M fraud-detection-frontend/src/types/alert.types.ts
+ M fraud-detection-frontend/src/types/api.types.ts
+ M fraud-detection-frontend/src/types/transaction.types.ts
+ M fraud-detection-frontend/tsconfig.node.json
+ M fraud-detection-frontend/vite.config.ts
+ M fraud_detection_ml/.gitignore
+ M fraud_detection_ml/artifacts/3.0.0/behavior_profiles.pkl
+ M fraud_detection_ml/configs/pipeline.yaml
+ M fraud_detection_ml/data/generate_synthetic.py
+ M fraud_detection_ml/data/raw/metadata.json
+ M fraud_detection_ml/evaluate.py
+ M fraud_detection_ml/src/behavioral/deviation.py
+ M fraud_detection_ml/src/inference/app.py
+ M fraud_detection_ml/tests/integration/test_normal_transaction.py
+ M fraud_detection_ml/tests/integration/test_pipeline_inference_parity.py
+ M fraud_detection_ml/train.py
+?? DEPLOYMENT.md
+?? docs/ml/figures/
+?? docs/ml/final_metrics_report.md
+?? evidence/evidence/ml/rm19_if_cost.json
+?? evidence/evidence/ml/rm20_latency.json
+?? evidence/finalizacion/RM-20/integracion_s08/
+?? evidence/ml/
+?? fraud-detection-backend/src/main/java/com/frauddetection/config/AdminBootstrapRunner.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/config/DefaultCredentialGuard.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/config/DevDataInitializer.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/config/ProfileCompatibilityInitializer.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/dto/request/ChangePasswordRequest.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/exception/IdempotencyKeyRequiredException.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/exception/IdempotencyKeyReusedException.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/exception/RateLimitExceededException.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/scheduler/
+?? fraud-detection-backend/src/main/java/com/frauddetection/security/AuthenticatedUserContext.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/security/MustChangePasswordFilter.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/security/PasswordChangeRateLimiter.java
+?? fraud-detection-backend/src/main/java/com/frauddetection/util/
+?? fraud-detection-backend/src/main/resources/META-INF/
+?? fraud-detection-backend/src/main/resources/application-prod.yml
+?? fraud-detection-backend/src/main/resources/db/migration/V10__add_provenance_and_admin_credential_state.sql
+?? fraud-detection-backend/src/main/resources/db/migration/V11__add_auth_version.sql
+?? fraud-detection-backend/src/main/resources/db/migration/V12__add_idempotency_and_analysis_status.sql
+?? fraud-detection-backend/src/main/resources/db/migration/V13__add_optimistic_locking.sql
+?? fraud-detection-backend/src/main/resources/db/migration/V14__add_ml_metadata_to_fraud_analyses.sql
+?? fraud-detection-backend/src/main/resources/db/migration/V15__normalize_request_hash_type.sql
+?? fraud-detection-backend/src/test/java/com/frauddetection/config/
+?? fraud-detection-backend/src/test/java/com/frauddetection/dto/
+?? fraud-detection-backend/src/test/java/com/frauddetection/flyway/
+?? fraud-detection-backend/src/test/java/com/frauddetection/security/
+?? fraud-detection-backend/src/test/java/com/frauddetection/service/AuthServiceTest.java
+?? fraud-detection-frontend/.dockerignore
+?? fraud-detection-frontend/fix_ts.py
+?? fraud-detection-frontend/scripts/
+?? fraud-detection-frontend/src/components/ui/EmptyState.tsx
+?? fraud-detection-frontend/src/lib/
+?? fraud_detection_ml/PLAN_e18s08.md
+?? fraud_detection_ml/backup_pre_deploy/
+?? fraud_detection_ml/data/processed/
+?? fraud_detection_ml/experiments/lab_configs/ablation_velocity.yaml
+?? fraud_detection_ml/experiments/lab_configs/baseline.yaml
+?? fraud_detection_ml/experiments/lab_configs/e18s06-eval-test.yaml
+?? fraud_detection_ml/experiments/lab_configs/e18s06.yaml
+?? fraud_detection_ml/experiments/lab_configs/e18s08.yaml
+?? fraud_detection_ml/run_e18s08_tmp.py
+?? fraud_detection_ml/src/experiment_lab/
+?? fraud_detection_ml/src/inference/app.py.with_run_in_executor
+?? fraud_detection_ml/tests/integration/test_experiment_lab_fusion.py
+?? fraud_detection_ml/tests/integration/test_experiment_lab_runner.py
+?? fraud_detection_ml/tests/integration/test_manifest.py
+?? fraud_detection_ml/tests/integration/test_train_serve_parity.py
+?? fraud_detection_ml/tests/lab_utils.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_ablation_config.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_config.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_cost_analysis.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_e18s06.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_e18s08.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_features.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_fusion.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_guards.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_metrics.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_oof.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_program.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_registry.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_reporting.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_splits.py
+?? fraud_detection_ml/tests/unit/test_experiment_lab_training.py
+?? main_extracted.txt
+?? main_git_head.pdf
+?? main_v2_extracted.txt
+?? main_v3_extracted.txt
+?? zerofraude-informes/informe.zip
+?? zerofraude-informes/informe/esquema.md
+?? zerofraude-informes/informe/final_page-1.png
+?? zerofraude-informes/informe/final_page-2.png
+?? zerofraude-informes/informe/final_page-3.png
+?? zerofraude-informes/informe/final_page-4.png
+?? zerofraude-informes/informe/final_page-5.png
+?? zerofraude-informes/informe/final_page-6.png
+?? zerofraude-informes/informe/page-1.png
+?? zerofraude-informes/informe/page-2.png
+?? zerofraude-informes/informe/page-3.png
+?? zerofraude-informes/informe/page-4.png
+?? zerofraude-informes/informe/page-5.png
+?? zerofraude-informes/informe/page-6.png
+?? zerofraude-informes/notas/01.md
+?? zerofraude-informes/notas/02.md
+?? zerofraude-informes/notas/03.md
+?? zerofraude-informes/notas/04.md
+?? zerofraude-informes/notas/05.md
+?? zerofraude-informes/notas/06.md
+?? zerofraude-informes/notas/08.md
+?? zerofraude-informes/notas/09.md
+?? zerofraude-informes/notas/paridad_velocity_comparison.csv
+?? zf_extracted.txt

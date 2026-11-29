@@ -1,0 +1,93 @@
+{
+  "id": "C-042/RM-20 integracion_s08",
+  "candidate_run_id": "s08_meta_logistic_oof__63aa74ef74ed",
+  "base_run_id": "e18_conf_full_hygiene__96463c5d184b",
+  "verification_only": true,
+  "retrained": false,
+  "test_used": false,
+  "labels_used_for_fitting": false,
+  "tolerance_absolute": 1e-12,
+  "identity": {
+    "run_id_matches": true,
+    "declared_config_hash": "bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066",
+    "recomputed_candidate_config_hash": "bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066",
+    "candidate_config_hash_matches": true,
+    "run_suffix_matches_compact_hash": true,
+    "base_config_hash_from_embedded_config": "96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c",
+    "base_config_hash_matches": true,
+    "dataset_sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+    "dataset_sha256_matches": true,
+    "seed": 42,
+    "environment": {
+      "python": "3.14.3",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "lightgbm": "4.7.0",
+      "scikit-learn": "1.9.0",
+      "pandas": "3.0.5",
+      "numpy": "2.5.2",
+      "joblib": "1.5.3"
+    }
+  },
+  "estimator": {
+    "path": "fraud_detection_ml\\experiments\\lab_runs\\fusion_studies\\e18_conf_full_hygiene__96463c5d184b\\meta_model.joblib",
+    "sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915",
+    "type": "Pipeline",
+    "steps": [
+      "scaler",
+      "logistic"
+    ],
+    "n_features_in": 4,
+    "input_order": [
+      "logit(fraud_probability)",
+      "anomaly_score",
+      "behavioral_deviation",
+      "is_cold_start"
+    ],
+    "input_order_matches_run": true,
+    "documented_n_oof": 23820,
+    "fit_strategy": "expanding-window OOF on the train partition; confirm on the last 40%",
+    "refit_on_all_oof": true,
+    "documented_metrics_match_run": true
+  },
+  "oof": {
+    "path": "fraud_detection_ml\\experiments\\lab_runs\\fusion_studies\\e18_conf_full_hygiene__96463c5d184b\\oof_predictions.csv",
+    "sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd",
+    "rows": 23820,
+    "columns": [
+      "transaction_id",
+      "timestamp",
+      "y_true",
+      "oof_score",
+      "fold",
+      "block",
+      "anomaly_score",
+      "behavioral_deviation",
+      "is_cold_start"
+    ]
+  },
+  "score_reproduction": {
+    "prediction_file": "fraud_detection_ml\\experiments\\lab_runs\\s08_meta_logistic_oof__63aa74ef74ed\\predictions_val.csv",
+    "prediction_sha256": "295883458ae40183d9b388a00fc579bd74a92f6eed36c78a388dfeec70b175bb",
+    "signals_file": "fraud_detection_ml\\experiments\\lab_runs\\fusion_studies\\e18_conf_full_hygiene__96463c5d184b\\signals_val.csv",
+    "signals_sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8",
+    "rows": 7659,
+    "transaction_ids_aligned": true,
+    "max_abs_diff": 7.771561172376096e-16,
+    "n_diff_above_tolerance": 0,
+    "allclose": true,
+    "val_select_max_abs_diff": 7.771561172376096e-16,
+    "val_confirm_max_abs_diff": 7.771561172376096e-16
+  },
+  "calibrator_not_applied": {
+    "path": "evidence\\finalizacion\\RM-05\\platt_s08_e18.joblib",
+    "sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+    "a": 5.3678543658746705,
+    "b": -5.303467052034632,
+    "fit_partition": "val_select",
+    "runtime_enabled": false
+  },
+  "hashes": {
+    "run_json": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668",
+    "meta_model_json": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563"
+  }
+}

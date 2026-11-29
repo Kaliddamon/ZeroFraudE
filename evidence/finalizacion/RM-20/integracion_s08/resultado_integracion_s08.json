@@ -1,0 +1,82 @@
+{
+  "id": "C-042/RM-20 integracion_s08",
+  "status": "INTEGRADO_EN_LAB",
+  "artifact_version": "s08_e18_lab/0.1.0",
+  "artifact_dir": "fraud_detection_ml/artifacts/s08_e18_lab_0.1.0",
+  "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+  "runtime_module": "fraud_detection_ml/src/inference/lab_s08_runtime.py",
+  "runtime_module_sha256": "8cc5cd4eac95e8d4249d8fbc6a6551da26e6558138ad892e295e96ad116ac69c",
+  "loaded_components": {
+    "base": true,
+    "base_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47",
+    "if": true,
+    "if_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c",
+    "meta": true,
+    "meta_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915",
+    "calibrator_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+    "calibrator_enabled": false,
+    "production_policy_active": false
+  },
+  "verification": {
+    "fixtures_without_labels": 240,
+    "parity_max_abs_diff": 1.1102230246251565e-16,
+    "parity_allclose_atol_1e-12": true,
+    "labels_used_for_fitting": false,
+    "val_confirm_used_for_adjustment": false,
+    "test_split_used": false,
+    "thresholds_modified": false,
+    "release_3_0_0_unchanged": true,
+    "release_3_0_0_digest": "47b9724226527f1039d9d949b1bec0c851a6905de3b3dc572346a9908ddabc15"
+  },
+  "discrepancies": {
+    "service_feature_count": 25,
+    "candidate_feature_count": 19,
+    "service_only_features": [
+      "tx_count_5min",
+      "tx_count_1h",
+      "amount_sum_1h",
+      "is_duplicate_candidate",
+      "country_encoded",
+      "merchant_target_enc",
+      "device_target_enc"
+    ],
+    "candidate_only_missing_in_service_vector": ["is_cold_start"],
+    "velocity_profiles_total": 4995,
+    "velocity_profiles_with_velocity_timestamps": 1,
+    "velocity_profiles_fallback_recent_only": 4994,
+    "paired_signals": {
+      "n": 240,
+      "fraud_probability_differing": 240,
+      "fraud_probability_max_abs_diff": 0.9064390182170442,
+      "anomaly_score_differing": 240,
+      "anomaly_score_max_abs_diff": 0.4945301676945949,
+      "behavioral_deviation_differing": 203,
+      "behavioral_deviation_max_abs_diff": 0.4468,
+      "is_cold_start_differing": 46,
+      "meta_score_max_abs_delta": 0.9995078172378361,
+      "meta_score_n_abs_delta_above_0_20": 16,
+      "meta_score_n_abs_delta_above_0_50": 6
+    },
+    "distribution_shift": {
+      "delta_p50": -0.0023857158138722015,
+      "delta_p95": -0.9948854387765437,
+      "delta_bin0_fraction": 0.13203210010881394,
+      "p90_note": "RM-05 no almacena p90; se usa p95 como cuantil de cola",
+      "severe": true,
+      "promotion_impediment": "SHIFT_OOF_SERVING_GRAVE",
+      "latency_measurement_blocked": false
+    }
+  },
+  "contract_block_for_production_only": "BLOQUEADO_CONTRATO",
+  "single_next_action": "Someter a Producto/Riesgo (Prompt 4) la decision de promocion del candidato, con el calibrador Platt desactivado y el contrato de 25 features sin modificar; mantener la ruta aislada en laboratorio hasta esa decision.",
+  "git": {
+    "files_before": 157,
+    "files_after": 159,
+    "new_paths": [
+      "fraud_detection_ml/src/inference/lab_s08_runtime.py",
+      "fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/"
+    ],
+    "tracked_files_modified": 0,
+    "commit_created": false
+  }
+}

@@ -5,6 +5,7 @@
 **Fuente de verdad:** repositorio y artefactos existentes, no el historial del chat.
 **Regla:** una corrida, nota o JSON existente no cierra por sí sola; se compara su alcance con el criterio de cierre. Las corridas fallidas se conservan, se etiquetan como fallidas y no se usan como resultado.
 **Unidad de porcentaje:** toda discrepancia se expresa con numerador, denominador y unidad (`filas` = transacciones; `pares` = transacción × feature de velocity).
+**Estado terminal de la decisión C-040 (política de serving):** `decisión externa pendiente` (`BLOQUEADO_DECISION_PRODUCTO`). No existe decisión aplicada; el servicio no se ha modificado. Registro único: `evidence/finalizacion/RM-04/decision_producto_pendiente.md`. Los demás estados blocked del archivo (C-039, C-042, C-045) son dependencias propias, no decisiones alternativas de C-040.
 
 ---
 
@@ -28,9 +29,9 @@
 |---|---|---|
 | C-038 | **CERRADO** | Ninguna para el criterio de medición controlada; queda documentado el trabajo de despliegue de perfiles descrito en §2.5. |
 | C-039 | **BLOQUEADO_INPUT_EXTERNO** | Sin datos operativos nuevos en la búsqueda única del 29-11-2026; solicitud única `RM-03-DATOS-01` en `RM-03/inputs_negocio_requeridos.md` |
-| C-040 | **CERRADO EN LABORATORIO** | Umbral único confirmado para `s08@e18` con Platt; integración y política operativa pendientes de una decisión de Producto/Riesgo |
+| C-040 | **MEDICIÓN CERRADA; `BLOQUEADO_DECISION_PRODUCTO`** | Decisión A/B pendiente de Producto/Riesgo (Finanzas para coste); ficha única emitida; política de serving sin cambiar |
 | C-041 | **CERRADO** | Ninguna para el criterio declarado |
-| C-042 | **BLOQUEADO_DEPENDENCIA_RUNTIME** | Falta persistir e integrar el meta-modelo `s08@e18`; preflight sin solicitudes en `RM-20/` |
+| C-042 | **CERRADO para medición técnica en laboratorio** | Sin brecha para la medición aislada; sin SLO aprobado y sin decisión de política productiva |
 | C-043 | **CERRADO para release y alcance medidos** | C-082: backend+ML, release 3.0.0, 240 solicitudes a concurrencias 1/5/10; `s08@e18` no integrado |
 | C-044 | **CERRADO** | Efecto incremental medido en factorial velocity 24 h × `is_cold_start`; coste sigue siendo supuesto |
 | C-045 | **Instrumentación PARCIAL; baseline BLOQUEADO_INPUT_EXTERNO** | Agregados LIVE verificados en código; feature coverage y etiqueta madura no calculables; faltan tráfico y etiquetas operativas representativas |
@@ -136,32 +137,46 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 
 ### C-040 — Regla única score → banda → acción
 
-- **Estado:** **CERRADO para medición de laboratorio de `s08@e18` con Platt**. La política de serving permanece pendiente; el JSON no cambia configuración ni acciones del producto.
+- **Estado:** **medición de laboratorio cerrada; `BLOQUEADO_DECISION_PRODUCTO`**. Estado terminal: `decisión externa pendiente`. No se ha aplicado decisión ni modificado el servicio. El JSON no cambia configuración ni acciones del producto.
+- **Ficha única:** `evidence/finalizacion/RM-04/decision_producto_pendiente.md`, para Producto y Riesgo, con Finanzas en la opción A. Presenta exactamente dos opciones: A (integrar el calibrador medido y alertar con score calibrado ≥0,06146311185902115, con la acción para MEDIUM sometida a aprobación) y B (conservar score crudo y alertas HIGH/CRITICAL; regla de laboratorio como diagnóstico). Solicita una sola respuesta A o B con la aprobación de acciones por banda. No se generaron versiones alternativas de la política.
 - **Regla medida:** score crudo de `s08@e18` → calibrador Platt RM-05 congelado (`sigmoid(a·score+b)`) → banda de referencia 3.1.1 (LOW <0,05; MEDIUM [0,05,0,25); HIGH [0,25,0,50); CRITICAL ≥0,50) → alerta de laboratorio si score calibrado ≥0,06146311185902115. Ese umbral cae en MEDIUM. En serving la configuración actual opera sobre score crudo, alerta solo HIGH/CRITICAL, y no carga Platt.
 - **Acciones documentadas del servicio:** LOW/MEDIUM no crean alerta; HIGH crea alerta para revisión; CRITICAL usa el mismo flujo de revisión que HIGH. No hay bloqueo automático ni se atribuye challenge/step-up a MEDIUM. Anomaly alert es una señal separada.
 - **Selección congelada antes de confirmación:** threshold elegido una sola vez en `val_select` (4.595/226) al minimizar FP=$5/FN=$150; coste $4.935, supuesto no validado. El valor congelado quedó en `evidence/finalizacion/RM-04/umbral_congelado.json` antes de ejecutar el script que lee `val_confirm`.
 - **Confirmación única:** `evidence/finalizacion/RM-04/decision_rule.json`. `val_confirm` (3.064/156): TP/FP/FN/TN 141/145/15/2.763; 286 alertas; precisión 0,4930; recall 0,9038; FPR 0,04986; PR-AUC 0,852512; Brier 0,023906; coste supuesto $2.975. Test sellado no usado. Métricas con score calibrado fijo; el umbral equivale por monotonicidad a 0,4801885266 en score crudo de este mismo run, sin mezclar corridas.
 - **Diferencia operativa:** la regla de laboratorio alerta parte de MEDIUM; el servicio no alerta esa banda y además recibe score crudo. No se afirma equivalencia operativa.
-- **Decisión única pendiente:** Producto y Riesgo, con Finanzas, deben decidir si integran el calibrador RM-05 y autorizan alertar con score calibrado ≥0,06146311185902115, o mantienen la política vigente de score crudo con alerta solo en HIGH/CRITICAL. Hasta esa decisión no se modifican umbrales ni acciones.
+- **Decisión única pendiente:** Producto y Riesgo, con Finanzas, deben responder A o B según la ficha única, con la aprobación de acciones por banda. Hasta esa decisión no se modifican umbrales ni acciones. El responsable, la fecha, la opción, las acciones aprobadas y el contrato/versionado (si A) quedan `[[FALTA: …]]` en la ficha; no se han recalibrado los parámetros ni releído `val_confirm` para seleccionar otra regla. [C-039]
 
 ### C-041 — Calibración Platt de `s08@e18`
 
-- **Estado:** **CERRADO para medición diagnóstica del candidato exacto**; no constituye promoción a producción.
+- **Estado:** **CERRADO para medición diagnóstica del candidato exacto**; **promoción a runtime: NO**. No constituye promoción a producción y no se ha registrado cambio de estado por la decisión C-040, que sigue pendiente.
 - **Candidato y protocolo:** `s08_meta_logistic_oof__63aa74ef74ed`, manifiesto canónico `s08@e18` con 19 features; config `bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066`; dataset SHA-256 `c031d4b8…`; Platt `LogisticRegression(C=1.0)` sobre score crudo, ajustado una sola vez con 4.595 filas de `val_select`. Parámetros fijados: a=5,3678543658746705, b=−5,303467052034632. Confirmación existente de 3.064 filas, 156 fraudes; test sellado no usado y umbral no reajustado.
 - **Métricas existentes:** Brier 0,042935624679956444 → 0,02390566059000845; ECE 0,054433687575846545 → 0,016014060556363924 (10 bins de anchura igual en [0,1]); PR-AUC 0,8525123091244563 antes y después; ROC-AUC 0,9761467040524814 invariante.
 - **Distribución y diagnóstico:** las distribuciones raw y calibrada por `val_select`/`val_confirm`, cuantiles e histogramas se registran en `evidence/finalizacion/RM-05/distribucion_scores.json`, desde las predicciones persistidas con hash verificado. En `val_confirm`, 2.799/3.064 scores calibrados (91,35 %) caen en [0,0,1); los bins [0,6,1] están vacíos y el máximo es 0,5161. La calibración comprime el rango hacia scores bajos; no se probaron calibradores sucesivos.
 - **Persistencia:** `evidence/finalizacion/RM-05/platt_s08_e18.joblib`, SHA-256 `7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb`. El servicio de contenedor incluye scikit-learn y joblib en `requirements.txt`; el artefacto se cargó en ese entorno de laboratorio y `predict_proba` reprodujo la transformación fijada. No hay evidencia de que el servicio real cargue/aplique este calibrador.
 - **Hashes y evidencia:** medición `evidence/finalizacion/medicion_C041_platt_s08_e18.json` (actualizada con rutas de persistencia/distribución); predicciones base SHA-256 `295883458ae40183d9b388a00fc579bd74a92f6eed36c78a388dfeec70b175bb`. Script reproducible: `evidence/finalizacion/RM-05/persistir_platt_rm05.py`.
-- **Condición de promoción pendiente:** validar el shift de score entre OOF y el camino real de serving y decidir/implementar si el runtime aplica Platt. La caída de ECE no resuelve por sí sola esa condición.
+- **Condición de promoción pendiente:** validar el shift de score entre OOF y el camino real de serving y decidir/implementar si el runtime aplica Platt. La caída de ECE no resuelve por sí sola esa condición. La concentración del 91,35 % en [0, 0,1) es diagnóstica. No se ha promovido al runtime; solo se registraría promoción si se aprobara la opción A de C-040.
 
 ### C-042 — Latencia de la cascada final
 
-- **Estado:** **BLOQUEADO_DEPENDENCIA_RUNTIME**; no se inició una medición de latencia del candidato.
-- **Criterio:** ruta completa `s08@e18` en serving (features, modelo base, Isolation Forest, meta-modelo, calibración si aplica, política, serialización y HTTP) con un manifiesto único.
-- **Preflight reproducible:** `evidence/finalizacion/RM-20/preflight_bloqueo.json` y `metodo_y_bloqueo.md`. Runtime `service.py` SHA-256 `a7cd7f60318ae1c009b0a80e8ed98d9a83a1502986c57fb0cae466fbf2411305`; `risk/fusion.py` SHA-256 `2479f841f80f14b91061a0721e2bb0138afb3cc34cdce6371853020c59db3089`. Los artefactos 3.0.0 contienen 25 features y modelos base/IF/encoder/imputer; no contienen el meta-modelo OOF s08 ni cargan el calibrador RM-05. La carpeta del run s08 tiene predicciones/run manifest, no un meta-modelo persistido. La fusión del servicio se crea desde configuración estática.
-- **Bloqueo exacto:** persistir el meta-modelo para `s08_meta_logistic_oof__63aa74ef74ed` con entradas ordenadas `logit(fraud_probability)`, `anomaly_score`, `behavioral_deviation`, `is_cold_start`; integrarlo al cargador del servicio y publicar manifiesto de modelo base, meta, transformaciones, política y calibrador si procede. La medición de este preflight registra cero solicitudes, resultados nulos y sin SLO definido.
-- **Límite:** no repetir la latencia de `e18`/3.0.0 como sustituto. No hubo benchmark, así que no se reportan percentiles, throughput, errores ni timeouts de `s08@e18`. El bloqueo no es LightGBM: el intérprete del laboratorio tiene 4.7.0.
-- **Método de reanudación:** tras integrar y fijar hashes, medir 240 solicitudes por concurrencia 1/5/10, calentamiento separado de 20 por nivel, componentes en la misma ruta, crudos/logs y una repetición completa; un solo reintento si se identifica/corrige una causa de infraestructura. SLO pendiente de decisión.
+- **Estado:** **CERRADO para la medición técnica de `s08@e18` en la ruta aislada de laboratorio**. No promueve el candidato ni evalúa calidad predictiva.
+- **Criterio cumplido:** ruta completa `POST /predict` → preparación de features → modelo base → Isolation Forest → meta-modelo → Platt opcional → política de referencia → serialización → HTTP, con manifiesto único `s08_e18_lab/0.1.0` SHA-256 `27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8`. `app.py` no registra esta ruta; `production_policy_active=false`.
+- **Preflight:** `evidence/finalizacion/RM-20/medicion_s08/preflight_s08.json` registró `passed=true` y `benchmark_requests_sent=0` antes de autorizar la carga. Confirmó base `a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47`, IF `7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c`, meta `cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915`, módulo `8cc5cd4eac95e8d4249d8fbc6a6551da26e6558138ad892e295e96ad116ac69c`, 19 features y 4 entradas del meta en orden, y versiones del entorno.
+- **Diseño ejecutado:** 20 calentamientos excluidos y 240 solicitudes medidas por concurrencia 1/5/10, en dos configuraciones separadas sin cambiar parámetros: Platt desactivado y Platt activado. Un proceso de servidor por configuración, crudos y logs conservados. La corrida válida no requirió reintentos.
+- **Resultados HTTP** (percentiles y máximo sobre respuestas `200`; timeouts contados aparte):
+
+| Configuración | Conc. | p50 (ms) | p95 (ms) | máx. (ms) | Throughput (sol/s) | Errores | Timeouts |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Platt desactivado | 1 | 4.802,527 | 5.369,648 | 6.831,854 | 0,206 | 0 | 0 |
+| Platt desactivado | 5 | 22.830,650 | 26.337,084 | 30.020,396 | 0,221 | 0 | 0 |
+| Platt desactivado | 10 | 45.574,394 | 54.033,807 | 59.976,859 | 0,230 | 2 | 2 |
+| Platt activado | 1 | 4.696,507 | 5.332,928 | 5.616,714 | 0,213 | 0 | 0 |
+| Platt activado | 5 | 24.605,177 | 31.209,642 | 35.493,491 | 0,198 | 0 | 0 |
+| Platt activado | 10 | 44.682,702 | 56.828,972 | 60.083,424 | 0,218 | 12 | 12 |
+
+- **Desglose observado:** la mayor contribución al p50 provino de la preparación de features y sus señales auxiliares: 2.371,706/2.353,523 ms en concurrencia 1 y 17.154,588/16.392,118 ms en concurrencia 10 con Platt desactivado. El coste mediano de Platt fue 0,314/0,308/0,280 ms en concurrencias 1/5/10. Base, IF, meta-modelo, política, serialización, p95 y máximo por componente están en `resultados_s08.json`; el resumen validado está en `resultado_medicion_s08.md`.
+- **Timeouts y límites:** los 14 timeouts son `ReadTimeout` del cliente a 60 s en concurrencia 10; no hubo otros errores HTTP. El máximo observado no caracteriza la cola por encima de 60 s. No hay SLO aprobado, por lo que no se declara aceptabilidad. La medición no estima capacidad de producción, no usa etiquetas y no reporta precisión ni PR-AUC. No se reutilizó la latencia de `e18`/3.0.0 ni la corrida RM-20 fallida.
+- **Incidencias conservadas:** los fallos por URL relativa en `httpx` y la ejecución intermedia sin solicitudes HTTP quedan en `incidencias_s08.json`, `*_FALLIDO_URL.json` y sus logs. La reanudación única se ejecutó tras corregir y verificar la URL absoluta con una solicitud técnica fuera de los niveles medidos.
+- **Pendiente externo:** Producto/Riesgo debe decidir si integra Platt y la política productiva. Esa decisión no altera el cierre de esta medición técnica.
 
 ### C-043 — Capacidad integrada backend + ML
 
@@ -198,6 +213,7 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 | Artefacto | Estado | Uso |
 |---|---|---|
 | `evidence/ml/rm20_latency.json` | Fallida: 100 errores | Excluida de C-042; no se usa para afirmar latencia |
+| `evidence/finalizacion/RM-20/medicion_s08/*_FALLIDO_URL.json` y `fallo_*` | Fallidas: URL relativa en `httpx`; cero solicitudes HTTP de benchmark | Conservadas; excluidas de las cifras de C-042 |
 | `python` global sin metadatos de LightGBM | Fallida: `PackageNotFoundError` | Excluida como intérprete de laboratorio; no invalida las mediciones del venv |
 | `evidence/finalizacion/RM-01/discrepancias_serving_antes.csv` | Sin filas por diseño | No es una corrida fallida: refleja 0 diferencias en la validación con historial solo `train_fit` (§2.4) |
 
@@ -213,4 +229,6 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 - Artefactos nuevos en `evidence/finalizacion/RM-01/`: `config_e18.yaml`, `verificar_paridad.py`, `comparar_corridas.py`, `paridad_velocity.json`, `comparacion_controlada.json`, `comparacion_features.csv`, `cambios_velocity_train.csv`, `discrepancias_serving_antes.csv`, `lab_runs_antes/` y `lab_runs_despues/`.
 - C-045: agregado de observabilidad en `fraud-detection-backend/` (`OperationalObservabilityService`, DTO y repositorio), contrato en `evidence/finalizacion/RM-22-25/instrumentacion_y_baseline.md` y ficha única de insumo en `evidence/finalizacion/RM-22-25/ficha_unica_insumo_operativo.md`; los cambios ajenos preexistentes del backend no forman parte del alcance deliberado. No se editó el artículo.
 - C-039: plantilla `evidence/finalizacion/RM-03/inputs_negocio_requeridos.md` actualizada con la solicitud única `RM-03-DATOS-01`, la búsqueda única del 29-11-2026 y los criterios AC-01…AC-11; notas 22/99 y artículo sin editar.
+- C-040: ficha única `evidence/finalizacion/RM-04/decision_producto_pendiente.md` emitida con `BLOQUEADO_DECISION_PRODUCTO`; dos opciones (A/B) y solicitud de aprobación de acciones. No se integró el calibrador, no se cambiaron bandas ni acciones del servicio, no se recalibró Platt, no se releyeron etiquetas de `val_confirm` para elegir regla y no se editó el artículo.
+- C-042: ruta aislada, preflight, método, resultados, crudos, logs e incidencias en `evidence/finalizacion/RM-20/medicion_s08/`; resumen ejecutivo en `resultado_medicion_s08.md`. No se modificaron `notas/` ni el artículo.
 - Otros artefactos de esta carpeta, creados en tareas anteriores: `evidence/finalizacion/estado_cierre.md`, `evidence/finalizacion/manifiesto_candidato.md` y `evidence/finalizacion/medicion_C041_platt_s08_e18.json`.
