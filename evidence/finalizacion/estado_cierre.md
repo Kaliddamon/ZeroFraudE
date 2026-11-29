@@ -30,7 +30,7 @@
 | C-039 | BLOQUEADO_INPUT_EXTERNO | No hay datos empresariales operativos; plantilla y responsables en `RM-03/inputs_negocio_requeridos.md` |
 | C-040 | **CERRADO EN LABORATORIO** | Umbral único confirmado para `s08@e18` con Platt; integración y política operativa pendientes de una decisión de Producto/Riesgo |
 | C-041 | **CERRADO** | Ninguna para el criterio declarado |
-| C-042 | PARCIAL | Solo `e18` sobre artefactos 3.0.0; sin cascada `s08@e18` post-remediación |
+| C-042 | **BLOQUEADO_DEPENDENCIA_RUNTIME** | Falta persistir e integrar el meta-modelo `s08@e18`; preflight sin solicitudes en `RM-20/` |
 | C-043 | PARCIAL | La medición integrada disponible (C-082) es del release `3.0.0`, no del release remediado |
 | C-044 | **CERRADO** | Efecto incremental medido en factorial velocity 24 h × `is_cold_start`; coste sigue siendo supuesto |
 | C-045 | BLOQUEADO_INPUT_EXTERNO | No hay datos operativos con etiquetas maduras, cobertura ni denominadores reales |
@@ -154,14 +154,14 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 - **Hashes y evidencia:** medición `evidence/finalizacion/medicion_C041_platt_s08_e18.json` (actualizada con rutas de persistencia/distribución); predicciones base SHA-256 `295883458ae40183d9b388a00fc579bd74a92f6eed36c78a388dfeec70b175bb`. Script reproducible: `evidence/finalizacion/RM-05/persistir_platt_rm05.py`.
 - **Condición de promoción pendiente:** validar el shift de score entre OOF y el camino real de serving y decidir/implementar si el runtime aplica Platt. La caída de ECE no resuelve por sí sola esa condición.
 
-### C-042 — Latencia de la cascada completa
+### C-042 — Latencia de la cascada final
 
-- **Criterio:** p50/p95 del camino completo de `s08@e18` (features, base, IF, meta-modelo, política, HTTP) sobre el release remediado, con calentamiento y concurrencias declaradas.
-- **Evidencia exacta:** `lab_runs/rm18_rm20_latency/rm18_rm20_summary.json` (artefactos 3.0.0, `e18`, 480 solicitudes, calentamiento 20 excluido, concurrencia 1, 0 errores: endpoint p50 86,661 ms / p95 125,5015 ms; IF en cascada 36,8015 ms; `risk_fusion` 0,0287 ms). `evidence/ml/rm20_latency.json` conservado como **fallido** (100 errores), excluido. Nota 16 §6 declara la falta.
-- **Hash/versión:** artefactos `3.0.0` (digest `af180ebed6f2ba2435a5ec99407df55d1d02bc0f4db527f91ca40f5550a51484` en los guard); dataset `c031d4b8…`; semilla 42. `artifacts/3.0.0` tiene 25 features y `thresholds.json` v3.1.1, no el vector de 19 del candidato.
-- **Alcance medido:** solo `e18` sobre artefactos 3.0.0 a concurrencia 1; sin medición del paso de meta-modelo ni de la cascada de dos etapas.
-- **Brecha restante:** no existe medición de latencia para `s08@e18` ni para el release remediado. El bloqueo por LightGBM ya no aplica al intérprete del laboratorio.
-- **Siguiente acción única:** ejecutar la prueba de carga de la cascada `s08@e18` en el venv del laboratorio y publicar un JSON de p50/p95 con desglose y corridas fallidas etiquetadas.
+- **Estado:** **BLOQUEADO_DEPENDENCIA_RUNTIME**; no se inició una medición de latencia del candidato.
+- **Criterio:** ruta completa `s08@e18` en serving (features, modelo base, Isolation Forest, meta-modelo, calibración si aplica, política, serialización y HTTP) con un manifiesto único.
+- **Preflight reproducible:** `evidence/finalizacion/RM-20/preflight_bloqueo.json` y `metodo_y_bloqueo.md`. Runtime `service.py` SHA-256 `a7cd7f60318ae1c009b0a80e8ed98d9a83a1502986c57fb0cae466fbf2411305`; `risk/fusion.py` SHA-256 `2479f841f80f14b91061a0721e2bb0138afb3cc34cdce6371853020c59db3089`. Los artefactos 3.0.0 contienen 25 features y modelos base/IF/encoder/imputer; no contienen el meta-modelo OOF s08 ni cargan el calibrador RM-05. La carpeta del run s08 tiene predicciones/run manifest, no un meta-modelo persistido. La fusión del servicio se crea desde configuración estática.
+- **Bloqueo exacto:** persistir el meta-modelo para `s08_meta_logistic_oof__63aa74ef74ed` con entradas ordenadas `logit(fraud_probability)`, `anomaly_score`, `behavioral_deviation`, `is_cold_start`; integrarlo al cargador del servicio y publicar manifiesto de modelo base, meta, transformaciones, política y calibrador si procede. La medición de este preflight registra cero solicitudes, resultados nulos y sin SLO definido.
+- **Límite:** no repetir la latencia de `e18`/3.0.0 como sustituto. No hubo benchmark, así que no se reportan percentiles, throughput, errores ni timeouts de `s08@e18`. El bloqueo no es LightGBM: el intérprete del laboratorio tiene 4.7.0.
+- **Método de reanudación:** tras integrar y fijar hashes, medir 240 solicitudes por concurrencia 1/5/10, calentamiento separado de 20 por nivel, componentes en la misma ruta, crudos/logs y una repetición completa; un solo reintento si se identifica/corrige una causa de infraestructura. SLO pendiente de decisión.
 
 ### C-043 — Capacidad del release integrado
 

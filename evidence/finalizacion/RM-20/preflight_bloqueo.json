@@ -1,0 +1,119 @@
+{
+  "id": "C-042/RM-18/RM-20",
+  "status": "BLOQUEADO_DEPENDENCIA_RUNTIME",
+  "date": "2026-11-29",
+  "candidate": {
+    "name": "s08@e18",
+    "run_id": "s08_meta_logistic_oof__63aa74ef74ed",
+    "config_hash": "bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066",
+    "base_features": [
+      "amount_log",
+      "hour_sin",
+      "hour_cos",
+      "day_of_week",
+      "is_weekend",
+      "is_night",
+      "user_avg_amount_30d",
+      "user_std_amount_30d",
+      "amount_z_score",
+      "amount_ratio_to_avg",
+      "is_new_device",
+      "is_new_country",
+      "is_new_merchant",
+      "user_tx_count_30d",
+      "days_since_last_tx",
+      "tx_count_24h",
+      "unique_merchants_24h",
+      "unique_countries_24h",
+      "is_cold_start"
+    ],
+    "dataset_sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+    "seed": 42
+  },
+  "preflight": {
+    "runtime_loads_meta_model": false,
+    "candidate_run_dir_contains_persisted_meta_model": false,
+    "release_artifacts": [
+      "anomaly_model.joblib",
+      "behavior_profiles.pkl",
+      "encoder.joblib",
+      "feature_config.json",
+      "fraud_model.joblib",
+      "imputer.joblib",
+      "metrics.json",
+      "thresholds.json"
+    ],
+    "release_feature_count": 25,
+    "release_feature_manifest_sha256": "0c7fadab68ba69082ee653dd6a60754c3311070f2797bb5d6cc6aeeceb2a8c6d",
+    "service_loader_findings": "FraudDetectionService.load_from_artifacts loads fraud model, anomaly model, encoder/imputer/scaler and builds RiskFusionEngine.from_config; no persisted s08 meta-model or Platt load path. RiskFusionEngine is static weighted fusion from config.",
+    "missing_dependencies": [
+      "Persistible meta-model s08 exacto para el candidato; ruta/version/hash ausentes en runtime manifest.",
+      "Integración de s08 en FraudDetectionService con contrato de entradas logit(fraud_probability), anomaly_score, behavioral_deviation, is_cold_start.",
+      "Manifiesto único de release que asocie modelo base e18, meta-modelo, preprocesado, calibrador RM-05 y código.",
+      "Métrica por componente y ruta HTTP del candidato integrado."
+    ],
+    "platt_calibrator_loaded_by_runtime": false,
+    "latency_measurement_started": false,
+    "latency_results": null,
+    "requests_sent": 0,
+    "test_labels_used": false,
+    "reason_to_stop": "No ejecutar una carga sobre e18/3.0.0: no satisface el criterio s08@e18. Reanudar solo después de persistir e integrar el meta-modelo exacto y publicar manifiesto de hashes."
+  },
+  "hashes": {
+    "runtime_service": {
+      "path": "fraud_detection_ml/src/inference/service.py",
+      "exists": true,
+      "sha256": "a7cd7f60318ae1c009b0a80e8ed98d9a83a1502986c57fb0cae466fbf2411305"
+    },
+    "runtime_fusion": {
+      "path": "fraud_detection_ml/src/risk/fusion.py",
+      "exists": true,
+      "sha256": "2479f841f80f14b91061a0721e2bb0138afb3cc34cdce6371853020c59db3089"
+    },
+    "runtime_config": {
+      "path": "fraud_detection_ml/configs/pipeline.yaml",
+      "exists": true,
+      "sha256": "5489bb48010dd8eddd2e0295d05a7c255da1dc91274cb46ab8b3ed622ec206b3"
+    },
+    "runtime_thresholds": {
+      "path": "fraud_detection_ml/configs/thresholds.json",
+      "exists": true,
+      "sha256": "cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7"
+    },
+    "release_feature_manifest": {
+      "path": "fraud_detection_ml/artifacts/3.0.0/feature_config.json",
+      "exists": true,
+      "sha256": "0c7fadab68ba69082ee653dd6a60754c3311070f2797bb5d6cc6aeeceb2a8c6d"
+    },
+    "release_base_model": {
+      "path": "fraud_detection_ml/artifacts/3.0.0/fraud_model.joblib",
+      "exists": true,
+      "sha256": "89a5caa9b4c4ae069d41fc521671d0442a208e7b2b01ff0a61118c8f7bb9fb6c"
+    },
+    "release_if_model": {
+      "path": "fraud_detection_ml/artifacts/3.0.0/anomaly_model.joblib",
+      "exists": true,
+      "sha256": "d1efbedee3263bdaa80afe123d6cbc568a316a2dcc7a3a0e1927032b5d574fd6"
+    },
+    "candidate_run_manifest": {
+      "path": "fraud_detection_ml/experiments/lab_runs/s08_meta_logistic_oof__63aa74ef74ed/run.json",
+      "exists": true,
+      "sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668"
+    },
+    "candidate_validation_predictions": {
+      "path": "fraud_detection_ml/experiments/lab_runs/s08_meta_logistic_oof__63aa74ef74ed/predictions_val.csv",
+      "exists": true,
+      "sha256": "295883458ae40183d9b388a00fc579bd74a92f6eed36c78a388dfeec70b175bb"
+    },
+    "platt_measurement": {
+      "path": "evidence/finalizacion/medicion_C041_platt_s08_e18.json",
+      "exists": true,
+      "sha256": "bac23e94c30b89068733193787e82431be992b0f95ef04dde5f1f1f57230696b"
+    },
+    "platt_calibrator": {
+      "path": "evidence/finalizacion/RM-05/platt_s08_e18.joblib",
+      "exists": true,
+      "sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb"
+    }
+  }
+}
