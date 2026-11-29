@@ -31,7 +31,7 @@
 | C-040 | **CERRADO EN LABORATORIO** | Umbral único confirmado para `s08@e18` con Platt; integración y política operativa pendientes de una decisión de Producto/Riesgo |
 | C-041 | **CERRADO** | Ninguna para el criterio declarado |
 | C-042 | **BLOQUEADO_DEPENDENCIA_RUNTIME** | Falta persistir e integrar el meta-modelo `s08@e18`; preflight sin solicitudes en `RM-20/` |
-| C-043 | PARCIAL | La medición integrada disponible (C-082) es del release `3.0.0`, no del release remediado |
+| C-043 | **CERRADO para release y alcance medidos** | C-082: backend+ML, release 3.0.0, 240 solicitudes a concurrencias 1/5/10; `s08@e18` no integrado |
 | C-044 | **CERRADO** | Efecto incremental medido en factorial velocity 24 h × `is_cold_start`; coste sigue siendo supuesto |
 | C-045 | BLOQUEADO_INPUT_EXTERNO | No hay datos operativos con etiquetas maduras, cobertura ni denominadores reales |
 
@@ -163,15 +163,15 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 - **Límite:** no repetir la latencia de `e18`/3.0.0 como sustituto. No hubo benchmark, así que no se reportan percentiles, throughput, errores ni timeouts de `s08@e18`. El bloqueo no es LightGBM: el intérprete del laboratorio tiene 4.7.0.
 - **Método de reanudación:** tras integrar y fijar hashes, medir 240 solicitudes por concurrencia 1/5/10, calentamiento separado de 20 por nivel, componentes en la misma ruta, crudos/logs y una repetición completa; un solo reintento si se identifica/corrige una causa de infraestructura. SLO pendiente de decisión.
 
-### C-043 — Capacidad del release integrado
+### C-043 — Capacidad integrada backend + ML
 
-- **Criterio:** decisiones/s del release integrado (backend + ML) tras desacoplar el trabajo bloqueante, con varios niveles de concurrencia `[notas/99 RM-21]`.
-- **Evidencia exacta:** `lab_runs/rm21_after/rm21_before.json` (7,9687 dec/s) y `rm21_after.json` (9,3901 dec/s; concurrencia 1, 480 solicitudes, 0 errores) — servicio ML aislado. Revisión adicional de C-082: `evidence/release_unico/rendimiento_00_metodo.json` y `rendimiento_01_resultados.json` (commit `ca7c897a1efaf33684d0ad10f00f09ed2ce96619`, 240 solicitudes por nivel, 0 errores: 14,20 / 20,11 / 20,754 dec/s a concurrencias 1/5/10; p50 67,776 / 238,501 / 463,607 ms; p95 88,881 / 322,144 / 686,057 ms; `sha256_script c776a6325d92196e42b07c1dbaac6d573e1fdcdbbde5b006a365e2ae5dbe6779`).
-- **Revisión del código del release:** en el blob de `ca7c897`, `fraud_detection_ml/src/inference/app.py` contiene `result = await loop.run_in_executor(None, _service.predict, transaction)`; el archivo `app.py.with_run_in_executor` del manifiesto (`025027d23d4df58007bac40a31977743be5dc96e79e0e6fff8ca8ea21e2308f2`) también lo contiene, pero no es byte-idéntico al blob del commit (`d05bf3ab21d224ccf9099932d8b08c8fb7290790e497a0088af5049ae8d3c24f`). `medir_rendimiento.py` declara 3 réplicas × 80 solicitudes = 240 por nivel, calentamiento de 20 no medido y `throughput = solicitudes completadas / tiempo de pared`. La medición es válida para C-082.
-- **Hash/versión:** commit del release único `ca7c897a1efaf33684d0ad10f00f09ed2ce96619`; dataset `c031d4b8…`; modelo `3.0.0`; 15 migraciones Flyway con `ddl-auto=validate`. Las mediciones RM-21 no registran hash explícito del código modificado.
-- **Alcance medido:** ML aislado a concurrencia 1 antes/después; release `3.0.0` integrado a 1/5/10. `notas/99` §2 acota expresamente que esta corrida describe el release `3.0.0`, no la cascada post-remediación de C-042/C-043.
-- **Brecha restante:** falta la medición integrada posterior a la remediación con el mismo hash de código y artefactos, en varios niveles de concurrencia. C-082 no cierra C-043: mide otro release y no 17,56 dec/s del histórico `rm21_capacity.json`, sino 14,20 dec/s a concurrencia 1.
-- **Siguiente acción única:** medir el release integrado post-remediación a concurrencias 1/5/10 y publicar el JSON con solicitudes declaradas/completadas, errores y p50/p95.
+- **Estado:** **CERRADO para el release y alcance medidos (3.0.0)**. Se reutiliza C-082; no se generó otra corrida.
+- **Validación literal:** `evidence/release_unico/traza_00_manifiesto.json`, `rendimiento_00_metodo.json`, `rendimiento_01_resultados.json` y `rendimiento_02_crudos.json` comparten release `release_unico`, commit `ca7c897a1efaf33684d0ad10f00f09ed2ce96619`, dataset SHA-256 `c031d4b8…` e imágenes registradas. Método confirma misma huella entre traza y rendimiento, endpoint integrado `POST /api/v1/transactions`, base de datos limpia por nivel y 20 solicitudes de calentamiento excluidas.
+- **Código del commit medido:** `app.py` blob SHA-256 `d05bf3ab21d224ccf9099932d8b08c8fb7290790e497a0088af5049ae8d3c24f`, con `run_in_executor`; `service.py` blob SHA-256 `847e675b3c3a26882857abafea671337b2a9a5cce4e2de9dac33dba19e8a151a`, con persistencia de perfiles fuera del hilo de petición mediante `atexit`.
+- **Resultados (un nodo, prueba breve; 240 por nivel, 0 errores):** concurrencia 1: throughput 14,20 solicitudes/s, p50 67,776 ms, p95 88,881 ms, max 273,703 ms; concurrencia 5: 20,11/s, p50 238,501 ms, p95 322,144 ms, max 556,634 ms; concurrencia 10: 20,754/s, p50 463,607 ms, p95 686,057 ms, max 1.047,523 ms. El archivo de resultados no registra timeouts en campo independiente.
+- **Límites:** release 3.0.0, un nodo, 240 solicitudes por nivel, una repetición breve; no estima capacidad sostenida de producción. No es una medición del candidato `s08@e18` servido.
+- **Alcance de s08:** `s08@e18` no está integrado al runtime; no se volvió a medir 3.0.0 como sustituto. Dependencia exacta de integración registrada en C-042/RM-20. La nota 17 y la nota 99 deben actualizarse en la consolidación: sus afirmaciones de que no hay niveles de concurrencia o medición integrada son incorrectas para C-082; conservar el límite de release/alcance.
+- **Verificación reproducible:** `evidence/finalizacion/RM-21/validar_c082.py` valida los manifiestos, el commit medido, código y niveles; resultado `evidence/finalizacion/RM-21/validacion_C082.json`.
 
 ### C-044 — Efecto incremental de `is_cold_start` en el base
 

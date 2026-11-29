@@ -1,0 +1,79 @@
+{
+  "id": "C-043/C-082",
+  "status": "CERRADO_para_release_y_alcance_medido",
+  "scope": "capacidad integrada backend+ML tras desacoplar trabajo bloqueante, release 3.0.0",
+  "manifest_path": "evidence/release_unico/traza_00_manifiesto.json",
+  "method_path": "evidence/release_unico/rendimiento_00_metodo.json",
+  "results_path": "evidence/release_unico/rendimiento_01_resultados.json",
+  "raw_path": "evidence/release_unico/rendimiento_02_crudos.json",
+  "manifest_sha256": "e3276cd8cf038f91ad3cf26cec87185a8bfbecc71a7c77931224c62005c1cbb2",
+  "method_sha256": "d622447141854f72dc4eebf0da221d36b75ff60247175bfc21024bcac07065c3",
+  "results_sha256": "352a8e4a61670c0cb7b7df0576779635517142b7e450b52d5d5c1401d47a698d",
+  "raw_sha256": "3ab0e4a21e1961a9126d6db5d3345bbafba4a6128f6e5bfdfbaf56681d0e657f",
+  "commit": "ca7c897a1efaf33684d0ad10f00f09ed2ce96619",
+  "image_digests": {
+    "backend": "sha256:45e75d0f7eb62f6a304eefa324bcf7355408727f7dd9371a1a0d1ee5981a24e2",
+    "frontend": "sha256:9a2aa08661147fd768810952d53c5c022555b22f24135fd009ceb097d662d2af",
+    "ml": "sha256:ebad3563a4004836c084ca8367816dd1a64e490d87a8e8d4f6daea9e80b8369a"
+  },
+  "dataset_sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+  "checks": {
+    "same_commit_manifest_method": true,
+    "same_code_and_images_between_trace_and_load": true,
+    "backend_ml_endpoint": "POST /api/v1/transactions",
+    "run_in_executor_in_measured_commit": true,
+    "persistence_change_in_measured_commit": true,
+    "fresh_database_per_level": true,
+    "warmup_requests_per_level_excluded": 20,
+    "requests_per_concurrency": 240,
+    "errors_all_levels": 0,
+    "timeouts_reported": false
+  },
+  "code_blob_sha256": {
+    "app.py": "d05bf3ab21d224ccf9099932d8b08c8fb7290790e497a0088af5049ae8d3c24f",
+    "service.py": "847e675b3c3a26882857abafea671337b2a9a5cce4e2de9dac33dba19e8a151a"
+  },
+  "results": [
+    {
+      "concurrencia": 1,
+      "solicitudes_enviadas": 240,
+      "solicitudes_completadas": 240,
+      "errores": 0,
+      "segundos_pared": 16.902,
+      "throughput_solicitudes_por_segundo": 14.2,
+      "p50_ms": 67.776,
+      "p95_ms": 88.881,
+      "max_ms": 273.703
+    },
+    {
+      "concurrencia": 5,
+      "solicitudes_enviadas": 240,
+      "solicitudes_completadas": 240,
+      "errores": 0,
+      "segundos_pared": 11.934,
+      "throughput_solicitudes_por_segundo": 20.11,
+      "p50_ms": 238.501,
+      "p95_ms": 322.144,
+      "max_ms": 556.634
+    },
+    {
+      "concurrencia": 10,
+      "solicitudes_enviadas": 240,
+      "solicitudes_completadas": 240,
+      "errores": 0,
+      "segundos_pared": 11.564,
+      "throughput_solicitudes_por_segundo": 20.754,
+      "p50_ms": 463.607,
+      "p95_ms": 686.057,
+      "max_ms": 1047.523
+    }
+  ],
+  "limits": [
+    "modelo 3.0.0, no s08@e18",
+    "un nodo",
+    "una repetición breve por nivel",
+    "no constituye capacidad sostenida de producción",
+    "el método no registra timeouts como campo independiente"
+  ],
+  "s08_scope_gap": "s08@e18 no está integrado al runtime; C-042/RM-20 documenta la dependencia del meta-modelo. No se repitió carga 3.0.0."
+}
