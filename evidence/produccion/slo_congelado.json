@@ -1,0 +1,234 @@
+{
+  "id": "SLO-PILOTO-S08-2026-11-29",
+  "titulo": "SLO congelado para el piloto de s08@e18 en la ruta sincrona",
+  "estado": "PROPUESTO",
+  "aprobado": false,
+  "fecha_congelacion": "2026-11-29",
+  "responsable": {
+    "rol": "Producto, dueno de D-SLO-01",
+    "nombre": "[[FALTA: nombre del responsable de Producto]]",
+    "aprobacion": "PENDIENTE"
+  },
+  "interpretacion_estado": {
+    "bench_diagnostico_permitido": true,
+    "bench_aceptacion_permitido": false,
+    "emitir_cumple_slo_permitido": false,
+    "nota": "Solo una decision explicita de D-SLO-01 puede cambiar estado a APROBADO; cualquier cambio crea nueva version con nueva fecha."
+  },
+  "precedencia_requisitos": {
+    "slo_aprobado_existente": false,
+    "requisitos_citados": [
+      {
+        "id": "REQ-25MS",
+        "valor": "p95 < 25 ms",
+        "fuente": "README.md / docs/model-card.md (citados en estado_produccion.md §4)",
+        "estado": "objetivo de arquitectura, no SLO operativo aprobado"
+      },
+      {
+        "id": "REQ-50MS",
+        "valor": "presupuesto razonable de 50 ms / p50 <= 50 ms (RM-18)",
+        "fuente": "production_readiness_audit.md §B.5.1; remediation_roadmap.md RM-18",
+        "estado": "referencia de auditoria y criterio de tarjeta, no SLO aprobado"
+      },
+      {
+        "id": "E-13",
+        "valor": "sin objetivo de latencia ni pico de trafico declarado",
+        "fuente": "remediation_roadmap.md E-13; DEPLOYMENT.md §9.6",
+        "estado": "hueco abierto"
+      },
+      {
+        "id": "C-042",
+        "valor": "slo: no definido; no se emite juicio de aceptabilidad",
+        "fuente": "RM-20/medicion_s08/metodo_s08.json",
+        "estado": "hecho de medicion aislada; no se reclasifica"
+      }
+    ],
+    "origen_valores_congelados": "Instruccion de esta tarea y propuesta tecnica ya registrada en estado_produccion.md §4; no derivados de C-042 ni de C-043.",
+    "no_sustituye": ["REQ-25MS", "REQ-50MS"]
+  },
+  "objeto": {
+    "candidato": "s08@e18",
+    "manifiesto_candidato_sha256": "beb2cd7b1426126392370cecd44f2010b23359eabb398c311ec11f62193224a9",
+    "run": "s08_meta_logistic_oof__63aa74ef74ed",
+    "config_hash": "bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066",
+    "base": "e18_conf_full_hygiene__96463c5d184b",
+    "artefacto_aislado": {
+      "nombre": "s08_e18_lab/0.1.0",
+      "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+      "status": "LAB_ONLY_NOT_PRODUCTION_POLICY",
+      "production_policy_active": false
+    },
+    "umbrales": {
+      "version": "3.1.1",
+      "valores": [0.05, 0.25, 0.5],
+      "anomaly_alert": 0.7,
+      "sha256": "cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7",
+      "cambio_por_este_trabajo": false
+    },
+    "ruta": "POST /api/v1/transactions en el camino productivo con el candidato exacto integrado",
+    "politica": "BLOQUEADO_DECISION_PRODUCTO (D-POL-01 / ficha C-040); este SLO no decide A ni B",
+    "exclusiones": [
+      "No medir el runtime aislado de C-042 como sustituto",
+      "No medir el release 3.0.0 de C-043 como sustituto"
+    ]
+  },
+  "objetivos": [
+    {"id": "SLO-01", "metrica": "p95 de la ruta sincrona", "comparador": "<=", "umbral_ms": 1000, "estado": "PROPUESTO"},
+    {"id": "SLO-02", "metrica": "p99 de la ruta sincrona", "comparador": "<=", "umbral_ms": 2000, "estado": "PROPUESTO"},
+    {"id": "SLO-03", "metrica": "errores + timeouts / solicitudes admitidas", "comparador": "<=", "umbral_fraccion": 0.005, "estado": "PROPUESTO"},
+    {"id": "SLO-04", "metrica": "medicion sostenida a carga prevista declarada", "comparador": ">=", "umbral_minutos": 30, "estado": "PROPUESTO"},
+    {"id": "SLO-05", "metrica": "prueba separada a 2x la carga prevista", "comparador": "=", "umbral_minutos": 30, "factor_carga": 2, "estado": "PROPUESTO"},
+    {"id": "SLO-06", "metrica": "perdida silenciosa y crecimiento sostenido de cola", "comparador": "=", "umbral": "cero perdida; sin crecimiento sostenido de cola", "estado": "PROPUESTO"},
+    {"id": "SLO-07", "metrica": "memoria y CPU", "comparador": "=", "umbral": "sin crecimiento continuo ni agotamiento en la ventana", "estado": "PROPUESTO"}
+  ],
+  "sin_objetivo_p50": "REQ-50MS se conserva como referencia previa pendiente de decision de D-SLO-01.",
+  "definicion_latencia": {
+    "inicio": "Primer byte de la solicitud HTTP disponible en el socket del servidor (entrada a la cadena de filtros), antes de autenticacion, validacion, cabeceras, parseo o enrutado; marca monotonic_ns local.",
+    "fin": "Ultimo byte del cuerpo de respuesta escrito al socket por la misma instancia; marca monotonic_ns local.",
+    "incluye": [
+      "autenticacion y cabeceras",
+      "validacion",
+      "preparacion de features, velocity y estado",
+      "modelo base, Isolation Forest, meta-modelo y calibrador Platt segun configuracion congelada",
+      "politica de bandas y generacion de alerta",
+      "persistencia",
+      "serializacion JSON",
+      "escritura local al socket hasta el ultimo byte"
+    ],
+    "red": {
+      "incluido": "escritura al buffer/socket del servidor",
+      "excluido": "transito cliente-servidor, generacion y espera del generador, reintentos del cliente, parseo del cliente, trabajo posterior del AnalysisReaper"
+    },
+    "latencia_cliente": "Se registra como diagnostico separado; no es metrica del SLO."
+  },
+  "exito_y_casos_limite": {
+    "exito": [
+      "HTTP 201 con status=ANALYZED y objeto analysis conforme al contrato (transactionId, scores en [0,1], riskLevel en LOW/MEDIUM/HIGH/CRITICAL, explanations no vacio, modelVersion)",
+      "HTTP 200 de replay idempotente con status=ANALYZED, marcado replay=true y reportado por separado"
+    ],
+    "no_exito": [
+      "HTTP 202 con status=PENDING_ANALYSIS",
+      "4xx no atribuible a entrada invalida",
+      "5xx",
+      "timeouts",
+      "respuestas con cuerpo invalido"
+    ],
+    "nota_202": "Respuesta de negocio valida del contrato, pero no satisface el SLO de analisis sincrono; cuenta en el presupuesto de errores.",
+    "timeouts": {
+      "tratamiento": "Cada timeout cuenta como error y entra en el percentil como valor censurado a derecha igual al deadline del generador; no se descarta ni se sustituye.",
+      "deadline_generador_ms": "[[FALTA: valor acordado y congelado antes de la prueba; debe ser superior al objetivo p99]]"
+    },
+    "reintentos": {
+      "generador_carga": "Sin reintentos; cada intento es una solicitud independiente con su latencia.",
+      "adaptador_ml_interno": "Reintento unico ante timeout incluido en la misma solicitud; no crea nueva entrada.",
+      "valores_documentados": {
+        "connect_timeout_ms": 2000,
+        "read_timeout_ms": 5000,
+        "retry_delay_ms": 500,
+        "fuente": "RestTemplateConfig.java; MLInferenceAdapter.java lineas 50-62"
+      },
+      "reaper_asincrono": "MAX_RETRIES=3 cada 30 s; fuera de la ventana sincrona y registrado aparte (AnalysisReaper.java lineas 24-35)."
+    },
+    "calentamiento": {
+      "solicitudes_por_nivel": 20,
+      "condicion": "Solo despues de /ready y /actuator/health correctos",
+      "tratamiento": "Excluidas del denominador y percentiles; registradas en el informe. Si falla, no se inicia la medicion y no se reajustan umbrales.",
+      "fuente": "RM-20/metodo_y_bloqueo.md, Método preparado para reanudar después de integración"
+    },
+    "datos_invalidos": {
+      "tratamiento": "Solicitudes rechazadas antes de la admision (autenticacion, esquema o Idempotency-Key en conflicto) se excluyen del denominador y se cuentan aparte desde fixtures congeladas.",
+      "error_del_generador": "Invalida la corrida; no cuenta como exito ni como error de servicio.",
+      "particion": "val_select sin etiquetas; sin val_confirm para seleccion; test sellado sin abrir"
+    }
+  },
+  "carga": {
+    "lambda_solicitudes_por_segundo": "[[FALTA: carga prevista declarada en D-ENV-01]]",
+    "prueba_1": "lambda constante durante 30 min",
+    "prueba_2": "2*lambda en corrida separada durante 30 min",
+    "concurrencia": "[[FALTA: maximo de solicitudes en vuelo declarado antes de la prueba; no reutilizar 1/5/10 de C-042]]",
+    "tipo_generador": "lazo abierto con semaforo de concurrencia",
+    "tamano": {
+      "campos": ["externalUserId", "amount", "timestamp", "country", "deviceId", "merchantId", "currency", "Idempotency-Key"],
+      "bytes_medio_maximo": "[[FALTA: tamano medio y maximo en bytes declarado antes de la prueba]]"
+    },
+    "distribucion": {
+      "llegadas": "tasa constante, sin rafagas",
+      "mezcla": "[[FALTA: proporciones aprobadas de perfiles cold/warm y bandas de riesgo]]",
+      "semilla": "[[FALTA: semilla del generador fijada por escrito]]"
+    },
+    "bloqueante_para_aprobacion": true
+  },
+  "entorno": {
+    "identidad": "Ver objeto.candidato, objeto.run, objeto.config_hash y objeto.umbrales.",
+    "proveedor_o_entorno": "[[FALTA: D-ENV-01]]",
+    "cpu_ram_so": "[[FALTA: declaracion de Ingenieria]]",
+    "digests_imagen": "[[FALTA: declaracion de Ingenieria]]",
+    "versiones": "[[FALTA: Java, Spring Boot, Python, NumPy, Pandas, scikit-learn, LightGBM, PostgreSQL; congelar antes de la prueba]]",
+    "instancias": "[[FALTA: numero de instancias backend y ML declarado antes de la prueba]]",
+    "inmutabilidad_durante_corrida": "Sin cambio de imagen, manifiesto, codigo, umbrales ni configuracion; cualquier cambio exige nueva version del SLO.",
+    "no_sustitutos": "El nodo unico y las 240 solicitudes por nivel de C-082/C-043 no sustituyen al entorno del piloto."
+  },
+  "percentiles_y_reloj": {
+    "metodo": "nearest-rank",
+    "formula": "Con N latencias ordenadas de menor a mayor, p = valor[ceil(p*N) - 1] con indice base 1",
+    "poblacion": "Todas las solicitudes admitidas en la ventana, incluidas 202, 5xx y timeouts censurados; excluidas solo entradas invalidas y calentamiento.",
+    "sin_interpolacion": true,
+    "sin_recorte": true,
+    "reporte_adicional": ["p50", "p95", "p99", "maximo", "throughput", "errores+timeouts", "cola", "series temporales"],
+    "percentiles_solo_exitos": "Diagnostico adicional, nunca base del juicio.",
+    "reloj": {
+      "primario": "monotonic_ns() del proceso servidor para cada par inicio/fin",
+      "secundario": "UTC solo para delimitar ventana y correlacionar logs",
+      "multi_instancia": "No comparar monotonic de instancias distintas; agregar lista cruda por transactionId y calcular percentiles sobre esa lista.",
+      "ajustes_durante_corrida": "Ninguno"
+    }
+  },
+  "criterio_detencion": {
+    "normal": "La ventana termina a los 30 min exactos (o a los 30 min de la prueba a 2*lambda) con el resultado que tenga; no se detiene anticipadamente por buenos resultados.",
+    "anticipado_obligatorio": [
+      "perdida silenciosa detectada por diferencia entre solicitudes admitidas y respuestas+errores registrados",
+      "cola creciente en cada lectura de 1 min durante 10 min consecutivos",
+      "memoria RSS o CPU sin volver a la linea base de post-calentamiento durante 5 min consecutivos, o agotamiento",
+      "error+timeout por encima de SLO-03 en dos ventanas móviles consecutivas de 5 min",
+      "fallo de infraestructura o cambio de manifiesto/imagen"
+    ],
+    "registro": "Toda detencion anticipada conserva logs y crudos, documenta causa y hora UTC, y no se reanuda cambiando umbrales; se declara DETENIDA, no CUMPLE ni NO CUMPLE por ese hecho."
+  },
+  "alternativa_contractual": {
+    "seleccionada": false,
+    "condicion": "Si el flujo de negocio no puede completar el analisis dentro de 1/2 s",
+    "slo_sincrono_ack": {
+      "exito": "HTTP 202 con transactionId y status=PENDING_ANALYSIS (o 201 si la via rapida completa)",
+      "objetivo_p95_ms": 1000,
+      "objetivo_p99_ms": 2000,
+      "estado": "PROPUESTO",
+      "misma_definicion_que": "§4 y §8 del documento Markdown",
+      "fuente": "TransactionController.java lineas 49-57"
+    },
+    "slo_finalizacion_asincrona": {
+      "inicio": "recepcion de la solicitud",
+      "fin": "persistencia de ANALYZED o FAILED con analisis y alerta correspondiente",
+      "medicion": "marcas de tiempo de transactionId en BD y logs del reaper",
+      "objetivo": "[[FALTA: p95/p99 y plazo aprobados por Producto/Riesgo]]",
+      "estado": "PROPUESTO",
+      "fuente": "AnalysisReaper.java (MAX_RETRIES=3, cada 30 s)"
+    },
+    "requisito_para_adoptar": "Decision explicita de D-POL-01 y version de contrato/estado publicada."
+  },
+  "gobernanza": {
+    "congelacion": "Escrito antes de cualquier nueva medicion; no se ejecuto carga, no se inicio servidor ni se modificaron servicio, artefactos, umbrales ni informe.",
+    "sin_cambio_posterior": "No se cambia el criterio despues de la prueba; cualquier cambio crea nueva version con responsable y fecha.",
+    "trazabilidad": [
+      "evidence/produccion/estado_produccion.md §§2-5 y §7",
+      "evidence/finalizacion/RM-04/decision_producto_pendiente.md",
+      "evidence/finalizacion/RM-20/metodo_y_bloqueo.md",
+      "DEPLOYMENT.md §§4 y 9",
+      "fraud-detection-backend/.../TransactionController.java",
+      "fraud-detection-backend/.../TransactionService.java",
+      "fraud-detection-backend/.../MLInferenceAdapter.java",
+      "fraud-detection-backend/.../RestTemplateConfig.java",
+      "fraud-detection-backend/.../AnalysisReaper.java"
+    ],
+    "fuentes_modificadas": "Ninguna fuente en zerofraude-informes/fuentes/ fue modificada."
+  }
+}
