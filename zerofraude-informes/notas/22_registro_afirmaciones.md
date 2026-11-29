@@ -89,14 +89,14 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 
 | ID | Texto sugerido (con hueco declarado) | Fuente (nota y §) | Estado |
 |---|---|---|---|
-| C-038 | "La paridad de semántica de velocity mejora el PR-AUC y el coste en `[[FALTA: re-medir RM-01]]`." | Nota 08 RM-01 | PENDIENTE DE RE-MEDICIÓN |
-| C-039 | "Con costes derivados de medición, el ranking de candidatos es `[[FALTA: re-medir RM-03]]`." | Nota 08 RM-03; nota 07 CR-07 | PENDIENTE DE RE-MEDICIÓN |
-| C-040 | "Bajo la regla única de decisión, el punto de operación y el coste son `[[FALTA: re-medir RM-04]]`." | Nota 08 RM-04 | PENDIENTE DE RE-MEDICIÓN |
-| C-041 | "El Brier/ECE del `s08` final, tras Platt y sobre el `e18'`, es `[[FALTA: re-medir RM-05]]`." | Nota 08 RM-05; nota 05 A-14 | PENDIENTE DE RE-MEDICIÓN |
-| C-042 | "La latencia p50/p95 de la cascada completa es `[[FALTA: re-medir RM-18/RM-20]]`." | Nota 08 RM-18/RM-20 | PENDIENTE DE RE-MEDICIÓN |
-| C-043 | "La capacidad (decisiones/s) tras desacoplar el trabajo bloqueante es `[[FALTA: re-medir RM-21]]`." | Nota 08 RM-21 | PENDIENTE DE RE-MEDICIÓN |
-| C-044 | "El efecto de `is_cold_start` como entrada del base sobre PR-AUC y coste del `e18'` es `[[FALTA: re-medir RM-14]]`." | Nota 08 RM-14 | PENDIENTE DE RE-MEDICIÓN |
-| C-045 | "Los valores de referencia de drift, ratio FP y cold start en operación son `[[FALTA: re-medir RM-22/24/25]]`." | Nota 08 RM-22/RM-24/RM-25 | PENDIENTE DE RE-MEDICIÓN |
+| C-038 | "La paridad de semántica de velocidad mejora el PR-AUC y el coste en `[[FALTA: re-medir RM-01]]`." | Nota 08 RM-01 | PENDIENTE DE RE-MEDICIÓN | `[[FALTA: no existe JSON de medición]]` | SIN MEDIR |
+| C-039 | "Con costes derivados de medición, el ranking de candidatos es `[[FALTA: re-medir RM-03]]`." | Nota 08 RM-03; nota 07 CR-07 | PENDIENTE DE RE-MEDICIÓN | `[[FALTA: no existe JSON de costes reales]]` | SIN MEDIR |
+| C-040 | "Bajo la regla única de decisión, el punto de operación y el coste son `[[FALTA: re-medir RM-04]]`." | Nota 08 RM-04 | PARCIAL DE MEDICIÓN | `lab_runs/rm04_decision_rule/rm04_decision_rule.json` (2026-11-16, base e18, umbral 0,1393 en val_select, coste $3.200 en val_confirm) | PARCIAL: laboratorio e18, no release remediado |
+| C-041 | "El Brier/ECE del `s08` final, tras Platt y sobre el `e18'`, es `[[FALTA: re-medir RM-05]]`." | Nota 08 RM-05; nota 05 A-14 | PARCIAL DE MEDICIÓN | `lab_runs/s08_meta_logistic_oof__aacc31fd66ba/rm05_platt.json` (2026-11-15, base e18_prime 16 features, Brier 0,0338/ECE 0,0403 en val_confirm) | PARCIAL: sobre e18_prime, no e18 puro (19 features); inconsistencia de ruta (index.jsonl declara 590.540, rm05 reporta 3.064/156) |
+| C-042 | "La latencia p50/p95 de la cascada completa es `[[FALTA: re-medir RM-18/RM-20]]`." | Nota 08 RM-18/RM-20 | PARCIAL DE MEDICIÓN | `lab_runs/rm18_rm20_latency/rm18_rm20_summary.json` (2026-11-16, artefactos 3.0.0, endpoint p50 86,661 ms/p95 125,5015 ms, IF en cascada 36,8015 ms, 0 errores) | PARCIAL: sobre e18, no s08@e18; rm20_latency.json reportado como fallido (100 errores) |
+| C-043 | "La capacidad (decisiones/s) tras desacoplar el trabajo bloqueante es `[[FALTA: re-medir RM-21]]`." | Nota 08 RM-21 | PARCIAL DE MEDICIÓN | `lab_runs/rm21_after/rm21_before.json` (7,9687 dec/s) y `rm21_after.json` (9,3901 dec/s, 2026-11-16, concurrencia 1, 480 solicitudes, 0 errores) | PARCIAL: servicio ML aislado, no release integrado backend+ML |
+| C-044 | "El efecto de `is_cold_start` como entrada del base sobre PR-AUC y coste del `e18'` es `[[FALTA: re-medir RM-14]]`." | Nota 08 RM-14 | COMPLETO DE MEDICIÓN | `lab_runs/e18_prime_rm14__bad94bbcea76/rm14_e18prime.json` (2026-11-15, estado completado, PR-AUC 0,8384, coste $3.400, precisión 0,2517, recall 0,9487, FPR 0,1513, TP 148/FP 440/FN 8) | COMPLETO: artefacto medido y publicado; contradice notas/99 que lo marcaban pendiente |
+| C-045 | "Los valores de referencia de drift, ratio FP y cold start en operación son `[[FALTA: re-medir RM-22/24/25]]`." | Nota 08 RM-22/RM-24/RM-25 | PENDIENTE DE RE-MEDICIÓN | `[[FALTA: no existe JSON de observabilidad en operación]]` | SIN MEDIR: no existe observabilidad de degradación en el servicio |
 
 ## 4. NO USAR (C-046…C-063): afirmaciones del informe v3.2 refutadas y su reformulación
 
@@ -151,7 +151,8 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 
 - **Respaldadas**: 25 (C-001…C-025) + 5 nuevas (C-064…C-067, C-072) + 2 de cierre (C-074, C-075) + 3 de carga mixta (C-076…C-078) + 6 de release único (C-079…C-084) = **41**.
 - **Diseño adoptado**: 11 (C-026…C-036) + 5 nuevas (C-068…C-071, C-073) = **16**.
-- **Pendientes de re-medición**: **8** (C-038…C-045).
+- **Pendientes de re-medición**: **7** (C-038, C-039, C-040, C-041, C-042, C-043, C-045). C-044 pasa a **completado de medición** (artefacto `rm14_e18prime.json`, estado completado).
+- **Completado de medición**: **1** (C-044, `lab_runs/e18_prime_rm14__bad94bbcea76/rm14_e18prime.json`, 2026-11-15).
 - **No usar**: **18** (C-046…C-063) + 5 agrupadas sin ID = **23**.
 - Total: **84** claims con ID + 5 agrupadas.
 

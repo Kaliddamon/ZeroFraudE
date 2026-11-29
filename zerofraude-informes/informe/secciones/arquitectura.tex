@@ -51,7 +51,7 @@ escritura atómica y registro \emph{append-only} entre réplicas, es una decisi�
 de diseño adoptada para el remediado, no una propiedad del release medido; la
 paridad de la semántica de velocity entre entrenamiento y serving, con el filtro
 anti-envenenamiento limitado al perfil agregado, permanece como hipótesis sin
-medir en un artefacto publicado.
+medir en un artefacto publicado `[[FALTA: re-medir RM-01]]`.
 % [C-023] [C-026] [C-030] [C-033] [C-038] [C-079]
 Estas decisiones corrigen defectos medidos sobre el release auditado: el
 estado vivo ocupaba el 86,8 \% del release y, con cuatro escritores
@@ -87,8 +87,9 @@ La observabilidad ampliada ---score base y meta, calibración, shift, cold
 start, prevalencia y PSI por columna, con canal de etiquetas maduradas--- es una
 decisión de diseño adoptada. El código servido expone en \texttt{/metrics}
 contadores de solicitudes, distribución de bandas y p50/p95 sobre una ventana
-de 1000 muestras; no pública esas señales. La corrida registró ese endpoint con
-una sola inferencia y su distribución de bandas.
+de 1000 muestras; no pública esas señales `[[FALTA: re-medir RM-22/24/25]]`.
+La corrida registró ese endpoint con una sola inferencia y su distribución de
+bandas.
 % [C-032] [C-031] [C-045] [C-082]
 
 Las magnitudes del release auditado fijan el punto de partida de la
@@ -96,7 +97,7 @@ remediación: la latencia de decisión era de 121--173 ms de mediana (p95 de
 178--252 ms), con el 61,8 \% del tiempo en la conversión de fechas elemento
 a elemento, y una capacidad de 5--8 decisiones por segundo; el coste de la
 cascada no domina esa latencia (el IF añade 7,69 ms y el meta-modelo 0,18 ms
-por decisión).
+por decisión) `[[FALTA: re-medir RM-18/RM-20]]`.
 % [C-024] [AR-07, AR-08] [C-072]
 El flujo integrado de \texttt{3.0.0}, medido sobre el mismo release de la
 traza y sin cambios de código intermedios, registró 0~\% de errores en 720
@@ -104,7 +105,7 @@ solicitudes: a concurrencia~1, p50 67,8~ms, p95 88,9~ms y 14,20 dec/s; a 5,
 p50 238,5~ms, p95 322,1~ms y 20,11 dec/s; a 10, p50 463,6~ms, p95 686,1~ms y
 20,75 dec/s. Cada nivel partió de una base limpia, con 20 solicitudes de
 calentamiento excluidas y 240 medidas (3 $\times$ 80), y el cuantil se calculó
-por interpolación lineal.
+por interpolación lineal `[[FALTA: re-medir RM-21]]`.
 % [C-082]
 Para el candidato \texttt{e18'} evaluado en laboratorio sobre
 \texttt{val\_confirm}, se reportaron PR-AUC 0,8384 frente a 0,8515 de
@@ -117,7 +118,8 @@ El meta-modelo se calibra con Platt sobre \texttt{val\_select} y se evalúa en
 \texttt{val\_confirm} (nunca usada para ajustar). Para \texttt{e18'} se
 reportaron en laboratorio Brier de 0,1845 a 0,0338 y ECE de 0,2766 a 0,0403
 tras Platt (10 bins sobre $[0,1]$), sin alterar el ranking (PR-AUC 0,8320);
-estos valores tampoco están verificados para el release remediado.
+estos valores tampoco están verificados para el release remediado
+`[[FALTA: re-medir RM-05]]`.
 % [C-041]
 La re-verificación del shift
 OOF$\leftrightarrow$serving es condición previa declarada para producción.
