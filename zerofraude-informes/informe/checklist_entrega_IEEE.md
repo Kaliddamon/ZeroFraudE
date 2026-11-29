@@ -3,7 +3,7 @@
 ## 1. Estado de marcadores pendientes (no ocultados)
 
 ### Contenido pendiente de verificación
-Ninguno en el texto del informe. Las mediciones no ejecutadas se describen en prosa académica directa, con la causa comprobada y la evidencia necesaria. El inventario completo de pendientes se conserva en `zerofraude-informes/notas/99_pendientes_remediacion.md`, con trazabilidad a los IDs `C-038` a `C-045` de `notas/22_registro_afirmaciones.md`. La evidencia mixta nueva (IDs `C-076` a `C-078`) está registrada en `notas/22` y `notas/99`, y se conserva en `evidence/e2e_v3_0_0_cierre/mixto/` sin sobrescribir la corrida anterior.
+Los costes operativos y la línea base de prevalencia, FPR y drift siguen pendientes de insumos externos (C-039, C-045). La latencia de `s08@e18` servido sigue bloqueada por integración del meta-modelo (C-042). C-043 se cierra solo para release 3.0.0 y el alcance C-082; C-038 y C-044 son resultados controlados sintéticos; C-040 y C-041 son diagnósticos de laboratorio, sin promoción a producción. El inventario y próximos insumos están en `notas/99_pendientes_remediacion.md` y `evidence/finalizacion/estado_cierre.md`. La evidencia mixta C-076…C-078 se conserva como sensibilidad, no estimación de falsos positivos.
 
 ### Etiquetas RM en fuentes LaTeX
 Ninguna. Todas las etiquetas `RM-xx` y `RM-NAR-xx` fueron eliminadas del texto y de los comentarios LaTeX. La trazabilidad se conserva únicamente con IDs `C-xxx` y referencias a `notas/` y `evidence/`.
@@ -133,7 +133,7 @@ IEEEtran no establece metadatos de Título/Autor en el PDF por defecto. Para agr
 |-----------|--------|-----------|
 | Toda cifra con ID `% [C-xxx]` | ✓ | Todas las afirmaciones tienen comentario de trazabilidad |
 | ID de nota de origen citado | ✓ | Formato `% [C-xxx] [nota/ID]` |
-| Cifras pendientes descritas sin marcadores | ✓ | Pendientes en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045) |
+| Cifras pendientes descritas sin marcadores | ✓ | Prosa acotada y trazada; insumos faltantes en notas/99 y estado común (C-039, C-042, C-045) |
 | Sin superlativos sin respaldo | ✓ | "única ventaja defendible" → "una ventaja defendible" |
 | Sin afirmaciones de "mejora" sin intervalo | ✓ | Todas las mejoras tienen IC o se marcan como indistinguibles |
 
@@ -176,6 +176,6 @@ El usuario debe verificar manualmente lo siguiente descargando la plantilla ofic
 - **Rendimiento**: la misma huella se midió sin cambios de código, con base limpia y 20 solicitudes de calentamiento excluidas por nivel, 240 solicitudes por concurrencia y cuantil por interpolación lineal; p50/p95 de 67,8/88,9 ms a 1 (14,20 dec/s), 238,5/322,1 ms a 5 (20,11 dec/s) y 463,6/686,1 ms a 10 (20,75 dec/s), sin errores (ID C-082).
 - **Referencias**: Auditadas el 20-11-2026 por DOI/Crossref y URL abierta; registro en `evidence/release_unico/verificacion_referencias.md` (ID C-083).
 - **Carga mixta (evidencia anterior)**: 12 filas fraudulentas y 12 no fraudulentas; con timestamp nocturno de corrida las 24 recibieron la banda CRITICAL (confusor `is_night`), y con timestamp diurno las no fraudulentas puntuaron LOW sin alertas y las fraudulentas generaron cinco alertas. No se interpreta como estimación de falsos positivos (IDs C-076, C-077, C-078); el resumen y el abstract usan la corrida de cierre, no esta serie.
-- **Contenido pendiente**: descrito en prosa académica y documentado en `notas/99_pendientes_remediacion.md` (IDs C-038 a C-045), acotado al release remediado
+- **Contenido pendiente**: costes operativos y baseline de observabilidad requieren insumos externos; latencia de s08 requiere integración. C-038, C-040, C-041, C-043 y C-044 tienen solo el alcance de laboratorio/release explicitado en el registro común.
 - **Metadatos PDF**: Título/Autor no incrustados (limitación IEEEtran, revisar manualmente)
 - **Estado del repositorio**: rama `master`; el commit de cierre queda registrado en el historial de Git

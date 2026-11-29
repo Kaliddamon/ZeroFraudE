@@ -45,11 +45,10 @@ las features de velocity de \texttt{e18} por su razón declarada (no
 reproducibles en serving), refutada: el perfil se persiste y la semántica
 real del historial de serving borra el 78,57 \% de las ráfagas.
 % [FE-009, D-10] [C-016, C-017] [AR-05]
-En la validación, las features de velocity fueron constantes en cero por el
-hueco de 15,77 días entre particiones; su efecto sobre PR-AUC y coste queda
-pendiente de re-medición `[[FALTA: re-medir RM-01]]`. Tampoco se verificó la
-paridad semántica entre batch y serving, y no hay una medición publicada que
-respalde una mejora `[[FALTA: re-medir RM-01]]`.
+La auditoría controlada igualó la semántica de historial entre batch y serving
+y verificó paridad; el efecto se midió en el dataset sintético con la misma
+partición temporal, semilla y configuración. El resultado se limita a ese
+protocolo y no demuestra rendimiento operacional.
 % [AUTOR-04] [C-038]
 
 \subsection{Cold start}
@@ -63,7 +62,10 @@ quedó refutada.
 La arquitectura final lo trata una sola vez: \texttt{is\_cold\_start} entra
 al vector del modelo base, el meta-modelo no lo re-pondera (doble conteo) y
 los pesos de fusión cold (0,85/0,15/0,00) se retiran del camino de decisión.
-% [C-035] [AUTOR-DEC-A]
+La ablación factorial encontró un efecto de cold start dependiente de incluir
+las tres features de velocity de 24 h; no establece una mejora universal ni
+cambia la decisión editorial.
+% [C-035] [AUTOR-DEC-A] [C-044]
 
 \subsection{Target encoding}
 El estudio eliminó los target encodings del candidato final; la razón

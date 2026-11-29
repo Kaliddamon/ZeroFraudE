@@ -1,6 +1,8 @@
 # Nota 22 — Registro de afirmaciones para el artículo (C-001…C-084)
 
-**Fuente base:** `notas/02`–`notas/08` (auditorías #1–#6 y roadmap), con las
+**Fuente base:** `notas/02`–`notas/08` (auditorías #1–#6 y roadmap), más
+`evidence/finalizacion/estado_cierre.md` y artefactos RM-01…RM-22-25 verificados
+el 29-11-2026, con las
 decisiones editoriales del autor del 2026-11-12 (`[AUTOR-DEC-B]` arquitectura
 final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 `notas/20_genealogia.md` y `notas/21_matriz_remediacion.md`.
@@ -18,7 +20,8 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
    reformulación defendible).
 3. Los IDs son estables desde la sesión de trabajo del 2026-11-12; las
    secciones agrupan por estado, de modo que los IDs nuevos (C-064 en adelante)
-   aparecen al final aunque su estado sea distinto.
+   aparecen al final aunque su estado sea distinto. C-038…C-045 conservan su ID
+   y su alcance exacto de laboratorio/release/bloqueo.
 4. En el `.tex` se cita como `% [C-xxx]` junto al ID de la nota de origen.
 
 ---
@@ -71,7 +74,7 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 | C-026 | "La arquitectura final separa artefactos inmutables de estado vivo (`var/state/<version>`) y escribe el estado de forma atómica y sincronizada." | Nota 08 RM-07/RM-08 | DISEÑO ADOPTADO |
 | C-027 | "El contrato versionado cubre las dos etapas: 19 features del base, entradas del meta-modelo, scaler, umbral y hash; un único `feature_contract.json` por release, validado al arrancar." | Nota 08 RM-13 | DISEÑO ADOPTADO |
 | C-028 | "Política de arranque: fallo duro si falta el modelo base; degradación declarada y fallback explícito para las entradas del meta-modelo." | Nota 08 RM-10; nota 05 A-19 | DISEÑO ADOPTADO |
-| C-029 | "Una sola regla de decisión: umbral del meta-modelo (0,4802 en el `s08` de laboratorio) reconciliado con la banda crítica 0,50; las cuatro bandas tienen acción definida." | Nota 05 A-15; nota 08 RM-04 | DISEÑO ADOPTADO (cifra: laboratorio) |
+| C-029 | "Análisis de laboratorio previo sobre s08 usa umbral crudo 0,4802; regla posterior con calibración Platt usa otro umbral y no está desplegada." | Nota 05 A-15; `evidence/finalizacion/RM-04/` | DISEÑO/MEDICIÓN DE LABORATORIO; no combinar umbrales. |
 | C-030 | "La ventana de velocity comparte semántica entre batch y serving; el filtro anti-envenenamiento se limita al perfil agregado." | Nota 08 RM-01 | DISEÑO ADOPTADO |
 | C-031 | "Canal de etiquetas con maduración y muestreo aleatorio de LOW/MEDIUM." | Nota 08 RM-02/RM-23 | DISEÑO ADOPTADO |
 | C-032 | "Observabilidad de las dos etapas: score base, score meta, calibración, shift, cold start, cobertura de señales, prevalencia y drift." | Nota 08 RM-22/RM-24/RM-25 | DISEÑO ADOPTADO |
@@ -85,18 +88,18 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 | C-071 | "El `s08` de laboratorio tiene colinealidad cold/behavioral: cold coeficiente 1,844, behavioral 1,159, y behavioral=0 en las 964 filas cold. El diseño final trata el cold una sola vez." | Nota 05 A-04/A-06 | DISEÑO ADOPTADO |
 | C-073 | "`s06` no se promueve con los números publicados: pesos retirados y FPR +70 % relativo." | Nota 05 A-01/A-07/§14.E | DISEÑO ADOPTADO |
 
-## 3. PENDIENTE DE RE-MEDICIÓN (C-038…C-045)
+## 3. CIERRES Y PENDIENTES (C-038…C-045)
 
-| ID | Texto sugerido (con hueco declarado) | Fuente (nota y §) | Estado |
+| ID | Afirmación defendible / estado | Fuente y alcance | Estado |
 |---|---|---|---|
-| C-038 | "La paridad de semántica de velocidad mejora el PR-AUC y el coste en `[[FALTA: re-medir RM-01]]`." | Nota 08 RM-01 | PENDIENTE DE RE-MEDICIÓN | `[[FALTA: no existe JSON de medición]]` | SIN MEDIR |
-| C-039 | "Con costes derivados de medición, el ranking de candidatos es `[[FALTA: re-medir RM-03]]`." | Nota 08 RM-03; nota 07 CR-07 | PENDIENTE DE RE-MEDICIÓN | `[[FALTA: no existe JSON de costes reales]]` | SIN MEDIR |
-| C-040 | "Bajo la regla única de decisión, el punto de operación y el coste son `[[FALTA: re-medir RM-04]]`." | Nota 08 RM-04 | PARCIAL DE MEDICIÓN | `lab_runs/rm04_decision_rule/rm04_decision_rule.json` (2026-11-16, base e18, umbral 0,1393 en val_select, coste $3.200 en val_confirm) | PARCIAL: laboratorio e18, no release remediado |
-| C-041 | "El Brier/ECE del `s08` final, tras Platt y sobre el `e18'`, es `[[FALTA: re-medir RM-05]]`." | Nota 08 RM-05; nota 05 A-14 | PARCIAL DE MEDICIÓN | `lab_runs/s08_meta_logistic_oof__aacc31fd66ba/rm05_platt.json` (2026-11-15, base e18_prime 16 features, Brier 0,0338/ECE 0,0403 en val_confirm) | PARCIAL: sobre e18_prime, no e18 puro (19 features); inconsistencia de ruta (index.jsonl declara 590.540, rm05 reporta 3.064/156) |
-| C-042 | "La latencia p50/p95 de la cascada completa es `[[FALTA: re-medir RM-18/RM-20]]`." | Nota 08 RM-18/RM-20 | PARCIAL DE MEDICIÓN | `lab_runs/rm18_rm20_latency/rm18_rm20_summary.json` (2026-11-16, artefactos 3.0.0, endpoint p50 86,661 ms/p95 125,5015 ms, IF en cascada 36,8015 ms, 0 errores) | PARCIAL: sobre e18, no s08@e18; rm20_latency.json reportado como fallido (100 errores) |
-| C-043 | "La capacidad (decisiones/s) tras desacoplar el trabajo bloqueante es `[[FALTA: re-medir RM-21]]`." | Nota 08 RM-21 | PARCIAL DE MEDICIÓN | `lab_runs/rm21_after/rm21_before.json` (7,9687 dec/s) y `rm21_after.json` (9,3901 dec/s, 2026-11-16, concurrencia 1, 480 solicitudes, 0 errores) | PARCIAL: servicio ML aislado, no release integrado backend+ML |
-| C-044 | "El efecto de `is_cold_start` como entrada del base sobre PR-AUC y coste del `e18'` es `[[FALTA: re-medir RM-14]]`." | Nota 08 RM-14 | COMPLETO DE MEDICIÓN | `lab_runs/e18_prime_rm14__bad94bbcea76/rm14_e18prime.json` (2026-11-15, estado completado, PR-AUC 0,8384, coste $3.400, precisión 0,2517, recall 0,9487, FPR 0,1513, TP 148/FP 440/FN 8) | COMPLETO: artefacto medido y publicado; contradice notas/99 que lo marcaban pendiente |
-| C-045 | "Los valores de referencia de drift, ratio FP y cold start en operación son `[[FALTA: re-medir RM-22/24/25]]`." | Nota 08 RM-22/RM-24/RM-25 | PENDIENTE DE RE-MEDICIÓN | `[[FALTA: no existe JSON de observabilidad en operación]]` | SIN MEDIR: no existe observabilidad de degradación en el servicio |
+| C-038 | La comparación controlada de semántica de velocity deja una medición de laboratorio reproducible; no atribuir a ella universalidad operativa. | `evidence/finalizacion/estado_cierre.md` §2.5; evidencia RM-01 y manifiestos indicados allí. | CERRADO para criterio de medición controlada; despliegue/reconstrucción de perfiles pendiente. |
+| C-039 | `[[FALTA: costes de negocio medidos y ranking con coste validado]]`; FP=$5/FN=$150 son supuestos, no costes operativos. | `evidence/finalizacion/RM-03/inputs_negocio_requeridos.md`; nota 14 y auditoría de fuentes. | BLOQUEADO_INPUT_EXTERNO. |
+| C-040 | Con Platt congelado para `s08@e18`, el umbral único 0,0614631119 seleccionado en `val_select` dio en `val_confirm` TP/FP/FN/TN=141/145/15/2763, 286 alertas, precisión 0,4930, recall 0,9038, FPR 0,04986, PR-AUC 0,852512, Brier 0,023906 y coste supuesto $2.975. Es regla de laboratorio; cae en MEDIUM, banda que serving no alerta. | `evidence/finalizacion/RM-04/decision_rule.json`, `umbral_congelado.json`; dataset y particiones en estado común. | CERRADO para medición de laboratorio; política de producto pendiente. |
+| C-041 | Platt fijado sobre `val_select` para el manifiesto canónico `s08@e18` (19 features): Brier 0,042936→0,023906; ECE 0,054434→0,016014, 10 bins iguales; PR-AUC 0,852512 invariante. En confirmación 2799/3064 scores (91,35 %) <0,1; diagnóstico no equivale a promoción ni prueba aplicación en runtime. | `evidence/finalizacion/medicion_C041_platt_s08_e18.json`; calibrador y distribución bajo `evidence/finalizacion/RM-05/`. | CERRADO para diagnóstico del candidato exacto; integración/shift OOF↔serving pendientes. |
+| C-042 | No hay latencia medida de `s08@e18` servido: preflight sin solicitudes porque el runtime no carga el meta-modelo final. | `evidence/finalizacion/RM-20/preflight_bloqueo.json`, `metodo_y_bloqueo.md`. | BLOQUEADO_DEPENDENCIA_RUNTIME. No usar e18/3.0.0 como sustituto. |
+| C-043 | C-082 sí acredita rendimiento integrado backend+ML para el release 3.0.0: 240 solicitudes por concurrencia 1/5/10, 0 errores y throughput registrado. Un nodo/prueba breve; no capacidad sostenida ni s08 servido. | `evidence/finalizacion/RM-21/validacion_C082.json`; manifiesto y método/resultados/crudos en `evidence/release_unico/`. | CERRADO para release y alcance medidos. |
+| C-044 | En factorial sintético, efecto cold condicional a velocity: velocity sí, ΔPR-AUC +0,042373 y coste supuesto −$100; velocity no, ΔPR-AUC −0,003476 y coste supuesto +$245. No llamar a e18→e18′ efecto aislado ni cambiar la arquitectura automáticamente. | `evidence/finalizacion/RM-14/resumen_factorial.json`, `ablation_factorial.yaml`, `runs_validos/`; ver cuatro listas exactas en estado común §3. | CERRADO para efecto factorial bajo condiciones medidas; costes siguen bloqueados por C-039. |
+| C-045 | `[[FALTA: línea base operativa de drift, prevalencia, FPR y cold start con cobertura/etiquetas maduras]]`. El endpoint agregado está implementado, pero no demuestra despliegue ni crea datos. | `evidence/finalizacion/RM-22-25/instrumentacion_y_baseline.md`; `GET /api/v1/statistics/operational-observability`. | Instrumentación PARCIAL; baseline BLOQUEADO_INPUT_EXTERNO. |
 
 ## 4. NO USAR (C-046…C-063): afirmaciones del informe v3.2 refutadas y su reformulación
 
@@ -149,12 +152,18 @@ final `s08@e18`; `[AUTOR-DEC-A]` `is_cold_start` entra al vector). Ver
 
 ## 6. Conteo y uso
 
-- **Respaldadas**: 25 (C-001…C-025) + 5 nuevas (C-064…C-067, C-072) + 2 de cierre (C-074, C-075) + 3 de carga mixta (C-076…C-078) + 6 de release único (C-079…C-084) = **41**.
+- **Respaldadas**: 25 (C-001…C-025) + 5 nuevas (C-064…C-067, C-072) + 2 de cierre (C-074, C-075) + 3 de carga mixta (C-076…C-078) + 6 de release único (C-079…C-084) = **41**, más los estados por alcance de C-038…C-045 descritos abajo.
 - **Diseño adoptado**: 11 (C-026…C-036) + 5 nuevas (C-068…C-071, C-073) = **16**.
-- **Pendientes de re-medición**: **7** (C-038, C-039, C-040, C-041, C-042, C-043, C-045). C-044 pasa a **completado de medición** (artefacto `rm14_e18prime.json`, estado completado).
-- **Completado de medición**: **1** (C-044, `lab_runs/e18_prime_rm14__bad94bbcea76/rm14_e18prime.json`, 2026-11-15).
+- **Cerrados para alcance medido**: C-038, C-040 (laboratorio), C-041 (diagnóstico), C-043 (release 3.0.0) y C-044 (factorial).
+- **Bloqueados**: C-039 y baseline C-045 por datos externos; C-042 por dependencia de integración runtime. C-045 tiene instrumentación parcial; esto no cierra su baseline.
 - **No usar**: **18** (C-046…C-063) + 5 agrupadas sin ID = **23**.
 - Total: **84** claims con ID + 5 agrupadas.
+
+**Nota de cierre C-038…C-045 (29-11-2026):** la tabla §3 fue reemplazada por
+estados verificados y rutas de evidencia. C-043 reutiliza C-082 para release
+3.0.0; C-042 sigue sin candidato s08 integrado. C-044 es factorial, no el
+contraste confundido e18→e18′. C-045 separa instrumentación parcial de baseline
+bloqueado. No importar las filas/estados antiguos de este registro.
 
 **Recordatorio de redacción**: las afirmaciones DISEÑO ADOPTADO se escriben en
 presente de arquitectura ("el sistema separa…", "la política define…"), nunca

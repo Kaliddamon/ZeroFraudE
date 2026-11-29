@@ -6,66 +6,22 @@
 La política de decisión convierte el score en acciones: una función de coste
 elige el punto de operación y unas bandas de riesgo asignan la acción.
 
-El modelo de coste es un supuesto, no un dato: USD~5 por alerta revisada y
-USD~150 por fraude no detectado, constantes nacidas en el primer commit sin
-derivación documentada.
-% [C-061] [CR-01, CR-02]
-El supuesto no es decorativo: la media medida del importe del fraude es de
-USD~233,26 (mediana USD~100,00), de modo que la constante de 150 no
-describe ni la media ni la mediana y, recalculado por importe, el coste
-declarado infravalora el medido en un factor de 7,0 a 10,9.
-% [CR-03] [CR-06]
-El ganador por coste cambia con el supuesto: \texttt{s08@e18} gana 3 de 4
-escenarios planos, \texttt{e18} con fraude valorado por importe y
-\texttt{s06@e18} bajo la semántica de bloqueo; los márgenes (USD~0--360) son
-menores que la semianchura jackknife del $\Delta$coste (USD~419), de modo
-que ningún escenario separa estadísticamente a los candidatos, mientras que
-los tres superan al baseline en los 8 escenarios evaluados.
-% [CR-07, CR-08] [CR-09]
-El orden de candidatos depende de la función de coste, no es propiedad estable
-de los modelos, y su verificación en el release remediado sigue pendiente.
-% [C-039]
+El supuesto FP=$5/FN=$150 carece de derivación operativa y el ranking
+económico depende de él. No se localizaron tiempos de revisión, pérdidas netas,
+recuperaciones ni acciones por banda verificables; no se afirma un coste
+empresarial validado.
+% [C-039] [C-061] [CR-01, CR-02, CR-07]
 
-La política vigente (ADR-002) cortaba en 0,05, 0,25 y 0,50 y solo alertaba
-en HIGH y CRITICAL; dos bandas no tenían acción y la revisión no alteraba el
-estado. Los umbrales de \texttt{e01} (0,0145), \texttt{e18} (0,1413) y
-\texttt{s06} (0,1638) caían en bandas sin alerta: el punto de operación de
-laboratorio no generaba alertas en producción.
-% [CR-15, CR-16] [C-063] [CR-14] [AR-13]
-El diseño adoptado corrige esta desconexión con una regla única de decisión:
-el umbral del meta-modelo (0,4802 en el laboratorio) se reconcilia con la
-banda crítica de 0,50 ---fijar 0,50 cambia 5 alertas y USD~25--- y las
-cuatro bandas tienen acción definida.
-% [C-029] [C-064]
-Bajo esa regla única, el punto de operación y el coste finales quedaron
-pendientes de re-medición `[[FALTA: re-medir RM-04]]`: no se midieron tras
-la remediación y no existe una medición publicada del punto de operación
-final `[[FALTA: re-medir RM-04]]`.
-% [C-040]
-% Medición en laboratorio (no operación real): sobre e18 en val_confirm,
-% umbral 0.1393 seleccionado en val_select minimizando coste; coste $3,200,
-% TP=139, FP=130, FN=17, precisión 0.5167, recall 0.8910, FPR 0.0447.
-% No es medición operacional: datos sintéticos, sin tráfico real, sin etiquetas
-% de analista maduras.
-% [C-040]
-
-El umbral requiere que el score se comporte como probabilidad o que la
-selección sea empírica. Los scores no son probabilidades calibradas: en la
-banda del umbral teórico
-$t^\ast = C_{\mathrm{FP}}/(C_{\mathrm{FP}}+C_{\mathrm{FN}})$ la tasa real de
-fraude varía del 0,40 \% al 3,92 \% según el candidato, con exceso de
-probabilidad predicha del +5,3 \% al +108,8 \%.
-% [CR-11]
-Aplicar $t^\ast$ sin calibrar perjudica a los no baseline (p. ej. \texttt{e18}:
-+USD~1.700 y 3,7 veces más alertas); el umbral se elige por minimización
-empírica del coste en \texttt{val\_select} y la salida se calibra con Platt,
-coherente con la literatura~\cite{niculescumizil2005predicting}.
-% [CR-12] [C-067]
-
-En precision@K con $K=250$, \texttt{s08@e18} registra 0,556 y \texttt{e18} 0,544
-(tres transacciones de 156; contraste no resuelve); el volumen de alertas
-(268--361 por 10 días) escala linealmente con el volumen.
-% [CR-21]
-La adopción se apoya en la continuidad operativa: \texttt{s08@e18} comparte
-el 87,8 \% de sus alertas con \texttt{e18} (Jaccard 0,878).
-% [C-065] [A-16]
+Serving alerta HIGH/CRITICAL para revisión; LOW/MEDIUM no alertan y no existe
+bloqueo automático. El umbral crudo 0,4802 pertenece a un análisis previo y
+no debe mezclarse con la regla calibrada posterior.
+% [C-029] [C-063] [C-064]
+En \texttt{s08@e18}, el umbral Platt único se seleccionó en \texttt{val\_select}; en
+\texttt{val\_confirm} obtuvo precisión 0,4930, recall 0,9038 y FPR 0,04986. El coste
+USD~2.975 conserva FP=$5/FN=$150 como supuesto. El umbral cae en MEDIUM, que
+serving no alerta: es una medición de laboratorio, no una política desplegada.
+% [C-040] [C-039]
+Platt se ajustó una vez para el candidato congelado; la confirmación mejora
+Brier/ECE y conserva PR-AUC, con concentración de scores en valores bajos.
+Es diagnóstico de laboratorio, no prueba de calibración en serving ni promoción.
+% [C-041] [C-067]

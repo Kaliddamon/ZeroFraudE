@@ -1,7 +1,7 @@
 # Estado de cierre de C-038 a C-045 — ZeroFraudE
 
 **Fecha:** 29 de noviembre de 2026.
-**Alcance del archivo:** estado común de los ocho pendientes de re-medición. No sustituye a las notas ni al informe; `zerofraude-informes/notas/` y `zerofraude-informes/informe/` siguen sin editar en esta tarea.
+**Alcance del archivo:** registro común de C-038 a C-045 y base de consolidación de notas/informe ejecutada en Prompt 9.
 **Fuente de verdad:** repositorio y artefactos existentes, no el historial del chat.
 **Regla:** una corrida, nota o JSON existente no cierra por sí sola; se compara su alcance con el criterio de cierre. Las corridas fallidas se conservan, se etiquetan como fallidas y no se usan como resultado.
 **Unidad de porcentaje:** toda discrepancia se expresa con numerador, denominador y unidad (`filas` = transacciones; `pares` = transacción × feature de velocity).
@@ -205,7 +205,7 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 
 ## 5. Estado de edición
 
-- No se han modificado `zerofraude-informes/notas/` ni `zerofraude-informes/informe/`; su consolidación queda para Prompt 9.
+- Prompt 9: notas 22 y 99, las secciones LaTeX `decisiones`, `politica`, `06-alcance-y-trabajo-futuro` y checklist de entrega actualizados para reflejar alcance por ID. Compilación final MiKTeX: `pdflatex` → `bibtex` → `pdflatex` ×2; `pdfinfo main.pdf`: 6 páginas (US Letter), dentro del máximo.
 - No se han modificado archivos de `zerofraude-informes/fuentes/`.
 - No se han reajustado umbrales mirando `val_confirm`; no se ha usado el test sellado.
 - No se instalaron paquetes ni se cambiaron versiones; no se añadió una suite de pruebas nueva.
