@@ -80,18 +80,21 @@ def add_velocity_features_batch(df: pd.DataFrame) -> pd.DataFrame:
             t_1h = t_current - timedelta(hours=1)
             t_24h = t_current - timedelta(hours=24)
 
-            # Búsqueda binaria O(log i) en timestamps ordenados
-            j_5min = bisect_left(timestamps, t_5min, 0, i)
-            j_1h = bisect_left(timestamps, t_1h, 0, i)
-            j_24h = bisect_left(timestamps, t_24h, 0, i)
+            # RM-01: limite superior estricto. Se excluye el propio timestamp
+            # (y cualquier transaccion simultanea), igual que en
+            # compute_velocity_for_inference (`timestamp < current_timestamp`).
+            j_cur = bisect_left(timestamps, t_current, 0, i)
+            j_5min = bisect_left(timestamps, t_5min, 0, j_cur)
+            j_1h = bisect_left(timestamps, t_1h, 0, j_cur)
+            j_24h = bisect_left(timestamps, t_24h, 0, j_cur)
 
-            v_tx_count_5min[idx] = i - j_5min
-            v_tx_count_1h[idx] = i - j_1h
-            v_tx_count_24h[idx] = i - j_24h
+            v_tx_count_5min[idx] = j_cur - j_5min
+            v_tx_count_1h[idx] = j_cur - j_1h
+            v_tx_count_24h[idx] = j_cur - j_24h
 
-            v_amount_sum_1h[idx] = sum(amounts[j_1h:i])
-            v_unique_merchants_24h[idx] = len(set(merchants[j_24h:i]))
-            v_unique_countries_24h[idx] = len(set(c for c in countries[j_24h:i] if c is not None))
+            v_amount_sum_1h[idx] = sum(amounts[j_1h:j_cur])
+            v_unique_merchants_24h[idx] = len(set(merchants[j_24h:j_cur]))
+            v_unique_countries_24h[idx] = len(set(c for c in countries[j_24h:j_cur] if c is not None))
 
     df["tx_count_5min"] = v_tx_count_5min
     df["tx_count_1h"] = v_tx_count_1h

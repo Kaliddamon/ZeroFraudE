@@ -1,9 +1,10 @@
 # Estado de cierre de C-038 a C-045 — ZeroFraudE
 
 **Fecha:** 29 de noviembre de 2026.
-**Alcance del archivo:** estado común de los ocho pendientes de re-medición. No sustituye a las notas ni al informe; estos siguen sin editar en esta tarea.
+**Alcance del archivo:** estado común de los ocho pendientes de re-medición. No sustituye a las notas ni al informe; `zerofraude-informes/notas/` y `zerofraude-informes/informe/` siguen sin editar en esta tarea.
 **Fuente de verdad:** repositorio y artefactos existentes, no el historial del chat.
 **Regla:** una corrida, nota o JSON existente no cierra por sí sola; se compara su alcance con el criterio de cierre. Las corridas fallidas se conservan, se etiquetan como fallidas y no se usan como resultado.
+**Unidad de porcentaje:** toda discrepancia se expresa con numerador, denominador y unidad (`filas` = transacciones; `pares` = transacción × feature de velocity).
 
 ---
 
@@ -13,36 +14,116 @@
 |---|---|
 | Intérprete del laboratorio | `fraud_detection_ml\venv\Scripts\python.exe`, Python 3.14.3 |
 | LightGBM en ese intérprete | **4.7.0**, disponible (`...\venv\Lib\site-packages\lightgbm\__init__.py`) |
-| `python` global del sistema | `C:\Users\CRIST\AppData\Local\Python\pythoncore-3.14-64\python.exe`, 3.14.3, **sin LightGBM** (`ModuleNotFoundError`) |
-| Consecuencia | El bloqueo «lightgbm no instalado en este entorno» de las notas 11–18 corresponde al intérprete global, no al del laboratorio. Quedan reabiertas las mediciones que dependían de él. No se reinvestigan causas ya documentadas; se reabre solo por cambio de entorno. |
+| Resto del entorno del venv | scikit-learn 1.9.0, pandas 3.0.5, numpy 2.5.2, joblib 1.5.3 |
+| `python` global del sistema | `C:\Users\CRIST\AppData\Local\Python\pythoncore-3.14-64\python.exe`, 3.14.3, **sin metadatos de LightGBM** (`PackageNotFoundError`) |
+| Consecuencia | El bloqueo «lightgbm no instalado en este entorno» de las notas 11–18 corresponde al intérprete global, no al del laboratorio. No se instalaron paquetes ni se cambiaron versiones. |
 
-El entorno registrado en `lab_runs/s08_meta_logistic_oof__63aa74ef74ed/run.json` ya declaraba `lightgbm 4.7.0` y `scikit-learn 1.9.0`, coherente con el preflight.
+`requirements.txt` documenta `lightgbm>=4.3`; 4.7.0 es consistente con ese requisito. El entorno registrado en `lab_runs/s08_meta_logistic_oof__63aa74ef74ed/run.json` ya declaraba `lightgbm 4.7.0` y `scikit-learn 1.9.0`.
+
+---
 
 ## 1. Clasificación resumida
 
 | ID | Clasificación | Brecha que impide cerrar |
 |---|---|---|
-| C-038 | PARCIAL | Falta el modelo re-entrenado con semántica de velocity unificada |
+| C-038 | **CERRADO** | Ninguna para el criterio de medición controlada; queda documentado el trabajo de despliegue de perfiles descrito en §2.5. |
 | C-039 | BLOQUEADO_INPUT_EXTERNO | No existen F-01, F-04 ni F-05 (datos de negocio) |
 | C-040 | PARCIAL | Medición en laboratorio sobre `e18`, no en release remediado sobre `s08@e18` |
 | C-041 | **CERRADO** | Ninguna para el criterio declarado |
-| C-042 | PARCIAL | Solo `e18` sobre artefactos 3.0.0; sin cascada `s08@e18` |
-| C-043 | PARCIAL | Solo servicio ML aislado a concurrencia 1; sin release integrado post-remediación |
-| C-044 | **CERRADO** | Ninguna para el criterio declarado (V2 de la ablación es otra tarjeta) |
-| C-045 | BLOQUEADO_INPUT_EXTERNO | No hay datos operativos con etiquetas maduras ni cobertura conocida |
+| C-042 | PARCIAL | Solo `e18` sobre artefactos 3.0.0; sin cascada `s08@e18` post-remediación |
+| C-043 | PARCIAL | La medición integrada disponible (C-082) es del release `3.0.0`, no del release remediado |
+| C-044 | **CERRADO** | Ninguna para el criterio declarado; la ablación no aísla `is_cold_start` de velocity |
+| C-045 | BLOQUEADO_INPUT_EXTERNO | No hay datos operativos con etiquetas maduras, cobertura ni denominadores reales |
 
 ---
 
-## 2. Detalle por pendiente
+## 2. C-038 / RM-01: cierre por medición controlada
+
+### 2.1 Semántica fijada y cambios de código
+
+Semántica única aplicada a batch, validación y serving `[RM-01]`:
+
+- Ventanas `[t-5min, t)`, `[t-1h, t)` y `[t-24h, t)` del **mismo usuario**.
+- Historial elegible: **todas** las transacciones observadas con `timestamp < t`, sin consultar etiquetas. Transacciones simultáneas y la transacción actual quedan excluidas.
+- La transacción actual se inserta en el historial de velocity **después** de predecir.
+- El control anti-envenenamiento se conserva en el **perfil agregado de desviación** (`fit_transform` solo `is_fraud == 0`; serving solo LOW/MEDIUM sin `anomaly_alert`). No se aplica a la ventana de velocity: contar solo transacciones retenidas por riesgo en serving habría generado una asimetría frente al batch.
+- Los perfiles persistidos antes de RM-01 no tienen `velocity_*`; el servicio usa el `recent_*` documentado como fallback y no alcanza paridad completa hasta reconstruirlos.
+
+Cambios mínimos conservados antes/después en `evidence/finalizacion/RM-01/` (SHA-256):
+
+| Archivo | ANTES | DESPUÉS |
+|---|---|---|
+| `temporal_features.py` | `d24e7acc2818cb525a7f55a83930e1c4102cba8f02341ce06477adf7a20ec172` | `0a97243773fd1a727a7e0f10d786f0a688d33c38aa504fb1dd77c3933349cac4` |
+| `profile.py` | `10588d6d2adfb61c73c442792feef7b950f230d203c0b70f8b8005eecb6879cb` | `e6e1381749cb5648e8d9809b947cde1431b0b820e7dd12eab5cc545c39f3eccb` |
+| `profiler.py` | `fbf21ff71297f1fe6d3598945d53552cdf1452e497decdbd1c8689d27933600e` | `2f15265312d4527f6f2072333c40898d59158fd3937288698e9bb145ff9736b0` |
+| `service.py` | `1dbe853e26d4790efcd9d88ad767f78856099265987190a2173544f1a839cfc7` | `a7cd7f60318ae1c009b0a80e8ed98d9a83a1502986c57fb0cae466fbf2411305` |
+| `config_e18.yaml` | `a323396432db96711d98f27ee393dc0b6d57b13c706635c792b739b36a213c05` | sin cambio |
+
+### 2.2 Protocolo controlado
+
+- Dataset: `fraud_detection_ml/data/raw/synthetic_transactions.csv`, 51.058 filas, SHA-256 `c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2`.
+- Config: hash `96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c`; semilla 42; LightGBM; early stopping en `train_tail`; 19 features; mismo hash y mismas particiones en las dos corridas: train 35.740, train_fit 30.379, train_tail 5.361, val 7.659, val_select 4.595, val_confirm 3.064.
+- Único cambio: semántica de velocity. Umbral seleccionado solo en `val_select` (0,14131374318763146 → 0,126189754911694); `val_confirm` usado una sola vez como confirmación.
+- Test: `sealed`, `evaluated: false`, n=7.659, n_fraud=423. No se leyó ni se generó `predictions_test.csv`.
+- Coste: FP=$5 y FN=$150 se mantienen como **supuesto no validado** del experimento `[C-039]`, no como coste derivado de negocio.
+
+### 2.3 Resultados
+
+| Partición | Métrica | ANTES | DESPUÉS | Delta |
+|---|---|---:|---:|---:|
+| `val_select` (ajuste) | PR-AUC | 0,8149201478892633 | 0,817186399407468 | +0,0022662515 |
+| `val_select` | Precisión | 0,44766146993318484 | 0,430406852248394 | −0,0172546177 |
+| `val_select` | Recall | 0,8893805309734514 | 0,8893805309734514 | 0 |
+| `val_select` | FPR | 0,05676356145571069 | 0,06088349736781872 | +0,0041199359 |
+| `val_select` | Coste supuesto | $4.990 | $5.080 | +$90 |
+| `val_confirm` (confirmación única) | PR-AUC | 0,8515156882446732 | 0,8567944508901735 | +0,0052787626 |
+| `val_confirm` | Precisión | 0,5186567164179104 | 0,5053763440860215 | −0,0132803723 |
+| `val_confirm` | Recall | 0,8910256410256411 | 0,9038461538461539 | +0,0128205128 |
+| `val_confirm` | FPR | 0,04436038514442916 | 0,04745529573590096 | +0,0030949106 |
+| `val_confirm` | Coste supuesto | $3.195 | $2.940 | −$255 |
+
+Matrices de confusión (TP/FP/FN/TN) en `val_confirm`: 139/129/17/2779 antes → 141/138/15/2770 después. En `val_select`: 201/248/25/4121 → 201/266/25/4103. Brier en `val_confirm`: 0,020121752546187976 → 0,019720589481895524. La lista de 19 features es idéntica; las importancias no son idénticas, detalle en `comparacion_features.csv`. Artefacto completo: `evidence/finalizacion/RM-01/comparacion_controlada.json`.
+
+### 2.4 Paridad y corrección de porcentajes
+
+| Comparación | Numerador / denominador | Unidad | Resultado |
+|---|---|---|---|
+| Batch ANTES vs. DESPUÉS en train_fit | 5 / 30.379 | filas | 0,0165 % de filas |
+| Batch ANTES vs. DESPUÉS en train_fit | 25 / 182.274 | pares (transacción, feature) | 0,0137 % de pares; las 5 filas están entre las 10 filas con timestamp duplicado, sin cambios fuera de ellas |
+| Batch DESPUÉS vs. serving con velocity, train_fit | 0 / 30.379 y 0 / 182.274 | filas y pares | 0,0000 % |
+| Batch DESPUÉS vs. serving en streaming, validación con historial `train_fit + val` previa | 0 / 7.659 y 0 / 45.954 | filas y pares | 0,0000 %; 616 filas tienen al menos una feature de velocity distinta de cero |
+| Batch DESPUÉS vs. serving, validación oficial con historial solo `train_fit` | 0 / 7.659 | filas | 0,0000 %, pero las seis features valen 0 en las 7.659 filas por el hueco temporal de 16 días; no discrimina semántica |
+| `recent_*` (anti-envenenado) vs. velocity completa, train_fit | 687 / 30.379 | filas | 2,2614 % de filas |
+| `recent_*` vs. velocity completa, train_fit | 3.927 / 182.274 | pares | 2,1544 % de pares |
+
+Corrección del diagnóstico previo `[RM-01]`: `rm01_summary.json` registró 2.344 pares discrepantes sobre 7.659 × 6 = 45.954 pares, es decir **5,10 % de pares**; su campo `porcentaje_filas_con_discrepancia: 7.94` es 608/7.659, es decir **7,94 % de filas con al menos una diferencia**, no el total de valores. La nota 11 registró 617/7.659 = 8,06 % de filas para `tx_count_24h` (batch train+val frente a historial train-only); en la corrida controlada son 616/7.659 = 8,0428 % de filas y 2.368/45.954 = 5,153 % de pares. Esas diferencias son el efecto anti-fuga del diseño, no una asimetría residual de semántica. Detalle en `paridad_velocity.json`.
+
+### 2.5 Cierre y alcance
+
+C-038 se cierra porque hay paridad verificada con historial no vacío y una comparación post-cambio reproducible con el mismo dataset, split, semilla y variables. No se reintentó otra semántica: la medición estándar y la verificación de streaming usan la misma regla. Trabajo de despliegue pendiente, fuera del criterio de medición: reconstruir los perfiles persistidos del release para que `velocity_*` sustituya al fallback `recent_*`. En la carga real de `artifacts/3.0.0` se observó `READY True`, `MODEL_VERSION 3.0.0`, `N_FEATURES 25`, longitud de `velocity_timestamps` = 0 y de `recent_timestamps` = 7 en el primer perfil.
+
+**Comandos de verificación ejecutados y resultados:**
+
+| Comando (desde la raíz salvo el último bloque) | Resultado |
+|---|---|
+| `fraud_detection_ml\venv\Scripts\python.exe -c "... run_experiment(load_config('.../RM-01/config_e18.yaml'), runs_root='.../lab_runs_antes', verbose=True)"` | Reproduce e18: `best_iteration=239`, umbral 0,14131374318763146, `val_confirm` coste $3.195 / 268 alertas |
+| `fraud_detection_ml\venv\Scripts\python.exe -c "... run_experiment(load_config('.../RM-01/config_e18.yaml'), runs_root='.../lab_runs_despues', verbose=True)"` | `run_id e18_conf_full_hygiene__96463c5d184b`; umbral 0,126189754911694; `val_confirm` coste $2.940 |
+| `fraud_detection_ml\venv\Scripts\python.exe evidence\finalizacion\RM-01\verificar_paridad.py` | `paridad_train: 0`, `paridad_validacion: 0`, `cambios_batch_train: 5`; verificación streaming 0/7.659 filas y 616 filas no nulas |
+| `fraud_detection_ml\venv\Scripts\python.exe evidence\finalizacion\RM-01\comparar_corridas.py` | `val_confirm` PR-AUC 0,8515156882446732 → 0,8567944508901735; coste $3.195 → $2.940 |
+| Desde `fraud_detection_ml`: `venv\Scripts\python.exe -m py_compile src/features/temporal_features.py src/behavioral/profile.py src/behavioral/profiler.py src/inference/service.py` | `PY_COMPILE_OK` |
+| Desde `fraud_detection_ml`: `venv\Scripts\python.exe -m pytest tests/integration/test_train_serve_parity.py -q` | `4 passed, 1813 warnings in 7.79s` (suite existente; no se añadió ninguna) |
+| Desde `fraud_detection_ml`: carga real con `FraudDetectionService.load(artifacts_dir='artifacts/3.0.0')` | `READY True`, `MODEL_VERSION 3.0.0`, `N_FEATURES 25`, `PROFILE_USERS 4995`, fallback legacy confirmado |
+
+Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` en las dos corridas; no afectó a los resultados ni se cambió la versión de LightGBM.
+
+---
+
+## 3. Detalle de los pendientes restantes
 
 ### C-038 — Paridad de semántica de velocity
 
-- **Criterio:** re-entrenar con la regla `timestamp < t` en batch y serving y medir PR-AUC y coste en `val_select` (ajuste) y `val_confirm` (confirmación única), comparando contra e18 actual.
-- **Evidencia exacta:** `zerofraude-informes/notas/11_diagnostico_paridad_velocity_entrenamiento_serving.md` (§2.2 bug, §3 paridad medida, §4 semántica unificada, §5.2 `[[FALTA]]`); `zerofraude-informes/notas/paridad_velocity_comparison.csv`; artefacto base `lab_runs/e18_conf_full_hygiene__96463c5d184b/`.
-- **Hash/versión:** dataset `c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2`; config base `96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c`; semilla 42; git `3654cb001a030754b8759e2d604e08243aa3d666`.
-- **Alcance medido:** 7.659 filas de val comparadas; `tx_count_5min` y `tx_count_1h` con 0 diferencias; `tx_count_24h` con 617 diferencias (8,06 %) por anti-leakage, no por bug; 12 filas duplicadas en train y 8 en val. e18 actual: PR-AUC 0,8515, coste supuesto $3.195 en `val_confirm`.
-- **Brecha restante:** no existe modelo re-entrenado con la semántica unificada ni JSON que compare PR-AUC/coste antes y después. El bloqueo documentado por LightGBM ya no aplica al intérprete del laboratorio.
-- **Siguiente acción única:** ejecutar el re-entrenamiento con `timestamp < t` en ambos caminos en el venv del laboratorio y publicar el JSON de comparación sobre `val_select`/`val_confirm`.
+- **Criterio:** medir PR-AUC y coste con semántica de velocity igualada entre entrenamiento y serving y publicar el JSON de medición `[notas/21 RM-01]`.
+- **Estado:** **CERRADO**. Criterio, evidencia, hashes, resultados y comandos en §2. La nota 11 y la nota 99 siguen sin editar; su texto anterior debe citarse junto a `comparacion_controlada.json`, no en lugar de él.
 
 ### C-039 — Costes derivados de medición
 
@@ -50,7 +131,7 @@ El entorno registrado en `lab_runs/s08_meta_logistic_oof__63aa74ef74ed/run.json`
 - **Evidencia exacta:** `zerofraude-informes/fuentes/cost_and_risk_policy_audit.md` (§1.1 origen en primer commit `ecf2588`, §1.3 media real $233,26, §3.7 cinco funciones → cinco rankings, §6 F-01/F-04/F-05); `zerofraude-informes/notas/14_costes_medidos_supuestos_sensibilidad.md` (§4 y §6).
 - **Hash/versión:** dataset canónico `c031d4b8…`; análisis sobre `val_select` (4.595) y `val_confirm` (3.064); sin artefacto de coste real versionado.
 - **Alcance medido:** montos del dataset medidos; $5/$150 declarados no validados; sensibilidad calculada (márgenes $0–$360, por debajo de la semianchura $419 del IC jackknife).
-- **Brecha restante:** no hay tiempo de revisión por alerta (F-01), distribución de chargebacks (F-04) ni valor de la transacción legítima y abandono (F-05). Sin esos datos el ranking no es defendible; forzarlo sería inventar evidencia.
+- **Brecha restante:** no hay tiempo de revisión por alerta (F-01), distribución de chargebacks (F-04) ni valor de la transacción legítima y abandono (F-05). Sin esos datos el ranking no es defendible; forzarlo sería inventar evidencia. El coste de RM-01 se reporta como supuesto, no como cierre de esta tarjeta.
 - **Siguiente acción única:** solicitar al negocio F-01, F-04 y F-05 y, con esos valores, recalcular umbral y ranking en `val_select`/`val_confirm`.
 
 ### C-040 — Punto de operación bajo regla única
@@ -58,15 +139,15 @@ El entorno registrado en `lab_runs/s08_meta_logistic_oof__63aa74ef74ed/run.json`
 - **Criterio:** punto de operación y coste finales bajo una sola regla de decisión, sobre el release remediado y el candidato canónico.
 - **Evidencia exacta:** `lab_runs/rm04_decision_rule/rm04_decision_rule.json` (estado `ejecutado_laboratorio`, base `e18`, umbral 0,1393 en `val_select`, `val_confirm` TP 139/FP 130/FN 17/TN 2.778, coste $3.200); `zerofraude-informes/notas/15_regla_score_banda_accion_candidato_final.md` (§3–§4: umbral 0,4802, TP 141/FP 145/FN 15/TN 2.763, coste $2.975, disonancia con banda HIGH ≥0,25).
 - **Hash/versión:** `rm04`: config `96463c5d…`, semilla 42, git `3654cb001a…`, dataset `c031d4b8…`. Candidato: config `bc3b7c0c…`.
-- **Alcance medido:** laboratorio, sobre `e18`; el punto de `s08@e18` se derivó de artefactos persistidos, no de una medición dediada del release remediado. Regla operativa real: alerta desde score 0,25.
+- **Alcance medido:** laboratorio sobre `e18`; el punto de `s08@e18` se derivó de artefactos persistidos, no de una medición dedicada del release remediado. Regla operativa real: alerta desde score 0,25.
 - **Brecha restante:** no existe JSON de medición del punto de operación del candidato `s08@e18` en el release remediado con la regla única alineada.
 - **Siguiente acción única:** medir y publicar el punto de operación de `s08@e18` bajo la regla única en el release remediado, con umbral fijado solo en `val_select`.
 
 ### C-041 — Brier/ECE del `s08` final tras Platt
 
 - **Criterio:** ajustar Platt exclusivamente en `val_select` del candidato final `s08@e18` (19 features) y evaluar Brier/ECE en `val_confirm`, sin usar el test.
-- **Evidencia exacta:** medición ejecutada `evidence/finalizacion/medicion_C041_platt_s08_e18.json`, calculada desde `lab_runs/s08_meta_logistic_oof__63aa74ef74ed/predictions_val.csv`. El método se identificó reproduciendo `lab_runs/s08_meta_logistic_oof__aacc31fd66ba/rm05_platt.json`: `LogisticRegression(C=1.0)` sobre score crudo; «before» coincide exacto y «after» difiere 2,3e−7 en Brier por tolerancia del solver.
-- **Hash/versión:** dataset `c031d4b8…`; config candidato `bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066`; semilla 42; git `3654cb0…`; Python 3.14.3 / scikit-learn 1.9.0 del venv. SHA-256 del JSON de medición: `494671f51822558691369fbde8b3d7cec61cfddd21fd0bb8932bfbb66199cb5d`.
+- **Evidencia exacta:** medición ejecutada `evidence/finalizacion/medicion_C041_platt_s08_e18.json`, calculada desde `lab_runs/s08_meta_logistic_oof__63aa74ef74ed/predictions_val.csv`. El método se identificó reproduciendo `lab_runs/s08_meta_logistic_oof__aacc31fd66ba/rm05_platt.json`: `LogisticRegression(C=1.0)` sobre score crudo; «antes» coincide exacto y «después» difiere 2,3e−7 en Brier por tolerancia del solver.
+- **Hash/versión:** dataset `c031d4b8…`; config candidato `bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066`; semilla 42; git `3654cb0…`; Python 3.14.3 / scikit-learn 1.9.0 del venv. SHA-256 del JSON: `494671f51822558691369fbde8b3d7cec61cfddd21fd0bb8932bfbb66199cb5d`.
 - **Alcance medido:** `val_select` 4.595 filas / 226 fraudes; `val_confirm` 3.064 / 156. Brier 0,042935624679956444 → 0,02390566059000845; ECE 0,054433687575846545 → 0,016014060556363924. Platt a=5,3678543658746705, b=−5,303467052034632. PR-AUC 0,8525123091244563 y ROC-AUC 0,9761467040524814 invariantes. Test sin usar; umbral no reajustado mirando `val_confirm`.
 - **Brecha restante:** ninguna para este criterio. La medición es diagnóstica: no implica que el servicio aplique Platt (decisión de arquitectura separada).
 - **Siguiente acción única:** usar estos valores en la nota de calibración cuando se autorice editar notas, citando el JSON ejecutado.
@@ -82,11 +163,12 @@ El entorno registrado en `lab_runs/s08_meta_logistic_oof__63aa74ef74ed/run.json`
 
 ### C-043 — Capacidad del release integrado
 
-- **Criterio:** decisiones/s del release integrado (backend + ML) tras desacoplar el trabajo bloqueante, con varios niveles de concurrencia.
-- **Evidencia exacta:** `lab_runs/rm21_after/rm21_before.json` (7,9687 dec/s) y `rm21_after.json` (9,3901 dec/s; concurrencia 1, 480 solicitudes, 0 errores) — servicio ML aislado. `evidence/release_unico/rendimiento_00_metodo.json` y `rendimiento_01_resultados.json` — release 3.0.0 integrado, 240 solicitudes por nivel, 0 errores: 14,20 / 20,11 / 20,754 dec/s a concurrencias 1/5/10; p50 67,776 / 238,501 / 463,607 ms; p95 88,881 / 322,144 / 686,057 ms.
+- **Criterio:** decisiones/s del release integrado (backend + ML) tras desacoplar el trabajo bloqueante, con varios niveles de concurrencia `[notas/99 RM-21]`.
+- **Evidencia exacta:** `lab_runs/rm21_after/rm21_before.json` (7,9687 dec/s) y `rm21_after.json` (9,3901 dec/s; concurrencia 1, 480 solicitudes, 0 errores) — servicio ML aislado. Revisión adicional de C-082: `evidence/release_unico/rendimiento_00_metodo.json` y `rendimiento_01_resultados.json` (commit `ca7c897a1efaf33684d0ad10f00f09ed2ce96619`, 240 solicitudes por nivel, 0 errores: 14,20 / 20,11 / 20,754 dec/s a concurrencias 1/5/10; p50 67,776 / 238,501 / 463,607 ms; p95 88,881 / 322,144 / 686,057 ms; `sha256_script c776a6325d92196e42b07c1dbaac6d573e1fdcdbbde5b006a365e2ae5dbe6779`).
+- **Revisión del código del release:** en el blob de `ca7c897`, `fraud_detection_ml/src/inference/app.py` contiene `result = await loop.run_in_executor(None, _service.predict, transaction)`; el archivo `app.py.with_run_in_executor` del manifiesto (`025027d23d4df58007bac40a31977743be5dc96e79e0e6fff8ca8ea21e2308f2`) también lo contiene, pero no es byte-idéntico al blob del commit (`d05bf3ab21d224ccf9099932d8b08c8fb7290790e497a0088af5049ae8d3c24f`). `medir_rendimiento.py` declara 3 réplicas × 80 solicitudes = 240 por nivel, calentamiento de 20 no medido y `throughput = solicitudes completadas / tiempo de pared`. La medición es válida para C-082.
 - **Hash/versión:** commit del release único `ca7c897a1efaf33684d0ad10f00f09ed2ce96619`; dataset `c031d4b8…`; modelo `3.0.0`; 15 migraciones Flyway con `ddl-auto=validate`. Las mediciones RM-21 no registran hash explícito del código modificado.
-- **Alcance medido:** ML aislado a concurrencia 1 antes/después; release 3.0.0 integrado a 1/5/10. Ninguna de las dos es una medición post-remediación de C-043 sobre el release integrado.
-- **Brecha restante:** falta la medición integrada posterior al desacoplamiento con el mismo hash de código y artefactos, en varios niveles de concurrencia.
+- **Alcance medido:** ML aislado a concurrencia 1 antes/después; release `3.0.0` integrado a 1/5/10. `notas/99` §2 acota expresamente que esta corrida describe el release `3.0.0`, no la cascada post-remediación de C-042/C-043.
+- **Brecha restante:** falta la medición integrada posterior a la remediación con el mismo hash de código y artefactos, en varios niveles de concurrencia. C-082 no cierra C-043: mide otro release y no 17,56 dec/s del histórico `rm21_capacity.json`, sino 14,20 dec/s a concurrencia 1.
 - **Siguiente acción única:** medir el release integrado post-remediación a concurrencias 1/5/10 y publicar el JSON con solicitudes declaradas/completadas, errores y p50/p95.
 
 ### C-044 — Efecto de `is_cold_start` en el base
@@ -94,7 +176,7 @@ El entorno registrado en `lab_runs/s08_meta_logistic_oof__63aa74ef74ed/run.json`
 - **Criterio:** re-entrenar con `is_cold_start` en el vector y medir PR-AUC y coste de `e18'` en `val_confirm`, publicando JSON.
 - **Evidencia exacta:** `lab_runs/e18_prime_rm14__bad94bbcea76/rm14_e18prime.json` — estado `completado`, fecha 2026-11-15, PR-AUC 0,8384, coste supuesto $3.400, precisión 0,2517, recall 0,9487, FPR 0,1513, TP 148/FP 440/FN 8, Brier 0,0331, umbral 0,1460 en `val_select`.
 - **Hash/versión:** run `e18_prime_rm14__bad94bbcea76`; config `bad94bbcea762d8cca48dafe4d6e41a1bd6d5599d0709743daaa081a3078cc1b`; semilla 42; git `c4fe202803d975b06721b04df11ef3fc486339c4`; dataset `c031d4b8…`; 16 features; test sellado sin usar.
-- **Alcance medido:** laboratorio sobre `val_confirm` (3.064 / 156). Efecto combinado V1→V3: PR-AUC −0,0131, coste +$205.
+- **Alcance medido:** laboratorio sobre `val_confirm` (3.064 / 156). Efecto combinado V1→V3: PR-AUC −0,0131, coste +$205. `e18'` incorpora `is_cold_start` y retira `tx_count_24h`, `unique_merchants_24h` y `unique_countries_24h`: la comparación no aísla el efecto de `is_cold_start` respecto de velocity, por lo que no se usa como evidencia causal limpia.
 - **Brecha restante:** ninguna para el criterio de C-044. La variante V2 de la ablación de la nota 12 (sin velocidad y sin cold start) no existe; eso pertenece a la descomposición A+B, no al criterio de cierre de esta tarjeta.
 - **Siguiente acción única:** citar el artefacto `rm14_e18prime.json` en la nota de RM-14 cuando se autorice editar notas, sin re-medir.
 
@@ -109,16 +191,22 @@ El entorno registrado en `lab_runs/s08_meta_logistic_oof__63aa74ef74ed/run.json`
 
 ---
 
-## 3. Corridas fallidas conservadas
+## 4. Corridas fallidas conservadas
 
 | Artefacto | Estado | Uso |
 |---|---|---|
 | `evidence/ml/rm20_latency.json` | Fallida: 100 errores | Excluida de C-042; no se usa para afirmar latencia |
-| `python` global sin LightGBM | Fallida: `ModuleNotFoundError` | Excluida como intérprete de laboratorio; no invalida las mediciones del venv |
+| `python` global sin metadatos de LightGBM | Fallida: `PackageNotFoundError` | Excluida como intérprete de laboratorio; no invalida las mediciones del venv |
+| `evidence/finalizacion/RM-01/discrepancias_serving_antes.csv` | Sin filas por diseño | No es una corrida fallida: refleja 0 diferencias en la validación con historial solo `train_fit` (§2.4) |
 
-## 4. Estado de edición
+---
 
-- No se han modificado notas ni informe en esta tarea.
+## 5. Estado de edición
+
+- No se han modificado `zerofraude-informes/notas/` ni `zerofraude-informes/informe/`.
 - No se han modificado archivos de `zerofraude-informes/fuentes/`.
 - No se han reajustado umbrales mirando `val_confirm`; no se ha usado el test sellado.
-- Artefactos creados: `evidence/finalizacion/estado_cierre.md`, `evidence/finalizacion/manifiesto_candidato.md`, `evidence/finalizacion/medicion_C041_platt_s08_e18.json`.
+- No se instalaron paquetes ni se cambiaron versiones; no se añadió una suite de pruebas nueva.
+- Código modificado para RM-01: `fraud_detection_ml/src/features/temporal_features.py`, `src/behavioral/profile.py`, `src/behavioral/profiler.py` y `src/inference/service.py`; copias y hashes antes/después en `evidence/finalizacion/RM-01/`.
+- Artefactos nuevos en `evidence/finalizacion/RM-01/`: `config_e18.yaml`, `verificar_paridad.py`, `comparar_corridas.py`, `paridad_velocity.json`, `comparacion_controlada.json`, `comparacion_features.csv`, `cambios_velocity_train.csv`, `discrepancias_serving_antes.csv`, `lab_runs_antes/` y `lab_runs_despues/`.
+- Otros artefactos de esta carpeta, creados en tareas anteriores: `evidence/finalizacion/estado_cierre.md`, `evidence/finalizacion/manifiesto_candidato.md` y `evidence/finalizacion/medicion_C041_platt_s08_e18.json`.

@@ -1,0 +1,505 @@
+{
+  "rm": "RM-01",
+  "artefacto": "comparacion_controlada.json",
+  "diseno": {
+    "pregunta": "Efecto de igualar la semántica de velocity entre entrenamiento, validación y serving",
+    "condiciones_iguales": {
+      "dataset": "data\\raw\\synthetic_transactions.csv",
+      "dataset_sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+      "config_hash": "96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c",
+      "config_sha256_file": "a323396432db96711d98f27ee393dc0b6d57b13c706635c792b739b36a213c05",
+      "semilla": 42,
+      "particiones": {
+        "n_rows_used": 51058,
+        "cutoff_source": {
+          "train_end_date": null,
+          "val_end_date": null,
+          "default_quantiles": true
+        },
+        "partitions": {
+          "train": {
+            "n": 35740,
+            "fraud_rate": 0.05604364857302742,
+            "start": "2023-01-01T01:37:29+00:00",
+            "end": "2023-04-16T07:37:08+00:00"
+          },
+          "train_fit": {
+            "n": 30379,
+            "fraud_rate": 0.05632180124428059,
+            "start": "2023-01-01T01:37:29+00:00",
+            "end": "2023-03-31T13:17:24+00:00"
+          },
+          "train_tail": {
+            "n": 5361,
+            "fraud_rate": 0.0544674501025928,
+            "start": "2023-03-31T13:18:31+00:00",
+            "end": "2023-04-16T07:37:08+00:00"
+          },
+          "val": {
+            "n": 7659,
+            "fraud_rate": 0.04987596291944118,
+            "start": "2023-04-16T07:51:32+00:00",
+            "end": "2023-05-08T15:01:48+00:00"
+          },
+          "val_select": {
+            "n": 4595,
+            "fraud_rate": 0.049183895538628945,
+            "start": "2023-04-16T07:51:32+00:00",
+            "end": "2023-04-29T13:48:28+00:00"
+          },
+          "val_confirm": {
+            "n": 3064,
+            "fraud_rate": 0.050913838120104436,
+            "start": "2023-04-29T13:50:58+00:00",
+            "end": "2023-05-08T15:01:48+00:00"
+          }
+        },
+        "test": {
+          "status": "sealed",
+          "n": 7659,
+          "n_fraud": 423,
+          "fraud_rate": 0.055229142185663924,
+          "start": "2023-05-08T15:05:11+00:00",
+          "end": "2023-05-30T22:55:36+00:00",
+          "transaction_ids_sha256": "6f7756a01c1761bc717490a99524e44e3bbbe68b153783d788b24946c31edce2"
+        }
+      },
+      "feature_list": [
+        "amount_log",
+        "hour_sin",
+        "hour_cos",
+        "day_of_week",
+        "is_weekend",
+        "is_night",
+        "user_avg_amount_30d",
+        "user_std_amount_30d",
+        "amount_z_score",
+        "amount_ratio_to_avg",
+        "is_new_device",
+        "is_new_country",
+        "is_new_merchant",
+        "user_tx_count_30d",
+        "days_since_last_tx",
+        "tx_count_24h",
+        "unique_merchants_24h",
+        "unique_countries_24h",
+        "is_cold_start"
+      ],
+      "n_features": 19,
+      "modelo": "lightgbm",
+      "es_mode": "train_tail"
+    },
+    "unico_cambio": "semántica de velocity: límite superior estricto y historial de serving separado del perfil anti-envenenado",
+    "hashes_codigo": {
+      "temporal_features": {
+        "antes": "d24e7acc2818cb525a7f55a83930e1c4102cba8f02341ce06477adf7a20ec172",
+        "despues": "0a97243773fd1a727a7e0f10d786f0a688d33c38aa504fb1dd77c3933349cac4"
+      },
+      "profile": {
+        "antes": "10588d6d2adfb61c73c442792feef7b950f230d203c0b70f8b8005eecb6879cb",
+        "despues": "e6e1381749cb5648e8d9809b947cde1431b0b820e7dd12eab5cc545c39f3eccb"
+      },
+      "profiler": {
+        "antes": "fbf21ff71297f1fe6d3598945d53552cdf1452e497decdbd1c8689d27933600e",
+        "despues": "2f15265312d4527f6f2072333c40898d59158fd3937288698e9bb145ff9736b0"
+      },
+      "service": {
+        "antes": "1dbe853e26d4790efcd9d88ad767f78856099265987190a2173544f1a839cfc7",
+        "despues": "a7cd7f60318ae1c009b0a80e8ed98d9a83a1502986c57fb0cae466fbf2411305"
+      }
+    },
+    "umbral": {
+      "seleccion_solo_en": "val_select",
+      "confirmacion_unica_en": "val_confirm",
+      "antes": 0.14131374318763146,
+      "despues": 0.126189754911694
+    },
+    "coste": {
+      "cost_fp": 5.0,
+      "cost_fn": 150.0,
+      "supuesto_no_validado": true,
+      "declaracion": "FP=$5 y FN=$150 se conservan como supuesto del experimento, no como coste medido."
+    },
+    "test": {
+      "status": "sealed",
+      "evaluated": false,
+      "predictions_test_file": false
+    }
+  },
+  "resultados_val_select_ajuste": {
+    "pr_auc": {
+      "antes": 0.8149201478892633,
+      "despues": 0.817186399407468,
+      "delta": 0.0022662515
+    },
+    "precision": {
+      "antes": 0.44766146993318484,
+      "despues": 0.430406852248394,
+      "delta": -0.0172546177
+    },
+    "recall": {
+      "antes": 0.8893805309734514,
+      "despues": 0.8893805309734514,
+      "delta": 0.0
+    },
+    "false_positive_rate": {
+      "antes": 0.05676356145571069,
+      "despues": 0.06088349736781872,
+      "delta": 0.0041199359
+    },
+    "true_positives": {
+      "antes": 201,
+      "despues": 201,
+      "delta": 0.0
+    },
+    "false_positives": {
+      "antes": 248,
+      "despues": 266,
+      "delta": 18.0
+    },
+    "false_negatives": {
+      "antes": 25,
+      "despues": 25,
+      "delta": 0.0
+    },
+    "true_negatives": {
+      "antes": 4121,
+      "despues": 4103,
+      "delta": -18.0
+    },
+    "total_cost": {
+      "antes": 4990.0,
+      "despues": 5080.0,
+      "delta": 90.0
+    },
+    "brier_score": {
+      "antes": 0.02449881767265592,
+      "despues": 0.024061060836358776,
+      "delta": -0.0004377568
+    }
+  },
+  "resultados_val_confirm_confirmacion_unica": {
+    "pr_auc": {
+      "antes": 0.8515156882446732,
+      "despues": 0.8567944508901735,
+      "delta": 0.0052787626
+    },
+    "precision": {
+      "antes": 0.5186567164179104,
+      "despues": 0.5053763440860215,
+      "delta": -0.0132803723
+    },
+    "recall": {
+      "antes": 0.8910256410256411,
+      "despues": 0.9038461538461539,
+      "delta": 0.0128205128
+    },
+    "false_positive_rate": {
+      "antes": 0.04436038514442916,
+      "despues": 0.04745529573590096,
+      "delta": 0.0030949106
+    },
+    "true_positives": {
+      "antes": 139,
+      "despues": 141,
+      "delta": 2.0
+    },
+    "false_positives": {
+      "antes": 129,
+      "despues": 138,
+      "delta": 9.0
+    },
+    "false_negatives": {
+      "antes": 17,
+      "despues": 15,
+      "delta": -2.0
+    },
+    "true_negatives": {
+      "antes": 2779,
+      "despues": 2770,
+      "delta": -9.0
+    },
+    "total_cost": {
+      "antes": 3195.0,
+      "despues": 2940.0,
+      "delta": -255.0
+    },
+    "brier_score": {
+      "antes": 0.020121752546187976,
+      "despues": 0.019720589481895524,
+      "delta": -0.0004011631
+    }
+  },
+  "matrices_confusion": {
+    "antes": {
+      "val_select": {
+        "selected": {
+          "threshold": 0.14131374318763146,
+          "tp": 201,
+          "fp": 248,
+          "fn": 25,
+          "tn": 4121,
+          "precision": 0.44766146993318484,
+          "recall": 0.8893805309734514,
+          "fpr": 0.05676356145571069,
+          "fnr": 0.11061946902654868,
+          "alerts": 449,
+          "alerts_per_1000": 97.71490750816105,
+          "cost": 4990.0,
+          "n": 4595,
+          "n_fraud": 226
+        },
+        "primary": {
+          "threshold": 0.5,
+          "tp": 174,
+          "fp": 95,
+          "fn": 52,
+          "tn": 4274,
+          "precision": 0.6468401486988847,
+          "recall": 0.7699115044247787,
+          "fpr": 0.0217441062027924,
+          "fnr": 0.23008849557522124,
+          "alerts": 269,
+          "alerts_per_1000": 58.54189336235038,
+          "cost": 8275.0,
+          "n": 4595,
+          "n_fraud": 226
+        }
+      },
+      "val_confirm": {
+        "selected": {
+          "threshold": 0.14131374318763146,
+          "tp": 139,
+          "fp": 129,
+          "fn": 17,
+          "tn": 2779,
+          "precision": 0.5186567164179104,
+          "recall": 0.8910256410256411,
+          "fpr": 0.04436038514442916,
+          "fnr": 0.10897435897435898,
+          "alerts": 268,
+          "alerts_per_1000": 87.46736292428199,
+          "cost": 3195.0,
+          "n": 3064,
+          "n_fraud": 156
+        },
+        "primary": {
+          "threshold": 0.5,
+          "tp": 126,
+          "fp": 48,
+          "fn": 30,
+          "tn": 2860,
+          "precision": 0.7241379310344828,
+          "recall": 0.8076923076923077,
+          "fpr": 0.016506189821182942,
+          "fnr": 0.19230769230769232,
+          "alerts": 174,
+          "alerts_per_1000": 56.78851174934726,
+          "cost": 4740.0,
+          "n": 3064,
+          "n_fraud": 156
+        }
+      }
+    },
+    "despues": {
+      "val_select": {
+        "selected": {
+          "threshold": 0.126189754911694,
+          "tp": 201,
+          "fp": 266,
+          "fn": 25,
+          "tn": 4103,
+          "precision": 0.430406852248394,
+          "recall": 0.8893805309734514,
+          "fpr": 0.06088349736781872,
+          "fnr": 0.11061946902654868,
+          "alerts": 467,
+          "alerts_per_1000": 101.63220892274211,
+          "cost": 5080.0,
+          "n": 4595,
+          "n_fraud": 226
+        },
+        "primary": {
+          "threshold": 0.5,
+          "tp": 175,
+          "fp": 96,
+          "fn": 51,
+          "tn": 4273,
+          "precision": 0.6457564575645757,
+          "recall": 0.7743362831858407,
+          "fpr": 0.02197299153124285,
+          "fnr": 0.22566371681415928,
+          "alerts": 271,
+          "alerts_per_1000": 58.97714907508161,
+          "cost": 8130.0,
+          "n": 4595,
+          "n_fraud": 226
+        }
+      },
+      "val_confirm": {
+        "selected": {
+          "threshold": 0.126189754911694,
+          "tp": 141,
+          "fp": 138,
+          "fn": 15,
+          "tn": 2770,
+          "precision": 0.5053763440860215,
+          "recall": 0.9038461538461539,
+          "fpr": 0.04745529573590096,
+          "fnr": 0.09615384615384616,
+          "alerts": 279,
+          "alerts_per_1000": 91.0574412532637,
+          "cost": 2940.0,
+          "n": 3064,
+          "n_fraud": 156
+        },
+        "primary": {
+          "threshold": 0.5,
+          "tp": 128,
+          "fp": 47,
+          "fn": 28,
+          "tn": 2861,
+          "precision": 0.7314285714285714,
+          "recall": 0.8205128205128205,
+          "fpr": 0.016162310866574967,
+          "fnr": 0.1794871794871795,
+          "alerts": 175,
+          "alerts_per_1000": 57.114882506527415,
+          "cost": 4435.0,
+          "n": 3064,
+          "n_fraud": 156
+        }
+      }
+    }
+  },
+  "comparacion_features": {
+    "feature_list_identica": true,
+    "importancias_identicas": false,
+    "detalle": "comparacion_features.csv",
+    "cambio_values_velocity_train_fit": {
+      "unidad_fila": "transacción",
+      "unidad_valor": "par (transacción, feature de velocity)",
+      "n_filas": 30379,
+      "n_valores_feature": 182274,
+      "filas_con_al_menos_una_diferencia": 5,
+      "pct_filas_con_al_menos_una_diferencia": 0.0165,
+      "valores_feature_diferentes": 25,
+      "pct_valores_feature_diferentes": 0.0137,
+      "por_feature": {
+        "tx_count_5min": {
+          "filas_diferentes": 5,
+          "pct_sobre_filas": 0.0165
+        },
+        "tx_count_1h": {
+          "filas_diferentes": 5,
+          "pct_sobre_filas": 0.0165
+        },
+        "tx_count_24h": {
+          "filas_diferentes": 5,
+          "pct_sobre_filas": 0.0165
+        },
+        "amount_sum_1h": {
+          "filas_diferentes": 5,
+          "pct_sobre_filas": 0.0165
+        },
+        "unique_merchants_24h": {
+          "filas_diferentes": 5,
+          "pct_sobre_filas": 0.0165
+        },
+        "unique_countries_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        }
+      }
+    },
+    "paridad": {
+      "train_fit": {
+        "unidad_fila": "transacción",
+        "unidad_valor": "par (transacción, feature de velocity)",
+        "n_filas": 30379,
+        "n_valores_feature": 182274,
+        "filas_con_al_menos_una_diferencia": 0,
+        "pct_filas_con_al_menos_una_diferencia": 0.0,
+        "valores_feature_diferentes": 0,
+        "pct_valores_feature_diferentes": 0.0,
+        "por_feature": {
+          "tx_count_5min": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          },
+          "tx_count_1h": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          },
+          "tx_count_24h": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          },
+          "amount_sum_1h": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          },
+          "unique_merchants_24h": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          },
+          "unique_countries_24h": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          }
+        }
+      },
+      "validacion": {
+        "unidad_fila": "transacción",
+        "unidad_valor": "par (transacción, feature de velocity)",
+        "n_filas": 7659,
+        "n_valores_feature": 45954,
+        "filas_con_al_menos_una_diferencia": 0,
+        "pct_filas_con_al_menos_una_diferencia": 0.0,
+        "valores_feature_diferentes": 0,
+        "pct_valores_feature_diferentes": 0.0,
+        "por_feature": {
+          "tx_count_5min": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          },
+          "tx_count_1h": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          },
+          "tx_count_24h": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          },
+          "amount_sum_1h": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          },
+          "unique_merchants_24h": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          },
+          "unique_countries_24h": {
+            "filas_diferentes": 0,
+            "pct_sobre_filas": 0.0
+          }
+        }
+      },
+      "nota_validacion": "Con el historial train-only usado por el experimento, las seis features de velocity son 0 en las 7659 filas de validación (hueco temporal de 16 días); el 0 % de diferencias es aritméticamente correcto pero no discrimina la semántica. La comparación no vacía está en paridad_streaming_validacion."
+    }
+  },
+  "hashes_artefactos": {
+    "antes": {
+      "metrics.json": "d80702c8bc062a502394fd239a3aa04b41356624b9d054a5827a17c570419403",
+      "model.joblib": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47",
+      "predictions_val.csv": "52929a6b7cad3b5085586640082e99701ccdde45b4cee4078bdb74102a14fa0a",
+      "config.yaml": "a323396432db96711d98f27ee393dc0b6d57b13c706635c792b739b36a213c05"
+    },
+    "despues": {
+      "metrics.json": "50186550d195dfe75a1e1761042b27180842edd47cb42b74202dc249b178d325",
+      "model.joblib": "b289e47047330ca4ff44db95bc0db6f9ca95afcb6b43f6a7819c2e0d6ca39252",
+      "predictions_val.csv": "605b51bb84ea488331c7736e70a78400cfe078c034de31d34f8938c4356ba8fe",
+      "config.yaml": "a323396432db96711d98f27ee393dc0b6d57b13c706635c792b739b36a213c05"
+    }
+  }
+}

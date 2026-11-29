@@ -1,0 +1,374 @@
+{
+  "rm": "RM-01",
+  "artefacto": "paridad_velocity.json",
+  "semantica_unica": {
+    "ventanas": [
+      "[t-5min, t)",
+      "[t-1h, t)",
+      "[t-24h, t)"
+    ],
+    "transacciones_elegibles": "todas las transacciones del mismo usuario con timestamp < t, sin usar etiquetas",
+    "mismo_timestamp": "excluido en batch, validación y serving",
+    "transaccion_actual": "excluida; se inserta en el historial solo después de predecir",
+    "eventos_perfil_agregado": "sin cambio: fit_transform solo is_fraud==0; serving solo LOW/MEDIUM sin anomaly_alert",
+    "eventos_velocity": "historial separado, alimentado por toda transacción observada no repetida",
+    "anti_fuga_etiquetas": "la validación nunca se inserta en el historial; umbral solo en val_select",
+    "fallback_legacy": "perfiles anteriores a RM-01 sin velocity_* usan recent_* y no tienen paridad completa hasta reconstruirse"
+  },
+  "protocolo": {
+    "dataset": "data\\raw\\synthetic_transactions.csv",
+    "dataset_sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+    "config_sha256": "a323396432db96711d98f27ee393dc0b6d57b13c706635c792b739b36a213c05",
+    "config_hash": "96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c",
+    "semilla": 42,
+    "test_status": "sealed",
+    "test_evaluated": false,
+    "tolerancia_numerica": {
+      "rtol": 1e-05,
+      "atol": 0.0001
+    }
+  },
+  "hashes_codigo": {
+    "temporal_features": {
+      "antes": "d24e7acc2818cb525a7f55a83930e1c4102cba8f02341ce06477adf7a20ec172",
+      "despues": "0a97243773fd1a727a7e0f10d786f0a688d33c38aa504fb1dd77c3933349cac4"
+    },
+    "profile": {
+      "antes": "10588d6d2adfb61c73c442792feef7b950f230d203c0b70f8b8005eecb6879cb",
+      "despues": "e6e1381749cb5648e8d9809b947cde1431b0b820e7dd12eab5cc545c39f3eccb"
+    },
+    "profiler": {
+      "antes": "fbf21ff71297f1fe6d3598945d53552cdf1452e497decdbd1c8689d27933600e",
+      "despues": "2f15265312d4527f6f2072333c40898d59158fd3937288698e9bb145ff9736b0"
+    },
+    "service": {
+      "antes": "1dbe853e26d4790efcd9d88ad767f78856099265987190a2173544f1a839cfc7",
+      "despues": "a7cd7f60318ae1c009b0a80e8ed98d9a83a1502986c57fb0cae466fbf2411305"
+    }
+  },
+  "particiones": {
+    "train": 35740,
+    "train_fit": 30379,
+    "train_tail": 5361,
+    "val": 7659,
+    "val_select": 4595,
+    "val_confirm": 3064
+  },
+  "cambio_batch_antes_vs_despues_train_fit": {
+    "unidad_fila": "transacción",
+    "unidad_valor": "par (transacción, feature de velocity)",
+    "n_filas": 30379,
+    "n_valores_feature": 182274,
+    "filas_con_al_menos_una_diferencia": 5,
+    "pct_filas_con_al_menos_una_diferencia": 0.0165,
+    "valores_feature_diferentes": 25,
+    "pct_valores_feature_diferentes": 0.0137,
+    "por_feature": {
+      "tx_count_5min": {
+        "filas_diferentes": 5,
+        "pct_sobre_filas": 0.0165
+      },
+      "tx_count_1h": {
+        "filas_diferentes": 5,
+        "pct_sobre_filas": 0.0165
+      },
+      "tx_count_24h": {
+        "filas_diferentes": 5,
+        "pct_sobre_filas": 0.0165
+      },
+      "amount_sum_1h": {
+        "filas_diferentes": 5,
+        "pct_sobre_filas": 0.0165
+      },
+      "unique_merchants_24h": {
+        "filas_diferentes": 5,
+        "pct_sobre_filas": 0.0165
+      },
+      "unique_countries_24h": {
+        "filas_diferentes": 0,
+        "pct_sobre_filas": 0.0
+      }
+    }
+  },
+  "filas_timestamp_duplicado_train_fit": {
+    "n_filas": 10,
+    "pct_sobre_train_fit": 0.0329,
+    "cambios_fuera_de_duplicados": []
+  },
+  "paridad_batch_despues_vs_serving_velocity": {
+    "train_fit": {
+      "unidad_fila": "transacción",
+      "unidad_valor": "par (transacción, feature de velocity)",
+      "n_filas": 30379,
+      "n_valores_feature": 182274,
+      "filas_con_al_menos_una_diferencia": 0,
+      "pct_filas_con_al_menos_una_diferencia": 0.0,
+      "valores_feature_diferentes": 0,
+      "pct_valores_feature_diferentes": 0.0,
+      "por_feature": {
+        "tx_count_5min": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "tx_count_1h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "tx_count_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "amount_sum_1h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "unique_merchants_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "unique_countries_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        }
+      }
+    },
+    "validacion": {
+      "unidad_fila": "transacción",
+      "unidad_valor": "par (transacción, feature de velocity)",
+      "n_filas": 7659,
+      "n_valores_feature": 45954,
+      "filas_con_al_menos_una_diferencia": 0,
+      "pct_filas_con_al_menos_una_diferencia": 0.0,
+      "valores_feature_diferentes": 0,
+      "pct_valores_feature_diferentes": 0.0,
+      "por_feature": {
+        "tx_count_5min": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "tx_count_1h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "tx_count_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "amount_sum_1h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "unique_merchants_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "unique_countries_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        }
+      }
+    },
+    "nota_validacion": "Con el historial train-only usado por el experimento, las seis features de velocity son 0 en las 7659 filas de validación (hueco temporal de 16 días); el 0 % de diferencias es aritméticamente correcto pero no discrimina la semántica. La comparación no vacía está en paridad_streaming_validacion."
+  },
+  "paridad_streaming_validacion": {
+    "descripcion": "serving con train_fit + transacciones de val observadas con timestamp < t, sin usar etiquetas, contra batch_after sobre train_fit + val",
+    "detalle": {
+      "unidad_fila": "transacción",
+      "unidad_valor": "par (transacción, feature de velocity)",
+      "n_filas": 7659,
+      "n_valores_feature": 45954,
+      "filas_con_al_menos_una_diferencia": 0,
+      "pct_filas_con_al_menos_una_diferencia": 0.0,
+      "valores_feature_diferentes": 0,
+      "pct_valores_feature_diferentes": 0.0,
+      "por_feature": {
+        "tx_count_5min": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "tx_count_1h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "tx_count_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "amount_sum_1h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "unique_merchants_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "unique_countries_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        }
+      }
+    },
+    "filas_con_al_menos_una_feature_no_cero": 616,
+    "uso": "solo verificación de semántica; no interviene en entrenamiento, umbral ni test"
+  },
+  "efecto_filtro_anti_envenenado_en_serving": {
+    "descripcion": "historial recent_* (solo legítimas/baja riesgo) contra referencia de velocity con todas las transacciones",
+    "train_fit": {
+      "unidad_fila": "transacción",
+      "unidad_valor": "par (transacción, feature de velocity)",
+      "n_filas": 30379,
+      "n_valores_feature": 182274,
+      "filas_con_al_menos_una_diferencia": 687,
+      "pct_filas_con_al_menos_una_diferencia": 2.2614,
+      "valores_feature_diferentes": 3927,
+      "pct_valores_feature_diferentes": 2.1544,
+      "por_feature": {
+        "tx_count_5min": {
+          "filas_diferentes": 634,
+          "pct_sobre_filas": 2.087
+        },
+        "tx_count_1h": {
+          "filas_diferentes": 640,
+          "pct_sobre_filas": 2.1067
+        },
+        "tx_count_24h": {
+          "filas_diferentes": 687,
+          "pct_sobre_filas": 2.2614
+        },
+        "amount_sum_1h": {
+          "filas_diferentes": 640,
+          "pct_sobre_filas": 2.1067
+        },
+        "unique_merchants_24h": {
+          "filas_diferentes": 687,
+          "pct_sobre_filas": 2.2614
+        },
+        "unique_countries_24h": {
+          "filas_diferentes": 639,
+          "pct_sobre_filas": 2.1034
+        }
+      }
+    },
+    "validacion": {
+      "unidad_fila": "transacción",
+      "unidad_valor": "par (transacción, feature de velocity)",
+      "n_filas": 7659,
+      "n_valores_feature": 45954,
+      "filas_con_al_menos_una_diferencia": 0,
+      "pct_filas_con_al_menos_una_diferencia": 0.0,
+      "valores_feature_diferentes": 0,
+      "pct_valores_feature_diferentes": 0.0,
+      "por_feature": {
+        "tx_count_5min": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "tx_count_1h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "tx_count_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "amount_sum_1h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "unique_merchants_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        },
+        "unique_countries_24h": {
+          "filas_diferentes": 0,
+          "pct_sobre_filas": 0.0
+        }
+      }
+    },
+    "nota_validacion": "El 0 % en validación se debe a que el historial train-only no alcanza ninguna ventana de 24 h; el efecto medible está en train_fit."
+  },
+  "reconciliacion_porcentaje_publicado": {
+    "comparacion": "batch train+val (después) vs referencia train-only en validación",
+    "detalle": {
+      "unidad_fila": "transacción",
+      "unidad_valor": "par (transacción, feature de velocity)",
+      "n_filas": 7659,
+      "n_valores_feature": 45954,
+      "filas_con_al_menos_una_diferencia": 616,
+      "pct_filas_con_al_menos_una_diferencia": 8.0428,
+      "valores_feature_diferentes": 2368,
+      "pct_valores_feature_diferentes": 5.153,
+      "por_feature": {
+        "tx_count_5min": {
+          "filas_diferentes": 148,
+          "pct_sobre_filas": 1.9324
+        },
+        "tx_count_1h": {
+          "filas_diferentes": 186,
+          "pct_sobre_filas": 2.4285
+        },
+        "tx_count_24h": {
+          "filas_diferentes": 616,
+          "pct_sobre_filas": 8.0428
+        },
+        "amount_sum_1h": {
+          "filas_diferentes": 186,
+          "pct_sobre_filas": 2.4285
+        },
+        "unique_merchants_24h": {
+          "filas_diferentes": 616,
+          "pct_sobre_filas": 8.0428
+        },
+        "unique_countries_24h": {
+          "filas_diferentes": 616,
+          "pct_sobre_filas": 8.0428
+        }
+      }
+    },
+    "artefacto_previo_rm01_summary": {
+      "valor_feature_diferente": 2344,
+      "denominador_valores_feature": 45954,
+      "pct_valores_feature_diferentes": 5.1,
+      "filas_con_al_menos_una_diferencia": 608,
+      "denominador_filas": 7659,
+      "pct_filas_con_al_menos_una_diferencia": 7.94
+    },
+    "nota": "El 7,94 % publicado es 608/7659 filas con alguna diferencia, no el total de valores. El total de valores fue 2344/45954 = 5,10 %. La nota 11 registró 617/7659 = 8,06 % para tx_count_24h; en esta corrida controlada son 616/7659 = 8,04 % de filas y 2368/45954 = 5,15 % de valores. Las diferencias restantes son el efecto anti-fuga train+val frente a historial train-only, no una asimetría de semántica."
+  },
+  "efecto_timestamp_duplicado_en_validacion": {
+    "unidad_fila": "transacción",
+    "unidad_valor": "par (transacción, feature de velocity)",
+    "n_filas": 7659,
+    "n_valores_feature": 45954,
+    "filas_con_al_menos_una_diferencia": 4,
+    "pct_filas_con_al_menos_una_diferencia": 0.0522,
+    "valores_feature_diferentes": 21,
+    "pct_valores_feature_diferentes": 0.0457,
+    "por_feature": {
+      "tx_count_5min": {
+        "filas_diferentes": 4,
+        "pct_sobre_filas": 0.0522
+      },
+      "tx_count_1h": {
+        "filas_diferentes": 4,
+        "pct_sobre_filas": 0.0522
+      },
+      "tx_count_24h": {
+        "filas_diferentes": 4,
+        "pct_sobre_filas": 0.0522
+      },
+      "amount_sum_1h": {
+        "filas_diferentes": 4,
+        "pct_sobre_filas": 0.0522
+      },
+      "unique_merchants_24h": {
+        "filas_diferentes": 4,
+        "pct_sobre_filas": 0.0522
+      },
+      "unique_countries_24h": {
+        "filas_diferentes": 1,
+        "pct_sobre_filas": 0.0131
+      }
+    }
+  }
+}

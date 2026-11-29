@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import atexit
 import json
+import logging
 from pathlib import Path
 from typing import Optional
 
@@ -28,6 +29,8 @@ from src.preprocessing.imputer import FraudImputerTransformer
 from src.preprocessing.encoder import FraudEncoderTransformer
 from src.risk.fusion import RiskFusionEngine
 from src.validation.schemas import ErrorOutput, PredictionOutput, TransactionInput
+
+logger = logging.getLogger("fraud.ml.service")
 
 
 class FraudDetectionService:
@@ -146,6 +149,16 @@ class FraudDetectionService:
         # Idempotency: if already processed, skip profile update
         is_replay = transaction.transaction_id in self._processed_tx_ids
 
+        logger.info(
+            "prediction_started",
+            extra={
+                "transaction_id": transaction.transaction_id,
+                "user_id": transaction.user_id,
+                "amount": transaction.amount,
+                "is_replay": is_replay,
+            },
+        )
+
         ts = pd.to_datetime(transaction.timestamp, utc=True)
 
         # 1. Behavioral features
@@ -161,9 +174,19 @@ class FraudDetectionService:
         behavioral_deviation: float = behavioral_result.get("behavioral_deviation", 0.0)
 
         # 2. Velocity features
+        # RM-01: velocity usa el historial completa de transacciones observadas,
+        # separado del perfil agregado sujeto a anti-envenenamiento. El fallback
+        # a `recent_*` solo aplica a perfiles persistidos antes de RM-01.
         profile = self._behavioral_profiler._profiles.get(transaction.user_id)
         user_history = None
-        if profile and profile.recent_timestamps:
+        if profile and getattr(profile, "velocity_timestamps", None):
+            user_history = pd.DataFrame({
+                "timestamp": pd.to_datetime(profile.velocity_timestamps, utc=True),
+                "amount": profile.velocity_amounts,
+                "merchant_id": profile.velocity_merchants,
+                "country": profile.velocity_countries,
+            })
+        elif profile and profile.recent_timestamps:
             user_history = pd.DataFrame({
                 "timestamp": pd.to_datetime(profile.recent_timestamps, utc=True),
                 "amount": profile.recent_amounts,
@@ -304,6 +327,17 @@ class FraudDetectionService:
                 risk_level=risk_level,
             )
 
+        # RM-01: toda transacción observada alimenta la ventana de velocity,
+        # sin usar etiquetas y sin alterar el perfil anti-envenenado.
+        if not is_replay:
+            self._behavioral_profiler.update_velocity_history(
+                user_id=transaction.user_id,
+                amount=transaction.amount,
+                timestamp=ts,
+                country=transaction.country,
+                merchant_id=transaction.merchant_id,
+            )
+
         # 11. Mark as processed
         self._processed_tx_ids.add(transaction.transaction_id)
 
@@ -314,7 +348,7 @@ class FraudDetectionService:
         self._prediction_count += 1
 
         # Build output
-        return PredictionOutput(
+        result = PredictionOutput(
             transaction_id=transaction.transaction_id,
             fraud_probability=round(fraud_probability, 4),
             anomaly_score=round(anomaly_score, 4),
@@ -326,6 +360,24 @@ class FraudDetectionService:
             model_version=self._model_version,
             is_cold_start=is_cold_start,
         )
+
+        logger.info(
+            "prediction_completed",
+            extra={
+                "transaction_id": transaction.transaction_id,
+                "fraud_probability": round(fraud_probability, 4),
+                "anomaly_score": round(anomaly_score, 4),
+                "anomaly_alert": anomaly_alert,
+                "behavioral_deviation": round(behavioral_deviation, 4),
+                "risk_score": round(risk_score, 4),
+                "risk_level": risk_level,
+                "model_version": self._model_version,
+                "is_cold_start": is_cold_start,
+                "is_replay": is_replay,
+            },
+        )
+
+        return result
 
     def _generate_fallback_explanations(self, transaction, behavioral, velocity, risk_level, is_cold_start=False):
         explanations = []
