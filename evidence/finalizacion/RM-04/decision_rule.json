@@ -1,0 +1,79 @@
+{
+  "id": "C-040/RM-04",
+  "status": "medicion_cerrada_en_laboratorio; politica_operativa_pendiente",
+  "rule": {
+    "input": "score crudo del meta-modelo s08 sobre base e18 del run congelado",
+    "calibration": "Platt fijo RM-05: sigmoid(5.3678543658746705*score - 5.303467052034632)",
+    "score_to_band": "Aplicar a score Platt en laboratorio: LOW < 0.05; MEDIUM [0.05,0.25); HIGH [0.25,0.50); CRITICAL >= 0.50. La configuración desplegada v3.1.1 aplica esos límites al risk_score crudo y no carga este calibrador.",
+    "band_actions": {
+      "LOW": "sin alerta; ANALYZED",
+      "MEDIUM": "sin alerta; no se asigna challenge/step-up no aprobado",
+      "HIGH": "genera alerta para revisión de analista; sin bloqueo automático",
+      "CRITICAL": "genera alerta para el mismo flujo de revisión HIGH; sin bloqueo automático"
+    },
+    "lab_alert": "score Platt >= umbral congelado; esto genera alertas dentro de MEDIUM y por tanto no reproduce la política operativa, que solo alerta HIGH/CRITICAL."
+  },
+  "inputs": {
+    "candidate_run": "s08_meta_logistic_oof__63aa74ef74ed",
+    "candidate_config_hash": "bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066",
+    "dataset_sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+    "prediction_sha256": "295883458ae40183d9b388a00fc579bd74a92f6eed36c78a388dfeec70b175bb",
+    "calibrator_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+    "confirm_prediction_source": "fraud_detection_ml\\experiments\\lab_runs\\s08_meta_logistic_oof__63aa74ef74ed\\predictions_val.csv",
+    "confirm_partition_read_once_by_this_script": true,
+    "sealed_test_used": false
+  },
+  "threshold": {
+    "value": 0.06146311185902115,
+    "selection_partition": "val_select",
+    "selection_n": 4595,
+    "selection_fraud": 226,
+    "selection_metric": "min 5*FP + 150*FN",
+    "selection_cost": {
+      "amount": 4935,
+      "currency": "USD (as encoded by project; business currency not validated)",
+      "label": "supuesto FP=$5/FN=$150"
+    },
+    "frozen_before_val_confirm": true,
+    "frozen_file_sha256": "fd28a9385d4fbae0d48e94da568d91674b0d174ecf2c71e98daf19640826adf6"
+  },
+  "val_confirm": {
+    "n": 3064,
+    "fraud": 156,
+    "threshold": 0.06146311185902115,
+    "tp": 141,
+    "fp": 145,
+    "fn": 15,
+    "tn": 2763,
+    "alerts": 286,
+    "precision": 0.493006993006993,
+    "recall": 0.9038461538461539,
+    "fpr": 0.04986244841815681,
+    "pr_auc": 0.8525123091244563,
+    "brier": 0.02390566059000845,
+    "cost_assumed": 2975,
+    "cost_definition": "FP=$5, FN=$150; supuesto no validado (C-039)"
+  },
+  "val_confirm_score_bands_laboratory_only": {
+    "LOW": 2771,
+    "MEDIUM": 61,
+    "HIGH": 53,
+    "CRITICAL": 179
+  },
+  "deployment_status": {
+    "calibrator_loaded_by_service": false,
+    "decision_rule_implemented_in_service": false,
+    "operational_policy": "pendiente; servicio actual usa score crudo, threshold medium=0.05/high=0.25/critical=0.50, alerta solo HIGH/CRITICAL"
+  },
+  "decision_required": {
+    "owner": "Producto y Riesgo (con Finanzas para coste)",
+    "question": "¿Se aprueba integrar el calibrador Platt de RM-05 y una regla de alertas para score calibrado >= 0.06146311185902115, o se mantiene la política actual de alertar solo HIGH/CRITICAL sobre score crudo?",
+    "until_decided": "No cambiar thresholds ni acciones del servicio."
+  },
+  "code_sha256": {
+    "evidence\\finalizacion\\RM-04\\confirmar_umbral.py": "9e33f835e4a56ca06eac84e3100995a3cacbf1dd637bfb174d57cc2bd841cdc2",
+    "fraud_detection_ml\\src\\risk\\fusion.py": "2479f841f80f14b91061a0721e2bb0138afb3cc34cdce6371853020c59db3089",
+    "fraud_detection_ml\\src\\inference\\service.py": "a7cd7f60318ae1c009b0a80e8ed98d9a83a1502986c57fb0cae466fbf2411305",
+    "fraud_detection_ml\\configs\\thresholds.json": "cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7"
+  }
+}

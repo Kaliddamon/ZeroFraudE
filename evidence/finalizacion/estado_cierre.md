@@ -28,7 +28,7 @@
 |---|---|---|
 | C-038 | **CERRADO** | Ninguna para el criterio de medición controlada; queda documentado el trabajo de despliegue de perfiles descrito en §2.5. |
 | C-039 | BLOQUEADO_INPUT_EXTERNO | No hay datos empresariales operativos; plantilla y responsables en `RM-03/inputs_negocio_requeridos.md` |
-| C-040 | PARCIAL | Medición en laboratorio sobre `e18`, no en release remediado sobre `s08@e18` |
+| C-040 | **CERRADO EN LABORATORIO** | Umbral único confirmado para `s08@e18` con Platt; integración y política operativa pendientes de una decisión de Producto/Riesgo |
 | C-041 | **CERRADO** | Ninguna para el criterio declarado |
 | C-042 | PARCIAL | Solo `e18` sobre artefactos 3.0.0; sin cascada `s08@e18` post-remediación |
 | C-043 | PARCIAL | La medición integrada disponible (C-082) es del release `3.0.0`, no del release remediado |
@@ -134,14 +134,15 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 - **Brecha y responsable:** Operaciones debe aportar tiempos/capacidad; Finanzas costes horarios, conciliación de pérdidas/recuperaciones y margen; Riesgo los casos maduros de fraude; Producto/Riesgo las acciones ejecutadas por banda; Data Engineering los extractos seudónimos y manifiesto. Sin esos insumos no se puede validar coste ni ranking.
 - **Siguiente acción única:** esperar esos datos, sin repetir la búsqueda; luego fijar la función con Finanzas/Riesgo, seleccionar en `val_select`, confirmar una vez en `val_confirm` y mantener test sellado.
 
-### C-040 — Punto de operación bajo regla única
+### C-040 — Regla única score → banda → acción
 
-- **Criterio:** punto de operación y coste finales bajo una sola regla de decisión, sobre el release remediado y el candidato canónico.
-- **Evidencia exacta:** `lab_runs/rm04_decision_rule/rm04_decision_rule.json` (estado `ejecutado_laboratorio`, base `e18`, umbral 0,1393 en `val_select`, `val_confirm` TP 139/FP 130/FN 17/TN 2.778, coste $3.200); `zerofraude-informes/notas/15_regla_score_banda_accion_candidato_final.md` (§3–§4: umbral 0,4802, TP 141/FP 145/FN 15/TN 2.763, coste $2.975, disonancia con banda HIGH ≥0,25).
-- **Hash/versión:** `rm04`: config `96463c5d…`, semilla 42, git `3654cb001a…`, dataset `c031d4b8…`. Candidato: config `bc3b7c0c…`.
-- **Alcance medido:** laboratorio sobre `e18`; el punto de `s08@e18` se derivó de artefactos persistidos, no de una medición dedicada del release remediado. Regla operativa real: alerta desde score 0,25.
-- **Brecha restante:** no existe JSON de medición del punto de operación del candidato `s08@e18` en el release remediado con la regla única alineada.
-- **Siguiente acción única:** medir y publicar el punto de operación de `s08@e18` bajo la regla única en el release remediado, con umbral fijado solo en `val_select`.
+- **Estado:** **CERRADO para medición de laboratorio de `s08@e18` con Platt**. La política de serving permanece pendiente; el JSON no cambia configuración ni acciones del producto.
+- **Regla medida:** score crudo de `s08@e18` → calibrador Platt RM-05 congelado (`sigmoid(a·score+b)`) → banda de referencia 3.1.1 (LOW <0,05; MEDIUM [0,05,0,25); HIGH [0,25,0,50); CRITICAL ≥0,50) → alerta de laboratorio si score calibrado ≥0,06146311185902115. Ese umbral cae en MEDIUM. En serving la configuración actual opera sobre score crudo, alerta solo HIGH/CRITICAL, y no carga Platt.
+- **Acciones documentadas del servicio:** LOW/MEDIUM no crean alerta; HIGH crea alerta para revisión; CRITICAL usa el mismo flujo de revisión que HIGH. No hay bloqueo automático ni se atribuye challenge/step-up a MEDIUM. Anomaly alert es una señal separada.
+- **Selección congelada antes de confirmación:** threshold elegido una sola vez en `val_select` (4.595/226) al minimizar FP=$5/FN=$150; coste $4.935, supuesto no validado. El valor congelado quedó en `evidence/finalizacion/RM-04/umbral_congelado.json` antes de ejecutar el script que lee `val_confirm`.
+- **Confirmación única:** `evidence/finalizacion/RM-04/decision_rule.json`. `val_confirm` (3.064/156): TP/FP/FN/TN 141/145/15/2.763; 286 alertas; precisión 0,4930; recall 0,9038; FPR 0,04986; PR-AUC 0,852512; Brier 0,023906; coste supuesto $2.975. Test sellado no usado. Métricas con score calibrado fijo; el umbral equivale por monotonicidad a 0,4801885266 en score crudo de este mismo run, sin mezclar corridas.
+- **Diferencia operativa:** la regla de laboratorio alerta parte de MEDIUM; el servicio no alerta esa banda y además recibe score crudo. No se afirma equivalencia operativa.
+- **Decisión única pendiente:** Producto y Riesgo, con Finanzas, deben decidir si integran el calibrador RM-05 y autorizan alertar con score calibrado ≥0,06146311185902115, o mantienen la política vigente de score crudo con alerta solo en HIGH/CRITICAL. Hasta esa decisión no se modifican umbrales ni acciones.
 
 ### C-041 — Calibración Platt de `s08@e18`
 
