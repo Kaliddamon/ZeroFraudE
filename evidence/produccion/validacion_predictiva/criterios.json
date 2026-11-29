@@ -1,0 +1,141 @@
+{
+  "id": "VAL-PROD-S08-2026-11-29",
+  "titulo": "Comprobacion de conjunto confirmatorio para validacion predictiva de produccion",
+  "fecha": "2026-11-29",
+  "estado": "BLOQUEADO_INPUT_EXTERNO",
+  "evaluacion_ejecutada": false,
+  "aprobado": false,
+  "fallido": false,
+  "motivo": "No existe conjunto etiquetado independiente, representativo y temporalmente posterior con etiquetas maduras y procedencia verificable.",
+  "criterios_conjunto": [
+    {
+      "criterio": "independiente_de_ajuste_laboratorio_y_sintetico",
+      "satisfecho": false,
+      "evidencia": "Solo synthetic_transactions.csv c031d4b8..., val_select/val_confirm del mismo dataset y fixtures sin etiquetas."
+    },
+    {
+      "criterio": "representativo_incluye_poblacion_no_alertada",
+      "satisfecho": false,
+      "evidencia": "AlertService.reviewAlert cubre solo HIGH/CRITICAL; no hay muestra probabilistica de no alertados."
+    },
+    {
+      "criterio": "temporalmente_posterior_al_congelado",
+      "satisfecho": false,
+      "evidencia": "FICHA-C045-OPERATIVO-UNICO: [[FALTA: periodo UTC aprobado por Producto/Riesgo]]."
+    },
+    {
+      "criterio": "etiquetas_maduras_con_definicion_aprobada",
+      "satisfecho": false,
+      "evidencia": "[[FALTA: definicion aprobada de etiqueta madura]]; fraud_analyses no tiene columna de etiqueta madura."
+    },
+    {
+      "criterio": "procedencia_verificable_con_hash_consulta_y_fecha",
+      "satisfecho": false,
+      "evidencia": "Ficha unica SIN DATOS; búsqueda unica previa: 29 archivos, ningun extracto operativo; endpoints no alcanzables."
+    },
+    {
+      "criterio": "periodo_denominador_cobertura_fraude_maduracion_exclusiones_prevalencia_hash",
+      "satisfecho": false,
+      "evidencia": "Todos los campos permanecen [[FALTA]], null o NO_CALCULABLE. No se rellenan con cifras de laboratorio ni con la propuesta de siete dias."
+    }
+  ],
+  "campo_requerido": {
+    "periodo": "[[FALTA: periodo UTC aprobado por Producto/Riesgo]]",
+    "denominador": "[[FALTA: poblacion elegible madura y representativa]]",
+    "cobertura_revision": "[[FALTA: fraccion etiquetada sobre elegible y muestreo de no alertados]]",
+    "definicion_fraude": "[[FALTA: fuente de verdad y definicion aprobada]]",
+    "retraso_maduracion": "[[FALTA: plazo y fecha de maduracion aprobados]]",
+    "exclusiones": "[[FALTA: cancelaciones, revisiones y reglas de exclusion]]",
+    "prevalencia": "[[FALTA: prevalencia sobre poblacion elegible madura]]",
+    "hash": "[[FALTA: SHA-256 del extracto y manifiesto de entrega]]"
+  },
+  "contexto": {
+    "paridad": "PENDIENTE/BLOQUEADO en paridad/contrato_y_diferencias.md §§4-7; sin PARIDAD VERIFICADA",
+    "integracion": "INTEGRACION NO INICIADA en integracion_bloqueo.md; sin manifiesto de serving",
+    "politica": "BLOQUEADO_DECISION_PRODUCTO; cambio NO AUTORIZADO; sin opcion A/B registrada",
+    "rm30": "No ejecutada; requests_sent=0",
+    "linea_base_c045": "BLOQUEADO_INPUT_EXTERNO"
+  },
+  "version_congelada": {
+    "candidato": "s08@e18",
+    "run": "s08_meta_logistic_oof__63aa74ef74ed",
+    "config_hash": "bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066",
+    "base": "e18_conf_full_hygiene__96463c5d184b",
+    "calibrador": {
+      "tipo": "Platt",
+      "formula": "sigmoid(5.3678543658746705*score - 5.303467052034632)",
+      "ajuste": "val_select",
+      "confirmacion_unica": "val_confirm",
+      "serving_activo": false
+    },
+    "umbral_laboratorio": 0.06146311185902115,
+    "bandas": [0.05, 0.25, 0.5],
+    "anomaly_alert": 0.7,
+    "decision_politica": "BLOQUEADO_DECISION_PRODUCTO",
+    "hashes": "evidence/produccion/validacion_predictiva/hashes.json",
+    "nota": "Congelado antes de leer etiquetas externas. No implica aprobacion operativa."
+  },
+  "paquete_minimo": {
+    "entregable": "unico paquete versionado con manifiesto y SHA-256 por archivo",
+    "responsable_entrega": "Data Engineering / Operaciones",
+    "responsables_definicion": [
+      "Producto/Riesgo: periodo, bandas, regla de maduracion y acciones",
+      "Riesgo/Finanzas: fuente de verdad de fraude y conciliacion",
+      "Data/Feature Engineering: contrato de features y baseline versionado"
+    ],
+    "archivos": [
+      "poblacion_y_procedencia_live",
+      "cohorte_etiquetada_posterior_independiente",
+      "definicion_y_madurez_de_etiqueta",
+      "denominadores_y_cobertura",
+      "score_y_features_por_version",
+      "hash_y_reproducibilidad"
+    ],
+    "fichas_base": [
+      "evidence/finalizacion/RM-22-25/ficha_unica_insumo_operativo.md",
+      "evidence/finalizacion/RM-03/inputs_negocio_requeridos.md"
+    ],
+    "no_abrir_solicitud_paralela": true
+  },
+  "metricas_no_calculadas": {
+    "razon": "No hay conjunto confirmatorio ni etiquetas leidas.",
+    "lista": [
+      "PR-AUC",
+      "precision",
+      "recall",
+      "FPR",
+      "matriz_de_confusion",
+      "Brier",
+      "ECE",
+      "cobertura",
+      "intervalos_de_incertidumbre",
+      "metricas_por_periodo_o_segmento"
+    ],
+    "val_confirm_no_reutilizada": true,
+    "dataset_sintetico_como_validacion_real": false
+  },
+  "criterios_aceptacion_futuros": {
+    "regla": "Fijar antes de leer etiquetas del paquete entregado; una sola evaluacion; no recalibrar sobre el conjunto confirmatorio.",
+    "estado": "[[FALTA: criterios de aceptacion aprobados por Producto/Riesgo]]"
+  },
+  "acciones_prohibidas": [
+    "abrir el test sellado",
+    "usar val_confirm para ajustar",
+    "simular trafico etiquetado",
+    "presentar dataset sintetico como validacion real",
+    "recalibrar o mover umbrales",
+    "reabrir la busqueda unica sin fuentes nuevas"
+  ],
+  "promocion": "DETENIDA",
+  "siguiente_accion_unica": "Entrega y aceptacion del paquete minimo de Data/Operaciones con responsable real, fecha y hash.",
+  "trazabilidad": [
+    "evidence/produccion/estado_produccion.md",
+    "evidence/produccion/paridad/contrato_y_diferencias.md",
+    "evidence/produccion/integracion_bloqueo.md",
+    "evidence/produccion/RM-30/resultados.json",
+    "evidence/finalizacion/RM-04/ficha_decision_C040.md",
+    "evidence/finalizacion/RM-22-25/ficha_unica_insumo_operativo.md",
+    "evidence/finalizacion/RM-22-25/instrumentacion_y_baseline.md",
+    "evidence/finalizacion/estado_cierre.md"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "fecha": "2026-11-29",
+  "head_en_el_momento_de_la_comprobacion": "fbc6f6863f3804c2e0233bf2da6032cff4dcccde",
+  "nota": "SHA-256 calculados sobre el arbol de trabajo consultado. No existio corrida ni conjunto confirmatorio; ninguno de estos archivos fue modificado por esta tarea.",
+  "archivos": [
+    {
+      "ruta": "evidence/finalizacion/manifiesto_candidato.md",
+      "sha256_calculado": "beb2cd7b1426126392370cecd44f2010b23359eabb398c311ec11f62193224a9",
+      "sha256_documentado": "beb2cd7b1426126392370cecd44f2010b23359eabb398c311ec11f62193224a9",
+      "coincide": true,
+      "uso": "identidad congelada de s08@e18"
+    },
+    {
+      "ruta": "evidence/finalizacion/RM-04/umbral_congelado.json",
+      "sha256_calculado": "fd28a9385d4fbae0d48e94da568d91674b0d174ecf2c71e98daf19640826adf6",
+      "sha256_documentado": "fd28a9385d4fbae0d48e94da568d91674b0d174ecf2c71e98daf19640826adf6",
+      "coincide": true,
+      "uso": "umbral de laboratorio 0,06146311185902115 congelado antes de val_confirm"
+    },
+    {
+      "ruta": "evidence/finalizacion/RM-04/decision_rule.json",
+      "sha256_calculado": "c3562adb91a281d1f72aeb3aa5d610ba6b6ad79f43e371f29f13be808f4c8124",
+      "sha256_documentado": "c3562adb91a281d1f72aeb3aa5d610ba6b6ad79f43e371f29f13be808f4c8124",
+      "coincide": true,
+      "uso": "regla confirmada una vez en val_confirm; no abre decision de politica"
+    },
+    {
+      "ruta": "evidence/finalizacion/RM-05/platt_s08_e18.joblib",
+      "sha256_calculado": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+      "sha256_documentado": null,
+      "uso": "calibrador Platt de s08@e18; fuera de serving"
+    },
+    {
+      "ruta": "fraud_detection_ml/configs/thresholds.json",
+      "sha256_calculado": "cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7",
+      "sha256_documentado": "cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7",
+      "coincide": true,
+      "uso": "bandas 0,05/0,25/0,50 y anomaly_alert 0,70; sin cambio"
+    },
+    {
+      "ruta": "fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/manifest.json",
+      "sha256_calculado": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+      "sha256_documentado": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+      "coincide": true,
+      "uso": "artefacto aislado LAB_ONLY_NOT_PRODUCTION_POLICY; no es manifiesto de serving"
+    },
+    {
+      "ruta": "evidence/finalizacion/RM-04/ficha_decision_C040.md",
+      "sha256_calculado": "de762ff58305f6f3c6fb3ce0a38526f800ae2144e1604734eba7bbe2d96d49f7",
+      "sha256_documentado": null,
+      "uso": "decision de politica pendiente; NO AUTORIZADO"
+    },
+    {
+      "ruta": "evidence/produccion/estado_produccion.md",
+      "sha256_calculado": "ac9cd30db3d21f66455ab5d811f6a0a2644dd7f7f1e4271174177137eb01ddfd",
+      "sha256_documentado": null,
+      "uso": "estado comun leido; se actualizara con el cierre de esta tarea"
+    },
+    {
+      "ruta": "evidence/produccion/paridad/contrato_y_diferencias.md",
+      "sha256_calculado": "c2435ce760a18796b8cde7715bae5ea38d8587998794c05aeb9fa7e6b49c3237",
+      "sha256_documentado": null,
+      "uso": "paridad pendiente/BLOQUEADO"
+    },
+    {
+      "ruta": "evidence/produccion/integracion_bloqueo.md",
+      "sha256_calculado": "2e8bde1256f4df4635dc6581e0578c9f5b9779678ad628b0763e0fc2ba0658d0",
+      "sha256_documentado": null,
+      "uso": "integracion no iniciada"
+    },
+    {
+      "ruta": "evidence/produccion/RM-30/resultados.json",
+      "sha256_calculado": null,
+      "sha256_documentado": null,
+      "uso": "sin corrida; se omitio el hash para no registrar un valor no calculado"
+    },
+    {
+      "ruta": "evidence/finalizacion/RM-22-25/ficha_unica_insumo_operativo.md",
+      "sha256_calculado": "26b22c7261abbe6f6f4ca925de05a94b32748827a2dd8c1b4bf7e0c8f3ad936a",
+      "sha256_documentado": "26b22c72...",
+      "coincide": true,
+      "uso": "ficha unica SIN DATOS; paquete minimo exigido"
+    },
+    {
+      "ruta": "evidence/finalizacion/RM-22-25/instrumentacion_y_baseline.md",
+      "sha256_calculado": "bc23a2e7b02e147a4a10699298fe955edf4b2fa808454a6d14527e5f439a7ee8",
+      "sha256_documentado": null,
+      "uso": "busqueda unica previa sin extracto operativo"
+    }
+  ],
+  "conjunto_confirmatorio": {
+    "existe": false,
+    "hash": null,
+    "periodo": null,
+    "filas": null,
+    "etiqueta_madura": null,
+    "nota": "No se fabrica hash de un conjunto inexistente."
+  },
+  "test_sellado": {
+    "abierto": false,
+    "usado_para_ajuste": false
+  },
+  "val_confirm": {
+    "releida_para_ajuste": false,
+    "presentada_como_validacion_productiva": false
+  }
+}
