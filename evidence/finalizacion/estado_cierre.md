@@ -27,7 +27,7 @@
 | ID | Clasificación | Brecha que impide cerrar |
 |---|---|---|
 | C-038 | **CERRADO** | Ninguna para el criterio de medición controlada; queda documentado el trabajo de despliegue de perfiles descrito en §2.5. |
-| C-039 | BLOQUEADO_INPUT_EXTERNO | No existen F-01, F-04 ni F-05 (datos de negocio) |
+| C-039 | BLOQUEADO_INPUT_EXTERNO | No hay datos empresariales operativos; plantilla y responsables en `RM-03/inputs_negocio_requeridos.md` |
 | C-040 | PARCIAL | Medición en laboratorio sobre `e18`, no en release remediado sobre `s08@e18` |
 | C-041 | **CERRADO** | Ninguna para el criterio declarado |
 | C-042 | PARCIAL | Solo `e18` sobre artefactos 3.0.0; sin cascada `s08@e18` post-remediación |
@@ -127,12 +127,12 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 
 ### C-039 — Costes derivados de medición
 
-- **Criterio:** valores y ranking reales sobre `val_confirm` con una función de coste medida, en lugar del supuesto $5/$150.
-- **Evidencia exacta:** `zerofraude-informes/fuentes/cost_and_risk_policy_audit.md` (§1.1 origen en primer commit `ecf2588`, §1.3 media real $233,26, §3.7 cinco funciones → cinco rankings, §6 F-01/F-04/F-05); `zerofraude-informes/notas/14_costes_medidos_supuestos_sensibilidad.md` (§4 y §6).
-- **Hash/versión:** dataset canónico `c031d4b8…`; análisis sobre `val_select` (4.595) y `val_confirm` (3.064); sin artefacto de coste real versionado.
-- **Alcance medido:** montos del dataset medidos; $5/$150 declarados no validados; sensibilidad calculada (márgenes $0–$360, por debajo de la semianchura $419 del IC jackknife).
-- **Brecha restante:** no hay tiempo de revisión por alerta (F-01), distribución de chargebacks (F-04) ni valor de la transacción legítima y abandono (F-05). Sin esos datos el ranking no es defendible; forzarlo sería inventar evidencia. El coste de RM-01 se reporta como supuesto, no como cierre de esta tarjeta.
-- **Siguiente acción única:** solicitar al negocio F-01, F-04 y F-05 y, con esos valores, recalcular umbral y ranking en `val_select`/`val_confirm`.
+- **Estado:** **BLOQUEADO_INPUT_EXTERNO**. Se realizó una sola búsqueda en el repositorio de datos verificables de revisión, bloqueos legítimos, pérdidas netas de fraude, recuperaciones, acciones por banda y capacidad de revisión. Solo aparecen importes del generador sintético y supuestos; no son costes operativos.
+- **Evidencia:** `zerofraude-informes/fuentes/cost_and_risk_policy_audit.md` y `zerofraude-informes/notas/14_costes_medidos_supuestos_sensibilidad.md` documentan que no existen F-01, F-04 ni F-05. Los escenarios de `cost_reassessment_e18s08/analysis.json` son ilustrativos y no se usan como valores calibrados. La búsqueda del 29-11-2026 registró coincidencias únicamente en documentación, código de sensibilidad/pruebas y fuentes de auditoría; ningún extracto con periodo, moneda, denominador, cobertura y origen operativo.
+- **Alcance:** montos medidos solo en el dataset sintético; $5/$150 son supuestos no validados. No se implementó una función de coste económica ni se calculó ranking final.
+- **Artefacto requerido al negocio:** `evidence/finalizacion/RM-03/inputs_negocio_requeridos.md`, con campos, periodos, definiciones, cobertura, formato, transformaciones y responsables para F-01, F-02/03, F-04, F-05 y capacidad F-06.
+- **Brecha y responsable:** Operaciones debe aportar tiempos/capacidad; Finanzas costes horarios, conciliación de pérdidas/recuperaciones y margen; Riesgo los casos maduros de fraude; Producto/Riesgo las acciones ejecutadas por banda; Data Engineering los extractos seudónimos y manifiesto. Sin esos insumos no se puede validar coste ni ranking.
+- **Siguiente acción única:** esperar esos datos, sin repetir la búsqueda; luego fijar la función con Finanzas/Riesgo, seleccionar en `val_select`, confirmar una vez en `val_confirm` y mantener test sellado.
 
 ### C-040 — Punto de operación bajo regla única
 
