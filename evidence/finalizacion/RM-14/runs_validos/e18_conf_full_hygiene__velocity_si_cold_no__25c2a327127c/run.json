@@ -1,0 +1,264 @@
+{
+  "lab_version": "0.1.0",
+  "run_id": "e18_conf_full_hygiene__velocity_si_cold_no__25c2a327127c",
+  "name": "e18_conf_full_hygiene__velocity_si_cold_no",
+  "description": "Factorial RM-14 - velocity 24h incluida; is_cold_start excluida.",
+  "tags": [
+    "baseline",
+    "production-mirror",
+    "confirmation",
+    "target-encoding",
+    "imbalance",
+    "cold-start",
+    "hygiene",
+    "ablation"
+  ],
+  "created_at": "2026-11-29T07:12:28+00:00",
+  "seed": 42,
+  "config_hash": "25c2a327127c9ee48fbd13ef7cad6c692dbef2c5dd36a458fac3441604394914",
+  "config": {
+    "name": "e18_conf_full_hygiene__velocity_si_cold_no",
+    "description": "Factorial RM-14 - velocity 24h incluida; is_cold_start excluida.",
+    "seed": 42,
+    "tags": [
+      "baseline",
+      "production-mirror",
+      "confirmation",
+      "target-encoding",
+      "imbalance",
+      "cold-start",
+      "hygiene",
+      "ablation"
+    ],
+    "allow_test": false,
+    "data": {
+      "source": "data/raw/synthetic_transactions.csv",
+      "target_col": "is_fraud",
+      "timestamp_col": "timestamp",
+      "max_rows": null,
+      "train_end_date": null,
+      "val_end_date": null
+    },
+    "split": {
+      "val_select_fraction": 0.6,
+      "es_fraction": 0.15,
+      "es_mode": "train_tail"
+    },
+    "features": {
+      "feature_set": "production",
+      "include": null,
+      "exclude": [
+        "tx_count_5min",
+        "tx_count_1h",
+        "amount_sum_1h",
+        "is_duplicate_candidate",
+        "country_encoded",
+        "merchant_target_enc",
+        "device_target_enc",
+        "is_cold_start"
+      ],
+      "extras": [],
+      "use_scaler": false
+    },
+    "model": {
+      "kind": "lightgbm",
+      "params": {
+        "colsample_bytree": 0.8,
+        "early_stopping_rounds": 50,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_child_samples": 30,
+        "n_estimators": 500,
+        "num_leaves": 24,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "scale_pos_weight_mode": "auto",
+        "subsample": 0.8,
+        "subsample_freq": 1
+      }
+    },
+    "evaluation": {
+      "cost_fp": 5.0,
+      "cost_fn": 150.0,
+      "primary_threshold": 0.5,
+      "k_values": [
+        100,
+        250,
+        500
+      ],
+      "selection_metric": "cost",
+      "precision_targets": [
+        0.9,
+        0.95
+      ],
+      "recall_targets": [
+        0.7,
+        0.75,
+        0.8
+      ]
+    }
+  },
+  "git_sha": "4d79860cf8bd341eee3e285c15c414d88f3b910c",
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.2",
+    "joblib": "1.5.3"
+  },
+  "dataset": {
+    "source": "data\\raw\\synthetic_transactions.csv",
+    "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+    "bytes": 3462674,
+    "version": {
+      "generator_version": "1.0.0",
+      "seed": 42,
+      "rows": 51058,
+      "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+      "md5": "18d8dbac66c90eee9a31ade4a500c85d",
+      "date_range": [
+        "2023-01-01 01:37:29+00:00",
+        "2023-05-30 22:55:36+00:00"
+      ]
+    },
+    "rows_loaded": 51058
+  },
+  "partitions": {
+    "n_rows_used": 51058,
+    "cutoff_source": {
+      "train_end_date": null,
+      "val_end_date": null,
+      "default_quantiles": true
+    },
+    "partitions": {
+      "train": {
+        "n": 35740,
+        "fraud_rate": 0.05604364857302742,
+        "start": "2023-01-01T01:37:29+00:00",
+        "end": "2023-04-16T07:37:08+00:00"
+      },
+      "train_fit": {
+        "n": 30379,
+        "fraud_rate": 0.05632180124428059,
+        "start": "2023-01-01T01:37:29+00:00",
+        "end": "2023-03-31T13:17:24+00:00"
+      },
+      "train_tail": {
+        "n": 5361,
+        "fraud_rate": 0.0544674501025928,
+        "start": "2023-03-31T13:18:31+00:00",
+        "end": "2023-04-16T07:37:08+00:00"
+      },
+      "val": {
+        "n": 7659,
+        "fraud_rate": 0.04987596291944118,
+        "start": "2023-04-16T07:51:32+00:00",
+        "end": "2023-05-08T15:01:48+00:00"
+      },
+      "val_select": {
+        "n": 4595,
+        "fraud_rate": 0.049183895538628945,
+        "start": "2023-04-16T07:51:32+00:00",
+        "end": "2023-04-29T13:48:28+00:00"
+      },
+      "val_confirm": {
+        "n": 3064,
+        "fraud_rate": 0.050913838120104436,
+        "start": "2023-04-29T13:50:58+00:00",
+        "end": "2023-05-08T15:01:48+00:00"
+      }
+    },
+    "test": {
+      "status": "sealed",
+      "n": 7659,
+      "n_fraud": 423,
+      "fraud_rate": 0.055229142185663924,
+      "start": "2023-05-08T15:05:11+00:00",
+      "end": "2023-05-30T22:55:36+00:00",
+      "transaction_ids_sha256": "6f7756a01c1761bc717490a99524e44e3bbbe68b153783d788b24946c31edce2"
+    }
+  },
+  "features": {
+    "feature_list": [
+      "amount_log",
+      "hour_sin",
+      "hour_cos",
+      "day_of_week",
+      "is_weekend",
+      "is_night",
+      "user_avg_amount_30d",
+      "user_std_amount_30d",
+      "amount_z_score",
+      "amount_ratio_to_avg",
+      "is_new_device",
+      "is_new_country",
+      "is_new_merchant",
+      "user_tx_count_30d",
+      "days_since_last_tx",
+      "tx_count_24h",
+      "unique_merchants_24h",
+      "unique_countries_24h"
+    ],
+    "n_features": 18,
+    "extras": [],
+    "excluded": [
+      "tx_count_5min",
+      "tx_count_1h",
+      "amount_sum_1h",
+      "is_duplicate_candidate",
+      "country_encoded",
+      "merchant_target_enc",
+      "device_target_enc",
+      "is_cold_start"
+    ],
+    "use_scaler": false
+  },
+  "model": {
+    "kind": "lightgbm",
+    "params": {
+      "n_estimators": 500,
+      "learning_rate": 0.05,
+      "num_leaves": 24,
+      "min_child_samples": 30,
+      "colsample_bytree": 0.8,
+      "early_stopping_rounds": 50,
+      "scale_pos_weight": null,
+      "scale_pos_weight_mode": "auto",
+      "subsample": 0.8,
+      "subsample_freq": 1,
+      "reg_alpha": 0.1,
+      "reg_lambda": 1.0,
+      "max_depth": 6,
+      "random_state": 42,
+      "n_jobs": -1
+    },
+    "best_iteration": 17,
+    "class_balance": {
+      "n_negative": 28668,
+      "n_positive": 1711,
+      "scale_pos_weight_effective": 16.75511396843951
+    }
+  },
+  "early_stopping": {
+    "mode": "train_tail",
+    "fraction": 0.15,
+    "n_rows": 5361
+  },
+  "test_policy": {
+    "evaluated": false,
+    "requirements": [
+      "config.allow_test=true",
+      "runner allow_test=true",
+      "ZFE_LAB_ALLOW_TEST=1"
+    ]
+  },
+  "warnings": [],
+  "guard": {
+    "production_artifacts_version": "3.0.0",
+    "production_artifacts_digest_before": "7110c0cf1834c21ac6aeebca43117cca461018c70c12b608826f90516229ee4a",
+    "production_artifacts_digest_after": "7110c0cf1834c21ac6aeebca43117cca461018c70c12b608826f90516229ee4a",
+    "production_artifacts_unchanged": true
+  }
+}

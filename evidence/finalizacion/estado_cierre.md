@@ -32,7 +32,7 @@
 | C-041 | **CERRADO** | Ninguna para el criterio declarado |
 | C-042 | PARCIAL | Solo `e18` sobre artefactos 3.0.0; sin cascada `s08@e18` post-remediación |
 | C-043 | PARCIAL | La medición integrada disponible (C-082) es del release `3.0.0`, no del release remediado |
-| C-044 | **CERRADO** | Ninguna para el criterio declarado; la ablación no aísla `is_cold_start` de velocity |
+| C-044 | **CERRADO** | Efecto incremental medido en factorial velocity 24 h × `is_cold_start`; coste sigue siendo supuesto |
 | C-045 | BLOQUEADO_INPUT_EXTERNO | No hay datos operativos con etiquetas maduras, cobertura ni denominadores reales |
 
 ---
@@ -171,14 +171,15 @@ Se observó `LGBMDeprecationWarning: The argument 'eval_set' is deprecated...` e
 - **Brecha restante:** falta la medición integrada posterior a la remediación con el mismo hash de código y artefactos, en varios niveles de concurrencia. C-082 no cierra C-043: mide otro release y no 17,56 dec/s del histórico `rm21_capacity.json`, sino 14,20 dec/s a concurrencia 1.
 - **Siguiente acción única:** medir el release integrado post-remediación a concurrencias 1/5/10 y publicar el JSON con solicitudes declaradas/completadas, errores y p50/p95.
 
-### C-044 — Efecto de `is_cold_start` en el base
+### C-044 — Efecto incremental de `is_cold_start` en el base
 
-- **Criterio:** re-entrenar con `is_cold_start` en el vector y medir PR-AUC y coste de `e18'` en `val_confirm`, publicando JSON.
-- **Evidencia exacta:** `lab_runs/e18_prime_rm14__bad94bbcea76/rm14_e18prime.json` — estado `completado`, fecha 2026-11-15, PR-AUC 0,8384, coste supuesto $3.400, precisión 0,2517, recall 0,9487, FPR 0,1513, TP 148/FP 440/FN 8, Brier 0,0331, umbral 0,1460 en `val_select`.
-- **Hash/versión:** run `e18_prime_rm14__bad94bbcea76`; config `bad94bbcea762d8cca48dafe4d6e41a1bd6d5599d0709743daaa081a3078cc1b`; semilla 42; git `c4fe202803d975b06721b04df11ef3fc486339c4`; dataset `c031d4b8…`; 16 features; test sellado sin usar.
-- **Alcance medido:** laboratorio sobre `val_confirm` (3.064 / 156). Efecto combinado V1→V3: PR-AUC −0,0131, coste +$205. `e18'` incorpora `is_cold_start` y retira `tx_count_24h`, `unique_merchants_24h` y `unique_countries_24h`: la comparación no aísla el efecto de `is_cold_start` respecto de velocity, por lo que no se usa como evidencia causal limpia.
-- **Brecha restante:** ninguna para el criterio de C-044. La variante V2 de la ablación de la nota 12 (sin velocidad y sin cold start) no existe; eso pertenece a la descomposición A+B, no al criterio de cierre de esta tarjeta.
-- **Siguiente acción única:** citar el artefacto `rm14_e18prime.json` en la nota de RM-14 cuando se autorice editar notas, sin re-medir.
+- **Estado:** **CERRADO para la ablación factorial de laboratorio**. La comparación anterior e18→e18′ confundía `is_cold_start` con la retirada de tres features velocity de 24 h; ese resultado se conserva solo como comparación de variantes.
+- **Diseño ejecutado:** cuatro brazos factoriales; solo varían la inclusión conjunta de `tx_count_24h`, `unique_merchants_24h`, `unique_countries_24h` y la inclusión de `is_cold_start`. Dataset canónico SHA-256 `c031d4b8…`; seed 42; mismos split temporal, entrenamiento LightGBM, early stopping `train_tail`, configuración de hiperparámetros, preprocesado y evaluación. Umbral mínimo de coste elegido separadamente en `val_select`; cada brazo confirmado una vez en `val_confirm`. Test sellado sin evaluar. Coste FP=$5/FN=$150: supuesto, no validado por C-039.
+- **Features exactas por brazo:** e18 (velocity sí, cold sí, 19): `amount_log`, `hour_sin`, `hour_cos`, `day_of_week`, `is_weekend`, `is_night`, `user_avg_amount_30d`, `user_std_amount_30d`, `amount_z_score`, `amount_ratio_to_avg`, `is_new_device`, `is_new_country`, `is_new_merchant`, `user_tx_count_30d`, `days_since_last_tx`, `tx_count_24h`, `unique_merchants_24h`, `unique_countries_24h`, `is_cold_start`; velocity sí/cold no (18): mismas variables salvo `is_cold_start`; velocity no/cold sí (16): las 15 primeras de e18 más `is_cold_start`; velocity no/cold no (15): las 15 primeras de e18.
+- **Resultado en `val_confirm` (n=3.064, 156 fraudes):** velocity sí/cold sí: PR-AUC 0,856794; Brier 0,019721; precision 0,5054; recall 0,9038; FPR 0,04746; TP/FP/FN/TN 141/138/15/2.770; coste supuesto $2.940; umbral 0,126190. Velocity sí/cold no: PR-AUC 0,814421; Brier 0,030809; precision 0,3216; recall 0,9359; FPR 0,10591; matriz 146/308/10/2.600; coste supuesto $3.040; umbral 0,171034. Velocity no/cold sí: PR-AUC 0,838401; Brier 0,033143; precision 0,2517; recall 0,9487; FPR 0,15131; matriz 148/440/8/2.468; coste supuesto $3.400; umbral 0,146013. Velocity no/cold no: PR-AUC 0,841877; Brier 0,032906; precision 0,3251; recall 0,9295; FPR 0,10351; matriz 145/301/11/2.607; coste supuesto $3.155; umbral 0,148994.
+- **Efecto condicional de cold start:** con las tres velocity presentes, incluir cold start cambia PR-AUC +0,042373 y coste supuesto −$100; sin esas velocity, cambia PR-AUC −0,003476 y coste supuesto +$245. El efecto depende de la condición de velocity; no se interpreta como mejora universal ni se cambia automáticamente la arquitectura. La decisión editorial `s08@e18` permanece vigente.
+- **Trazabilidad y reproducibilidad:** `evidence/finalizacion/RM-14/resumen_factorial.json` contiene features, hashes de config/run/código, versiones, particiones y métricas; `ablation_factorial.yaml` y `resumir_factorial.py` documentan diseño y reconstrucción. Runs válidos: `runs_validos/`. Una ejecución inicial con exclusiones base sobrescritas se conserva en `runs/` como inválida y no entra al resumen.
+- **Brecha restante:** ninguna para identificar el efecto incremental factorial bajo estas condiciones sintéticas; validez de los costes para negocio sigue bloqueada por C-039.
 
 ### C-045 — Referencias operativas
 

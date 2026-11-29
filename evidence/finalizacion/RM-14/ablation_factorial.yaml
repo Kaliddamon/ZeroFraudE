@@ -1,0 +1,26 @@
+base_config: base_e18.yaml
+ablations:
+  - name: velocity_si_cold_si
+    description: Factorial RM-14 - velocity 24h incluida; is_cold_start incluida.
+    patch:
+      features:
+        exclude: [tx_count_5min, tx_count_1h, amount_sum_1h, is_duplicate_candidate, country_encoded, merchant_target_enc, device_target_enc]
+        extras: [is_cold_start]
+  - name: velocity_si_cold_no
+    description: Factorial RM-14 - velocity 24h incluida; is_cold_start excluida.
+    patch:
+      features:
+        exclude: [tx_count_5min, tx_count_1h, amount_sum_1h, is_duplicate_candidate, country_encoded, merchant_target_enc, device_target_enc, is_cold_start]
+        extras: []
+  - name: velocity_no_cold_si
+    description: Factorial RM-14 - tres features velocity 24h excluidas; is_cold_start incluida.
+    patch:
+      features:
+        exclude: [tx_count_5min, tx_count_1h, amount_sum_1h, is_duplicate_candidate, country_encoded, merchant_target_enc, device_target_enc, tx_count_24h, unique_merchants_24h, unique_countries_24h]
+        extras: [is_cold_start]
+  - name: velocity_no_cold_no
+    description: Factorial RM-14 - tres features velocity 24h excluidas; is_cold_start excluida.
+    patch:
+      features:
+        exclude: [tx_count_5min, tx_count_1h, amount_sum_1h, is_duplicate_candidate, country_encoded, merchant_target_enc, device_target_enc, tx_count_24h, unique_merchants_24h, unique_countries_24h, is_cold_start]
+        extras: []

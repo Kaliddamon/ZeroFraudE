@@ -1,0 +1,73 @@
+allow_test: false
+data:
+  max_rows: null
+  source: data/raw/synthetic_transactions.csv
+  target_col: is_fraud
+  timestamp_col: timestamp
+  train_end_date: null
+  val_end_date: null
+description: Factorial RM-14 - tres features velocity 24h excluidas; is_cold_start
+  incluida.
+evaluation:
+  cost_fn: 150.0
+  cost_fp: 5.0
+  k_values:
+  - 100
+  - 250
+  - 500
+  precision_targets:
+  - 0.9
+  - 0.95
+  primary_threshold: 0.5
+  recall_targets:
+  - 0.7
+  - 0.75
+  - 0.8
+  selection_metric: cost
+features:
+  exclude:
+  - tx_count_5min
+  - tx_count_1h
+  - amount_sum_1h
+  - is_duplicate_candidate
+  - country_encoded
+  - merchant_target_enc
+  - device_target_enc
+  - tx_count_24h
+  - unique_merchants_24h
+  - unique_countries_24h
+  extras:
+  - is_cold_start
+  feature_set: production
+  include: null
+  use_scaler: false
+model:
+  kind: lightgbm
+  params:
+    colsample_bytree: 0.8
+    early_stopping_rounds: 50
+    learning_rate: 0.05
+    max_depth: 6
+    min_child_samples: 30
+    n_estimators: 500
+    num_leaves: 24
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    scale_pos_weight_mode: auto
+    subsample: 0.8
+    subsample_freq: 1
+name: e18_conf_full_hygiene__velocity_no_cold_si
+seed: 42
+split:
+  es_fraction: 0.15
+  es_mode: train_tail
+  val_select_fraction: 0.6
+tags:
+- baseline
+- production-mirror
+- confirmation
+- target-encoding
+- imbalance
+- cold-start
+- hygiene
+- ablation

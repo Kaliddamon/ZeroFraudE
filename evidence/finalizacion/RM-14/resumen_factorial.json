@@ -1,0 +1,356 @@
+{
+  "id": "C-044/RM-14",
+  "design": "factorial velocity_24h x is_cold_start",
+  "selection": "min cost on val_select; FP=5 and FN=150 (assumption, not business-validated)",
+  "confirmation": "single val_confirm evaluation per valid arm",
+  "sealed_test": "not evaluated",
+  "valid_runs": [
+    {
+      "arm": "velocity_no_cold_no",
+      "run_id": "e18_conf_full_hygiene__velocity_no_cold_no__e77dc3450681",
+      "run_json_sha256": "59de12cb32faf3c707c1ff2931e3235af5c3b140def40a0d17665830cd1b9191",
+      "metrics_json_sha256": "b11eb0cef8f2649f3487331d72ded1a2624b21c86a41c7bd1e262490344df887",
+      "config_hash": "e77dc345068105ed5883bb61d2866422f068e7f73698ea828c2a520e05448851",
+      "git_sha": "4d79860cf8bd341eee3e285c15c414d88f3b910c",
+      "seed": 42,
+      "environment": {
+        "python": "3.14.3",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "lightgbm": "4.7.0",
+        "scikit-learn": "1.9.0",
+        "pandas": "3.0.5",
+        "numpy": "2.5.2",
+        "joblib": "1.5.3"
+      },
+      "dataset": {
+        "source": "data\\raw\\synthetic_transactions.csv",
+        "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+        "bytes": 3462674,
+        "version": {
+          "generator_version": "1.0.0",
+          "seed": 42,
+          "rows": 51058,
+          "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+          "md5": "18d8dbac66c90eee9a31ade4a500c85d",
+          "date_range": [
+            "2023-01-01 01:37:29+00:00",
+            "2023-05-30 22:55:36+00:00"
+          ]
+        },
+        "rows_loaded": 51058
+      },
+      "partitions": {
+        "train_fit": 30379,
+        "train_tail": 5361,
+        "val_select": 4595,
+        "val_confirm": 3064
+      },
+      "features": [
+        "amount_log",
+        "hour_sin",
+        "hour_cos",
+        "day_of_week",
+        "is_weekend",
+        "is_night",
+        "user_avg_amount_30d",
+        "user_std_amount_30d",
+        "amount_z_score",
+        "amount_ratio_to_avg",
+        "is_new_device",
+        "is_new_country",
+        "is_new_merchant",
+        "user_tx_count_30d",
+        "days_since_last_tx"
+      ],
+      "feature_count": 15,
+      "threshold_selected_val_select": 0.14899357150297785,
+      "threshold_selection_metric": "cost",
+      "val_select_cost_assumed": 5205.0,
+      "val_confirm": {
+        "pr_auc": 0.8418769398076363,
+        "brier": 0.03290584218365611,
+        "precision": 0.3251121076233184,
+        "recall": 0.9294871794871795,
+        "fpr": 0.10350756533700138,
+        "tp": 145,
+        "fp": 301,
+        "fn": 11,
+        "tn": 2607,
+        "cost_assumed": 3155.0
+      },
+      "test": {
+        "evaluated": false,
+        "requirements": [
+          "config.allow_test=true",
+          "runner allow_test=true",
+          "ZFE_LAB_ALLOW_TEST=1"
+        ]
+      }
+    },
+    {
+      "arm": "velocity_no_cold_si",
+      "run_id": "e18_conf_full_hygiene__velocity_no_cold_si__6db1a8b2e3c6",
+      "run_json_sha256": "57f3e7d184816a748fccddc232347006179e5e2f8296bdc1a19f6ded99457991",
+      "metrics_json_sha256": "fce5fbaff01e184ae6cbe44bb8feee658c03f856be287a55f6f1fe080df93c17",
+      "config_hash": "6db1a8b2e3c64e18e8e350ec0f031f8b9f7540f8c74e47cd66b5c2b0aa01c463",
+      "git_sha": "4d79860cf8bd341eee3e285c15c414d88f3b910c",
+      "seed": 42,
+      "environment": {
+        "python": "3.14.3",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "lightgbm": "4.7.0",
+        "scikit-learn": "1.9.0",
+        "pandas": "3.0.5",
+        "numpy": "2.5.2",
+        "joblib": "1.5.3"
+      },
+      "dataset": {
+        "source": "data\\raw\\synthetic_transactions.csv",
+        "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+        "bytes": 3462674,
+        "version": {
+          "generator_version": "1.0.0",
+          "seed": 42,
+          "rows": 51058,
+          "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+          "md5": "18d8dbac66c90eee9a31ade4a500c85d",
+          "date_range": [
+            "2023-01-01 01:37:29+00:00",
+            "2023-05-30 22:55:36+00:00"
+          ]
+        },
+        "rows_loaded": 51058
+      },
+      "partitions": {
+        "train_fit": 30379,
+        "train_tail": 5361,
+        "val_select": 4595,
+        "val_confirm": 3064
+      },
+      "features": [
+        "amount_log",
+        "hour_sin",
+        "hour_cos",
+        "day_of_week",
+        "is_weekend",
+        "is_night",
+        "user_avg_amount_30d",
+        "user_std_amount_30d",
+        "amount_z_score",
+        "amount_ratio_to_avg",
+        "is_new_device",
+        "is_new_country",
+        "is_new_merchant",
+        "user_tx_count_30d",
+        "days_since_last_tx",
+        "is_cold_start"
+      ],
+      "feature_count": 16,
+      "threshold_selected_val_select": 0.14601317199975825,
+      "threshold_selection_metric": "cost",
+      "val_select_cost_assumed": 5225.0,
+      "val_confirm": {
+        "pr_auc": 0.8384010225032107,
+        "brier": 0.033143352634351544,
+        "precision": 0.25170068027210885,
+        "recall": 0.9487179487179487,
+        "fpr": 0.15130674002751032,
+        "tp": 148,
+        "fp": 440,
+        "fn": 8,
+        "tn": 2468,
+        "cost_assumed": 3400.0
+      },
+      "test": {
+        "evaluated": false,
+        "requirements": [
+          "config.allow_test=true",
+          "runner allow_test=true",
+          "ZFE_LAB_ALLOW_TEST=1"
+        ]
+      }
+    },
+    {
+      "arm": "velocity_si_cold_no",
+      "run_id": "e18_conf_full_hygiene__velocity_si_cold_no__25c2a327127c",
+      "run_json_sha256": "82092e5a3ead6ab40500c2f4d6ca0d94cf3c5ef608b056067dca55e20ddd036b",
+      "metrics_json_sha256": "ad50e512e5042ba9e4729221efc45e7ccfdddec036a8bdf5d584fe8603c37cf7",
+      "config_hash": "25c2a327127c9ee48fbd13ef7cad6c692dbef2c5dd36a458fac3441604394914",
+      "git_sha": "4d79860cf8bd341eee3e285c15c414d88f3b910c",
+      "seed": 42,
+      "environment": {
+        "python": "3.14.3",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "lightgbm": "4.7.0",
+        "scikit-learn": "1.9.0",
+        "pandas": "3.0.5",
+        "numpy": "2.5.2",
+        "joblib": "1.5.3"
+      },
+      "dataset": {
+        "source": "data\\raw\\synthetic_transactions.csv",
+        "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+        "bytes": 3462674,
+        "version": {
+          "generator_version": "1.0.0",
+          "seed": 42,
+          "rows": 51058,
+          "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+          "md5": "18d8dbac66c90eee9a31ade4a500c85d",
+          "date_range": [
+            "2023-01-01 01:37:29+00:00",
+            "2023-05-30 22:55:36+00:00"
+          ]
+        },
+        "rows_loaded": 51058
+      },
+      "partitions": {
+        "train_fit": 30379,
+        "train_tail": 5361,
+        "val_select": 4595,
+        "val_confirm": 3064
+      },
+      "features": [
+        "amount_log",
+        "hour_sin",
+        "hour_cos",
+        "day_of_week",
+        "is_weekend",
+        "is_night",
+        "user_avg_amount_30d",
+        "user_std_amount_30d",
+        "amount_z_score",
+        "amount_ratio_to_avg",
+        "is_new_device",
+        "is_new_country",
+        "is_new_merchant",
+        "user_tx_count_30d",
+        "days_since_last_tx",
+        "tx_count_24h",
+        "unique_merchants_24h",
+        "unique_countries_24h"
+      ],
+      "feature_count": 18,
+      "threshold_selected_val_select": 0.1710337655213063,
+      "threshold_selection_metric": "cost",
+      "val_select_cost_assumed": 5345.0,
+      "val_confirm": {
+        "pr_auc": 0.8144214261159494,
+        "brier": 0.030809122377678667,
+        "precision": 0.32158590308370044,
+        "recall": 0.9358974358974359,
+        "fpr": 0.10591471801925723,
+        "tp": 146,
+        "fp": 308,
+        "fn": 10,
+        "tn": 2600,
+        "cost_assumed": 3040.0
+      },
+      "test": {
+        "evaluated": false,
+        "requirements": [
+          "config.allow_test=true",
+          "runner allow_test=true",
+          "ZFE_LAB_ALLOW_TEST=1"
+        ]
+      }
+    },
+    {
+      "arm": "velocity_si_cold_si",
+      "run_id": "e18_conf_full_hygiene__velocity_si_cold_si__dbfcf7572dc8",
+      "run_json_sha256": "cdb9a446132a9b08d04004cc145f67941271a7cfe032d567be65ebd0fd534496",
+      "metrics_json_sha256": "ef4600f08e901463859b154751e0ce691c3d6ab3203e863cce5e69c180dd6350",
+      "config_hash": "dbfcf7572dc8c95200ca397c6b93439c78f01ad6a9b8da7f8b037429caf561df",
+      "git_sha": "4d79860cf8bd341eee3e285c15c414d88f3b910c",
+      "seed": 42,
+      "environment": {
+        "python": "3.14.3",
+        "platform": "Windows-11-10.0.26300-SP0",
+        "lightgbm": "4.7.0",
+        "scikit-learn": "1.9.0",
+        "pandas": "3.0.5",
+        "numpy": "2.5.2",
+        "joblib": "1.5.3"
+      },
+      "dataset": {
+        "source": "data\\raw\\synthetic_transactions.csv",
+        "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+        "bytes": 3462674,
+        "version": {
+          "generator_version": "1.0.0",
+          "seed": 42,
+          "rows": 51058,
+          "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+          "md5": "18d8dbac66c90eee9a31ade4a500c85d",
+          "date_range": [
+            "2023-01-01 01:37:29+00:00",
+            "2023-05-30 22:55:36+00:00"
+          ]
+        },
+        "rows_loaded": 51058
+      },
+      "partitions": {
+        "train_fit": 30379,
+        "train_tail": 5361,
+        "val_select": 4595,
+        "val_confirm": 3064
+      },
+      "features": [
+        "amount_log",
+        "hour_sin",
+        "hour_cos",
+        "day_of_week",
+        "is_weekend",
+        "is_night",
+        "user_avg_amount_30d",
+        "user_std_amount_30d",
+        "amount_z_score",
+        "amount_ratio_to_avg",
+        "is_new_device",
+        "is_new_country",
+        "is_new_merchant",
+        "user_tx_count_30d",
+        "days_since_last_tx",
+        "tx_count_24h",
+        "unique_merchants_24h",
+        "unique_countries_24h",
+        "is_cold_start"
+      ],
+      "feature_count": 19,
+      "threshold_selected_val_select": 0.126189754911694,
+      "threshold_selection_metric": "cost",
+      "val_select_cost_assumed": 5080.0,
+      "val_confirm": {
+        "pr_auc": 0.8567944508901735,
+        "brier": 0.019720589481895524,
+        "precision": 0.5053763440860215,
+        "recall": 0.9038461538461539,
+        "fpr": 0.04745529573590096,
+        "tp": 141,
+        "fp": 138,
+        "fn": 15,
+        "tn": 2770,
+        "cost_assumed": 2940.0
+      },
+      "test": {
+        "evaluated": false,
+        "requirements": [
+          "config.allow_test=true",
+          "runner allow_test=true",
+          "ZFE_LAB_ALLOW_TEST=1"
+        ]
+      }
+    }
+  ],
+  "invalid_runs_retained": {
+    "path": "runs/",
+    "reason": "first execution overwrote base exclusions; 26-feature manifests failed the predefined e18 contract and were excluded"
+  },
+  "source_sha256": {
+    "src/experiment_lab/runner.py": "1474bfee76d5631900a5286f7613170af84d9a208b8b85863215d54b282d77f1",
+    "src/experiment_lab/features.py": "101f9018ea823d16d1eda5c626c4d8a3d41c1eb603e6d4fa6426ab6df8b70ead",
+    "src/experiment_lab/training.py": "b65b16b86964abd0a52a6d89ba361c07c7dcc7746df94e2bfc8b6ca221b73436",
+    "src/experiment_lab/config.py": "4e4b5bc2ed721c71ce9b3f2afa49325c731748df6ac346eec1e23c2f109b06a4",
+    "src/experiment_lab/ablation.py": "61cb7f999dbd7aaa31d5372393400e2f5abf504d2e518ec5d303c0ece4d8e56b"
+  }
+}
