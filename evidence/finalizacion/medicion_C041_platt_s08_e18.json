@@ -1,0 +1,122 @@
+{
+  "id": "C-041",
+  "descripcion": "Platt sobre el candidato canonico s08@e18 (19 features); ajuste en val_select, confirmacion unica en val_confirm",
+  "archivo": "medicion_C041_platt_s08_e18.json",
+  "config_hash_candidato": "bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066",
+  "dataset_sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+  "semilla": 42,
+  "entorno": "fraud_detection_ml/venv Python 3.14.3; scikit-learn (venv)",
+  "candidato_canonico": {
+    "run_id": "s08_meta_logistic_oof__63aa74ef74ed",
+    "predictions_file": "fraud_detection_ml\\experiments\\lab_runs\\s08_meta_logistic_oof__63aa74ef74ed\\predictions_val.csv",
+    "fit_partition": "val_select",
+    "n_fit": 4595,
+    "n_fit_fraud": 226,
+    "evaluation_partition": "val_confirm",
+    "n": 3064,
+    "n_fraud": 156,
+    "before_platt": {
+      "brier": 0.042935624679956444,
+      "ece": 0.054433687575846545
+    },
+    "platt": {
+      "metodo": "LogisticRegression(C=1.0) sobre score crudo (identificado de rm05_platt.json)",
+      "a": 5.3678543658746705,
+      "b": -5.303467052034632,
+      "fit_partition": "val_select"
+    },
+    "after_platt": {
+      "brier": 0.02390566059000845,
+      "ece": 0.016014060556363924,
+      "ece_n_bins": 10,
+      "ece_detail": [
+        {
+          "bin": 0,
+          "n": 2799,
+          "avg_confidence": 0.006603140428792256,
+          "accuracy": 0.006073597713469096,
+          "weight": 0.9135117493472585,
+          "gap": 0.0005295427153231592
+        },
+        {
+          "bin": 1,
+          "n": 25,
+          "avg_confidence": 0.14721000184073657,
+          "accuracy": 0.08,
+          "weight": 0.008159268929503917,
+          "gap": 0.06721000184073657
+        },
+        {
+          "bin": 2,
+          "n": 15,
+          "avg_confidence": 0.24543307273228923,
+          "accuracy": 0.2,
+          "weight": 0.00489556135770235,
+          "gap": 0.04543307273228922
+        },
+        {
+          "bin": 3,
+          "n": 16,
+          "avg_confidence": 0.34916224787737543,
+          "accuracy": 0.0,
+          "weight": 0.005221932114882507,
+          "gap": 0.34916224787737543
+        },
+        {
+          "bin": 4,
+          "n": 30,
+          "avg_confidence": 0.46191259044607746,
+          "accuracy": 0.26666666666666666,
+          "weight": 0.0097911227154047,
+          "gap": 0.1952459237794108
+        },
+        {
+          "bin": 5,
+          "n": 179,
+          "avg_confidence": 0.5152001582788467,
+          "accuracy": 0.7039106145251397,
+          "weight": 0.05842036553524804,
+          "gap": 0.188710456246293
+        },
+        {
+          "bin": 6,
+          "n": 0
+        },
+        {
+          "bin": 7,
+          "n": 0
+        },
+        {
+          "bin": 8,
+          "n": 0
+        },
+        {
+          "bin": 9,
+          "n": 0
+        }
+      ]
+    },
+    "ranking_invariante": {
+      "pr_auc_raw": 0.8525123091244563,
+      "pr_auc_calibrado": 0.8525123091244563,
+      "roc_auc_raw": 0.9761467040524814,
+      "roc_auc_calibrado": 0.9761467040524814
+    },
+    "protocolo": {
+      "test_sellado_usado": false,
+      "umbral_reajustado_mirando_val_confirm": false,
+      "val_confirm_usado_solo_para_confirmacion": true
+    },
+    "control_reproduccion_rm05_platt": {
+      "artefacto": "lab_runs/s08_meta_logistic_oof__aacc31fd66ba/rm05_platt.json",
+      "errores_absolutos": {
+        "brier_before_err": 0.0,
+        "ece_before_err": 0.0,
+        "brier_after_err": 2.3485926103211652e-07,
+        "ece_after_err": 0.00027211484386509277
+      },
+      "criterio": "before coincide exacto; after Brier < 1e-5 y ECE < 1e-3 (diferencia por tolerancia del solver lbfgs)",
+      "coincide_metodo": true
+    }
+  }
+}
