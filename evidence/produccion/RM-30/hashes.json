@@ -1,0 +1,80 @@
+{
+  "fecha": "2026-11-29",
+  "head_en_el_momento_de_la_comprobacion": "d3ee660ccc7c8d9ae41565b87dcf892fea66167e",
+  "nota": "No hubo build ni imagen de prueba. Estos SHA-256 se calcularon sobre el arbol de trabajo consultado, no sobre una imagen desplegada ni sobre un manifiesto de serving, que no existe.",
+  "archivos": [
+    {
+      "ruta": "evidence/produccion/estado_produccion.md",
+      "sha256_calculado": "b11e2d49daa9e624510092327565fe5ad2f51e1565de235a0779266e58b8430d",
+      "sha256_documentado_como_entrada": "8838acd7edc34b65a30eefa6c842ef84b0accbde061f1017459004f54b251adb",
+      "coincide": false,
+      "explicacion": "El archivo se actualizo despues de fijarse la entrada de paridad; no es un cambio de candidato ni de artefacto."
+    },
+    {
+      "ruta": "evidence/produccion/slo_congelado.json",
+      "sha256_calculado": "b0290d2cec7c38a1a5634f64564bb2ee1358b7b23fd2a2052b6b57bbc4e370ed",
+      "sha256_documentado_como_entrada": null
+    },
+    {
+      "ruta": "evidence/produccion/slo_congelado.md",
+      "sha256_calculado": "ec0e2c19c737003875f066afb80f257fee987fcd3482684b5b40399015830fab",
+      "sha256_documentado_como_entrada": null
+    },
+    {
+      "ruta": "evidence/produccion/paridad/contrato_y_diferencias.md",
+      "sha256_calculado": "c2435ce760a18796b8cde7715bae5ea38d8587998794c05aeb9fa7e6b49c3237",
+      "sha256_documentado_como_entrada": null
+    },
+    {
+      "ruta": "evidence/produccion/integracion_bloqueo.md",
+      "sha256_calculado": "2e8bde1256f4df4635dc6581e0578c9f5b9779678ad628b0763e0fc2ba0658d0",
+      "sha256_documentado_como_entrada": null
+    },
+    {
+      "ruta": "evidence/finalizacion/RM-04/ficha_decision_C040.md",
+      "sha256_calculado": "de762ff58305f6f3c6fb3ce0a38526f800ae2144e1604734eba7bbe2d96d49f7",
+      "sha256_documentado_como_entrada": null
+    },
+    {
+      "ruta": "evidence/finalizacion/RM-04/decision_rule.json",
+      "sha256_calculado": "c3562adb91a281d1f72aeb3aa5d610ba6b6ad79f43e371f29f13be808f4c8124",
+      "sha256_documentado_como_entrada": "c3562adb91a281d1f72aeb3aa5d610ba6b6ad79f43e371f29f13be808f4c8124",
+      "coincide": true
+    },
+    {
+      "ruta": "fraud_detection_ml/src/inference/service.py",
+      "sha256_calculado": "a7cd7f60318ae1c009b0a80e8ed98d9a83a1502986c57fb0cae466fbf2411305",
+      "sha256_documentado_como_entrada": "a7cd7f60318ae1c009b0a80e8ed98d9a83a1502986c57fb0cae466fbf2411305",
+      "coincide": true,
+      "nota": "Codigo actual NO integrado: construye 25 features; no es la ruta del candidato de 19."
+    },
+    {
+      "ruta": "fraud_detection_ml/src/inference/app.py",
+      "sha256_calculado": "6ade9e97dcf6eb3349f51b3320ee53f228c8d4917e2e9b5e5854fabddea784be",
+      "sha256_documentado_como_entrada": "6ade9e97dcf6eb3349f51b3320ee53f228c8d4917e2e9b5e5854fabddea784be",
+      "coincide": true,
+      "nota": "Codigo actual NO integrado: no registra la ruta aislada del candidato."
+    },
+    {
+      "ruta": "fraud_detection_ml/configs/thresholds.json",
+      "sha256_calculado": "cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7",
+      "sha256_documentado_como_entrada": "cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7",
+      "coincide": true
+    },
+    {
+      "ruta": "fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/manifest.json",
+      "sha256_calculado": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+      "sha256_documentado_como_entrada": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+      "coincide": true,
+      "nota": "Manifiesto de laboratorio; no existe manifiesto de serving que lo vincule al codigo desplegado."
+    }
+  ],
+  "registro_no_ejecutado": {
+    "build": null,
+    "digest_imagen": null,
+    "hardware": null,
+    "dependencias_versiones": null,
+    "numero_instancias": null,
+    "configuracion_de_corrida": null
+  }
+}

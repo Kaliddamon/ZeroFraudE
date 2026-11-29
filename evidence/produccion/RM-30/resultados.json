@@ -1,0 +1,120 @@
+{
+  "id": "RM-30",
+  "titulo": "Prueba de carga integrada de s08@e18 en FraudDetectionService/app.py",
+  "fecha": "2026-11-29",
+  "estado": "DIAGNOSTICO SIN SLO APROBADO",
+  "ejecucion": "NO EJECUTADA",
+  "diagnostico_ejecutado": false,
+  "requests_sent": 0,
+  "servidor_iniciado": false,
+  "imagen_construida": false,
+  "motivo": "Faltan las puertas 1, 2 y 3; la puerta 4 existe pero el SLO es PROPUESTO. No se autoriza corrida de aceptacion ni diagnostico de carga sin integracion del candidato exacto.",
+  "puertas": [
+    {
+      "numero": 1,
+      "condicion": "paridad verificada",
+      "cumple": false,
+      "fuente": "evidence/produccion/paridad/contrato_y_diferencias.md §§4-7",
+      "valor": "BLOQUEADO / pendiente de ejecutar"
+    },
+    {
+      "numero": 2,
+      "condicion": "candidato exacto integrado y manifiesto coincide con codigo desplegado",
+      "cumple": false,
+      "fuente": "evidence/produccion/integracion_bloqueo.md §§1-3",
+      "valor": "INTEGRACION NO INICIADA; sin manifiesto de serving"
+    },
+    {
+      "numero": 3,
+      "condicion": "politica aplicada corresponde a decision registrada",
+      "cumple": false,
+      "fuente": "evidence/finalizacion/RM-04/ficha_decision_C040.md §§1-3",
+      "valor": "BLOQUEADO_DECISION_PRODUCTO; NO AUTORIZADO; opcion A/B en [[FALTA]]"
+    },
+    {
+      "numero": 4,
+      "condicion": "SLO congelado",
+      "cumple": true,
+      "solo_propuesto": true,
+      "fuente": "evidence/produccion/slo_congelado.json",
+      "valor": "SLO-PILOTO-S08-2026-11-29; estado PROPUESTO; responsable Producto; 2026-11-29"
+    }
+  ],
+  "slo": {
+    "id": "SLO-PILOTO-S08-2026-11-29",
+    "estado": "PROPUESTO",
+    "emitir_cumple_slo": false
+  },
+  "corridas": [],
+  "warmup": {
+    "ejecutado": false,
+    "solicitudes_por_nivel": 20
+  },
+  "metricas": {
+    "cliente": {
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "maximo_ms": null,
+      "throughput_rps": null,
+      "errores": null,
+      "timeouts": null
+    },
+    "servidor": {
+      "p50_ms": null,
+      "p95_ms": null,
+      "p99_ms": null,
+      "maximo_ms": null,
+      "throughput_rps": null,
+      "errores": null,
+      "timeouts": null,
+      "saturacion": null,
+      "profundidad_cola": null,
+      "edad_cola": null,
+      "componentes_ms": {
+        "preparacion_features": null,
+        "perfiles_velocity": null,
+        "modelo_base": null,
+        "isolation_forest": null,
+        "meta_modelo": null,
+        "calibracion": null,
+        "regla_riesgo": null,
+        "serializacion": null,
+        "http": null
+      }
+    }
+  },
+  "calibracion_autorizada": false,
+  "calibracion_ejecutada": false,
+  "fixtures": {
+    "fuente": "val_select sin etiquetas",
+    "test_sellado_usado": false,
+    "etiquetas_usadas": false
+  },
+  "datos_personales_innecesarios": "No se generaron ni conservaron; no hubo solicitudes.",
+  "reintentos_infraestructura": 0,
+  "fallos_infraestructura": [],
+  "optimizaciones": [],
+  "declaracion_cumplimiento": "NO EMITIDA",
+  "calidad_predictiva": "NO EVALUADA",
+  "crudos": {
+    "directorio": "evidence/produccion/RM-30/crudos/",
+    "archivos": [],
+    "nota": "Ninguna solicitud fue enviada; no existen crudos."
+  },
+  "logs": {
+    "directorio": "evidence/produccion/RM-30/logs/",
+    "archivos": [],
+    "nota": "Ningun servidor ni generador de carga fue iniciado; no existen logs de ejecucion."
+  },
+  "hashes": "evidence/produccion/RM-30/hashes.json",
+  "metodo": "evidence/produccion/RM-30/metodo.md",
+  "trazabilidad": [
+    "evidence/produccion/estado_produccion.md §§2-5 y §7",
+    "evidence/produccion/paridad/contrato_y_diferencias.md §§1-7",
+    "evidence/produccion/integracion_bloqueo.md §§1-3",
+    "evidence/finalizacion/RM-04/ficha_decision_C040.md §§1-3",
+    "evidence/produccion/slo_congelado.json",
+    "evidence/produccion/slo_congelado.md"
+  ]
+}

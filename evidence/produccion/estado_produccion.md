@@ -3,7 +3,7 @@
 **Fecha:** 29 de noviembre de 2026.
 **Pregunta que responde este archivo:** ¿qué versión concreta tiene evidencia suficiente para pasar a integración técnica, piloto controlado u operación general?
 **Regla de lectura:** se mantienen tres planos separados: (1) medición aislada de laboratorio de `s08@e18`, (2) release `3.0.0`, (3) servicio productivo. Una cifra de un plano no se traslada a otro.
-**Estado global:** `SIN DECISIÓN OPERATIVA`. No se declara listo para piloto ni para operación general. No se ha ejecutado carga, modificado `serving`, reentrenado ni recalibrado nada. El SLO del piloto está congelado como `PROPUESTO` (`SLO-PILOTO-S08-2026-11-29`, §4.1); no equivale a aprobación de `D-SLO-01`.
+**Estado global:** `SIN DECISIÓN OPERATIVA`. No se declara listo para piloto ni para operación general. No se ha ejecutado carga, modificado `serving`, reentrenado ni recalibrado nada. El SLO del piloto está congelado como `PROPUESTO` (`SLO-PILOTO-S08-2026-11-29`, §4.1); no equivale a aprobación de `D-SLO-01`. **RM-30:** `DIAGNÓSTICO SIN SLO APROBADO`, sin ejecución: no se envió tráfico porque las puertas 1–3 están abiertas (§5.1).
 
 | Puerta | Estado inicial |
 |---|---|
@@ -117,6 +117,19 @@ Mientras el estado sea `PROPUESTO`: se permite benchmark **diagnóstico**; se pr
 
 Nota de alcance: la operación general no se declara con dataset sintético, costes supuestos ni línea base inexistente. Las banderas `[[FALTA: …]]` de las fichas citadas permanecen abiertas. El SLO congelado en §4.1 está en estado `PROPUESTO`: no habilita la puerta `PILOTO CONTROLADO`, que sigue exigiendo `D-SLO-01` aprobado.
 
+### 5.1. RM-30 — prueba de carga integrada no ejecutada
+
+**Estado RM-30:** `DIAGNÓSTICO SIN SLO APROBADO` (**sin corrida**). No se declara `CUMPLE` ni `NO CUMPLE`; no se emite juicio de calidad predictiva.
+
+| Puerta exigida al prompt | Resultado | Evidencia |
+|---|---|---|
+| Paridad verificada | Abierta: `BLOQUEADO` / pendiente | `paridad/contrato_y_diferencias.md` §§4–7 |
+| Candidato exacto integrado; manifiesto coincide con código desplegado | Abierta: integración no iniciada, sin manifiesto de serving | `integracion_bloqueo.md` §§1–3 |
+| Política aplicada corresponde a decisión registrada | Abierta: `BLOQUEADO_DECISION_PRODUCTO`, cambio `NO AUTORIZADO` | `RM-04/ficha_decision_C040.md` §§1–3 |
+| SLO congelado | Cerrada como `PROPUESTO`, no aprobado | `slo_congelado.json` / `.md` §4.1 |
+
+Al fallar tres de las cuatro condiciones, no se construyó imagen, no se inició servidor, no se enviaron solicitudes y no se repitió RM-20 ni C-082. El protocolo preparado, los contadores en cero, los campos de métrica en `null`, los hashes calculados y los directorios vacíos de crudos y logs están en `evidence/produccion/RM-30/`. Si en el futuro se ejecuta con SLO todavía `PROPUESTO`, toda salida debe etiquetarse como diagnóstico; si el SLO se aprueba, el protocolo completo se aplica sin cambiar criterios y una optimización crea nueva versión/hash.
+
 ---
 
 ## 6. Pruebas ya realizadas que no deben repetirse como evidencia nueva
@@ -140,5 +153,7 @@ Nota de alcance: la operación general no se declara con dataset sintético, cos
 - No se editaron `zerofraude-informes/fuentes/`, notas ni informe.
 - Los cambios preexistentes del árbol de trabajo se dejaron intactos.
 - Congelación del SLO (esta tarea): se crearon `slo_congelado.json` y `slo_congelado.md` con estado `PROPUESTO`, responsable Producto y fecha 29-11-2026; se actualizaron §3, §4.1, §5 y este registro. No se envió carga, no se fijaron los campos `[[FALTA: …]]` con mediciones previas y no se emitió «cumple SLO».
-- Siguiente acción única global: obtener la respuesta A o B de `D-POL-01` en la ficha C-040. Cualquier autorización de integración se registra después como decisión separada.
+- Registro de bloqueo de esta tarea: `evidence/produccion/integracion_bloqueo.md`. La integración de `s08@e18` en `FraudDetectionService`/`app.py` no se inició porque el Prompt 1 dejó la paridad `BLOQUEADO`/pendiente (`paridad/contrato_y_diferencias.md`, §4–§7) y el Prompt 2 dejó `BLOQUEADO_DECISION_PRODUCTO` con cambio de política `NO AUTORIZADO`. No se creó manifiesto de serving, no se copiaron artefactos, no se ejecutaron pruebas dirigidas, no se entrenó ni recalibró y no se declaró listo para piloto ni operación general.
+- Siguiente acción única global: resolver las dos condiciones previas a cualquier integración —cerrar la verificación de paridad del Prompt 1 con `PARIDAD VERIFICADA` y obtener la respuesta A o B de `D-POL-01` en la ficha C-040, sin inventar aprobación—. La autorización de integración `D-PROM-01` se registra después como decisión separada.
 - Acción específica de esta puerta: Producto debe aprobar o corregir `SLO-PILOTO-S08-2026-11-29` en `D-SLO-01`, incluyendo carga, concurrencia, entorno y deadline; hasta entonces solo se admite benchmark diagnóstico.
+- RM-30 (esta tarea): se comprobaron las cuatro puertas; al fallar paridad, integración y decisión de política, **no se ejecutó la prueba**. Se creó `evidence/produccion/RM-30/` con `metodo.md`, `resultados.json`, `hashes.json` y los directorios `crudos/` y `logs/` vacíos con su `README.md`. `requests_sent=0`, métricas `null`, sin declaración de cumplimiento y sin evaluación de calidad predictiva. Estado asignado: `DIAGNÓSTICO SIN SLO APROBADO` sin corrida (§5.1).
