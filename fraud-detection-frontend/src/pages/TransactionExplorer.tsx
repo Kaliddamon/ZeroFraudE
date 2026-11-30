@@ -24,11 +24,21 @@ export default function TransactionExplorer() {
     sort: 'timestamp,desc',
   };
 
+  const updateFilters = (updates: Record<string, string | null>) => {
+    // Apply related changes together. Multiple setSearchParams calls in the
+    // same event can each read the old URL and overwrite one another.
+    const newParams = new URLSearchParams(searchParams);
+    Object.entries(updates).forEach(([key, value]) => {
+      if (value) newParams.set(key, value);
+      else newParams.delete(key);
+    });
+    setSearchParams(newParams);
+  };
+
   // Debounce search input
   useEffect(() => {
     const handler = setTimeout(() => {
-      updateFilter('externalUserId', searchInput || null);
-      updateFilter('page', '0'); // reset page on search
+      updateFilters({ externalUserId: searchInput || null, page: '0' });
     }, 300);
     return () => clearTimeout(handler);
   }, [searchInput]);
@@ -38,18 +48,8 @@ export default function TransactionExplorer() {
     queryFn: () => fetchTransactions(filters),
   });
 
-  const updateFilter = (key: string, value: string | null) => {
-    const newParams = new URLSearchParams(searchParams);
-    if (value) {
-      newParams.set(key, value);
-    } else {
-      newParams.delete(key);
-    }
-    setSearchParams(newParams);
-  };
-
   const handlePageChange = (newPage: number) => {
-    updateFilter('page', newPage.toString());
+    updateFilters({ page: newPage.toString() });
   };
 
   const formatCurrency = (amount: number) => {
@@ -104,8 +104,7 @@ export default function TransactionExplorer() {
               className="bg-transparent text-xs font-mono text-[#F3F4F6] outline-none cursor-pointer"
               value={filters.riskLevel || ''}
               onChange={(e) => {
-                updateFilter('riskLevel', e.target.value || null);
-                updateFilter('page', '0');
+                updateFilters({ riskLevel: e.target.value || null, page: '0' });
               }}
             >
               <option value="" className="bg-[#141618]">Todos los Riesgos</option>
@@ -122,8 +121,7 @@ export default function TransactionExplorer() {
               className="bg-transparent text-xs font-mono text-[#F3F4F6] outline-none cursor-pointer"
               value={filters.size || 20}
               onChange={(e) => {
-                updateFilter('size', e.target.value);
-                updateFilter('page', '0');
+                updateFilters({ size: e.target.value, page: '0' });
               }}
             >
               <option value="10" className="bg-[#141618]">10 / pág</option>

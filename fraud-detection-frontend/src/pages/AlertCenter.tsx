@@ -303,7 +303,7 @@ export const AlertCenter: React.FC = () => {
                     {alert.description}
                   </td>
                   <td className="px-4 py-3">
-                    <RiskBadge level={alert.riskScore >= 0.5 ? 'CRITICAL' : alert.riskScore >= 0.25 ? 'HIGH' : alert.riskScore >= 0.05 ? 'MEDIUM' : 'LOW'} />
+                    <RiskBadge level={alert.riskScore >= 0.6 ? 'CRITICAL' : alert.riskScore >= 0.35 ? 'HIGH' : alert.riskScore >= 0.15 ? 'MEDIUM' : 'LOW'} />
                   </td>
                   <td className="px-4 py-3">
                     <StatusBadge status={alert.status} />

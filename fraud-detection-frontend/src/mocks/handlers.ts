@@ -121,12 +121,24 @@ export const handlers = [
   http.get(`${BASE}/transactions`, async ({ request }) => {
     await fakeDelay();
     const url     = new URL(request.url);
-    const page    = parseInt(url.searchParams.get('page') ?? '0');
-    const size    = parseInt(url.searchParams.get('size') ?? '20');
-    const rlParam = url.searchParams.get('riskLevel') ?? '';
-    const filtered = rlParam
-      ? mockTransactions.filter(t => t.riskLevel === rlParam)
-      : mockTransactions;
+    const page = Math.max(0, Number.parseInt(url.searchParams.get('page') ?? '0', 10) || 0);
+    const size = Math.max(1, Number.parseInt(url.searchParams.get('size') ?? '20', 10) || 20);
+    const rlParam = url.searchParams.get('riskLevel');
+    const userParam = url.searchParams.get('externalUserId')?.trim();
+    const countryParam = url.searchParams.get('country')?.trim().toUpperCase();
+    const fromParam = url.searchParams.get('from');
+    const toParam = url.searchParams.get('to');
+    const minAmount = Number(url.searchParams.get('minAmount'));
+    const maxAmount = Number(url.searchParams.get('maxAmount'));
+    const filtered = mockTransactions.filter((tx) =>
+      (!rlParam || tx.riskLevel === rlParam) &&
+      (!userParam || tx.externalUserId === userParam) &&
+      (!countryParam || tx.country.toUpperCase() === countryParam) &&
+      (!fromParam || new Date(tx.timestamp).getTime() >= new Date(fromParam).getTime()) &&
+      (!toParam || new Date(tx.timestamp).getTime() <= new Date(toParam).getTime()) &&
+      (!url.searchParams.has('minAmount') || tx.amount >= minAmount) &&
+      (!url.searchParams.has('maxAmount') || tx.amount <= maxAmount)
+    );
     const paged = filtered.slice(page * size, (page + 1) * size);
     const response: PagedResponse<TransactionSummary> = {
       content: paged, page, size,
@@ -159,13 +171,25 @@ export const handlers = [
   // GET /alerts
   http.get(`${BASE}/alerts`, async ({ request }) => {
     await fakeDelay();
-    const url    = new URL(request.url);
+    const url = new URL(request.url);
     const status = url.searchParams.get('status');
-    const filtered = status ? mockAlerts.filter(a => a.status === status) : mockAlerts;
+    const severity = url.searchParams.get('severity');
+    const page = Math.max(0, Number.parseInt(url.searchParams.get('page') ?? '0', 10) || 0);
+    const size = Math.max(1, Number.parseInt(url.searchParams.get('size') ?? '20', 10) || 20);
+    const from = url.searchParams.get('from');
+    const to = url.searchParams.get('to');
+    const filtered = mockAlerts.filter((alert) =>
+      (!status || alert.status === status) &&
+      (!severity || alert.severity === severity) &&
+      (!from || new Date(alert.createdAt).getTime() >= new Date(from).getTime()) &&
+      (!to || new Date(alert.createdAt).getTime() <= new Date(to).getTime())
+    );
+    const paged = filtered.slice(page * size, (page + 1) * size);
     const response: PagedResponse<Alert> = {
-      content: filtered, page: 0, size: 20,
+      content: paged, page, size,
       totalElements: filtered.length, totalPages: 1,
     };
+    response.totalPages = Math.ceil(filtered.length / size);
     return HttpResponse.json(response);
   }),
 
