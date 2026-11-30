@@ -117,7 +117,7 @@ def compute_behavioral_features(
     days_since_last_tx = 0.0
     if profile.last_transaction_at:
         try:
-            last_ts = pd.to_datetime(profile.last_transaction_at, utc=True)
+            last_ts = datetime.fromisoformat(profile.last_transaction_at)
             delta = (timestamp - last_ts).total_seconds() / 86400
             days_since_last_tx = max(0.0, float(delta))
         except Exception:
@@ -165,7 +165,7 @@ def _count_recent_transactions(
     count = 0
     for ts_str in profile.recent_timestamps:
         try:
-            ts = pd.to_datetime(ts_str, utc=True)
+            ts = datetime.fromisoformat(ts_str)
             if ts >= cutoff:
                 count += 1
         except Exception:

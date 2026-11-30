@@ -1,0 +1,36 @@
+﻿FECHA: 2026-11-29
+OBJETO: linea base de clon limpio de HEAD antes de corregir empaquetado
+REPO: C:\Users\CRIST\Desktop\Pipeline 2
+
+$ git rev-parse HEAD
+43a10b7e1b8af96be1e7d463318e330b30cb1bbf
+
+$ git clone --quiet --no-local . C:\Users\CRIST\AppData\Local\Temp\opencode\zf_repro_head_baseline
+CLONE=C:\Users\CRIST\AppData\Local\Temp\opencode\zf_repro_head_baseline
+
+$ git -C $dest rev-parse HEAD
+43a10b7e1b8af96be1e7d463318e330b30cb1bbf
+
+$ git -C $dest status --short
+(sin salida: clon limpio)
+
+$ Get-ChildItem -File "$dest\fraud_detection_ml\src\inference" | Select-Object Name
+app.py
+lab_s08_runtime.py
+service.py
+__init__.py
+
+$ Test-Path "$dest\fraud_detection_ml\src\experiment_lab"
+False
+$ Test-Path "$dest\fraud_detection_ml\src\inference\candidate_s08.py"
+False
+
+$ git show HEAD:fraud_detection_ml/src/inference/service.py | Select-String MODEL_VARIANT,candidate_s08,predict_with_details
+Count=0
+$ git show HEAD:fraud_detection_ml/src/inference/app.py | Select-String MODEL_VARIANT,X-Model-Variant
+Count=0
+
+CONCLUSION: desde HEAD no existe la seleccion explicita MODEL_VARIANT=s08@e18,
+el cargador candidate_s08.py ni el paquete src.experiment_lab requerido por
+lab_s08_runtime.py. La reproducibilidad FALLA antes de instalar dependencias.
+No se erro ni sobreescribio ningun artefacto; no se inicio servidor.

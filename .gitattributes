@@ -1,0 +1,16 @@
+# Los hashes del candidato s08@e18 se calculan sobre los bytes versionados.
+# Se fija LF para texto y se marcan los modelos como binarios para que un clon
+# limpio no cambie los SHA-256 por core.autocrlf en Windows.
+* text=auto eol=lf
+
+*.py text eol=lf
+*.json text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.md text eol=lf
+*.txt text eol=lf
+*.csv text eol=lf
+*.sha256 text eol=lf
+
+*.joblib binary
+*.pkl binary

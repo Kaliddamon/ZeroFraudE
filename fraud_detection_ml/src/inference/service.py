@@ -10,10 +10,12 @@ que implementa el contrato lógico de entrada/salida definido en el TDD.
 from __future__ import annotations
 
 import atexit
+import hashlib
 import json
 import logging
+import os
 from pathlib import Path
-from typing import Optional
+from typing import Any, Dict, Optional, Tuple
 
 import joblib
 import pandas as pd
@@ -32,6 +34,12 @@ from src.validation.schemas import ErrorOutput, PredictionOutput, TransactionInp
 
 logger = logging.getLogger("fraud.ml.service")
 
+# Seleccion explicita de variante. El valor por defecto conserva el release
+# servido; el candidato solo se carga cuando se pide por nombre o por entorno.
+CURRENT_VARIANT = "current"
+CANDIDATE_VARIANT = "s08@e18"
+SUPPORTED_VARIANTS = (CURRENT_VARIANT, CANDIDATE_VARIANT)
+
 
 class FraudDetectionService:
     def __init__(self) -> None:
@@ -49,14 +57,71 @@ class FraudDetectionService:
         self._processed_tx_ids: set = set()
         self._prediction_count: int = 0
         self._save_interval: int = 100
+        # Campos de la variante seleccionada. El candidato se carga de forma
+        # explicita; nunca se usa como sustituto silencioso del release actual.
+        self._active_variant: str = CURRENT_VARIANT
+        self._candidate = None
+        self._feature_contract: Dict[str, Any] = {}
+        self._policy_info: Dict[str, Any] = {}
+        self._artifact_state: Dict[str, Any] = {"status": "not_loaded", "files": {}}
 
     @classmethod
-    def load(cls, version: Optional[str] = None, artifacts_dir: Optional[str] = None) -> "FraudDetectionService":
+    def load(
+        cls,
+        version: Optional[str] = None,
+        artifacts_dir: Optional[str] = None,
+        variant: Optional[str] = None,
+    ) -> "FraudDetectionService":
+        """Carga el release actual o el candidato congelado, segun ``variant``.
+
+        ``variant`` por defecto es ``current``. La seleccion explicita también
+        puede hacerse con ``MODEL_VARIANT=s08@e18``. Un valor desconocido o un
+        hash incorrecto produce una excepcion: no hay degradacion silenciosa a
+        otro modelo.
+        """
         svc = cls()
         svc._config = load_config()
-        import os
         if version is None:
             version = os.getenv("MODEL_VERSION", svc._config.model_version if svc._config else "3.0.0")
+        if variant is None:
+            variant = os.getenv("MODEL_VARIANT", CURRENT_VARIANT)
+        if variant not in SUPPORTED_VARIANTS:
+            raise ValueError(
+                f"Variante de modelo no soportada: {variant!r}. "
+                f"Valores permitidos: {list(SUPPORTED_VARIANTS)}"
+            )
+        svc._active_variant = variant
+        svc._policy_info = {
+            "thresholds_version": json.loads(
+                (ROOT / "configs" / "thresholds.json").read_text(encoding="utf-8")
+            ).get("version"),
+            "weights_source": "configs/risk_fusion.yaml",
+        }
+        if variant == CANDIDATE_VARIANT:
+            return cls._load_candidate(svc, version, artifacts_dir)
+        return cls._load_current(svc, version, artifacts_dir)
+
+    @staticmethod
+    def _file_digest(path: Path) -> str | None:
+        """SHA-256 de un artefacto; ``None`` si el archivo no existe."""
+        if not path.exists() or not path.is_file():
+            return None
+        digest = hashlib.sha256()
+        with path.open("rb") as handle:
+            for chunk in iter(lambda: handle.read(1 << 20), b""):
+                digest.update(chunk)
+        return digest.hexdigest()
+
+    @classmethod
+    def _load_current(
+        cls,
+        svc: "FraudDetectionService",
+        version: Optional[str],
+        artifacts_dir: Optional[str],
+    ) -> "FraudDetectionService":
+        """Ruta de carga del release servido; contrato y politica sin cambios."""
+        svc._active_variant = CURRENT_VARIANT
+        svc._candidate = None
         svc._model_version = version
 
         base = Path(artifacts_dir) if artifacts_dir else ROOT / "artifacts" / version
@@ -139,25 +204,130 @@ class FraudDetectionService:
                 print(f"[Service] WARNING: Explainer init failed: {e}")
 
         svc._is_ready = True
+        svc._feature_contract = {
+            "variant": CURRENT_VARIANT,
+            "artifact_version": version,
+            "base_feature_count": len(MODEL_FEATURES),
+            "base_feature_order": list(MODEL_FEATURES),
+            "meta_input_count": 0,
+            "meta_input_order": [],
+            "policy_active": True,
+            "calibrator_enabled": False,
+        }
+        tracked_files = (
+            "fraud_model.joblib", "anomaly_model.joblib", "behavior_profiles.pkl",
+            "imputer.joblib", "encoder.joblib", "scaler.joblib",
+        )
+        files = {
+            name: {
+                "present": (base / name).exists(),
+                "sha256": cls._file_digest(base / name),
+            }
+            for name in tracked_files
+        }
+        svc._artifact_state = {
+            "status": "loaded_unverified" if fraud_model_path.exists() else "missing",
+            "artifact_version": version,
+            "manifest_sha256": None,
+            "files": files,
+            "load_error": None,
+        }
         print(f"[Service] Ready. Model version: {version}")
         return svc
 
+    @classmethod
+    def _load_candidate(
+        cls,
+        svc: "FraudDetectionService",
+        version: Optional[str],
+        artifacts_dir: Optional[str],
+    ) -> "FraudDetectionService":
+        """Carga el manifiesto congelado de ``s08@e18`` sin activar politica."""
+        from src.inference.candidate_s08 import (
+            CANDIDATE_VARIANT,
+            DEFAULT_CANDIDATE_DIRNAME,
+            VersionedS08Candidate,
+        )
+
+        permitted_versions = {CANDIDATE_VARIANT, DEFAULT_CANDIDATE_DIRNAME, "3.0.0"}
+        if version is not None and version not in permitted_versions:
+            raise ValueError(
+                f"La version {version!r} no corresponde a la seleccion {CANDIDATE_VARIANT!r}. "
+                f"Use {DEFAULT_CANDIDATE_DIRNAME!r}."
+            )
+        base = (
+            Path(artifacts_dir).resolve()
+            if artifacts_dir
+            else ROOT / "artifacts" / DEFAULT_CANDIDATE_DIRNAME
+        )
+        candidate = VersionedS08Candidate.load(base)
+        svc._candidate = candidate
+        svc._active_variant = CANDIDATE_VARIANT
+        svc._model_version = candidate.version
+        manifest = dict(candidate.manifest)
+        declared_files = manifest.get("files") or {}
+        files = {
+            name: {
+                "present": (base / name).exists(),
+                "sha256": cls._file_digest(base / name),
+                "declared_sha256": expected,
+                "matches": cls._file_digest(base / name) == expected,
+            }
+            for name, expected in declared_files.items()
+        }
+        all_match = all(item["matches"] for item in files.values()) if files else False
+        svc._artifact_state = {
+            "status": "verified" if all_match else "hash_mismatch",
+            "artifact_version": candidate.version,
+            "manifest_sha256": cls._file_digest(base / "manifest.json"),
+            "files": files,
+            "load_error": None,
+        }
+        svc._feature_contract = {
+            "variant": CANDIDATE_VARIANT,
+            "artifact_version": candidate.version,
+            "base_feature_count": candidate.base_feature_count,
+            "base_feature_order": list(candidate.base_feature_order),
+            "meta_input_count": candidate.meta_input_count,
+            "meta_input_order": list(candidate.meta_input_order),
+            "policy_active": False,
+            "calibrator_enabled": False,
+        }
+        # La politica operativa se conserva: mismos pesos, bandas y acciones.
+        # El score del meta-modelo se expone como señal tecnica informativa.
+        svc._risk_engine = RiskFusionEngine.from_config(svc._config)
+        svc._is_ready = True
+        print(f"[Service] Candidate {CANDIDATE_VARIANT} loaded from {base}.")
+        print(f"[Service] Ready. Model version: {svc._model_version}")
+        return svc
+
     def predict(self, transaction: TransactionInput) -> PredictionOutput:
+        """Contrato publico: devuelve solo ``PredictionOutput``."""
+        result, _ = self.predict_with_details(transaction)
+        return result
+
+    def predict_with_details(
+        self, transaction: TransactionInput
+    ) -> Tuple[PredictionOutput, Dict[str, Any]]:
+        """Prediccion mas metadatos tecnicos para observabilidad HTTP."""
+        if not self._is_ready:
+            raise RuntimeError("Service not ready. Call FraudDetectionService.load() first.")
+        if self._active_variant == CANDIDATE_VARIANT:
+            return self._predict_candidate(transaction)
+        return self._predict_current(transaction)
+
+    def _predict_current(
+        self, transaction: TransactionInput
+    ) -> Tuple[PredictionOutput, Dict[str, Any]]:
         if not self._is_ready:
             raise RuntimeError("Service not ready. Call FraudDetectionService.load() first.")
 
         # Idempotency: if already processed, skip profile update
         is_replay = transaction.transaction_id in self._processed_tx_ids
 
-        logger.info(
-            "prediction_started",
-            extra={
-                "transaction_id": transaction.transaction_id,
-                "user_id": transaction.user_id,
-                "amount": transaction.amount,
-                "is_replay": is_replay,
-            },
-        )
+        # Sin datos de la transaccion: request_id, duracion y estado se registran
+        # en el middleware HTTP (``app.py``), que es el unico punto con el contexto.
+        logger.info("prediction_started", extra={"is_replay": is_replay})
 
         ts = pd.to_datetime(transaction.timestamp, utc=True)
 
@@ -364,12 +534,6 @@ class FraudDetectionService:
         logger.info(
             "prediction_completed",
             extra={
-                "transaction_id": transaction.transaction_id,
-                "fraud_probability": round(fraud_probability, 4),
-                "anomaly_score": round(anomaly_score, 4),
-                "anomaly_alert": anomaly_alert,
-                "behavioral_deviation": round(behavioral_deviation, 4),
-                "risk_score": round(risk_score, 4),
                 "risk_level": risk_level,
                 "model_version": self._model_version,
                 "is_cold_start": is_cold_start,
@@ -377,7 +541,104 @@ class FraudDetectionService:
             },
         )
 
-        return result
+        details: Dict[str, Any] = {
+            "variant": CURRENT_VARIANT,
+            "model_version": self._model_version,
+            "feature_contract": dict(self._feature_contract),
+            "policy_version": self._policy_info.get("thresholds_version"),
+            "calibrator_enabled": False,
+            "fraud_probability": fraud_probability,
+            "anomaly_score": anomaly_score,
+            "behavioral_deviation": behavioral_deviation,
+            "is_cold_start": is_cold_start,
+            "meta_score": None,
+            "meta_input_order": [],
+        }
+        return result, details
+
+    def _predict_candidate(
+        self, transaction: TransactionInput
+    ) -> Tuple[PredictionOutput, Dict[str, Any]]:
+        """Flujo 19 features -> base -> IF -> meta -> respuesta HTTP.
+
+        El score del meta-modelo es informativo: no entra en ``RiskFusionEngine``
+        y no modifica bandas, umbrales ni acciones. No se actualizan perfiles
+        ni se escribe en los artefactos del release actual.
+        """
+        if self._candidate is None:
+            raise RuntimeError("Candidato s08@e18 no cargado; rechazando la peticion.")
+
+        scored = self._candidate.score(transaction)
+        fraud_probability = float(scored["fraud_probability"])
+        anomaly_score = float(scored["anomaly_score"])
+        behavioral_deviation = float(scored["behavioral_deviation"])
+        is_cold_start = bool(scored["is_cold_start"])
+        meta_score = float(scored["meta_score"])
+
+        # Politica servida sin cambios: mismos pesos, bandas y umbrales.
+        risk_result = self._risk_engine.evaluate(
+            fraud_probability=fraud_probability,
+            anomaly_score=anomaly_score,
+            behavioral_deviation=behavioral_deviation,
+            is_cold_start=is_cold_start,
+        )
+        risk_score = risk_result["risk_score"]
+        risk_level = risk_result["risk_level"]
+        anomaly_alert = risk_result["anomaly_alert"]
+
+        explanations = [
+            "Candidate s08@e18 score computed; served policy and actions unchanged."
+        ]
+
+        result = PredictionOutput(
+            transaction_id=transaction.transaction_id,
+            fraud_probability=round(fraud_probability, 4),
+            anomaly_score=round(anomaly_score, 4),
+            anomaly_alert=anomaly_alert,
+            behavioral_deviation=round(behavioral_deviation, 4),
+            risk_score=risk_score,
+            risk_level=risk_level,
+            explanations=explanations,
+            model_version=self._model_version,
+            is_cold_start=is_cold_start,
+        )
+
+        # Solo se registra el id para idempotencia; no se escriben perfiles.
+        self._processed_tx_ids.add(transaction.transaction_id)
+        self._prediction_count += 1
+
+        # Observabilidad sin datos personales: ni user_id, ni amount, ni id.
+        logger.info(
+            "candidate_prediction_completed",
+            extra={
+                "variant": CANDIDATE_VARIANT,
+                "artifact_version": self._model_version,
+                "base_feature_count": len(scored["base_feature_order"]),
+                "meta_input_count": len(scored["meta_input_order"]),
+                "policy_active": True,
+                "policy_version": self._policy_info.get("thresholds_version"),
+                "calibrator_enabled": False,
+                "risk_score": risk_score,
+                "risk_level": risk_level,
+                "is_cold_start": is_cold_start,
+            },
+        )
+
+        details: Dict[str, Any] = {
+            "variant": CANDIDATE_VARIANT,
+            "model_version": self._model_version,
+            "feature_contract": dict(self._feature_contract),
+            "policy_version": self._policy_info.get("thresholds_version"),
+            "calibrator_enabled": False,
+            "fraud_probability": fraud_probability,
+            "anomaly_score": anomaly_score,
+            "behavioral_deviation": behavioral_deviation,
+            "is_cold_start": is_cold_start,
+            "base_feature_order": list(scored["base_feature_order"]),
+            "meta_input_order": list(scored["meta_input_order"]),
+            "meta_score": meta_score,
+        }
+        return result, details
 
     def _generate_fallback_explanations(self, transaction, behavioral, velocity, risk_level, is_cold_start=False):
         explanations = []
@@ -426,6 +687,30 @@ class FraudDetectionService:
         except Exception as e:
             print(f"[Service] WARNING: Failed to rebuild profiles from CSV: {e}")
 
+    def switch_to_current(self) -> "FraudDetectionService":
+        """Reversión explícita al release servido, sin activar el candidato.
+
+        Si la recarga falla, el objeto queda marcado como no listo: no se
+        conserva el candidato como fallback silencioso.
+        """
+        try:
+            version = (
+                self._config.model_version
+                if self._config is not None
+                else "3.0.0"
+            )
+            type(self)._load_current(self, version=version, artifacts_dir=None)
+        except Exception:
+            self._is_ready = False
+            self._artifact_state = {
+                "status": "load_error",
+                "artifact_version": self._model_version,
+                "files": {},
+                "load_error": "rollback_to_current_failed",
+            }
+            raise
+        return self
+
     @property
     def is_ready(self) -> bool:
         return self._is_ready
@@ -433,3 +718,19 @@ class FraudDetectionService:
     @property
     def model_version(self) -> str:
         return self._model_version
+
+    @property
+    def active_variant(self) -> str:
+        return self._active_variant
+
+    @property
+    def feature_contract(self) -> Dict[str, Any]:
+        return dict(self._feature_contract)
+
+    @property
+    def policy_info(self) -> Dict[str, Any]:
+        return dict(self._policy_info)
+
+    @property
+    def artifact_state(self) -> Dict[str, Any]:
+        return dict(self._artifact_state)

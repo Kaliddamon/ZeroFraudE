@@ -191,3 +191,67 @@ Directorio `fraud_detection_ml/experiments/` con:
 - `architecture_comparison_val.csv`, `ablation_val.csv` — comparaciones de arquitectura
 
 Estos archivos son evidencia de las métricas reportadas en los informes `INFORME_*`.
+
+---
+
+## 14. Reconstrucción versionada del candidato `s08@e18`
+
+Esta sección describe la ruta técnica del candidato congelado. No habilita piloto,
+no autoriza tráfico real y no cambia la política servida v3.1.1.
+
+### 14.1 Requisito exacto
+
+- Python `3.14.3`.
+- Lockfile versionado: `fraud_detection_ml/requirements.s08-e18.lock.txt`.
+- Manifiesto de serving versionado:
+  `evidence/produccion/reproducibilidad/manifiesto_servicio_s08_e18.json`.
+  Fija las huellas del código de carga, de los artefactos, de las configuraciones
+  de umbrales/fusión y del propio lockfile.
+- Artefactos congelados: `fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/`,
+  con `manifest.json` `27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8`.
+  El manifiesto declara `production_policy_active=false` y `calibrator.enabled=false`.
+
+`requirements.txt` mantiene sus rangos `>=` para uso general; **no** debe
+utilizarse cuando se requiera reproducir la versión exacta de `s08@e18`, porque
+el cargador valida coincidencia estricta con las versiones del manifiesto.
+
+### 14.2 Comando de verificación automatizada
+
+Desde la raíz del repositorio:
+
+```bash
+py -3.14 fraud_detection_ml/scripts/verificar_instalacion_limpia.py
+```
+
+El verificador:
+
+1. clona `HEAD` en un directorio temporal aislado;
+2. crea un entorno virtual con el intérprete indicado e instala solo el lockfile;
+3. comprueba los hashes de los artefactos y del manifiesto de serving;
+4. comprueba que los archivos necesarios están en `HEAD` y que no se usan
+   `venv`, `__pycache__`, copias de respaldo ni rutas absolutas;
+5. arranca `uvicorn src.inference.app:app` con
+   `MODEL_VARIANT=s08@e18` y `MODEL_VERSION=s08_e18_lab_0.1.0`;
+6. envía tres solicitudes sintéticas dirigidas a `/predict`;
+7. valida `/health`, `/ready`, `/model-info`, la versión servida y las
+   cabeceras de identidad; y
+8. reinicia el proceso y repite la validación, comparando la señal determinista.
+
+Los comandos y salidas se escriben en
+`evidence/produccion/reproducibilidad/` con un sufijo de fecha y hora, sin
+sobrescribir ejecuciones anteriores. No se entrenan modelos, no se recalibra,
+no se leen etiquetas, no se usan datos reales y no se ejecuta carga sostenida.
+
+### 14.3 Arranque manual equivalente
+
+Desde `fraud_detection_ml/`, con el entorno aislado activado:
+
+```bash
+set MODEL_VARIANT=s08@e18
+set MODEL_VERSION=s08_e18_lab_0.1.0
+python -m uvicorn src.inference.app:app --host 127.0.0.1 --port 8000
+```
+
+Sin `MODEL_VARIANT`, el servicio mantiene `current` como valor por omisión.
+Una variante desconocida o un hash modificado produce fallo visible y
+`/predict` responde `503`; no existe sustitución silenciosa de modelo.
