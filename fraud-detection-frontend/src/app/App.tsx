@@ -1,10 +1,11 @@
 import React, { useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, useNavigate } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 
 import { AuthLayout } from '@/layouts/AuthLayout';
 import { MainLayout } from '@/layouts/MainLayout';
 import { LoginPage } from '@/pages/LoginPage';
+import { PasswordChangePage } from '@/pages/PasswordChangePage';
 import { DashboardPage } from '@/pages/DashboardPage';
 import TransactionExplorer from '@/pages/TransactionExplorer';
 import AlertCenter from '@/pages/AlertCenter';
@@ -20,6 +21,20 @@ const queryClient = new QueryClient({
   },
 });
 
+function PasswordChangeNavigation() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const handleRequiredPasswordChange = () => {
+      navigate('/change-password', { replace: true });
+    };
+    window.addEventListener('zfe:password-change-required', handleRequiredPasswordChange);
+    return () => window.removeEventListener('zfe:password-change-required', handleRequiredPasswordChange);
+  }, [navigate]);
+
+  return null;
+}
+
 export function App() {
   useEffect(() => {
     // Warmup silencioso para despertar el backend si está en suspensión
@@ -32,10 +47,12 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <BrowserRouter>
         <ServerConnectingToast />
+        <PasswordChangeNavigation />
         <Routes>
           {/* Public Routes */}
           <Route element={<AuthLayout />}>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/change-password" element={<PasswordChangePage />} />
           </Route>
 
           {/* Protected Routes */}

@@ -27,7 +27,7 @@ export function LoginPage() {
     try {
       const { data } = await apiClient.post<AuthResponse>('/auth/login', payload);
       localStorage.setItem('zfe_token', data.token);
-      navigate('/dashboard', { replace: true });
+      navigate(data.mustChangePassword ? '/change-password' : '/dashboard', { replace: true });
     } catch (err: any) {
       setError(err.message || 'Credenciales inválidas. Intente nuevamente.');
     } finally {

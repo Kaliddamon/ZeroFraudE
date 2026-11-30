@@ -89,9 +89,24 @@ apiClient.interceptors.response.use(
     const status = error.response?.status ?? 0;
     const data   = error.response?.data;
 
-    // Session expired or forbidden — token invalid/expired (backend may return 401 or 403)
+    if (status === 403 && data?.error === 'PASSWORD_CHANGE_REQUIRED') {
+      if (window.location.pathname !== '/change-password') {
+        window.dispatchEvent(new CustomEvent('zfe:password-change-required'));
+      }
+      return Promise.reject(new AppError(
+        'PASSWORD_CHANGE_REQUIRED',
+        data.message ?? 'Debes cambiar tu contraseña antes de continuar.',
+        status,
+        data.details
+      ));
+    }
+
+    // Keep the session on 403: it means the authenticated user lacks permission.
+    // Expired or invalid authentication is reported as 401.
     const isAuthEndpoint = error.config?.url?.includes('/auth/login');
-    if ((status === 401 || status === 403) && !isAuthEndpoint) {
+    const isPasswordChangeEndpoint = error.config?.url?.includes('/auth/password');
+    const invalidCurrentPassword = isPasswordChangeEndpoint && data?.error === 'INVALID_CREDENTIALS';
+    if (status === 401 && !isAuthEndpoint && !invalidCurrentPassword) {
       localStorage.removeItem('zfe_token');
       window.location.href = '/login';
       return Promise.reject(new AppError('SESSION_EXPIRED', 'Sesión expirada. Inicia sesión nuevamente.', status));

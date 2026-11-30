@@ -1,11 +1,12 @@
 import React from 'react';
-import { Outlet, Navigate } from 'react-router-dom';
+import { Outlet, Navigate, useLocation } from 'react-router-dom';
 
 export function AuthLayout() {
+  const location = useLocation();
   const token = localStorage.getItem('zfe_token');
   
   // If already logged in, redirect to dashboard
-  if (token) {
+  if (token && location.pathname !== '/change-password') {
     return <Navigate to="/dashboard" replace />;
   }
 

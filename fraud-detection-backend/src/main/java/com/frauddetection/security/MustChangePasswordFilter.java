@@ -12,6 +12,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.time.Instant;
 import java.util.Set;
 
@@ -26,7 +27,7 @@ public class MustChangePasswordFilter extends OncePerRequestFilter {
             "/api/v1/auth/password"
     );
 
-    private final ObjectMapper objectMapper = new ObjectMapper();
+    private final ObjectMapper objectMapper = new ObjectMapper().findAndRegisterModules();
 
     @Override
     protected void doFilterInternal(HttpServletRequest request,
@@ -61,6 +62,16 @@ public class MustChangePasswordFilter extends OncePerRequestFilter {
             return;
         }
 
-        throw new org.springframework.security.access.AccessDeniedException("PASSWORD_CHANGE_REQUIRED");
+        response.setStatus(HttpServletResponse.SC_FORBIDDEN);
+        response.setCharacterEncoding(StandardCharsets.UTF_8.name());
+        response.setContentType(MediaType.APPLICATION_JSON_VALUE);
+        ErrorResponse body = ErrorResponse.builder()
+                .timestamp(Instant.now())
+                .status(HttpServletResponse.SC_FORBIDDEN)
+                .error("PASSWORD_CHANGE_REQUIRED")
+                .message("You must change your password before accessing this resource.")
+                .path(path)
+                .build();
+        objectMapper.writeValue(response.getWriter(), body);
     }
 }

@@ -19,4 +19,5 @@ public class AuthResponse {
     private long expiresIn;
     private String userId;
     private String role;
+    private boolean mustChangePassword;
 }

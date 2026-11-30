@@ -12,6 +12,7 @@ export interface AuthResponse {
   expiresIn: number;
   userId: string;
   role: UserRole;
+  mustChangePassword?: boolean;
 }
 
 export interface LoginRequest {

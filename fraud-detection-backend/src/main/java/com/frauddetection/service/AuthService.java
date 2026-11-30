@@ -67,6 +67,7 @@ public class AuthService {
                 .expiresIn(expiresInSeconds)
                 .userId(user.getId().toString())
                 .role(user.getRole().name())
+                .mustChangePassword(Boolean.TRUE.equals(user.getMustChangePassword()))
                 .build();
     }
 
@@ -127,6 +128,7 @@ public class AuthService {
                 .expiresIn(expiresInSeconds)
                 .userId(updatedUser.getId().toString())
                 .role(updatedUser.getRole().name())
+                .mustChangePassword(false)
                 .build();
     }
 }

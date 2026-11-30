@@ -44,7 +44,7 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         MustChangePasswordFilter mustChangeFilter = new MustChangePasswordFilter();
 
-        ObjectMapper objectMapper = new ObjectMapper();
+        ObjectMapper objectMapper = new ObjectMapper().findAndRegisterModules();
 
         http
                 .cors(cors -> cors.configurationSource(corsConfigurationSource()))
@@ -56,8 +56,8 @@ public class SecurityConfig {
                     ErrorResponse body = ErrorResponse.builder()
                             .timestamp(java.time.Instant.now())
                             .status(403)
-                            .error("PASSWORD_CHANGE_REQUIRED")
-                            .message("You must change your password before accessing this resource.")
+                            .error("FORBIDDEN")
+                            .message("You do not have permission to perform this action.")
                             .path(request.getRequestURI())
                             .build();
                     response.getWriter().write(objectMapper.writeValueAsString(body));
