@@ -20,6 +20,7 @@ COPY --chown=user:user requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
 
 # Copiar código fuente y artefactos del modelo para inferencia
+COPY --chown=user:user train.py .
 COPY --chown=user:user src/ src/
 COPY --chown=user:user configs/ configs/
 COPY --chown=user:user artifacts/ artifacts/
