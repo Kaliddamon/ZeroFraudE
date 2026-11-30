@@ -55,7 +55,7 @@ class TransactionServiceTest {
         alertService = new com.frauddetection.service.AlertService(alertRepository, userRepository);
 
         service = new TransactionService(
-                transactionRepository, fraudAnalysisRepository, mlInferencePort, alertService);
+                transactionRepository, fraudAnalysisRepository, userRepository, mlInferencePort, alertService);
     }
 
     @Test
@@ -105,7 +105,7 @@ class TransactionServiceTest {
         UUID analyzerUserId = UUID.randomUUID();
 
         // Cuando: se crea y analiza la transacción
-        TransactionCreateResponse response = service.createAndAnalyze(request, analyzerUserId);
+        TransactionCreateResponse response = service.createAndAnalyze(request, analyzerUserId, null, null);
 
         // Entonces: respuesta indica ANALYZED con análisis y alerta generada
         assertThat(response.getTransactionId()).isNotNull();
@@ -117,7 +117,7 @@ class TransactionServiceTest {
         assertThat(response.getAnalysis().getExplanations()).hasSize(2);
 
         // Y: se guardaron transacción y análisis
-        verify(transactionRepository).save(any(Transaction.class));
+        verify(transactionRepository, org.mockito.Mockito.atLeast(1)).save(any(Transaction.class));
         verify(fraudAnalysisRepository).save(any(FraudAnalysis.class));
 
         // Y: se generó alerta (riesgo CRITICAL)
@@ -159,7 +159,7 @@ class TransactionServiceTest {
         UUID analyzerUserId = UUID.randomUUID();
 
         // Cuando: ML service falla
-        TransactionCreateResponse response = service.createAndAnalyze(request, analyzerUserId);
+        TransactionCreateResponse response = service.createAndAnalyze(request, analyzerUserId, null, null);
 
         // Entonces: respuesta PENDING_ANALYSIS, sin análisis ni alerta
         assertThat(response.getTransactionId()).isNotNull();
@@ -168,7 +168,7 @@ class TransactionServiceTest {
         assertThat(response.getAnalysis()).isNull();
 
         // Y: se guardó la transacción pero no el análisis
-        verify(transactionRepository).save(any(Transaction.class));
+        verify(transactionRepository, org.mockito.Mockito.atLeast(1)).save(any(Transaction.class));
         verify(fraudAnalysisRepository, never()).save(any(FraudAnalysis.class));
         verify(alertRepository, never()).save(any(com.frauddetection.domain.Alert.class));
     }
@@ -214,7 +214,7 @@ class TransactionServiceTest {
                 .build();
 
         // Cuando: transacción de bajo riesgo
-        TransactionCreateResponse response = service.createAndAnalyze(request, UUID.randomUUID());
+        TransactionCreateResponse response = service.createAndAnalyze(request, UUID.randomUUID(), null, null);
 
         // Entonces: no se genera alerta
         assertThat(response.isAlertGenerated()).isFalse();
@@ -262,7 +262,7 @@ class TransactionServiceTest {
                 .build();
 
         // Cuando: transacción de alto riesgo
-        TransactionCreateResponse response = service.createAndAnalyze(request, UUID.randomUUID());
+        TransactionCreateResponse response = service.createAndAnalyze(request, UUID.randomUUID(), null, null);
 
         // Entonces: se genera alerta
         assertThat(response.isAlertGenerated()).isTrue();
@@ -311,7 +311,7 @@ class TransactionServiceTest {
                 .build();
 
         // Cuando: se crea transacción
-        service.createAndAnalyze(request, UUID.randomUUID());
+        service.createAndAnalyze(request, UUID.randomUUID(), null, null);
 
         // Entonces: se envía al ML con los datos correctos
         ArgumentCaptor<MLInferenceRequest> requestCaptor = ArgumentCaptor.forClass(MLInferenceRequest.class);

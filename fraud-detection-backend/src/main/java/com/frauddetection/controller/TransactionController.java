@@ -10,6 +10,7 @@ import com.frauddetection.service.TransactionService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -38,14 +39,20 @@ public class TransactionController {
     @Operation(summary = "Register a new transaction and execute synchronous fraud analysis")
     public ResponseEntity<TransactionCreateResponse> create(
             @Valid @RequestBody CreateTransactionRequest request,
-            Authentication authentication) {
+            Authentication authentication,
+            @RequestHeader(value = "Idempotency-Key", required = false) String idempotencyKey,
+            HttpServletRequest httpRequest) {
 
         UUID userId = (UUID) authentication.getPrincipal();
-        TransactionCreateResponse response = transactionService.createAndAnalyze(request, userId);
+        TransactionCreateResponse response = transactionService.createAndAnalyze(request, userId, idempotencyKey, httpRequest);
 
         HttpStatus status = "ANALYZED".equals(response.getStatus())
                 ? HttpStatus.CREATED
                 : HttpStatus.ACCEPTED;
+
+        if (Boolean.TRUE.equals(httpRequest.getAttribute("idempotentReplay"))) {
+            status = HttpStatus.OK;
+        }
 
         return ResponseEntity.status(status).body(response);
     }
@@ -84,7 +91,7 @@ public class TransactionController {
         RiskLevel riskLevelEnum = riskLevel != null ? RiskLevel.valueOf(riskLevel.toUpperCase()) : null;
 
         return ResponseEntity.ok(transactionService.findWithFilters(
-                externalUserId, country, from, to, minAmount, maxAmount, riskLevelEnum, pageable));
+                externalUserId, country, from, to, minAmount, maxAmount, riskLevelEnum, false, pageable));
     }
 
     @GetMapping("/{id}")

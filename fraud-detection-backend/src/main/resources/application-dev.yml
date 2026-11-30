@@ -13,12 +13,21 @@ spring:
     show-sql: true
 
   flyway:
-    repair-on-migrate: true
+    repair-on-migrate: ${FLYWAY_REPAIR_ON_MIGRATE:false}
 
 logging:
   level:
     com.frauddetection: DEBUG
     org.springframework.security: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss.SSS} %-5level [%thread] %logger{36} - [%X{requestId}] %msg%n"
+
+ml:
+  service:
+    token: ${ML_SERVICE_TOKEN:}
+    timeout:
+      connect: ${ML_SERVICE_TIMEOUT_CONNECT:2000}
+      read: ${ML_SERVICE_TIMEOUT_READ:5000}
 
 jwt:
   secret: ${JWT_SECRET:ThisIsADevelopmentSecretKeyThatMustBeAtLeast32Characters}

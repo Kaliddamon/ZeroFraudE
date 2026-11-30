@@ -1,0 +1,61 @@
+# ============================================================
+# ZeroFraudE — Experiment Lab baseline
+# experiments/lab_configs/baseline.yaml
+#
+# Reproduces the production feature set and model hyperparameters.
+# This is the reference every experiment must beat on val-confirm.
+# It never touches artifacts/3.0.0: results go to experiments/lab_runs/.
+# ============================================================
+
+name: baseline-production-mirror
+description: >
+  Production-mirror baseline: MODEL_FEATURES, LightGBM params from
+  configs/pipeline.yaml, cost-based threshold selection.
+seed: 42
+tags: [baseline, production-mirror]
+allow_test: false
+
+data:
+  source: data/raw/synthetic_transactions.csv
+  target_col: is_fraud
+  timestamp_col: timestamp
+  max_rows: null
+  train_end_date: null   # production quantile 0.70
+  val_end_date: null     # production quantile 0.85
+
+split:
+  val_select_fraction: 0.60
+  es_fraction: 0.15
+  es_mode: train_tail
+
+features:
+  feature_set: production
+  include: null
+  exclude: []
+  extras: []
+  use_scaler: false
+
+model:
+  kind: lightgbm
+  params:
+    n_estimators: 500
+    learning_rate: 0.05
+    num_leaves: 24
+    min_child_samples: 30
+    colsample_bytree: 0.8
+    early_stopping_rounds: 50
+    scale_pos_weight_mode: sqrt
+    subsample: 0.8
+    subsample_freq: 1
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    max_depth: 6
+
+evaluation:
+  cost_fp: 5.0
+  cost_fn: 150.0
+  primary_threshold: 0.50
+  k_values: [100, 250, 500]
+  selection_metric: cost
+  precision_targets: [0.90, 0.95]
+  recall_targets: [0.70, 0.75, 0.80]

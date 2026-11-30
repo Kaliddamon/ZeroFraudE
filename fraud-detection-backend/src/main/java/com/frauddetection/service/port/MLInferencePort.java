@@ -1,6 +1,8 @@
 package com.frauddetection.service.port;
 
 import com.frauddetection.exception.MLServiceException;
+import com.frauddetection.ml.dto.MLBatchAnalyzeRequest;
+import com.frauddetection.ml.dto.MLBatchAnalyzeResponse;
 import com.frauddetection.ml.dto.MLInferenceRequest;
 import com.frauddetection.ml.dto.MLPredictionResult;
 
@@ -20,4 +22,6 @@ public interface MLInferencePort {
      * @throws MLServiceException if the ML Service is unavailable or returns an error.
      */
     MLPredictionResult predict(MLInferenceRequest request) throws MLServiceException;
+
+    MLBatchAnalyzeResponse predictBatch(MLBatchAnalyzeRequest request) throws MLServiceException;
 }

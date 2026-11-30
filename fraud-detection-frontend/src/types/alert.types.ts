@@ -16,6 +16,7 @@ export interface Alert {
   notes?: string;
   createdAt: string;
   riskScore: number;
+  riskLevel?: RiskLevel;
   reviewedAt?: string;
   reviewedBy?: string;
 }
@@ -70,8 +71,11 @@ export interface DashboardStatistics {
   };
   totalTransactions: number;
   analyzedTransactions: number;
-  fraudDetected: number;
-  fraudRate: number;
+  alertedTransactions?: number;
+  fraudConfirmed?: number;
+  fraudRate: number | null;
+  fraudRateByReviewDate?: number | null;
+  alertRate?: number | null;
   averageRiskScore: number;
   riskDistribution: Record<RiskLevel, number>;
   openAlerts: number;
@@ -81,8 +85,12 @@ export interface DashboardStatistics {
     medium: number;
     low: number;
   }>;
-  amountAtRisk?: number;
+  amountsByCurrency?: Record<string, number>;
+  confirmedFraudAmountsByCurrency?: Record<string, number>;
+  analysisCoverage?: number | null;
+  fraudDetected?: number;
   protectedCapital?: number;
+  amountAtRisk?: number;
 }
 
 // ── User Behavior ─────────────────────────────────────────────────────────────

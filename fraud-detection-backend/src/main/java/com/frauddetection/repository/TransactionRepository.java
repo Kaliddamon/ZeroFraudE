@@ -12,7 +12,10 @@ import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+
+import com.frauddetection.domain.enums.AlertDecision;
 
 @Repository
 public interface TransactionRepository extends JpaRepository<Transaction, UUID> {
@@ -62,20 +65,66 @@ public interface TransactionRepository extends JpaRepository<Transaction, UUID> 
 
 
     /**
-     * Count transactions within a time period (for dashboard statistics).
-     */
-    long countByTimestampBetween(Instant from, Instant to);
-
-    /**
-     * Sum transaction amounts for transactions with HIGH or CRITICAL risk within a time period.
+     * Count LIVE transactions within a time period (for dashboard statistics).
+     * Filters out DEMO/SYNTHETIC data to avoid mixing operational with demo data.
      */
     @Query("""
-            SELECT COALESCE(SUM(t.amount), 0) FROM Transaction t
-            JOIN t.fraudAnalysis fa
-            WHERE fa.riskLevel IN (com.frauddetection.domain.enums.RiskLevel.HIGH, com.frauddetection.domain.enums.RiskLevel.CRITICAL)
-              AND fa.analyzedAt BETWEEN :from AND :to
+            SELECT COUNT(t) FROM Transaction t
+            WHERE t.dataProvenance = 'LIVE'
+              AND t.timestamp BETWEEN :from AND :to
             """)
-    BigDecimal sumAmountAtRiskBetween(@Param("from") Instant from, @Param("to") Instant to);
+    long countByTimestampBetween(@Param("from") Instant from, @Param("to") Instant to);
+
+    /**
+     * Count analyzed LIVE transactions within a time period (by transaction timestamp).
+     */
+    @Query("""
+            SELECT COUNT(DISTINCT t) FROM Transaction t
+            JOIN t.fraudAnalysis fa
+            WHERE t.dataProvenance = 'LIVE'
+              AND t.analysisStatus = 'ANALYZED'
+              AND t.timestamp BETWEEN :from AND :to
+            """)
+    long countAnalyzedTransactionsBetween(@Param("from") Instant from, @Param("to") Instant to);
+
+    /**
+     * Count distinct LIVE transactions with at least one alert within a time period (by transaction timestamp).
+     */
+    @Query("""
+            SELECT COUNT(DISTINCT t) FROM Transaction t
+            WHERE t.dataProvenance = 'LIVE'
+              AND t.timestamp BETWEEN :from AND :to
+              AND EXISTS (SELECT 1 FROM Alert a WHERE a.fraudAnalysis.transaction.id = t.id)
+            """)
+    long countAlertedTransactionsBetween(@Param("from") Instant from, @Param("to") Instant to);
+
+    /**
+     * Sum amounts of distinct LIVE alerted transactions grouped by currency within a time period.
+     */
+    @Query("""
+            SELECT t.currency, COALESCE(SUM(DISTINCT t.amount), 0) FROM Transaction t
+            WHERE t.dataProvenance = 'LIVE'
+              AND t.timestamp BETWEEN :from AND :to
+              AND EXISTS (SELECT 1 FROM Alert a WHERE a.fraudAnalysis.transaction.id = t.id)
+            GROUP BY t.currency
+            """)
+    Map<String, BigDecimal> sumAlertedAmountByCurrencyBetween(@Param("from") Instant from, @Param("to") Instant to);
+
+    /**
+     * Sum amounts of distinct LIVE transactions with FRAUD_CONFIRMED alert grouped by currency within a time period.
+     */
+    @Query("""
+            SELECT t.currency, COALESCE(SUM(DISTINCT t.amount), 0) FROM Transaction t
+            WHERE t.dataProvenance = 'LIVE'
+              AND t.timestamp BETWEEN :from AND :to
+              AND EXISTS (
+                  SELECT 1 FROM Alert a
+                  WHERE a.fraudAnalysis.transaction.id = t.id
+                    AND a.decision = com.frauddetection.domain.enums.AlertDecision.FRAUD_CONFIRMED
+              )
+            GROUP BY t.currency
+            """)
+    Map<String, BigDecimal> sumConfirmedFraudAmountByCurrencyBetween(@Param("from") Instant from, @Param("to") Instant to);
 
     /**
      * Find distinct countries used by an external user.
@@ -115,6 +164,23 @@ public interface TransactionRepository extends JpaRepository<Transaction, UUID> 
      * Check if a user has any transactions.
      */
     boolean existsByExternalUserId(String externalUserId);
+
+    /**
+     * Find a transaction by idempotency key and creator (for replay).
+     */
+    java.util.Optional<Transaction> findByIdempotencyKeyAndCreatedByUserId(String idempotencyKey, UUID createdByUserId);
+
+    /**
+     * Find transactions with PENDING status and expired lease (for reaper).
+     */
+    @Query("SELECT t FROM Transaction t WHERE t.analysisStatus = 'PENDING' AND t.processingLeaseExpiresAt < :now")
+    List<Transaction> findPendingWithExpiredLease(@Param("now") Instant now);
+
+    /**
+     * Find transactions with PROCESSING status and expired lease (for reaper).
+     */
+    @Query("SELECT t FROM Transaction t WHERE t.analysisStatus = 'PROCESSING' AND t.processingLeaseExpiresAt < :now")
+    List<Transaction> findProcessingWithExpiredLease(@Param("now") Instant now);
 
     /**
      * Find the most recent transaction timestamp for a user.

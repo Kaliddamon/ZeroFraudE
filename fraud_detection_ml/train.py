@@ -41,6 +41,7 @@ sys.path.insert(0, str(ROOT))
 from src.config import load_config, ARTIFACTS_DIR, EXPERIMENTS_DIR, CONFIGS_DIR
 from src.preprocessing.imputer import FraudImputerTransformer
 from src.preprocessing.encoder import FraudEncoderTransformer
+from src.preprocessing.scaler import FraudScalerTransformer
 from src.behavioral.profiler import BehavioralProfiler
 from src.features.feature_pipeline import MODEL_FEATURES, build_feature_matrix_batch
 from src.features.transaction_features import add_transaction_features
@@ -165,6 +166,15 @@ def main():
     X_test = encoder.transform(X_test)
     joblib.dump(encoder, artifacts_dir / "encoder.joblib", compress=3)
     print(f"  Encoder fitted on training set and saved.")
+
+    # Scaling (fit on training set only)
+    print("\\n[10/16] Scaling features...")
+    scaler = FraudScalerTransformer()
+    X_train = scaler.fit_transform(X_train)
+    X_val = scaler.transform(X_val)
+    X_test = scaler.transform(X_test)
+    joblib.dump(scaler, artifacts_dir / "scaler.joblib", compress=3)
+    print(f"  Scaler fitted on training set and saved.")
 
     # ── 11. Feature matrix (selección de columnas del modelo) ─────────────
     print("\n[10/11] Building feature matrix...")
@@ -310,7 +320,71 @@ def main():
 
     # ── Guardar métricas finales del modelo ──────────────────────────────
     with open(artifacts_dir / "metrics.json", "w") as f:
-        json.dump(best_metrics, f, indent=2)
+        json.dump(val_metrics, f, indent=2)
+
+    # Generate manifest
+    import hashlib as _hl
+    import datetime as _dtm
+
+    def _sha256_file(p):
+        h = _hl.sha256()
+        with open(p, "rb") as f:
+            for chunk in iter(lambda: f.read(8192), b""):
+                h.update(chunk)
+        return h.hexdigest()
+
+    _manifest = {
+        "manifest_version": "1.0",
+        "contract_version": "1",
+        "model_version": version,
+        "experiment_id": "exp_002_lgbm_main",
+        "trained_at": _dtm.datetime.now(_dtm.timezone.utc).isoformat(),
+        "git_commit": None,
+        "dataset": {
+            "sha256": None,
+            "rows": len(df),
+            "target_fraud_rate": 0.035,
+            "realized_fraud_rate": float(df["is_fraud"].mean()),
+            "date_range": [str(df["timestamp"].min()), str(df["timestamp"].max())],
+        },
+        "config_sha256": {
+            "pipeline.yaml": _sha256_file(ROOT / "configs" / "pipeline.yaml"),
+            "thresholds.json": _sha256_file(ROOT / "configs" / "thresholds.json"),
+            "risk_fusion.yaml": _sha256_file(ROOT / "configs" / "risk_fusion.yaml"),
+        },
+        "artifacts_sha256": {
+            "fraud_model.joblib": _sha256_file(artifacts_dir / "fraud_model.joblib"),
+            "imputer.joblib": _sha256_file(artifacts_dir / "imputer.joblib"),
+            "encoder.joblib": _sha256_file(artifacts_dir / "encoder.joblib"),
+            "scaler.joblib": _sha256_file(artifacts_dir / "scaler.joblib") if (artifacts_dir / "scaler.joblib").exists() else None,
+            "behavior_profiles.pkl": _sha256_file(artifacts_dir / "behavior_profiles.pkl"),
+            "feature_config.json": _sha256_file(artifacts_dir / "feature_config.json"),
+            "thresholds.json": _sha256_file(artifacts_dir / "thresholds.json"),
+            "metrics.json": _sha256_file(artifacts_dir / "metrics.json"),
+        },
+        "thresholds": {
+            "medium": float(config.thresholds.medium),
+            "high": float(config.thresholds.high),
+            "critical": float(config.thresholds.critical),
+            "anomaly_alert": float(config.thresholds.anomaly_alert_threshold),
+        },
+        "risk_fusion": {"w_fraud": 1.0, "w_anomaly": 0.0, "w_behavioral": 0.0},
+        "features": MODEL_FEATURES,
+        "metrics": {
+            "pr_auc": float(val_metrics["pr_auc"]),
+            "roc_auc": float(val_metrics["roc_auc"]),
+            "f1": float(val_metrics["f1"]),
+            "precision": float(val_metrics["precision"]),
+            "recall": float(val_metrics["recall"]),
+            "fpr": float(val_metrics["false_positive_rate"]),
+            "threshold_used": float(critical),
+        },
+    }
+
+    with open(artifacts_dir / "manifest.json", "w") as f:
+        json.dump(_manifest, f, indent=2)
+    print(f"  Manifest saved to {artifacts_dir / 'manifest.json'}")
+
 
     # ── Resumen final ────────────────────────────────────────────────────
     print("\n" + "=" * 60)
@@ -318,16 +392,16 @@ def main():
     print("=" * 60)
     print(f"  Model version:       {version}")
     print(f"  Artifacts dir:       {artifacts_dir}")
-    print(f"  Optimal threshold:   {best_threshold:.4f}")
-    print(f"  PR-AUC (validation): {best_metrics['pr_auc']:.4f}")
-    print(f"  ROC-AUC (validation):{best_metrics['roc_auc']:.4f}")
-    print(f"  F1 (validation):     {best_metrics['f1']:.4f}")
-    print(f"  Recall (validation): {best_metrics['recall']:.4f}")
-    print(f"  Total cost (val):    ${best_metrics['total_cost']:,.2f}")
+    print(f"  Optimal threshold:   {critical:.4f}")
+    print(f"  PR-AUC (validation): {val_metrics['pr_auc']:.4f}")
+    print(f"  ROC-AUC (validation):{val_metrics['roc_auc']:.4f}")
+    print(f"  F1 (validation):     {val_metrics['f1']:.4f}")
+    print(f"  Recall (validation): {val_metrics['recall']:.4f}")
+    print(f"  Total cost (val):    ${val_metrics['total_cost']:,.2f}")
     print()
     print(f"  Baseline PR-AUC:     {baseline_metrics['pr_auc']:.4f}")
-    print(f"  LightGBM PR-AUC:     {best_metrics['pr_auc']:.4f}")
-    improvement = (best_metrics["pr_auc"] - baseline_metrics["pr_auc"]) / max(baseline_metrics["pr_auc"], 1e-6) * 100
+    print(f"  LightGBM PR-AUC:     {val_metrics['pr_auc']:.4f}")
+    improvement = (val_metrics["pr_auc"] - baseline_metrics["pr_auc"]) / max(baseline_metrics["pr_auc"], 1e-6) * 100
     print(f"  Improvement:         +{improvement:.1f}%")
     print("=" * 60)
 

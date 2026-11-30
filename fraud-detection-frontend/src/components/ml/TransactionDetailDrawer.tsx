@@ -26,8 +26,9 @@ import { AppError } from '@/services/api/apiClient';
 import type { TransactionSummary, TransactionDetail } from '@/types/transaction.types';
 import type { Alert, CreateAlertRequest, AlertDecision } from '@/types/alert.types';
 
-interface TransactionDetailDrawerProps {
-  transaction: TransactionSummary | null;
+export interface TransactionDetailDrawerProps {
+  transaction?: TransactionSummary | null;
+  transactionId?: string | null;
   onClose: () => void;
 }
 
@@ -36,8 +37,10 @@ interface ToastMessage {
   message: string;
 }
 
-export function TransactionDetailDrawer({ transaction, onClose }: TransactionDetailDrawerProps) {
+export function TransactionDetailDrawer({ transaction, transactionId: propTxId, onClose }: TransactionDetailDrawerProps) {
   const queryClient = useQueryClient();
+
+  const transactionId = propTxId ?? transaction?.transactionId ?? null;
 
   // Estados locales para acciones de revisión y feedback
   const [reviewNotes, setReviewNotes] = useState('');
@@ -65,23 +68,23 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
     error: detailError,
     refetch,
   } = useQuery<TransactionDetail, AppError>({
-    queryKey: ['transaction-detail', transaction?.transactionId ?? ''],
+    queryKey: ['transaction-detail', transactionId ?? ''],
     queryFn: async () => {
-      if (!transaction?.transactionId) throw new Error('No transaction ID');
-      return fetchTransactionDetail(transaction.transactionId);
+      if (!transactionId) throw new Error('No transaction ID');
+      return fetchTransactionDetail(transactionId);
     },
-    enabled: !!transaction?.transactionId,
+    enabled: !!transactionId,
   });
 
   // 2. Consulta de alertas asociadas a esta transacción
   const { data: alertsData } = useQuery({
-    queryKey: ['alerts-by-tx', transaction?.transactionId],
+    queryKey: ['alerts-by-tx', transactionId],
     queryFn: () => fetchAlerts({ page: 0, size: 50 }),
-    enabled: !!transaction?.transactionId,
+    enabled: !!transactionId,
   });
 
   const associatedAlert: Alert | undefined = alertsData?.content?.find(
-    (a) => a.transactionId === transaction?.transactionId
+    (a) => a.transactionId === transactionId
   );
 
   // 3. Mutación para marcar alerta como revisada con decisión tipificada
@@ -110,9 +113,11 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
       setReviewDecision(null);
       setDecisionError(false);
       // Invalidar consultas relacionadas
-      queryClient.invalidateQueries({ queryKey: ['alerts-by-tx', transaction?.transactionId] });
+      if (transactionId) {
+        queryClient.invalidateQueries({ queryKey: ['alerts-by-tx', transactionId] });
+        queryClient.invalidateQueries({ queryKey: ['transaction-detail', transactionId] });
+      }
       queryClient.invalidateQueries({ queryKey: ['alerts'] });
-      queryClient.invalidateQueries({ queryKey: ['transaction-detail', transaction?.transactionId] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
     },
     onError: (err: unknown) => {
@@ -127,10 +132,12 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
       return createAlert(data);
     },
     onSuccess: (data) => {
-      showToast('success', `Alerta ${data.alertId} creada exitosamente con severidad ${data.severity}.`);
+      showToast('success', `Alerta manual ${data.alertId} creada exitosamente con severidad ${data.severity}.`);
       setIsManualAlertOpen(false);
       setManualDescription('');
-      queryClient.invalidateQueries({ queryKey: ['alerts-by-tx', transaction?.transactionId] });
+      if (transactionId) {
+        queryClient.invalidateQueries({ queryKey: ['alerts-by-tx', transactionId] });
+      }
       queryClient.invalidateQueries({ queryKey: ['alerts'] });
       queryClient.invalidateQueries({ queryKey: ['dashboard-stats'] });
     },
@@ -140,7 +147,7 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
     },
   });
 
-  if (!transaction) return null;
+  if (!transactionId) return null;
 
   // Manejo de error 404 explícito
   const is404 =
@@ -151,33 +158,35 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
   const explanations = analysis?.explanations ?? [];
 
   // Variables analíticas calculadas con fallback autoritativo
-  const riskScore = analysis?.riskScore ?? transaction.riskScore;
-  const riskLevel = analysis?.riskLevel ?? transaction.riskLevel;
+  const amount = detail?.amount ?? transaction?.amount ?? 0;
+  const externalUserId = detail?.externalUserId ?? transaction?.externalUserId ?? '';
+  const merchantId = detail?.merchantId ?? transaction?.merchantId ?? '—';
+  const country = detail?.country ?? transaction?.country ?? '—';
+  const riskScore = analysis?.riskScore ?? transaction?.riskScore ?? 0;
+  const riskLevel = analysis?.riskLevel ?? transaction?.riskLevel ?? 'LOW';
   const fraudProbability = analysis?.fraudProbability ?? riskScore;
   const anomalyScore = analysis?.anomalyScore ?? 0;
   const behavioralDeviation = analysis?.behavioralDeviation ?? 0;
 
-  // anomaly_alert: si viene explícito del backend/análisis se respeta; si no, umbral >= 0.70
-  const isAnomalyAlertActive =
+  const isAnomalyAlertActive: boolean =
     typeof analysis?.anomalyAlert === 'boolean'
       ? analysis.anomalyAlert
       : anomalyScore >= 0.7;
 
-  // Datos comerciales con fallback seguro
-  const formattedDate = detail?.timestamp
-    ? new Date(detail.timestamp).toLocaleString('es-ES', {
+  const rawDate = detail?.timestamp ?? transaction?.timestamp;
+  const formattedDate = rawDate
+    ? new Date(rawDate).toLocaleString('es-ES', {
         dateStyle: 'medium',
         timeStyle: 'medium',
         timeZone: 'UTC',
       }) + ' UTC'
-    : transaction.timestamp;
+    : 'No disponible';
 
-  const maskedCard = detail?.maskedCard ?? '•••• •••• •••• 4242';
-  const channel = detail?.channel ?? 'Web / E-commerce';
-  const ipAddress = detail?.ipAddress ?? '198.51.100.42 (TLS v1.3)';
+  const maskedCard = detail?.maskedCard ?? 'No disponible';
+  const channel = detail?.channel ?? 'No disponible';
+  const ipAddress = detail?.ipAddress ?? 'No disponible';
   const currency = detail?.currency ?? 'USD';
 
-  // Manejador para acción de revisión con decisión obligatoria
   const handleConfirmReview = () => {
     if (!reviewDecision) {
       setDecisionError(true);
@@ -187,7 +196,7 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
       );
       return;
     }
-    const alertId = associatedAlert?.alertId ?? `ALT-${transaction.transactionId.replace(/\D/g, '') || '001'}`;
+    const alertId = associatedAlert?.alertId ?? `ALT-${transactionId.replace(/\D/g, '') || '001'}`;
     reviewMutation.mutate({
       alertId,
       decision: reviewDecision,
@@ -196,13 +205,13 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
   };
 
   const handleConfirmCreateAlert = () => {
-    if (!transaction) return;
+    if (!transactionId) return;
     if (!manualDescription.trim()) {
       showToast('error', 'La descripción de la alerta no puede estar vacía.');
       return;
     }
     createAlertMutation.mutate({
-      transactionId: transaction.transactionId,
+      transactionId,
       severity: manualSeverity,
       description: manualDescription.trim(),
     });
@@ -215,8 +224,10 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
       aria-modal="true"
       aria-labelledby="drawer-title"
     >
-      <div className="w-full max-w-4xl bg-[#121417] border-l border-[#282E35] h-full flex flex-col shadow-2xl animate-slide-in-right text-[#E1E4E8]">
-        {/* ── Toast de Feedback Contextual ─────────────────────────────────── */}
+      <div
+        className="w-full max-w-4xl bg-[#121417] border-l border-[#282E35] h-full flex flex-col shadow-2xl animate-fade-in text-[#E1E4E8]"
+      >
+        {/* Toast Notificación Local */}
         {toast && (
           <div
             role="status"
@@ -253,9 +264,9 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
             <div>
               <div className="flex items-center gap-2.5">
                 <h2 id="drawer-title" className="font-mono text-base font-bold text-[#F3F4F6]">
-                  {transaction.transactionId}
+                  {transactionId}
                 </h2>
-                <RiskBadge level={transaction.riskLevel} />
+                <RiskBadge level={riskLevel} />
                 {associatedAlert && (
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <span
@@ -323,7 +334,7 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
                 Transacción no encontrada (404)
               </h3>
               <p className="text-xs font-mono text-amber-200/80 max-w-md mx-auto">
-                La transacción con identificador <strong>{transaction.transactionId}</strong> no existe
+                La transacción con identificador <strong>{transactionId}</strong> no existe
                 o fue purgada del repositorio central.
               </p>
               <div className="pt-2">
@@ -375,7 +386,7 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
                   <div className="flex items-center justify-between pb-3 border-b border-[#21252A]">
                     <span className="text-[#808893] uppercase text-[10px]">Monto y Divisa</span>
                     <span className="font-bold text-lg text-[#F3F4F6]">
-                      ${transaction.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}{' '}
+                      ${amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}{' '}
                       <span className="text-xs text-[#808893] font-normal">{currency}</span>
                     </span>
                   </div>
@@ -394,11 +405,11 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
                       <User className="w-3.5 h-3.5 text-[#8A929B]" /> Cliente
                     </span>
                     <a
-                      href={`/profile/${transaction.externalUserId}`}
+                      href={`/profile/${externalUserId}`}
                       className="text-cyan-400 hover:text-cyan-300 flex items-center gap-1 font-semibold group underline underline-offset-2"
                       title="Ver perfil comportamental del usuario"
                     >
-                      {transaction.externalUserId}
+                      {externalUserId}
                       <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                     </a>
                   </div>
@@ -408,7 +419,7 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
                     <span className="text-[#808893] flex items-center gap-1.5 text-[11px]">
                       <Radio className="w-3.5 h-3.5 text-[#8A929B]" /> Comercio
                     </span>
-                    <span className="text-[#D1D5DB] font-medium">{transaction.merchantId}</span>
+                    <span className="text-[#D1D5DB] font-medium">{merchantId}</span>
                   </div>
 
                   {/* Canal de Operación */}
@@ -433,9 +444,9 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
                       <Globe className="w-3.5 h-3.5 text-[#8A929B]" /> País / Dispositivo
                     </span>
                     <span className="text-[#D1D5DB]">
-                      {transaction.country} ·{' '}
+                      {country} ·{' '}
                       <span className="text-[#8A929B] text-[10px]">
-                        {detail?.deviceId ?? 'D_DESK_DEFAULT'}
+                        {detail?.deviceId ?? 'No disponible'}
                       </span>
                     </span>
                   </div>
@@ -574,8 +585,8 @@ export function TransactionDetailDrawer({ transaction, onClose }: TransactionDet
           {!is404 && detail && !detailLoading && (
             <ExplainabilityPanel
               explanations={explanations}
-              userId={transaction.externalUserId}
-              transactionId={transaction.transactionId}
+              userId={externalUserId}
+              transactionId={transactionId}
               riskLevel={riskLevel}
             />
           )}

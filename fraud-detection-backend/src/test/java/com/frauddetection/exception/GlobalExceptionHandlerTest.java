@@ -137,6 +137,22 @@ class GlobalExceptionHandlerTest {
                 .andExpect(jsonPath("$.path").value("/test/generic-error"));
     }
 
+    @Test
+    void shouldReturnEmptyDetailsArrayWhenValidationErrorHasNoFieldErrors() throws Exception {
+        mockMvc.perform(post("/test/malformed"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.details").isArray())
+                .andExpect(jsonPath("$.details").isEmpty());
+    }
+
+    @Test
+    void shouldReturnEmptyDetailsArrayForGenericError() throws Exception {
+        mockMvc.perform(post("/test/generic-error"))
+                .andExpect(status().isInternalServerError())
+                .andExpect(jsonPath("$.details").isArray())
+                .andExpect(jsonPath("$.details").isEmpty());
+    }
+
     // ── Controlador de prueba que lanza excepciones controladas ──
 
     @RestController

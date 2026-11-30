@@ -9,8 +9,10 @@ export interface TransactionSummary {
   timestamp: string;         // ISO 8601
   country: string;
   merchantId: string;
-  riskLevel: RiskLevel;
-  riskScore: number;         // 0–1
+  riskLevel: RiskLevel | null;   // null cuando no hay análisis
+  riskScore: number | null;      // null cuando no hay análisis
+  analysisStatus?: string;       // ANALYZED, PENDING, FAILED, NOT_ANALYZED_UNKNOWN
+  currency?: string;
 }
 
 export interface TransactionDetail {
@@ -42,7 +44,7 @@ export interface CreateTransactionRequest {
 export interface TransactionCreateResponse {
   transactionId: string;
   status: string;
-  analysis: FraudAnalysis;
+  analysis: FraudAnalysis | null;
   alertGenerated: boolean;
 }
 
@@ -64,11 +66,13 @@ export interface FraudAnalysis {
   fraudProbability: number;      // 0–1
   anomalyScore: number;          // 0–1
   anomalyAlert?: boolean;
+  isColdStart?: boolean;
   behavioralDeviation: number;   // 0–1
   riskScore: number;             // 0–1
   riskLevel: RiskLevel;
   explanations: string[];
   modelVersion: string;
+  modelContractVersion?: string;
   analyzedAt: string;
-  analyzedBy: string;
+  analyzedBy: string | null;
 }

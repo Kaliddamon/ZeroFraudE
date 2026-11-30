@@ -15,6 +15,7 @@ import { RiskDonutChart } from '@/components/analytics/RiskDonutChart';
 import { RiskTrendAreaChart } from '@/components/analytics/RiskTrendAreaChart';
 import { apiClient } from '@/services/api/apiClient';
 import type { DashboardStatistics } from '@/types/alert.types';
+import type { RiskLevel } from '@/types/api.types';
 import type { TransactionSummary } from '@/types/transaction.types';
 import { MLPipelineTelemetryBar } from '@/components/ml/MLPipelineTelemetryBar';
 import { FraudScatterPlot } from '@/components/ml/FraudScatterPlot';
@@ -48,6 +49,20 @@ export function DashboardPage() {
       return res.data.content;
     },
   });
+
+  // Puntos de dispersión derivados de transacciones reales (sin datos inventados).
+  const scatterPoints = (recentTransactions ?? [])
+    .filter((tx): tx is TransactionSummary & { riskScore: number; riskLevel: RiskLevel } =>
+      typeof tx.riskScore === 'number' && tx.riskLevel !== null && tx.riskLevel !== undefined
+    )
+    .map((tx) => ({
+      id: tx.transactionId,
+      amount: tx.amount,
+      riskScore: tx.riskScore,
+      user: tx.externalUserId,
+      country: tx.country,
+      riskLevel: tx.riskLevel,
+    }));
 
   if (isLoading) {
     return (
@@ -128,11 +143,6 @@ export function DashboardPage() {
                 : 'Inferencias procesadas'
             }
             icon={<TrendingUp className="w-5 h-5 text-blue-400" />}
-            trend={{
-              value: 100,
-              isPositive: true,
-              label: 'analizadas',
-            }}
           />
 
           {/* KPI 2: Capital Protegido / Monto en Riesgo */}
@@ -146,11 +156,15 @@ export function DashboardPage() {
           {/* KPI 3: Fraude Detectado */}
           <MetricCard
             title="Fraude Detectado"
-            value={data.fraudDetected.toLocaleString('en-US')}
-            subtitle={`Tasa observada: ${(Number(data.fraudRate || 0) * 100).toFixed(2)}%`}
+            value={(data.fraudDetected ?? 0).toLocaleString('en-US')}
+            subtitle={
+              data.fraudRate !== null && data.fraudRate !== undefined
+                ? `Tasa observada: ${(Number(data.fraudRate) * 100).toFixed(2)}%`
+                : 'Sin datos'
+            }
             icon={<ShieldAlert className="w-5 h-5 text-red-400" />}
             trend={{
-              value: Number((Number(data.fraudRate || 0) * 100).toFixed(1)),
+              value: data.fraudRate ? Number((Number(data.fraudRate) * 100).toFixed(1)) : 0,
               isPositive: false,
               label: 'tasa fraude',
             }}
@@ -209,8 +223,7 @@ export function DashboardPage() {
         </div>
         {showScatter && (
           <div className="animate-fade-in">
-            <FraudScatterPlot />
-          </div>
+            <FraudScatterPlot points={scatterPoints} isLoading={recentLoading} />          </div>
         )}
       </div>
 
@@ -248,7 +261,7 @@ export function DashboardPage() {
                   <th className="py-2.5 px-4">TX ID</th>
                   <th className="py-2.5 px-4">Usuario</th>
                   <th className="py-2.5 px-4">País</th>
-                  <th className="py-2.5 px-4 text-right">Monto ($ USD)</th>
+                  <th className="py-2.5 px-4 text-right">Monto</th>
                   <th className="py-2.5 px-4">Score de Riesgo</th>
                   <th className="py-2.5 px-4">Severidad</th>
                 </tr>
@@ -265,7 +278,7 @@ export function DashboardPage() {
                   </tr>
                 ) : recentTransactions && recentTransactions.length > 0 ? (
                   recentTransactions.map((tx) => {
-                    const getSeverityBorder = (level: string) => {
+                    const getSeverityBorder = (level: string | null | undefined) => {
                       switch (level) {
                         case 'CRITICAL':
                           return 'border-l-4 border-l-red-500';
@@ -288,13 +301,13 @@ export function DashboardPage() {
                         <td className="py-3 px-4 text-[#D1D5DB]">{tx.externalUserId}</td>
                         <td className="py-3 px-4 text-[#8A929B]">{tx.country}</td>
                         <td className="py-3 px-4 text-right font-semibold text-[#F3F4F6]">
-                          ${tx.amount.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                          ${tx.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} {tx.currency ?? ''}
                         </td>
                         <td className="py-3 px-4 w-44">
-                          <ModelScoreBar score={tx.riskScore} riskLevel={tx.riskLevel} />
+                          <ModelScoreBar score={tx.riskScore ?? 0} riskLevel={tx.riskLevel ?? 'LOW'} />
                         </td>
                         <td className="py-3 px-4">
-                          <RiskBadge level={tx.riskLevel} />
+                          <RiskBadge level={tx.riskLevel ?? 'UNKNOWN'} />
                         </td>
                       </tr>
                     );
@@ -314,7 +327,7 @@ export function DashboardPage() {
 
       {/* ── Transaction Detail Drawer ────────────────────────────────────────── */}
       <TransactionDetailDrawer
-        transaction={selectedTx}
+        transactionId={selectedTx?.transactionId ?? null}
         onClose={() => setSelectedTx(null)}
       />
     </div>

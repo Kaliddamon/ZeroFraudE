@@ -1,6 +1,8 @@
 package com.frauddetection.controller;
 
 import com.frauddetection.dto.response.DashboardStatisticsResponse;
+import com.frauddetection.dto.response.OperationalObservabilityResponse;
+import com.frauddetection.service.OperationalObservabilityService;
 import com.frauddetection.service.StatisticsService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
@@ -16,9 +18,12 @@ import java.time.Instant;
 public class StatisticsController {
 
     private final StatisticsService statisticsService;
+    private final OperationalObservabilityService operationalObservabilityService;
 
-    public StatisticsController(StatisticsService statisticsService) {
+    public StatisticsController(StatisticsService statisticsService,
+                                OperationalObservabilityService operationalObservabilityService) {
         this.statisticsService = statisticsService;
+        this.operationalObservabilityService = operationalObservabilityService;
     }
 
     @GetMapping("/dashboard")
@@ -27,5 +32,13 @@ public class StatisticsController {
             @Parameter(description = "Period start (ISO 8601)") @RequestParam(required = false) Instant from,
             @Parameter(description = "Period end (ISO 8601)") @RequestParam(required = false) Instant to) {
         return ResponseEntity.ok(statisticsService.getDashboardStatistics(from, to));
+    }
+
+    @GetMapping("/operational-observability")
+    @Operation(summary = "Get privacy-preserving operational aggregates (defaults to last 24 hours)")
+    public ResponseEntity<OperationalObservabilityResponse> getOperationalObservability(
+            @Parameter(description = "Period start (ISO 8601)") @RequestParam(required = false) Instant from,
+            @Parameter(description = "Period end (ISO 8601)") @RequestParam(required = false) Instant to) {
+        return ResponseEntity.ok(operationalObservabilityService.getOperationalObservability(from, to));
     }
 }

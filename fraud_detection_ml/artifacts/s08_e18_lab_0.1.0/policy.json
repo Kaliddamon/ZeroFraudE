@@ -1,0 +1,31 @@
+{
+  "artifact_version": "s08_e18_lab/0.1.0",
+  "runtime_active": false,
+  "production_policy_active": false,
+  "purpose": "laboratorio; no sustituye la configuracion operativa 3.1.1",
+  "reference_thresholds": {
+    "LOW": {
+      "lower": 0.0,
+      "upper": 0.05
+    },
+    "MEDIUM": {
+      "lower": 0.05,
+      "upper": 0.25
+    },
+    "HIGH": {
+      "lower": 0.25,
+      "upper": 0.5
+    },
+    "CRITICAL": {
+      "lower": 0.5,
+      "upper": 1.01
+    }
+  },
+  "reference_source": "fraud_detection_ml/configs/thresholds.json",
+  "reference_source_sha256": "cf27a9bad7edce573c7ef186812fca52b3caff329ddf3ce00be9f2e076945af7",
+  "calibrator_enabled": false,
+  "calibrator_decision_owner": "Producto/Riesgo (Prompt 4)",
+  "candidate_lab_threshold_raw": 0.48018852661657657,
+  "candidate_lab_threshold_calibrated": 0.06146311185902115,
+  "threshold_modified_by_this_integration": false
+}

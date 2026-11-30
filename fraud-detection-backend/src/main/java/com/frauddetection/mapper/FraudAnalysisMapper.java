@@ -24,6 +24,9 @@ public final class FraudAnalysisMapper {
                 .riskLevel(fa.getRiskLevel().name())
                 .explanations(fa.getExplanations())
                 .modelVersion(fa.getModelVersion())
+                .anomalyAlert(fa.getAnomalyAlert())
+                .isColdStart(fa.getIsColdStart())
+                .modelContractVersion(fa.getModelContractVersion())
                 .analyzedAt(fa.getAnalyzedAt())
                 .analyzedBy(fa.getAnalyzedByUserId() != null ? fa.getAnalyzedByUserId().toString() : null)
                 .build();
@@ -31,6 +34,8 @@ public final class FraudAnalysisMapper {
 
     /**
      * Overload that resolves the analyst email for display purposes.
+     * Normalizes analyzedBy to email when available, UUID string as fallback,
+     * null when no user id.
      */
     public static FraudAnalysisResponse toResponse(FraudAnalysis fa, UserRepository userRepository) {
         FraudAnalysisResponse response = toResponse(fa);

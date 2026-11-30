@@ -37,3 +37,40 @@ paper.zip
 *.tmp
 *.swp
 *.swo
+
+# Local datasets and generated demonstration artifacts
+fraud_detection_ml/data/raw/fraud_synth_bench/
+fraud_detection_ml/data/processed/fraud_synth_bench/
+fraud_detection_ml/data/processed/**/*.csv
+fraud_detection_ml/data/processed/**/*.parquet
+sustentacion/graficas/**/runs/
+.sustentacion_build/
+fraud_detection_ml/backup_pre_deploy/
+fraud_detection_ml/src/inference/app.py.with_run_in_executor
+fraud_detection_ml/run_e18s08_tmp.py
+
+# Local document extractions/previews are reproducible from their sources
+/main_extracted.txt
+/main_v2_extracted.txt
+/main_v3_extracted.txt
+/zf_extracted.txt
+/main_git_head.pdf
+/zerofraude-informes/informe.zip
+zerofraude-informes/informe/page-*.png
+zerofraude-informes/informe/final_page-*.png
+
+# --- Informe final ZeroFraudE (zerofraude-informes/) ---
+# Artefactos de compilacion LaTeX
+zerofraude-informes/informe/*.aux
+zerofraude-informes/informe/*.bbl
+zerofraude-informes/informe/*.blg
+zerofraude-informes/informe/*.out
+zerofraude-informes/informe/*.synctex.gz
+zerofraude-informes/informe/*.toc
+
+# PDF compilado (regenerable; el numero de paginas se reporta en cada tarea)
+zerofraude-informes/informe/*.pdf
+
+# Basura del sistema
+desktop.ini
+Thumbs.db

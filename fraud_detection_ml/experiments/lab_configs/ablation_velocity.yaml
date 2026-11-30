@@ -1,0 +1,55 @@
+# ============================================================
+# ZeroFraudE — Experiment Lab ablation spec
+# experiments/lab_configs/ablation_velocity.yaml
+#
+# One-factor-at-a-time ablations over baseline.yaml. Every generated config
+# keeps data, split, evaluation and seed identical, so results are directly
+# comparable. Run with:
+#   python -m src.experiment_lab ablate --spec experiments/lab_configs/ablation_velocity.yaml
+# ============================================================
+
+base_config: baseline.yaml
+
+ablations:
+  - name: drop_dead_velocity
+    description: >
+      Remove velocity features that are dead on the serving path
+      (tx_count_5min, tx_count_1h, amount_sum_1h, is_duplicate_candidate).
+    patch:
+      features:
+        exclude:
+          - tx_count_5min
+          - tx_count_1h
+          - amount_sum_1h
+          - is_duplicate_candidate
+
+  - name: drop_redundant_24h
+    description: >
+      Remove features that are perfectly redundant with tx_count_24h and
+      calendar features with near-zero AUC.
+    patch:
+      features:
+        exclude:
+          - unique_merchants_24h
+          - unique_countries_24h
+          - day_of_week
+          - is_weekend
+
+  - name: add_cold_start_flags
+    description: >
+      Add is_cold_start and device_seen_in_train. Note: on synthetic data
+      device_seen_in_train exploits the D_NEW_ generator artifact.
+    patch:
+      features:
+        extras:
+          - is_cold_start
+          - device_seen_in_train
+
+  - name: add_behavioral_deviation
+    description: >
+      Add the real behavioral_deviation signal (stored val scores had this
+      column zeroed, so the audit showed it carries AUC 0.729).
+    patch:
+      features:
+        extras:
+          - behavioral_deviation

@@ -63,6 +63,11 @@ public class Alert {
     @Column(name = "created_by_user_id")
     private UUID createdByUserId;
 
+    @Version
+    @Column(nullable = false)
+    @Builder.Default
+    private Long version = 0L;
+
     @PrePersist
     public void prePersist() {
         if (id == null) {

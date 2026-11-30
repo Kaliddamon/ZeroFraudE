@@ -41,6 +41,21 @@ public class User {
     @Builder.Default
     private Boolean active = true;
 
+    @Column(name = "must_change_password", nullable = false)
+    @Builder.Default
+    private Boolean mustChangePassword = false;
+
+    @Column(name = "password_updated_at")
+    private Instant passwordUpdatedAt;
+
+    @Column(name = "bootstrap_default", nullable = false)
+    @Builder.Default
+    private Boolean bootstrapDefault = false;
+
+    @Column(name = "auth_version", nullable = false)
+    @Builder.Default
+    private Long authVersion = 0L;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
@@ -49,6 +64,18 @@ public class User {
     public void prePersist() {
         if (id == null) {
             id = UUID.randomUUID();
+        }
+        if (mustChangePassword == null) {
+            mustChangePassword = false;
+        }
+        if (bootstrapDefault == null) {
+            bootstrapDefault = false;
+        }
+        if (authVersion == null) {
+            authVersion = 0L;
+        }
+        if (active == null) {
+            active = true;
         }
     }
 }

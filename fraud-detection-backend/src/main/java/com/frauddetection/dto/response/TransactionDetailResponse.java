@@ -1,5 +1,6 @@
 package com.frauddetection.dto.response;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -26,6 +27,8 @@ public class TransactionDetailResponse {
     private String deviceId;
     private String merchantId;
     private String currency;
+    private String analysisStatus;
     private Instant createdAt;
+    @JsonInclude(JsonInclude.Include.ALWAYS)
     private FraudAnalysisResponse analysis;
 }

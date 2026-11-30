@@ -1,0 +1,78 @@
+# ============================================================
+# ZeroFraudE — Experiment Lab: e18s06-eval-test (PUERTA 1)
+# experiments/lab_configs/e18s06-eval-test.yaml
+#
+# CONFIGURACIÓN DE EVALUACIÓN SEPARADA Y EXPLÍCITA PARA LA PUERTA 1.
+# ÚNICO propósito: abrir el test sellado UNA sola vez, bajo las tres
+# salvaguardas del laboratorio, para obtener métricas reales de e18s06
+# (base + fusión S06) y del baseline productivo artifacts/3.0.0 sobre
+# exactamente las mismas filas de test.
+#
+# No se usa para seleccionar umbrales, features, pesos, calibración ni
+# hiperparámetros. El umbral procede de val_select (0.0666...).
+# Este archivo es independiente de e18s06.yaml (no se modifica el original).
+# ============================================================
+
+name: e18s06-eval-test
+description: >
+  Puerta 1: evaluación final autorizada del test sellado para e18s06.
+  Evalúa base LightGBM (val_select threshold) + fusión S06 (cold_aware
+  0.70/0.30) y baseline productivo artifacts/3.0.0 sobre las mismas
+  88.581 filas de test. Test consumido una sola vez. No apto para
+  decisiones activas si no cumple precision_targets.
+seed: 42
+tags: [e18s06-eval, test-evaluation, sealed-test, door1]
+allow_test: true
+
+data:
+  source: data/processed/transactions.csv
+  target_col: is_fraud
+  timestamp_col: timestamp
+  max_rows: null
+  train_end_date: null
+  val_end_date: null
+
+split:
+  val_select_fraction: 0.60
+  es_fraction: 0.15
+  es_mode: train_tail
+
+features:
+  feature_set: production
+  include: null
+  exclude:
+    - tx_count_5min
+    - tx_count_1h
+    - amount_sum_1h
+    - is_duplicate_candidate
+    - country_encoded
+    - merchant_target_enc
+    - device_target_enc
+  extras:
+    - is_cold_start
+  use_scaler: false
+
+model:
+  kind: lightgbm
+  params:
+    n_estimators: 500
+    learning_rate: 0.05
+    num_leaves: 24
+    min_child_samples: 30
+    colsample_bytree: 0.8
+    early_stopping_rounds: 50
+    scale_pos_weight_mode: auto
+    subsample: 0.8
+    subsample_freq: 1
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    max_depth: 6
+
+evaluation:
+  cost_fp: 5.0
+  cost_fn: 150.0
+  primary_threshold: 0.5
+  k_values: [100, 250, 500]
+  selection_metric: cost
+  precision_targets: [0.9, 0.95]
+  recall_targets: [0.7, 0.75, 0.8]

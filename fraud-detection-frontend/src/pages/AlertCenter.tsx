@@ -19,7 +19,6 @@ import { RiskBadge } from '@/components/ui/RiskBadge';
 import { TransactionDetailDrawer } from '@/components/ml/TransactionDetailDrawer';
 import type { Alert, AlertDecision } from '@/types/alert.types';
 import type { AlertStatus, AlertSeverity } from '@/types/api.types';
-import type { TransactionSummary } from '@/types/transaction.types';
 
 // ─── Toast ───────────────────────────────────────────────────────────────────
 
@@ -99,8 +98,8 @@ export const AlertCenter: React.FC = () => {
   const [filters, setFilters] = useState<Filters>({ status: '', severity: '' });
   const [page, setPage] = useState(0);
 
-  // Selected transaction for drawer
-  const [selectedTransaction, setSelectedTransaction] = useState<TransactionSummary | null>(null);
+  // Selected transaction ID for drawer
+  const [selectedTransactionId, setSelectedTransactionId] = useState<string | null>(null);
 
   // Toast
   const [toast, setToast] = useState<ToastState | null>(null);
@@ -142,21 +141,12 @@ export const AlertCenter: React.FC = () => {
 
   // Open drawer from alert
   const handleOpenDrawer = (alert: Alert) => {
-    setSelectedTransaction({
-      transactionId: alert.transactionId,
-      externalUserId: '',
-      amount: 0,
-      timestamp: alert.createdAt,
-      country: '—',
-      merchantId: '—',
-      riskLevel: alert.severity === 'CRITICAL' ? 'CRITICAL' : 'HIGH',
-      riskScore: alert.riskScore,
-    });
+    setSelectedTransactionId(alert.transactionId);
   };
 
   // When drawer closes → clear selection
   const handleDrawerClose = useCallback(() => {
-    setSelectedTransaction(null);
+    setSelectedTransactionId(null);
     // Refresh list in case a review happened inside the drawer
     void qc.invalidateQueries({ queryKey: ['alerts'] });
   }, [qc]);
@@ -387,9 +377,9 @@ export const AlertCenter: React.FC = () => {
       )}
 
       {/* ── Transaction Detail Drawer ── */}
-      {selectedTransaction && (
+      {selectedTransactionId && (
         <TransactionDetailDrawer
-          transaction={selectedTransaction}
+          transactionId={selectedTransactionId}
           onClose={handleDrawerClose}
         />
       )}

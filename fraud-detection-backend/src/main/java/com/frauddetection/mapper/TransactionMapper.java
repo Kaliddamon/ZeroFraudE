@@ -3,10 +3,11 @@ package com.frauddetection.mapper;
 import com.frauddetection.domain.Transaction;
 import com.frauddetection.dto.response.TransactionDetailResponse;
 import com.frauddetection.dto.response.TransactionSummaryResponse;
+import com.frauddetection.repository.UserRepository;
 
 /**
  * Converts Transaction entities to DTOs.
- * Static utility methods — no state, no Spring bean needed.
+ * Static utility methods �?" no state, no Spring bean needed.
  */
 public final class TransactionMapper {
 
@@ -27,10 +28,17 @@ public final class TransactionMapper {
                     .riskScore(tx.getFraudAnalysis().getRiskScore());
         }
 
+        builder.analysisStatus(tx.getAnalysisStatus())
+                .currency(tx.getCurrency());
+
         return builder.build();
     }
 
     public static TransactionDetailResponse toDetail(Transaction tx) {
+        return toDetail(tx, null);
+    }
+
+    public static TransactionDetailResponse toDetail(Transaction tx, UserRepository userRepository) {
         var builder = TransactionDetailResponse.builder()
                 .transactionId(tx.getId().toString())
                 .externalUserId(tx.getExternalUserId())
@@ -40,10 +48,15 @@ public final class TransactionMapper {
                 .deviceId(tx.getDeviceId())
                 .merchantId(tx.getMerchantId())
                 .currency(tx.getCurrency())
+                .analysisStatus(tx.getAnalysisStatus())
                 .createdAt(tx.getCreatedAt());
 
         if (tx.getFraudAnalysis() != null) {
-            builder.analysis(FraudAnalysisMapper.toResponse(tx.getFraudAnalysis()));
+            if (userRepository != null) {
+                builder.analysis(FraudAnalysisMapper.toResponse(tx.getFraudAnalysis(), userRepository));
+            } else {
+                builder.analysis(FraudAnalysisMapper.toResponse(tx.getFraudAnalysis()));
+            }
         }
 
         return builder.build();

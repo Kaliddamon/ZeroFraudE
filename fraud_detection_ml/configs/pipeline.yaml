@@ -59,7 +59,7 @@ model:
   num_leaves: 24
   min_child_samples: 30
   colsample_bytree: 0.8
-  early_stopping_rounds: 50
+  early_stopping_rounds: 20
   scale_pos_weight_mode: "sqrt"
   subsample: 0.8
   subsample_freq: 1

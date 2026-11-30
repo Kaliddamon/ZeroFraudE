@@ -35,7 +35,7 @@ export interface ApiError {
   error: string;
   message: string;
   path: string;
-  details?: Array<{ field: string; error: string; rejectedValue: unknown }>;
+  details?: Array<{ field: string; message: string; error?: string; rejectedValue: unknown }>;
 }
 
 // ── Query Params comunes ───────────────────────────────────────────────────────

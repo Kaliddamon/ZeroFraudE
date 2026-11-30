@@ -1,0 +1,76 @@
+# ============================================================
+# ZeroFraudE — Experiment Lab: e18s06
+# experiments/lab_configs/e18s06.yaml
+#
+# E18 base (e18_conf_full_hygiene) entrenada DESDE CERO sobre el
+# dataset completo procesado, seguida de fusion S06 (pesos cold-start
+# 0.70/0.30). Test sellado. Nunca reutiliza e18_conf_full_hygiene ni
+# e18_prime_rm14 (ambas usan data/raw/synthetic_transactions.csv,
+# 51.058 filas).
+#
+# Entrada obligatoria: data/processed/transactions.csv (590.540 filas),
+# max_rows: null -> sin muestreo ni truncamiento.
+# ============================================================
+
+name: e18s06
+description: >
+  E18 base (sin target encodings, sin velocidad muerta en serving,
+  con cold start y reweighting auto) entrenada desde cero sobre
+  data/processed/transactions.csv completo, seguida de fusion S06.
+  Test sellado: no se usan etiquetas de test para elegir nada.
+seed: 42
+tags: [e18s06, e18, confirmation, cold-start, hygiene, full-dataset]
+allow_test: false
+
+data:
+  source: data/processed/transactions.csv
+  target_col: is_fraud
+  timestamp_col: timestamp
+  max_rows: null          # dataset completo: 590.540 filas, sin recorte
+  train_end_date: null    # corte temporal: percentil 70
+  val_end_date: null      # corte temporal: percentil 85
+
+split:
+  val_select_fraction: 0.60
+  es_fraction: 0.15
+  es_mode: train_tail
+
+features:
+  feature_set: production
+  include: null
+  exclude:
+    - tx_count_5min
+    - tx_count_1h
+    - amount_sum_1h
+    - is_duplicate_candidate
+    - country_encoded
+    - merchant_target_enc
+    - device_target_enc
+  extras:
+    - is_cold_start
+  use_scaler: false
+
+model:
+  kind: lightgbm
+  params:
+    n_estimators: 500
+    learning_rate: 0.05
+    num_leaves: 24
+    min_child_samples: 30
+    colsample_bytree: 0.8
+    early_stopping_rounds: 50
+    scale_pos_weight_mode: auto
+    subsample: 0.8
+    subsample_freq: 1
+    reg_alpha: 0.1
+    reg_lambda: 1.0
+    max_depth: 6
+
+evaluation:
+  cost_fp: 5.0
+  cost_fn: 150.0
+  primary_threshold: 0.5
+  k_values: [100, 250, 500]
+  selection_metric: cost
+  precision_targets: [0.9, 0.95]
+  recall_targets: [0.7, 0.75, 0.8]
