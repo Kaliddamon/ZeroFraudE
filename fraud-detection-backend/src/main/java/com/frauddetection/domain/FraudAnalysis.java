@@ -63,6 +63,18 @@ public class FraudAnalysis {
     @Column(name = "analyzed_by_user_id", nullable = false)
     private UUID analyzedByUserId;
 
+    @Column(name = "anomaly_alert")
+    private Boolean anomalyAlert;
+
+    @Column(name = "is_cold_start")
+    private Boolean isColdStart;
+
+    @Column(name = "model_contract_version", length = 16)
+    private String modelContractVersion;
+
+    @Column(name = "explanation_source", length = 16)
+    private String explanationSource;
+
     @PrePersist
     public void prePersist() {
         if (id == null) {

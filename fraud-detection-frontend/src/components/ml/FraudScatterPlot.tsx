@@ -9,15 +9,22 @@ import {
   ResponsiveContainer,
   Cell,
 } from 'recharts';
-import { Sliders, ShieldAlert } from 'lucide-react';
+import { Sliders, ShieldAlert, AlertCircle } from 'lucide-react';
+import { EmptyState } from '@/components/ui/EmptyState';
 
-interface ScatterPoint {
+export interface ScatterPoint {
   id: string;
   amount: number;
   riskScore: number;
   user: string;
   country: string;
   riskLevel: string;
+}
+
+interface FraudScatterPlotProps {
+  points?: ScatterPoint[];
+  isLoading?: boolean;
+  error?: string | null;
 }
 
 const riskLevelColors: Record<string, string> = {
@@ -28,29 +35,61 @@ const riskLevelColors: Record<string, string> = {
   UNKNOWN: '#6B7280',
 };
 
-export function FraudScatterPlot() {
-  // Muestras de demostración con riskLevel provisto por el backend (simulado).
-  // Cada punto incluye su nivel de riesgo autoritativo.
-  const points: ScatterPoint[] = [
-    { id: 'TX-9401', amount: 4850.00, riskScore: 0.94, user: 'U00042', country: 'NG', riskLevel: 'CRITICAL' },
-    { id: 'TX-9402', amount: 1250.50, riskScore: 0.72, user: 'U00118', country: 'CO', riskLevel: 'HIGH' },
-    { id: 'TX-9403', amount: 320.00,  riskScore: 0.48, user: 'U00203', country: 'ES', riskLevel: 'MEDIUM' },
-    { id: 'TX-9404', amount: 79.99,   riskScore: 0.04, user: 'U00315', country: 'US', riskLevel: 'LOW' },
-    { id: 'TX-9405', amount: 540.25,  riskScore: 0.68, user: 'U00422', country: 'DE', riskLevel: 'HIGH' },
-    { id: 'TX-9406', amount: 29.50,   riskScore: 0.02, user: 'U00087', country: 'US', riskLevel: 'LOW' },
-    { id: 'TX-9407', amount: 2100.00, riskScore: 0.97, user: 'U00512', country: 'RU', riskLevel: 'CRITICAL' },
-    { id: 'TX-9408', amount: 155.80,  riskScore: 0.06, user: 'U00338', country: 'FR', riskLevel: 'LOW' },
-    { id: 'TX-9409', amount: 3200.00, riskScore: 0.89, user: 'U00991', country: 'BR', riskLevel: 'CRITICAL' },
-    { id: 'TX-9410', amount: 45.00,   riskScore: 0.01, user: 'U00124', country: 'CA', riskLevel: 'LOW' },
-    { id: 'TX-9411', amount: 890.00,  riskScore: 0.62, user: 'U00877', country: 'MX', riskLevel: 'HIGH' },
-    { id: 'TX-9412', amount: 195.00,  riskScore: 0.22, user: 'U00543', country: 'GB', riskLevel: 'MEDIUM' },
-    { id: 'TX-9413', amount: 4200.00, riskScore: 0.96, user: 'U00219', country: 'VN', riskLevel: 'CRITICAL' },
-    { id: 'TX-9414', amount: 62.40,   riskScore: 0.03, user: 'U00762', country: 'US', riskLevel: 'LOW' },
-    { id: 'TX-9415', amount: 780.00,  riskScore: 0.55, user: 'U00401', country: 'AR', riskLevel: 'MEDIUM' },
-    { id: 'TX-9416', amount: 2890.00, riskScore: 0.91, user: 'U00331', country: 'ID', riskLevel: 'CRITICAL' },
-    { id: 'TX-9417', amount: 110.00,  riskScore: 0.05, user: 'U00902', country: 'CL', riskLevel: 'LOW' },
-    { id: 'TX-9418', amount: 1640.00, riskScore: 0.78, user: 'U00155', country: 'TR', riskLevel: 'HIGH' },
-  ];
+function isValidPoint(p: unknown): p is ScatterPoint {
+  if (!p || typeof p !== 'object') return false;
+  const o = p as Record<string, unknown>;
+  return (
+    typeof o.id === 'string' &&
+    typeof o.amount === 'number' &&
+    Number.isFinite(o.amount) &&
+    typeof o.riskScore === 'number' &&
+    Number.isFinite(o.riskScore) &&
+    o.riskScore >= 0 &&
+    o.riskScore <= 1 &&
+    typeof o.user === 'string' &&
+    typeof o.country === 'string' &&
+    typeof o.riskLevel === 'string'
+  );
+}
+
+export function FraudScatterPlot({ points, isLoading = false, error = null }: FraudScatterPlotProps) {
+  const validPoints = (points ?? []).filter(isValidPoint);
+
+  if (isLoading) {
+    return (
+      <div
+        aria-label="Cargando gráfico de dispersión"
+        className="bg-[#141618] border border-[#23272B] rounded-xl p-5 flex flex-col h-full shadow-sm animate-pulse"
+      >
+        <div className="h-4 bg-[#23272B] rounded w-1/3 mb-4" />
+        <div className="w-full h-[280px] bg-[#1F2328] rounded-lg" />
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="bg-[#141618] border border-[#23272B] rounded-xl p-5 flex flex-col h-full shadow-sm">
+        <EmptyState
+          title="No se pudo cargar la dispersión de señales"
+          description={error}
+          icon={<AlertCircle className="w-6 h-6" aria-hidden="true" />}
+        />
+      </div>
+    );
+  }
+
+  if (validPoints.length === 0) {
+    return (
+      <div className="bg-[#141618] border border-[#23272B] rounded-xl p-5 flex flex-col h-full shadow-sm">
+        <EmptyState
+          title="Sin datos de dispersión"
+          description="No hay transacciones válidas para representar. Cuando exista una fuente de datos real, los puntos se mostrarán aquí."
+          icon={<Sliders className="w-6 h-6" aria-hidden="true" />}
+        />
+      </div>
+    );
+  }
 
   const getPointColor = (riskLevel: string) => {
     return riskLevelColors[riskLevel] ?? riskLevelColors.UNKNOWN;
@@ -94,11 +133,10 @@ export function FraudScatterPlot() {
             <h2 className="text-sm font-semibold tracking-wider text-[#F3F4F6] uppercase font-mono">
               Signal Scatter: Monto vs. Score de Riesgo
             </h2>
-            <span
-              className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20"
-              title="Visualización de demostración: no proviene del backend"
+            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-mono bg-amber-500/10 text-amber-400 border border-amber-500/20"
+              title="Se renderiza únicamente con datos reales proporcionados por el padre"
             >
-              Datos de demostración
+              Datos reales requeridos
             </span>
           </div>
           <p className="text-xs text-[#8A929B] mt-0.5 font-mono">
@@ -113,12 +151,13 @@ export function FraudScatterPlot() {
             <span className="text-[11px] font-mono text-[#8A929B]">Filtro Score:</span>
           </div>
           <button
-            onClick={() => {}}
-            className="px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium border bg-[#1B1E22] text-[#9CA3AF] border-[#282E35] hover:text-white"
+            type="button"
+            className="px-2.5 py-1.5 rounded-lg text-xs font-mono font-medium border bg-[#1B1E22] text-[#9CA3AF] border-[#282E35]"
             disabled
+            title="Disponible cuando exista una fuente de datos real"
           >
             <ShieldAlert className="w-3.5 h-3.5" />
-            <span>Disponible con datos reales</span>
+            <span className="ml-1">Sin datos</span>
           </button>
         </div>
       </div>
@@ -149,8 +188,8 @@ export function FraudScatterPlot() {
               tickLine={{ stroke: '#2A3038' }}
             />
             <Tooltip content={<CustomTooltip />} />
-            <Scatter name="Transacciones" data={points}>
-              {points.map((entry, index) => (
+            <Scatter name="Transacciones" data={validPoints}>
+              {validPoints.map((entry, index) => (
                 <Cell
                   key={`cell-${index}`}
                   fill={getPointColor(entry.riskLevel)}
@@ -162,7 +201,7 @@ export function FraudScatterPlot() {
         </ResponsiveContainer>
       </div>
 
-      {/* Leyenda técnica inferior: niveles de riesgo del backend */}
+      {/* Leyenda técnica inferior */}
       <div className="pt-3 border-t border-[#1F2328] flex flex-wrap items-center justify-between text-xs font-mono text-[#808893] gap-2">
         <div className="flex items-center gap-4">
           <span className="flex items-center gap-1.5">
@@ -183,7 +222,7 @@ export function FraudScatterPlot() {
           </span>
         </div>
         <div>
-          <span>Muestras activas: <strong>{points.length}</strong></span>
+          <span>Puntos válidos: <strong>{validPoints.length}</strong></span>
         </div>
       </div>
     </div>

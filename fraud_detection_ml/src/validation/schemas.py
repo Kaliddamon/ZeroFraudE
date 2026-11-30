@@ -230,3 +230,80 @@ class ErrorOutput(BaseModel):
         default="unknown",
         description="Versión del modelo si estaba disponible.",
     )
+
+# Batch sequential (demo)
+class BatchTransactionInput(BaseModel):
+    transaction_id: str = Field(..., min_length=1, max_length=100)
+    user_id: str = Field(..., min_length=1, max_length=100)
+    amount: float = Field(..., gt=0, le=1_000_000)
+    timestamp: datetime = Field(...)
+    country: str = Field(..., min_length=2, max_length=3)
+    device_id: str = Field(..., min_length=1, max_length=100)
+    merchant_id: str = Field(..., min_length=1, max_length=100)
+
+    @field_validator("country")
+    @classmethod
+    def country_uppercase(cls, v: str) -> str:
+        return v.upper()
+
+    @field_validator("timestamp")
+    @classmethod
+    def timestamp_requires_tz(cls, v: datetime) -> datetime:
+        if v.tzinfo is None:
+            raise ValueError("timestamp must include timezone")
+        now = datetime.now(timezone.utc)
+        if (v - now).total_seconds() > 300:
+            raise ValueError("timestamp too far in the future")
+        return v
+
+    model_config = {"extra": "forbid"}
+
+
+class BatchAnalyzeRequest(BaseModel):
+    dataset_instance: str = Field(..., min_length=1)
+    transactions: List[BatchTransactionInput] = Field(..., min_length=1, max_length=500)
+
+    @field_validator("dataset_instance")
+    @classmethod
+    def dataset_instance_has_slash(cls, v: str) -> str:
+        if "/" not in v:
+            raise ValueError("dataset_instance must contain '/'")
+        return v
+
+    @model_validator(mode="after")
+    def unique_transaction_ids(self):
+        ids = [tx.transaction_id for tx in self.transactions]
+        if len(ids) != len(set(ids)):
+            raise ValueError("transaction_id must be unique within the batch")
+        return self
+
+    model_config = {"extra": "forbid"}
+
+
+class BatchResultItem(BaseModel):
+    input_index: int
+    sequence_index: int
+    transaction_id: str
+    status: str
+    fraud_probability: Optional[float] = None
+    anomaly_score: Optional[float] = None
+    behavioral_deviation: Optional[float] = None
+    is_cold_start: Optional[bool] = None
+    meta_score: Optional[float] = None
+    risk_score: Optional[float] = None
+    risk_level: Optional[RiskLevel] = None
+    anomaly_alert: Optional[bool] = None
+    error: Optional[str] = None
+    message: Optional[str] = None
+
+
+class BatchAnalyzeResponse(BaseModel):
+    batch_id: str
+    status: str
+    model_variant: str
+    artifact_version: str
+    policy_version: str
+    history_scope: str = "batch_ephemeral"
+    processed_count: int
+    results: List[BatchResultItem]
+    meta_score_role: str = "informational_only"

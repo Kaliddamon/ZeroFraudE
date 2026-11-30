@@ -40,8 +40,8 @@ ml:
   service:
     url: ${ML_SERVICE_URL:http://localhost:8000}
     timeout:
-      connect: 2000
-      read: 5000
+      connect: ${ML_SERVICE_TIMEOUT_CONNECT:2000}
+      read: ${ML_SERVICE_TIMEOUT_READ:5000}
     retry:
       max-attempts: 1
       delay-ms: 500

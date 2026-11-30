@@ -1,0 +1,286 @@
+{
+  "lab_version": "0.1.0",
+  "run_id": "s08_meta_logistic_oof__63aa74ef74ed",
+  "name": "s08_meta_logistic_oof",
+  "description": "Un meta-modelo logistico con OOF temporal aprende una fusion mejor que los pesos fijos?",
+  "tags": [
+    "fusion",
+    "meta-model",
+    "oof"
+  ],
+  "created_at": "2026-11-11T22:40:07+00:00",
+  "seed": 42,
+  "config_hash": "bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066",
+  "config": {
+    "name": "e18_conf_full_hygiene",
+    "description": "La arquitectura completa (sin target encodings, sin velocity muerta en serving, con cold start y reweighting auto) supera a cada cambio aislado?",
+    "seed": 42,
+    "tags": [
+      "baseline",
+      "production-mirror",
+      "confirmation",
+      "target-encoding",
+      "imbalance",
+      "cold-start",
+      "hygiene"
+    ],
+    "allow_test": false,
+    "data": {
+      "source": "data/raw/synthetic_transactions.csv",
+      "target_col": "is_fraud",
+      "timestamp_col": "timestamp",
+      "max_rows": null,
+      "train_end_date": null,
+      "val_end_date": null
+    },
+    "split": {
+      "val_select_fraction": 0.6,
+      "es_fraction": 0.15,
+      "es_mode": "train_tail"
+    },
+    "features": {
+      "feature_set": "production",
+      "include": null,
+      "exclude": [
+        "tx_count_5min",
+        "tx_count_1h",
+        "amount_sum_1h",
+        "is_duplicate_candidate",
+        "country_encoded",
+        "merchant_target_enc",
+        "device_target_enc"
+      ],
+      "extras": [
+        "is_cold_start"
+      ],
+      "use_scaler": false
+    },
+    "model": {
+      "kind": "lightgbm",
+      "params": {
+        "n_estimators": 500,
+        "learning_rate": 0.05,
+        "num_leaves": 24,
+        "min_child_samples": 30,
+        "colsample_bytree": 0.8,
+        "early_stopping_rounds": 50,
+        "scale_pos_weight_mode": "auto",
+        "subsample": 0.8,
+        "subsample_freq": 1,
+        "reg_alpha": 0.1,
+        "reg_lambda": 1.0,
+        "max_depth": 6
+      }
+    },
+    "evaluation": {
+      "cost_fp": 5.0,
+      "cost_fn": 150.0,
+      "primary_threshold": 0.5,
+      "k_values": [
+        100,
+        250,
+        500
+      ],
+      "selection_metric": "cost",
+      "precision_targets": [
+        0.9,
+        0.95
+      ],
+      "recall_targets": [
+        0.7,
+        0.75,
+        0.8
+      ]
+    }
+  },
+  "git_sha": "3654cb001a030754b8759e2d604e08243aa3d666",
+  "environment": {
+    "python": "3.14.3",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "lightgbm": "4.7.0",
+    "scikit-learn": "1.9.0",
+    "pandas": "3.0.5",
+    "numpy": "2.5.2",
+    "joblib": "1.5.3"
+  },
+  "dataset": {
+    "source": "data\\raw\\synthetic_transactions.csv",
+    "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+    "bytes": 3462674,
+    "version": {
+      "generator_version": "1.0.0",
+      "seed": 42,
+      "rows": 51058,
+      "sha256": "c031d4b8b458aa762e4dff987382b890616e5e19551605e5c57c2c32688ad3e2",
+      "md5": "18d8dbac66c90eee9a31ade4a500c85d",
+      "date_range": [
+        "2023-01-01 01:37:29+00:00",
+        "2023-05-30 22:55:36+00:00"
+      ]
+    },
+    "rows_loaded": 51058
+  },
+  "partitions": {
+    "n_rows_used": 51058,
+    "cutoff_source": {
+      "train_end_date": null,
+      "val_end_date": null,
+      "default_quantiles": true
+    },
+    "partitions": {
+      "train": {
+        "n": 35740,
+        "fraud_rate": 0.05604364857302742,
+        "start": "2023-01-01T01:37:29+00:00",
+        "end": "2023-04-16T07:37:08+00:00"
+      },
+      "train_fit": {
+        "n": 30379,
+        "fraud_rate": 0.05632180124428059,
+        "start": "2023-01-01T01:37:29+00:00",
+        "end": "2023-03-31T13:17:24+00:00"
+      },
+      "train_tail": {
+        "n": 5361,
+        "fraud_rate": 0.0544674501025928,
+        "start": "2023-03-31T13:18:31+00:00",
+        "end": "2023-04-16T07:37:08+00:00"
+      },
+      "val": {
+        "n": 7659,
+        "fraud_rate": 0.04987596291944118,
+        "start": "2023-04-16T07:51:32+00:00",
+        "end": "2023-05-08T15:01:48+00:00"
+      },
+      "val_select": {
+        "n": 4595,
+        "fraud_rate": 0.049183895538628945,
+        "start": "2023-04-16T07:51:32+00:00",
+        "end": "2023-04-29T13:48:28+00:00"
+      },
+      "val_confirm": {
+        "n": 3064,
+        "fraud_rate": 0.050913838120104436,
+        "start": "2023-04-29T13:50:58+00:00",
+        "end": "2023-05-08T15:01:48+00:00"
+      }
+    },
+    "test": {
+      "status": "sealed",
+      "n": 7659,
+      "n_fraud": 423,
+      "fraud_rate": 0.055229142185663924,
+      "start": "2023-05-08T15:05:11+00:00",
+      "end": "2023-05-30T22:55:36+00:00",
+      "transaction_ids_sha256": "6f7756a01c1761bc717490a99524e44e3bbbe68b153783d788b24946c31edce2"
+    }
+  },
+  "features": {
+    "feature_list": [
+      "amount_log",
+      "hour_sin",
+      "hour_cos",
+      "day_of_week",
+      "is_weekend",
+      "is_night",
+      "user_avg_amount_30d",
+      "user_std_amount_30d",
+      "amount_z_score",
+      "amount_ratio_to_avg",
+      "is_new_device",
+      "is_new_country",
+      "is_new_merchant",
+      "user_tx_count_30d",
+      "days_since_last_tx",
+      "tx_count_24h",
+      "unique_merchants_24h",
+      "unique_countries_24h",
+      "is_cold_start"
+    ]
+  },
+  "model": {
+    "kind": "fusion",
+    "params": {
+      "architecture": "s08_meta_logistic_oof",
+      "meta_model": "logistic"
+    },
+    "base_run_id": "e18_conf_full_hygiene__96463c5d184b",
+    "base_model_kind": "lightgbm"
+  },
+  "study": {
+    "type": "fusion",
+    "base_run_id": "e18_conf_full_hygiene__96463c5d184b",
+    "architecture": {
+      "id": "s08_meta_logistic_oof",
+      "kind": "meta_oof",
+      "folds": 3,
+      "question": "Un meta-modelo logistico con OOF temporal aprende una fusion mejor que los pesos fijos?",
+      "tags": [
+        "fusion",
+        "meta-model",
+        "oof"
+      ]
+    },
+    "tuned_params": {
+      "meta_model": "logistic"
+    },
+    "tuning_trace": [],
+    "meta_model": {
+      "n_oof": 23820,
+      "n_meta_fit": 14292,
+      "n_meta_confirm": 9528,
+      "fit_strategy": "expanding-window OOF on the train partition; confirm on the last 40%",
+      "refit_on_all_oof": true,
+      "oof_confirm_metrics_at_primary": {
+        "pr_auc": 0.684425532588658,
+        "roc_auc": 0.9158717764229021,
+        "f1": 0.36952861952861954,
+        "precision": 0.2374256354786371,
+        "recall": 0.8330170777988615,
+        "true_positives": 439,
+        "false_positives": 1410,
+        "true_negatives": 7591,
+        "false_negatives": 88,
+        "false_positive_rate": 0.15664926119320075,
+        "false_negative_rate": 0.16698292220113853,
+        "total_cost": 20250.0,
+        "cost_fp": 5.0,
+        "cost_fn": 150.0,
+        "threshold_used": 0.5,
+        "n_samples": 9528,
+        "n_fraud": 527,
+        "fraud_rate": 0.055310663308144416,
+        "brier_score": 0.11372427872207316,
+        "false_discovery_rate": 0.7625743645213628,
+        "alerts": 1849,
+        "alerts_per_1000": 194.05961376994122,
+        "cost_per_1000": 2125.314861460957
+      },
+      "features": [
+        "logit(fraud_probability)",
+        "anomaly_score",
+        "behavioral_deviation",
+        "is_cold_start"
+      ]
+    },
+    "signals": {
+      "anomaly_score": "IsolationForest(contamination=0.01, n_estimators=100)",
+      "behavioral_deviation": "BehavioralProfiler (frozen on train_fit)"
+    }
+  },
+  "test_policy": {
+    "evaluated": false,
+    "requirements": [
+      "config.allow_test=true",
+      "runner allow_test=true",
+      "ZFE_LAB_ALLOW_TEST=1"
+    ]
+  },
+  "warnings": [],
+  "guard": {
+    "production_artifacts_version": "3.0.0",
+    "production_artifacts_digest_before": "af180ebed6f2ba2435a5ec99407df55d1d02bc0f4db527f91ca40f5550a51484",
+    "production_artifacts_digest_after": "af180ebed6f2ba2435a5ec99407df55d1d02bc0f4db527f91ca40f5550a51484",
+    "production_artifacts_unchanged": true
+  }
+}

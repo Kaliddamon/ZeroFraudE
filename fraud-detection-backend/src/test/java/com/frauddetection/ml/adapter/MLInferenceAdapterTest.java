@@ -10,6 +10,7 @@ import com.fasterxml.jackson.databind.SerializationFeature;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.slf4j.MDC;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -26,6 +27,7 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.header;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.method;
 import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
 import static org.springframework.test.web.client.response.MockRestResponseCreators.withException;
@@ -305,6 +307,35 @@ class MLInferenceAdapterTest {
 
         assertThatThrownBy(() -> adapter.predict(request))
                 .isInstanceOf(MLTimeoutException.class);
+
+        mockServer.verify();
+    }
+
+    @Test
+    void shouldPropagateRequestIdAndServiceToken() throws Exception {
+        String json = new String(Files.readAllBytes(Path.of(
+                "src/test/resources/fixtures/ml_prediction_success.json")), StandardCharsets.UTF_8);
+
+        mockServer.expect(requestTo("http://ml-service:8000/predict"))
+                .andExpect(method(HttpMethod.POST))
+                .andExpect(header("X-Request-ID", "req-abc123"))
+                .andExpect(header("X-ML-Service-Token", "test-service-token"))
+                .andRespond(withStatus(org.springframework.http.HttpStatus.OK)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .body(json));
+
+        MLInferenceAdapter securedAdapter =
+                new MLInferenceAdapter(restTemplate, "http://ml-service:8000", 0, "test-service-token");
+        MLInferenceRequest request = MLInferenceRequest.builder()
+                .transactionId("c6a6d258-f151-464e-a7a6-cbd71c979879")
+                .build();
+
+        MDC.put("requestId", "req-abc123");
+        try {
+            securedAdapter.predict(request);
+        } finally {
+            MDC.remove("requestId");
+        }
 
         mockServer.verify();
     }

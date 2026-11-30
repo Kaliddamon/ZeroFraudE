@@ -1,5 +1,6 @@
 package com.frauddetection.service;
 
+import com.frauddetection.domain.enums.AlertDecision;
 import com.frauddetection.domain.enums.AlertStatus;
 import com.frauddetection.domain.enums.RiskLevel;
 import com.frauddetection.dto.response.DashboardStatisticsResponse;
@@ -46,17 +47,29 @@ public class StatisticsService {
         }
 
         long totalTransactions = transactionRepository.countByTimestampBetween(from, to);
-        long analyzedTransactions = fraudAnalysisRepository.countByAnalyzedAtBetween(from, to);
-        long fraudDetected = fraudAnalysisRepository.countFraudDetectedBetween(from, to);
+        long analyzedTransactions = transactionRepository.countAnalyzedTransactionsBetween(from, to);
+        long alertedTransactions = transactionRepository.countAlertedTransactionsBetween(from, to);
+        long fraudConfirmed = alertRepository.countConfirmedFraudTransactionsBetween(from, to);
 
-        BigDecimal fraudRate = totalTransactions > 0
-                ? BigDecimal.valueOf(fraudDetected)
-                    .divide(BigDecimal.valueOf(totalTransactions), 4, RoundingMode.HALF_UP)
-                : BigDecimal.ZERO;
+        BigDecimal fraudRate = analyzedTransactions > 0
+                ? BigDecimal.valueOf(fraudConfirmed)
+                        .divide(BigDecimal.valueOf(analyzedTransactions), 4, RoundingMode.HALF_UP)
+                : null;
+
+        BigDecimal alertRate = analyzedTransactions > 0
+                ? BigDecimal.valueOf(alertedTransactions)
+                        .divide(BigDecimal.valueOf(analyzedTransactions), 4, RoundingMode.HALF_UP)
+                : null;
+
+        BigDecimal analysisCoverage = totalTransactions > 0
+                ? BigDecimal.valueOf(analyzedTransactions)
+                        .divide(BigDecimal.valueOf(totalTransactions), 4, RoundingMode.HALF_UP)
+                : null;
+
+        BigDecimal fraudRateByReviewDate = computeFraudRateByReviewDate(from, to);
 
         BigDecimal averageRiskScore = fraudAnalysisRepository.findAverageRiskScoreBetween(from, to);
 
-        // Risk distribution
         Map<String, Long> riskDistribution = new LinkedHashMap<>();
         for (RiskLevel level : RiskLevel.values()) {
             long count = fraudAnalysisRepository.countByRiskLevelAndAnalyzedAtBetween(level, from, to);
@@ -64,27 +77,44 @@ public class StatisticsService {
         }
 
         long openAlerts = alertRepository.countByStatus(AlertStatus.OPEN);
-
-        // Risk trend: daily breakdown ensuring 7-day temporal window ending at 'to'
         List<RiskTrendEntry> riskTrend = buildRiskTrend(from, to);
 
-        // Financial KPIs: Amount at Risk & Protected Capital (confirmed fraud)
-        BigDecimal amountAtRisk = transactionRepository.sumAmountAtRiskBetween(from, to);
-        BigDecimal protectedCapital = alertRepository.sumConfirmedFraudAmountBetween(from, to);
+        Map<String, BigDecimal> amountsByCurrency = sanitize(transactionRepository.sumAlertedAmountByCurrencyBetween(from, to));
+        Map<String, BigDecimal> confirmedFraudAmountsByCurrency = sanitize(transactionRepository.sumConfirmedFraudAmountByCurrencyBetween(from, to));
 
         return DashboardStatisticsResponse.builder()
                 .period(PeriodInfo.builder().from(from).to(to).build())
                 .totalTransactions(totalTransactions)
                 .analyzedTransactions(analyzedTransactions)
-                .fraudDetected(fraudDetected)
+                .alertedTransactions(alertedTransactions)
+                .fraudConfirmed(fraudConfirmed)
                 .fraudRate(fraudRate)
+                .fraudRateByReviewDate(fraudRateByReviewDate)
+                .alertRate(alertRate)
                 .averageRiskScore(averageRiskScore)
                 .riskDistribution(riskDistribution)
                 .openAlerts(openAlerts)
                 .riskTrend(riskTrend)
-                .amountAtRisk(amountAtRisk)
-                .protectedCapital(protectedCapital)
+                .amountsByCurrency(amountsByCurrency)
+                .confirmedFraudAmountsByCurrency(confirmedFraudAmountsByCurrency)
+                .analysisCoverage(analysisCoverage)
                 .build();
+    }
+
+    /**
+     * Computes fraud rate by review date: confirmed frauds reviewed in [from,to)
+     * divided by analyzed transactions reviewed in [from,to).
+     * This is a separate metric from fraudRate (which uses transaction timestamp).
+     */
+    private BigDecimal computeFraudRateByReviewDate(Instant from, Instant to) {
+        Long confirmedReviewed = alertRepository.countConfirmedFraudTransactionsReviewedBetween(from, to);
+        Long analyzedReviewed = alertRepository.countAlertedTransactionsReviewedBetween(from, to);
+
+        if (analyzedReviewed == null || analyzedReviewed == 0) {
+            return null;
+        }
+        return BigDecimal.valueOf(confirmedReviewed != null ? confirmedReviewed : 0L)
+                .divide(BigDecimal.valueOf(analyzedReviewed), 4, RoundingMode.HALF_UP);
     }
 
     private List<RiskTrendEntry> buildRiskTrend(Instant from, Instant to) {
@@ -117,5 +147,22 @@ public class StatisticsService {
         }
 
         return trend;
+    }
+
+    /**
+     * Normalizes aggregation maps whose grouping key may be null (e.g. transactions
+     * without currency). A null key would otherwise be serialized into the JSON
+     * response and break the dashboard contract.
+     */
+    private static Map<String, BigDecimal> sanitize(Map<?, ?> origen) {
+        Map<String, BigDecimal> destino = new LinkedHashMap<>();
+        if (origen != null) {
+            origen.forEach((clave, valor) -> {
+                if (clave != null && valor != null) {
+                    destino.put(clave.toString(), new BigDecimal(valor.toString()));
+                }
+            });
+        }
+        return destino;
     }
 }

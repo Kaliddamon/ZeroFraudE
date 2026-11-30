@@ -41,7 +41,9 @@ describe('TransactionDetailDrawer', () => {
     queryClient.clear();
   });
 
-  afterEach(() => {
+  afterEach(async () => {
+    await queryClient.cancelQueries();
+    queryClient.clear();
     server.resetHandlers();
   });
 
@@ -155,8 +157,8 @@ describe('TransactionDetailDrawer', () => {
     const clientLink = screen.getByTitle('Ver perfil comportamental del usuario');
     expect(clientLink).toHaveAttribute('href', '/profile/U00042');
 
-    // Tarjeta enmascarada para protección de datos
-    expect(screen.getByText('•••• •••• •••• 4242')).toBeInTheDocument();
+    // Los datos comerciales ausentes se muestran como "No disponible" (sin inventarlos)
+    expect(screen.getAllByText('No disponible').length).toBeGreaterThan(0);
   });
 
   it('renderiza el gauge semicircular del score consolidado con accesibilidad', async () => {

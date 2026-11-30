@@ -91,7 +91,7 @@ class TestInferenceDeterminism:
         """Dos transacciones idénticas evaluadas consecutivamente deben generar scores equivalentes."""
         tx1 = TransactionInput(
             transaction_id="parity-det-001",
-            user_id="U02797",
+            user_id="U_DET_1",
             amount=15.00,
             timestamp="2023-12-27T14:00:00Z",
             country="GB",
@@ -100,7 +100,7 @@ class TestInferenceDeterminism:
         )
         tx2 = TransactionInput(
             transaction_id="parity-det-002",
-            user_id="U02797",
+            user_id="U_DET_2",
             amount=15.00,
             timestamp="2023-12-27T14:00:00Z",
             country="GB",

@@ -1,0 +1,33 @@
+# ============================================================
+# Lockfile de ejecucion para el candidato congelado s08@e18
+# ============================================================
+# Generado y verificado el 2026-11-29 desde un entorno aislado.
+# Python exacto: 3.14.3 (exigido por artifacts/s08_e18_lab_0.1.0/manifest.json).
+# Instalacion: python -m pip install -r requirements.s08-e18.lock.txt
+# No incluye dependencias de entrenamiento, notebooks ni datos: la ruta
+# s08@e18 solo carga artefactos versionados y no entrena ni recalibra.
+# ============================================================
+annotated-doc==0.0.7
+annotated-types==0.8.0
+anyio==4.16.0
+click==8.5.1
+fastapi==0.141.1
+h11==0.16.0
+idna==3.20
+joblib==1.5.3
+lightgbm==4.7.0
+narwhals==2.29.0
+numpy==2.5.2
+pandas==3.0.5
+pydantic==2.13.4
+pydantic_core==2.46.4
+python-dateutil==4.0.0
+PyYAML==6.0.3
+scikit-learn==1.9.0
+scipy==1.18.1
+starlette==1.10.0
+threadpoolctl==3.8.0
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+uvicorn==0.52.3

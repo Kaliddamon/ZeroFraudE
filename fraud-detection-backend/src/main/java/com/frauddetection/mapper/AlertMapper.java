@@ -24,12 +24,15 @@ public final class AlertMapper {
                 .notes(alert.getNotes())
                 .createdAt(alert.getCreatedAt())
                 .riskScore(alert.getFraudAnalysis().getRiskScore())
+                .riskLevel(alert.getFraudAnalysis().getRiskLevel() != null
+                        ? alert.getFraudAnalysis().getRiskLevel().name() : null)
                 .build();
     }
 
     public static AlertDetailResponse toDetailResponse(Alert alert, UserRepository userRepository) {
         var builder = AlertDetailResponse.builder()
                 .alertId(alert.getId().toString())
+                .transactionId(alert.getFraudAnalysis().getTransaction().getId().toString())
                 .severity(alert.getSeverity())
                 .description(alert.getDescription())
                 .status(alert.getStatus().name())
@@ -37,7 +40,10 @@ public final class AlertMapper {
                 .notes(alert.getNotes())
                 .createdAt(alert.getCreatedAt())
                 .reviewedAt(alert.getReviewedAt())
-                .transaction(TransactionMapper.toDetail(alert.getFraudAnalysis().getTransaction()))
+                .riskScore(alert.getFraudAnalysis().getRiskScore())
+                .riskLevel(alert.getFraudAnalysis().getRiskLevel() != null
+                        ? alert.getFraudAnalysis().getRiskLevel().name() : null)
+                .transaction(TransactionMapper.toDetail(alert.getFraudAnalysis().getTransaction(), userRepository))
                 .analysis(FraudAnalysisMapper.toResponse(alert.getFraudAnalysis(), userRepository));
 
         if (alert.getReviewedByUserId() != null) {

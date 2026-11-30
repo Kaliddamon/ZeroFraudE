@@ -134,7 +134,7 @@ class BehavioralProfiler:
                 if col in col_to_idx:
                     results[i, col_to_idx[col]] = val
 
-            # Actualizar el perfil SOLO con transacciones legítimas
+            # Actualizar el perfil agregado SOLO con transacciones legítimas
             # (Las fraudulentas no deben contaminar el perfil normal)
             if is_fraud == 0:
                 profile.update(
@@ -148,6 +148,16 @@ class BehavioralProfiler:
                 legit_countries.append(country)
                 legit_devices.append(device_id)
                 legit_merchants.append(merchant_id)
+
+            # RM-01: velocity usa TODAS las transacciones del historial, con
+            # timestamp < t. El anti-envenenamiento se mantiene en el perfil
+            # agregado de desviación, no en esta ventana.
+            profile.add_velocity_event(
+                amount=amount,
+                timestamp=ts,
+                country=country,
+                merchant_id=merchant_id,
+            )
 
             all_amounts.append(amount)
 
@@ -261,21 +271,26 @@ class BehavioralProfiler:
         device_id: str,
         merchant_id: str,
         risk_level: str,
+        anomaly_alert: bool = False,
     ) -> None:
         """
         Actualiza el perfil de un usuario tras inferencia.
 
-        Solo actualiza si risk_level ∈ {LOW, MEDIUM}.
-        Las transacciones HIGH y CRITICAL no modifican el perfil
-        para evitar envenenamiento del perfil legítimo.
+        Solo actualiza si risk_level ∈ {LOW, MEDIUM} y anomaly_alert is False.
+        Las transacciones HIGH/CRITICAL y las que generan anomaly_alert
+        no modifican el perfil para evitar envenenamiento.
 
         Parameters
         ----------
         risk_level : str
             Nivel de riesgo calculado por el Risk Fusion Engine.
+        anomaly_alert : bool
+            Señal de anomalía separada. Si True, no se actualiza el perfil.
         """
         if risk_level in ("HIGH", "CRITICAL"):
             return  # Protección contra envenenamiento
+        if anomaly_alert:
+            return  # No contaminar perfil con transacciones anómalas
 
         if isinstance(timestamp, str):
             timestamp = pd.to_datetime(timestamp, utc=True)
@@ -288,6 +303,30 @@ class BehavioralProfiler:
             timestamp=timestamp,
             country=country,
             device_id=device_id,
+            merchant_id=merchant_id,
+        )
+
+    def update_velocity_history(
+        self,
+        user_id: str,
+        amount: float,
+        timestamp,
+        country: str,
+        merchant_id: str,
+    ) -> None:
+        """Registra toda transacción observada para la ventana de velocity.
+
+        RM-01: se llama después de predecir y no consulta etiquetas; mantiene
+        separado el historial de velocity del perfil anti-envenenado.
+        """
+        if isinstance(timestamp, str):
+            timestamp = pd.to_datetime(timestamp, utc=True)
+        if user_id not in self._profiles:
+            self._profiles[user_id] = UserProfile(user_id=user_id)
+        self._profiles[user_id].add_velocity_event(
+            amount=amount,
+            timestamp=timestamp,
+            country=country,
             merchant_id=merchant_id,
         )
 

@@ -44,4 +44,10 @@ public class MLPredictionResult {
 
     @JsonProperty("is_cold_start")
     private Boolean isColdStart;
+
+    @JsonProperty("anomaly_alert")
+    private Boolean anomalyAlert;
+
+    @JsonProperty("model_contract_version")
+    private String modelContractVersion;
 }

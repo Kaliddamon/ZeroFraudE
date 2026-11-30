@@ -4,12 +4,16 @@ import { App } from './app/App';
 import './index.css';
 
 async function enableMocking() {
-  if (import.meta.env.DEV && import.meta.env.VITE_USE_MOCKS !== 'false') {
-    const { worker } = await import('./mocks/browser');
-    return worker.start({
-      onUnhandledRequest: 'bypass',
-    });
+  if (import.meta.env.VITE_USE_MOCKS !== 'true') {
+    return;
   }
+  if (import.meta.env.PROD) {
+    throw new Error('MSW cannot be enabled in a production build');
+  }
+  const { worker } = await import('./mocks/browser');
+  return worker.start({
+    onUnhandledRequest: 'bypass',
+  });
 }
 
 // Iniciar aplicación

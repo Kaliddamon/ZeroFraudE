@@ -5,15 +5,15 @@ services:
     container_name: fraud_postgres
     restart: unless-stopped
     environment:
-      POSTGRES_DB: fraud_dev
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: ${POSTGRES_DB:-fraud_dev}
+      POSTGRES_USER: ${POSTGRES_USER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
     ports:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d fraud_dev"]
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres} -d ${POSTGRES_DB:-fraud_dev}"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -27,7 +27,15 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - MODEL_VERSION=3.0.0
+      - MODEL_VERSION=${MODEL_VERSION:-3.0.0}
+      - MODEL_VARIANT=${MODEL_VARIANT:-current}
+      - ML_AUTH_MODE=${ML_AUTH_MODE:-token}
+      - ML_SERVICE_TOKEN=${ML_SERVICE_TOKEN:?Debe definirse ML_SERVICE_TOKEN antes de iniciar los servicios}
+      - ML_ALLOWED_ORIGINS=${ML_ALLOWED_ORIGINS:-}
+      - ML_MAX_BODY_BYTES=${ML_MAX_BODY_BYTES:-1048576}
+      - ML_INFERENCE_TIMEOUT_MS=${ML_INFERENCE_TIMEOUT_MS:-120000}
+      - ML_MAX_CONCURRENCY=${ML_MAX_CONCURRENCY:-5}
+      - ML_ADMISSION_WAIT_MS=${ML_ADMISSION_WAIT_MS:-2000}
     depends_on:
       postgres:
         condition: service_healthy
@@ -48,11 +56,15 @@ services:
       - "8081:8081"
     environment:
       - SPRING_PROFILES_ACTIVE=dev
-      - DB_URL=jdbc:postgresql://postgres:5432/fraud_dev
-      - DB_USER=postgres
-      - DB_PASSWORD=postgres
+      - DB_URL=${DB_URL:-jdbc:postgresql://postgres:5432/fraud_dev}
+      - DB_USER=${DB_USER:-postgres}
+      - DB_PASSWORD=${DB_PASSWORD:-postgres}
       - ML_SERVICE_URL=http://ml-service:8000
+      - ML_SERVICE_TOKEN=${ML_SERVICE_TOKEN:?Debe definirse ML_SERVICE_TOKEN antes de iniciar los servicios}
+      - ML_SERVICE_TIMEOUT_CONNECT=${ML_SERVICE_TIMEOUT_CONNECT:-2000}
+      - ML_SERVICE_TIMEOUT_READ=${ML_SERVICE_TIMEOUT_READ:-125000}
       - JWT_SECRET=${JWT_SECRET:?Debe definirse JWT_SECRET antes de iniciar los servicios}
+      - DEV_ADMIN_PASSWORD=${DEV_ADMIN_PASSWORD:?Debe definirse DEV_ADMIN_PASSWORD antes de iniciar los servicios}
     depends_on:
       postgres:
         condition: service_healthy
@@ -69,6 +81,11 @@ services:
     build:
       context: ./fraud-detection-frontend
       dockerfile: Dockerfile
+      args:
+        # Local Compose uses the same-origin Nginx proxy at /api.
+        VITE_API_URL: ${VITE_API_URL:-/api/v1}
+        VITE_USE_MOCKS: ${VITE_USE_MOCKS:-false}
+        VITE_API_ALLOW_RELATIVE: ${VITE_API_ALLOW_RELATIVE:-true}
     container_name: fraud_frontend
     restart: unless-stopped
     ports:

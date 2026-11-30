@@ -55,6 +55,14 @@ class UserProfile:
     recent_merchants: List[str] = field(default_factory=list)
     recent_countries: List[str] = field(default_factory=list)
 
+    # RM-01: historial separado para velocity. A diferencia de `recent_*`, se
+    # alimenta con TODAS las transacciones observadas; el filtro anti-envenenamiento
+    # sigue aplicando solo al perfil agregado usado por `compute_behavioral_features`.
+    velocity_timestamps: List[str] = field(default_factory=list)
+    velocity_amounts: List[float] = field(default_factory=list)
+    velocity_merchants: List[str] = field(default_factory=list)
+    velocity_countries: List[str] = field(default_factory=list)
+
     last_transaction_at: Optional[str] = None   # ISO 8601
     profile_version: int = 0
 
@@ -144,6 +152,32 @@ class UserProfile:
 
         self.profile_version += 1
 
+    def add_velocity_event(
+        self,
+        amount: float,
+        timestamp: datetime,
+        country: str,
+        merchant_id: str,
+    ) -> None:
+        """Registra una transacción para velocity sin tocar el perfil agregado.
+
+        RM-01: la ventana de velocity debe contar todas las transacciones
+        históricas elegibles, no solo las retenidas por el filtro anti-envenenamiento
+        del perfil de desviación. La transacción actual se inserta después de
+        predecir; `compute_velocity_for_inference` excluye `timestamp >= t`.
+        """
+        ts_iso = timestamp.isoformat()
+        self.velocity_timestamps.append(ts_iso)
+        self.velocity_amounts.append(float(amount))
+        self.velocity_merchants.append(merchant_id)
+        self.velocity_countries.append(country)
+
+        if len(self.velocity_timestamps) > self._max_recent:
+            self.velocity_timestamps = self.velocity_timestamps[-self._max_recent:]
+            self.velocity_amounts = self.velocity_amounts[-self._max_recent:]
+            self.velocity_merchants = self.velocity_merchants[-self._max_recent:]
+            self.velocity_countries = self.velocity_countries[-self._max_recent:]
+
     def is_unusual_hour(self, hour: int, threshold: float = 0.02) -> bool:
         """
         Retorna True si la hora es inusual para este usuario.
@@ -170,6 +204,10 @@ class UserProfile:
             "recent_timestamps": self.recent_timestamps,
             "recent_merchants": self.recent_merchants,
             "recent_countries": self.recent_countries,
+            "velocity_timestamps": self.velocity_timestamps,
+            "velocity_amounts": self.velocity_amounts,
+            "velocity_merchants": self.velocity_merchants,
+            "velocity_countries": self.velocity_countries,
             "last_transaction_at": self.last_transaction_at,
             "profile_version": self.profile_version,
         }
@@ -189,6 +227,12 @@ class UserProfile:
         profile.recent_timestamps = data["recent_timestamps"]
         profile.recent_merchants = data["recent_merchants"]
         profile.recent_countries = data["recent_countries"]
+        # Perfiles persistidos antes de RM-01 no tienen este historial: se inicializa
+        # vacío y el servicio usa el fallback documentado hasta reconstruirlos.
+        profile.velocity_timestamps = data.get("velocity_timestamps", [])
+        profile.velocity_amounts = data.get("velocity_amounts", [])
+        profile.velocity_merchants = data.get("velocity_merchants", [])
+        profile.velocity_countries = data.get("velocity_countries", [])
         profile.last_transaction_at = data["last_transaction_at"]
         profile.profile_version = data["profile_version"]
         return profile

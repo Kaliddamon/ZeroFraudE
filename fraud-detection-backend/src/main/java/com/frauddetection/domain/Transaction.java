@@ -50,6 +50,41 @@ public class Transaction {
     @Builder.Default
     private String currency = "USD";
 
+    @Column(name = "data_provenance", nullable = false, length = 16)
+    @Builder.Default
+    private String dataProvenance = "UNKNOWN";
+
+    @Column(name = "created_by_user_id")
+    private UUID createdByUserId;
+
+    @Column(name = "idempotency_key", length = 64)
+    private String idempotencyKey;
+
+    @Column(name = "request_hash", length = 64)
+    private String requestHash;
+
+    @Column(name = "analysis_status", nullable = false, length = 24)
+    @Builder.Default
+    private String analysisStatus = "NOT_ANALYZED_UNKNOWN";
+
+    @Column(name = "analysis_attempted_at")
+    private Instant analysisAttemptedAt;
+
+    @Column(name = "processing_lease_expires_at")
+    private Instant processingLeaseExpiresAt;
+
+    @Column(name = "analysis_error", columnDefinition = "TEXT")
+    private String analysisError;
+
+    @Column(name = "analysis_retry_count", nullable = false)
+    @Builder.Default
+    private Integer analysisRetryCount = 0;
+
+    @Version
+    @Column(nullable = false)
+    @Builder.Default
+    private Long version = 0L;
+
     @CreatedDate
     @Column(name = "created_at", nullable = false, updatable = false)
     private Instant createdAt;
@@ -61,6 +96,21 @@ public class Transaction {
     public void prePersist() {
         if (id == null) {
             id = UUID.randomUUID();
+        }
+        if (currency == null) {
+            currency = "USD";
+        }
+        if (dataProvenance == null) {
+            dataProvenance = "UNKNOWN";
+        }
+        if (analysisStatus == null) {
+            analysisStatus = "NOT_ANALYZED_UNKNOWN";
+        }
+        if (analysisRetryCount == null) {
+            analysisRetryCount = 0;
+        }
+        if (version == null) {
+            version = 0L;
         }
     }
 }

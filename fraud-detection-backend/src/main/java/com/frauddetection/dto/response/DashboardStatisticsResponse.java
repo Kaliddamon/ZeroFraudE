@@ -23,14 +23,18 @@ public class DashboardStatisticsResponse {
     private PeriodInfo period;
     private long totalTransactions;
     private long analyzedTransactions;
-    private long fraudDetected;
+    private long alertedTransactions;
+    private long fraudConfirmed;
     private BigDecimal fraudRate;
+    private BigDecimal fraudRateByReviewDate;
+    private BigDecimal alertRate;
     private BigDecimal averageRiskScore;
     private Map<String, Long> riskDistribution;
     private long openAlerts;
     private List<RiskTrendEntry> riskTrend;
-    private BigDecimal amountAtRisk;
-    private BigDecimal protectedCapital;
+    private Map<String, BigDecimal> amountsByCurrency;
+    private Map<String, BigDecimal> confirmedFraudAmountsByCurrency;
+    private BigDecimal analysisCoverage;
 
     @Data
     @NoArgsConstructor

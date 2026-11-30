@@ -32,7 +32,10 @@ artifacts/**/*.onnx
 !artifacts/**/*.json
 
 # ── Experimentos (resultados locales) ───────────────────
-experiments/
+experiments/*
+# Excepcion: las configuraciones del laboratorio SI se versionan. Sin ellas
+# una corrida registrada no se puede reproducir.
+!experiments/lab_configs/
 
 # ── Notebooks checkpoints ──────────────────────────────
 .ipynb_checkpoints/

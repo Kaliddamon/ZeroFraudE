@@ -56,7 +56,7 @@ export default function TransactionExplorer() {
     return new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(amount);
   };
 
-  const getSeverityBorder = (level: string) => {
+  const getSeverityBorder = (level: string | null | undefined) => {
     switch (level) {
       case 'CRITICAL': return 'border-l-4 border-l-red-500';
       case 'HIGH': return 'border-l-4 border-l-orange-500';
@@ -194,10 +194,10 @@ export default function TransactionExplorer() {
                         {formatCurrency(tx.amount)}
                       </td>
                       <td className="py-3 px-4 w-44">
-                        <ModelScoreBar score={tx.riskScore} riskLevel={tx.riskLevel} />
+                        <ModelScoreBar score={tx.riskScore ?? 0} riskLevel={tx.riskLevel ?? 'LOW'} />
                       </td>
                       <td className="py-3 px-4">
-                        <RiskBadge level={tx.riskLevel} />
+                        <RiskBadge level={tx.riskLevel ?? 'UNKNOWN'} />
                       </td>
                     </tr>
                   ))
@@ -235,7 +235,7 @@ export default function TransactionExplorer() {
 
       {/* Drawer con explicabilidad SHAP al hacer clic */}
       <TransactionDetailDrawer
-        transaction={selectedTx}
+        transactionId={selectedTx?.transactionId ?? null}
         onClose={() => setSelectedTx(null)}
       />
     </div>

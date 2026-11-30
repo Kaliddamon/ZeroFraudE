@@ -10,7 +10,7 @@ import java.time.Instant;
 import java.util.List;
 
 /**
- * Standard error response format per TDD §13.
+ * Standard error response format per TDD ��13.
  * Used by GlobalExceptionHandler for all error responses.
  */
 @Data
@@ -26,7 +26,9 @@ public class ErrorResponse {
     private String message;
     private String path;
     private String requestId;
-    private List<FieldError> details;
+    @JsonInclude(JsonInclude.Include.ALWAYS)
+    @Builder.Default
+    private List<FieldError> details = new java.util.ArrayList<>();
 
     @Data
     @NoArgsConstructor
@@ -36,5 +38,11 @@ public class ErrorResponse {
         private String field;
         private Object rejectedValue;
         private String message;
+        /**
+         * Deprecated alias for message, kept for backward compatibility with
+         * frontend consumers that read .error. Will be removed in a future release.
+         */
+        @Deprecated
+        private String error;
     }
 }
