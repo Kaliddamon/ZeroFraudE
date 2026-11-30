@@ -431,10 +431,12 @@ def verify_tracked_layout(rec: Recorder, clone: Path, serving_manifest: dict[str
         f"ausentes_en_HEAD={untracked}",
     )
 
+    # `experiments/lab_runs/rm21_after/` contiene dos archivos versionados sin
+    # relacion con el candidato; no se excluye. Solo se rechazan rutas locales
+    # que no pueden estar presentes en un clon limpio.
     forbidden_dirs = (
         f"{ML_REL}/backup_pre_deploy",
         f"{ML_REL}/data/processed",
-        f"{ML_REL}/experiments/lab_runs",
         f"{ML_REL}/venv",
         f"{ML_REL}/.venv",
         f"{ML_REL}/src/inference/app.py.with_run_in_executor",
