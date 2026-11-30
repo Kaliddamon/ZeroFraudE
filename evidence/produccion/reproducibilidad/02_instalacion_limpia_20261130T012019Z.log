@@ -1,0 +1,22 @@
+ID: REPRO-S08-E18-LIMPIO-2026-11-29
+fecha_utc: 2026-11-30T01:20:19.241131+00:00
+log: C:\Users\CRIST\Desktop\Pipeline 2\evidence\produccion\reproducibilidad\02_instalacion_limpia_20261130T012019Z.log
+
+=== 0. Preparacion del clon limpio ===
+[OK] repositorio de origen — C:\Users\CRIST\Desktop\Pipeline 2
+$ git -C 'C:\Users\CRIST\Desktop\Pipeline 2' rev-parse HEAD
+ced01aba98a15cf0c5a889ea8ffb27e680985efe
+[exit=0]
+$ git clone --quiet --no-local 'C:\Users\CRIST\Desktop\Pipeline 2' 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_7ws98gc7\clone'
+[exit=0]
+[OK] clon creado — C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_7ws98gc7\clone
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_7ws98gc7\clone' config core.autocrlf false
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_7ws98gc7\clone' checkout -- .
+[exit=0]
+[DATO] HEAD_origen: "ced01aba98a15cf0c5a889ea8ffb27e680985efe"
+[OK] manifiesto de serving presente en el clon — evidence/produccion/reproducibilidad/manifiesto_servicio_s08_e18.json
+
+=== 1. Artefactos versionados, hashes e identidad congelada ===
+[FALLO] hash del manifiesto de artefactos — calculado=0448e5fe333e589e3a81d900a92942685957c434e41f1a473bab75b907f027eb declarado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8
+[ERROR] VerificationError: hash del manifiesto de artefactos: calculado=0448e5fe333e589e3a81d900a92942685957c434e41f1a473bab75b907f027eb declarado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8

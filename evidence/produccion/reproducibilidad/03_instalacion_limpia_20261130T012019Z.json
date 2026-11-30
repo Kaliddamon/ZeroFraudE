@@ -1,0 +1,30 @@
+{
+  "comprobaciones": [
+    {
+      "comprobacion": "repositorio de origen",
+      "detalle": "C:\\Users\\CRIST\\Desktop\\Pipeline 2",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "clon creado",
+      "detalle": "C:\\Users\\CRIST\\AppData\\Local\\Temp\\zf_s08_e18_repro_7ws98gc7\\clone",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "manifiesto de serving presente en el clon",
+      "detalle": "evidence/produccion/reproducibilidad/manifiesto_servicio_s08_e18.json",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "hash del manifiesto de artefactos",
+      "detalle": "calculado=0448e5fe333e589e3a81d900a92942685957c434e41f1a473bab75b907f027eb declarado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+      "estado": "FALLO"
+    }
+  ],
+  "error": "VerificationError: hash del manifiesto de artefactos: calculado=0448e5fe333e589e3a81d900a92942685957c434e41f1a473bab75b907f027eb declarado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+  "fecha_utc": "2026-11-30T01:20:19.241146+00:00",
+  "id": "REPRO-S08-E18-LIMPIO-2026-11-29",
+  "log": "C:\\Users\\CRIST\\Desktop\\Pipeline 2\\evidence\\produccion\\reproducibilidad\\02_instalacion_limpia_20261130T012019Z.log",
+  "resultado": "FAIL",
+  "resumen": "C:\\Users\\CRIST\\Desktop\\Pipeline 2\\evidence\\produccion\\reproducibilidad\\03_instalacion_limpia_20261130T012019Z.json"
+}

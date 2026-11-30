@@ -1,0 +1,287 @@
+ID: REPRO-S08-E18-LIMPIO-2026-11-29
+fecha_utc: 2026-11-30T01:27:05.889005+00:00
+log: C:\Users\CRIST\Desktop\Pipeline 2\evidence\produccion\reproducibilidad\02_instalacion_limpia_20261130T012705Z.log
+
+=== 0. Preparacion del clon limpio ===
+[OK] repositorio de origen — C:\Users\CRIST\Desktop\Pipeline 2
+$ git -C 'C:\Users\CRIST\Desktop\Pipeline 2' rev-parse HEAD
+f429d57229d2ab0dc1455662d130cd408c3f6596
+[exit=0]
+$ git clone --quiet --no-local 'C:\Users\CRIST\Desktop\Pipeline 2' 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone'
+[exit=0]
+[OK] clon creado — C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' config core.autocrlf false
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' checkout -- .
+[exit=0]
+[DATO] HEAD_origen: "f429d57229d2ab0dc1455662d130cd408c3f6596"
+[OK] manifiesto de serving presente en el clon — evidence/produccion/reproducibilidad/manifiesto_servicio_s08_e18.json
+
+=== 1. Artefactos versionados, hashes e identidad congelada ===
+[OK] hash del manifiesto de artefactos — calculado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8 declarado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8
+[OK] todos los hashes de artefactos del manifiesto — archivos=15 desajustes=[]
+[OK] identidad candidato.name — observado='s08@e18' esperado='s08@e18'
+[OK] identidad candidato.run_id — observado='s08_meta_logistic_oof__63aa74ef74ed' esperado='s08_meta_logistic_oof__63aa74ef74ed'
+[OK] identidad candidato.config_hash — observado='bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066' esperado='bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066'
+[OK] identidad candidato.base_run_id — observado='e18_conf_full_hygiene__96463c5d184b' esperado='e18_conf_full_hygiene__96463c5d184b'
+[OK] identidad candidato.base_config_hash — observado='96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c' esperado='96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c'
+[OK] version de artefactos congelada — observado='s08_e18_lab/0.1.0'
+[OK] politica de laboratorio inactiva — production_policy_active=false, thresholds_modified=false, calibrator.enabled=false
+[OK] manifiesto de serving versionado — id='REPRO-S08-E18-LIMPIO-2026-11-29'
+[OK] todos los hashes del manifiesto de serving — archivos=80 desajustes=[]
+[OK] umbrales servidos sin cambio — version=3.1.1 bandas=0.05/0.25/0.50 alerta=0.70
+[OK] hash del runtime congelado — manifest.json:code.runtime_module_sha256
+
+=== 2. Solo archivos versionados; sin cachés ni carpetas locales ===
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' rev-parse HEAD
+f429d57229d2ab0dc1455662d130cd408c3f6596
+[exit=0]
+[DATO] HEAD_clon: "f429d57229d2ab0dc1455662d130cd408c3f6596"
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' status --porcelain --untracked-files=all
+[exit=0]
+[OK] clon limpio antes de crear el entorno — status=''
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- .gitattributes
+.gitattributes
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/anomaly_model.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/anomaly_model.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/base_run.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/base_run.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/behavior_profiles.pkl
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/behavior_profiles.pkl
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/candidate_run.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/candidate_run.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/encoder.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/encoder.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/feature_config.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/feature_config.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/fraud_model.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/fraud_model.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/imputer.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/imputer.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/manifest.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/manifest.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/manifest.sha256
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/manifest.sha256
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/meta_model.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/meta_model.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/meta_model.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/meta_model.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/oof_predictions.csv
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/oof_predictions.csv
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/platt_s08_e18.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/platt_s08_e18.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/policy.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/policy.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/signals_val.csv
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/signals_val.csv
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/train_velocity_history.csv
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/train_velocity_history.csv
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/configs/pipeline.yaml
+fraud_detection_ml/configs/pipeline.yaml
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/configs/risk_fusion.yaml
+fraud_detection_ml/configs/risk_fusion.yaml
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/configs/thresholds.json
+fraud_detection_ml/configs/thresholds.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/requirements.s08-e18.lock.txt
+fraud_detection_ml/requirements.s08-e18.lock.txt
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/scripts/verificar_instalacion_limpia.py
+fraud_detection_ml/scripts/verificar_instalacion_limpia.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/__init__.py
+fraud_detection_ml/src/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/anomaly/__init__.py
+fraud_detection_ml/src/anomaly/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/anomaly/isolation_forest.py
+fraud_detection_ml/src/anomaly/isolation_forest.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/behavioral/__init__.py
+fraud_detection_ml/src/behavioral/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/behavioral/deviation.py
+fraud_detection_ml/src/behavioral/deviation.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/behavioral/profile.py
+fraud_detection_ml/src/behavioral/profile.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/behavioral/profiler.py
+fraud_detection_ml/src/behavioral/profiler.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/config.py
+fraud_detection_ml/src/config.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/data_loader.py
+fraud_detection_ml/src/data_loader.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/evaluation/__init__.py
+fraud_detection_ml/src/evaluation/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/evaluation/metrics.py
+fraud_detection_ml/src/evaluation/metrics.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/evaluation/temporal_split.py
+fraud_detection_ml/src/evaluation/temporal_split.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/__init__.py
+fraud_detection_ml/src/experiment_lab/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/__main__.py
+fraud_detection_ml/src/experiment_lab/__main__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/ablation.py
+fraud_detection_ml/src/experiment_lab/ablation.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/config.py
+fraud_detection_ml/src/experiment_lab/config.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/cost_analysis.py
+fraud_detection_ml/src/experiment_lab/cost_analysis.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/errors.py
+fraud_detection_ml/src/experiment_lab/errors.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/features.py
+fraud_detection_ml/src/experiment_lab/features.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/fusion.py
+fraud_detection_ml/src/experiment_lab/fusion.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/guards.py
+fraud_detection_ml/src/experiment_lab/guards.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/metrics.py
+fraud_detection_ml/src/experiment_lab/metrics.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/oof.py
+fraud_detection_ml/src/experiment_lab/oof.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/plots.py
+fraud_detection_ml/src/experiment_lab/plots.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/program.py
+fraud_detection_ml/src/experiment_lab/program.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/registry.py
+fraud_detection_ml/src/experiment_lab/registry.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/report.py
+fraud_detection_ml/src/experiment_lab/report.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/reporting.py
+fraud_detection_ml/src/experiment_lab/reporting.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/runner.py
+fraud_detection_ml/src/experiment_lab/runner.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/splits.py
+fraud_detection_ml/src/experiment_lab/splits.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/training.py
+fraud_detection_ml/src/experiment_lab/training.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/explainability/__init__.py
+fraud_detection_ml/src/explainability/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/explainability/shap_explainer.py
+fraud_detection_ml/src/explainability/shap_explainer.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/features/__init__.py
+fraud_detection_ml/src/features/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/features/feature_pipeline.py
+fraud_detection_ml/src/features/feature_pipeline.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/features/temporal_features.py
+fraud_detection_ml/src/features/temporal_features.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/features/transaction_features.py
+fraud_detection_ml/src/features/transaction_features.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/__init__.py
+fraud_detection_ml/src/inference/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/app.py
+fraud_detection_ml/src/inference/app.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/candidate_s08.py
+fraud_detection_ml/src/inference/candidate_s08.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/lab_s08_runtime.py
+fraud_detection_ml/src/inference/lab_s08_runtime.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/ops.py
+fraud_detection_ml/src/inference/ops.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/service.py
+fraud_detection_ml/src/inference/service.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/models/__init__.py
+fraud_detection_ml/src/models/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/models/base_model.py
+fraud_detection_ml/src/models/base_model.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/models/lgbm_model.py
+fraud_detection_ml/src/models/lgbm_model.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/models/logistic_model.py
+fraud_detection_ml/src/models/logistic_model.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/preprocessing/__init__.py
+fraud_detection_ml/src/preprocessing/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/preprocessing/encoder.py
+fraud_detection_ml/src/preprocessing/encoder.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/preprocessing/imputer.py
+fraud_detection_ml/src/preprocessing/imputer.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/preprocessing/kaggle_ingestion.py
+fraud_detection_ml/src/preprocessing/kaggle_ingestion.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/preprocessing/scaler.py
+fraud_detection_ml/src/preprocessing/scaler.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/risk/__init__.py
+fraud_detection_ml/src/risk/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/risk/fusion.py
+fraud_detection_ml/src/risk/fusion.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/validation/__init__.py
+fraud_detection_ml/src/validation/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/src/validation/schemas.py
+fraud_detection_ml/src/validation/schemas.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_xmv82bb1\clone' ls-files --error-unmatch -- fraud_detection_ml/train.py
+fraud_detection_ml/train.py
+[exit=0]
+[OK] todos los archivos necesarios estan en HEAD — ausentes_en_HEAD=[]
+[OK] sin dependencia de carpetas locales o copias no versionadas — presentes=[]
+[OK] sin __pycache__ en el clon — encontrados=[]
+[FALLO] sin rutas absolutas ni referencias a cache en el codigo versionado — ocurrencias=['fraud_detection_ml/src/evaluation/temporal_split.py:50']
+[ERROR] VerificationError: sin rutas absolutas ni referencias a cache en el codigo versionado: ocurrencias=['fraud_detection_ml/src/evaluation/temporal_split.py:50']

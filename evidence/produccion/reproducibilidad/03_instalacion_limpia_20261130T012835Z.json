@@ -1,0 +1,998 @@
+{
+  "arranque": {
+    "health": {
+      "artifacts": {
+        "artifact_version": "s08_e18_lab/0.1.0",
+        "files": {
+          "anomaly_model.joblib": {
+            "declared_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c",
+            "matches": true,
+            "present": true,
+            "sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c"
+          },
+          "base_run.json": {
+            "declared_sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce",
+            "matches": true,
+            "present": true,
+            "sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce"
+          },
+          "behavior_profiles.pkl": {
+            "declared_sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14",
+            "matches": true,
+            "present": true,
+            "sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14"
+          },
+          "candidate_run.json": {
+            "declared_sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668",
+            "matches": true,
+            "present": true,
+            "sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668"
+          },
+          "encoder.joblib": {
+            "declared_sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294",
+            "matches": true,
+            "present": true,
+            "sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294"
+          },
+          "feature_config.json": {
+            "declared_sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7",
+            "matches": true,
+            "present": true,
+            "sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7"
+          },
+          "fraud_model.joblib": {
+            "declared_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47",
+            "matches": true,
+            "present": true,
+            "sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47"
+          },
+          "imputer.joblib": {
+            "declared_sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e",
+            "matches": true,
+            "present": true,
+            "sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e"
+          },
+          "meta_model.joblib": {
+            "declared_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915",
+            "matches": true,
+            "present": true,
+            "sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915"
+          },
+          "meta_model.json": {
+            "declared_sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563",
+            "matches": true,
+            "present": true,
+            "sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563"
+          },
+          "oof_predictions.csv": {
+            "declared_sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd",
+            "matches": true,
+            "present": true,
+            "sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd"
+          },
+          "platt_s08_e18.joblib": {
+            "declared_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+            "matches": true,
+            "present": true,
+            "sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb"
+          },
+          "policy.json": {
+            "declared_sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120",
+            "matches": true,
+            "present": true,
+            "sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120"
+          },
+          "signals_val.csv": {
+            "declared_sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8",
+            "matches": true,
+            "present": true,
+            "sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8"
+          },
+          "train_velocity_history.csv": {
+            "declared_sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e",
+            "matches": true,
+            "present": true,
+            "sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e"
+          }
+        },
+        "load_error": null,
+        "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+        "status": "verified"
+      },
+      "config_error": null,
+      "controls": {
+        "admission_wait_ms": 2000,
+        "allowed_origins": [],
+        "auth_mode": "token",
+        "inference_timeout_ms": 10000,
+        "log_retention_days_proposed": 7,
+        "max_body_bytes": 65536,
+        "max_concurrency": 5,
+        "token_configured": true
+      },
+      "feature_contract": {
+        "artifact_version": "s08_e18_lab/0.1.0",
+        "base_feature_count": 19,
+        "base_feature_order": [
+          "amount_log",
+          "hour_sin",
+          "hour_cos",
+          "day_of_week",
+          "is_weekend",
+          "is_night",
+          "user_avg_amount_30d",
+          "user_std_amount_30d",
+          "amount_z_score",
+          "amount_ratio_to_avg",
+          "is_new_device",
+          "is_new_country",
+          "is_new_merchant",
+          "user_tx_count_30d",
+          "days_since_last_tx",
+          "tx_count_24h",
+          "unique_merchants_24h",
+          "unique_countries_24h",
+          "is_cold_start"
+        ],
+        "calibrator_enabled": false,
+        "meta_input_count": 4,
+        "meta_input_order": [
+          "logit(fraud_probability)",
+          "anomaly_score",
+          "behavioral_deviation",
+          "is_cold_start"
+        ],
+        "policy_active": false,
+        "variant": "s08@e18"
+      },
+      "kill_switch": {
+        "available": true,
+        "endpoint": "POST /admin/kill-switch",
+        "target_variant": "current"
+      },
+      "load_error": null,
+      "model_loaded": true,
+      "model_variant": "s08@e18",
+      "model_version": "s08_e18_lab/0.1.0",
+      "service_version": "1.2.0-controles-v1",
+      "status": "healthy"
+    },
+    "model_info": {
+      "artifacts": {
+        "artifact_version": "s08_e18_lab/0.1.0",
+        "files": {
+          "anomaly_model.joblib": {
+            "declared_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c",
+            "matches": true,
+            "present": true,
+            "sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c"
+          },
+          "base_run.json": {
+            "declared_sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce",
+            "matches": true,
+            "present": true,
+            "sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce"
+          },
+          "behavior_profiles.pkl": {
+            "declared_sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14",
+            "matches": true,
+            "present": true,
+            "sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14"
+          },
+          "candidate_run.json": {
+            "declared_sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668",
+            "matches": true,
+            "present": true,
+            "sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668"
+          },
+          "encoder.joblib": {
+            "declared_sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294",
+            "matches": true,
+            "present": true,
+            "sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294"
+          },
+          "feature_config.json": {
+            "declared_sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7",
+            "matches": true,
+            "present": true,
+            "sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7"
+          },
+          "fraud_model.joblib": {
+            "declared_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47",
+            "matches": true,
+            "present": true,
+            "sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47"
+          },
+          "imputer.joblib": {
+            "declared_sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e",
+            "matches": true,
+            "present": true,
+            "sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e"
+          },
+          "meta_model.joblib": {
+            "declared_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915",
+            "matches": true,
+            "present": true,
+            "sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915"
+          },
+          "meta_model.json": {
+            "declared_sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563",
+            "matches": true,
+            "present": true,
+            "sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563"
+          },
+          "oof_predictions.csv": {
+            "declared_sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd",
+            "matches": true,
+            "present": true,
+            "sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd"
+          },
+          "platt_s08_e18.joblib": {
+            "declared_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+            "matches": true,
+            "present": true,
+            "sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb"
+          },
+          "policy.json": {
+            "declared_sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120",
+            "matches": true,
+            "present": true,
+            "sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120"
+          },
+          "signals_val.csv": {
+            "declared_sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8",
+            "matches": true,
+            "present": true,
+            "sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8"
+          },
+          "train_velocity_history.csv": {
+            "declared_sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e",
+            "matches": true,
+            "present": true,
+            "sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e"
+          }
+        },
+        "load_error": null,
+        "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+        "status": "verified"
+      },
+      "calibrator_enabled": false,
+      "feature_contract": {
+        "artifact_version": "s08_e18_lab/0.1.0",
+        "base_feature_count": 19,
+        "base_feature_order": [
+          "amount_log",
+          "hour_sin",
+          "hour_cos",
+          "day_of_week",
+          "is_weekend",
+          "is_night",
+          "user_avg_amount_30d",
+          "user_std_amount_30d",
+          "amount_z_score",
+          "amount_ratio_to_avg",
+          "is_new_device",
+          "is_new_country",
+          "is_new_merchant",
+          "user_tx_count_30d",
+          "days_since_last_tx",
+          "tx_count_24h",
+          "unique_merchants_24h",
+          "unique_countries_24h",
+          "is_cold_start"
+        ],
+        "calibrator_enabled": false,
+        "meta_input_count": 4,
+        "meta_input_order": [
+          "logit(fraud_probability)",
+          "anomaly_score",
+          "behavioral_deviation",
+          "is_cold_start"
+        ],
+        "policy_active": false,
+        "variant": "s08@e18"
+      },
+      "load_error": null,
+      "model_variant": "s08@e18",
+      "model_version": "s08_e18_lab/0.1.0",
+      "policy": {
+        "thresholds_version": "3.1.1",
+        "weights_source": "configs/risk_fusion.yaml"
+      },
+      "service_version": "1.2.0-controles-v1",
+      "status": "ready"
+    },
+    "ready": {
+      "artifact_status": "verified",
+      "artifact_version": "s08_e18_lab/0.1.0",
+      "calibrator_enabled": false,
+      "checks": {
+        "admission_enabled": true,
+        "artifacts_available": true,
+        "auth_configured": true,
+        "timeout_guard_enabled": true
+      },
+      "feature_contract_version": "s08_e18_lab/0.1.0",
+      "model_variant": "s08@e18",
+      "model_version": "s08_e18_lab/0.1.0",
+      "policy_version": "3.1.1",
+      "service_version": "1.2.0-controles-v1",
+      "status": "ready"
+    }
+  },
+  "comprobaciones": [
+    {
+      "comprobacion": "repositorio de origen",
+      "detalle": "C:\\Users\\CRIST\\Desktop\\Pipeline 2",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "clon creado",
+      "detalle": "C:\\Users\\CRIST\\AppData\\Local\\Temp\\zf_s08_e18_repro_334pn8fw\\clone",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "manifiesto de serving presente en el clon",
+      "detalle": "evidence/produccion/reproducibilidad/manifiesto_servicio_s08_e18.json",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "hash del manifiesto de artefactos",
+      "detalle": "calculado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8 declarado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "todos los hashes de artefactos del manifiesto",
+      "detalle": "archivos=15 desajustes=[]",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "identidad candidato.name",
+      "detalle": "observado='s08@e18' esperado='s08@e18'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "identidad candidato.run_id",
+      "detalle": "observado='s08_meta_logistic_oof__63aa74ef74ed' esperado='s08_meta_logistic_oof__63aa74ef74ed'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "identidad candidato.config_hash",
+      "detalle": "observado='bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066' esperado='bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "identidad candidato.base_run_id",
+      "detalle": "observado='e18_conf_full_hygiene__96463c5d184b' esperado='e18_conf_full_hygiene__96463c5d184b'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "identidad candidato.base_config_hash",
+      "detalle": "observado='96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c' esperado='96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "version de artefactos congelada",
+      "detalle": "observado='s08_e18_lab/0.1.0'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "politica de laboratorio inactiva",
+      "detalle": "production_policy_active=false, thresholds_modified=false, calibrator.enabled=false",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "manifiesto de serving versionado",
+      "detalle": "id='REPRO-S08-E18-LIMPIO-2026-11-29'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "todos los hashes del manifiesto de serving",
+      "detalle": "archivos=80 desajustes=[]",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "umbrales servidos sin cambio",
+      "detalle": "version=3.1.1 bandas=0.05/0.25/0.50 alerta=0.70",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "hash del runtime congelado",
+      "detalle": "manifest.json:code.runtime_module_sha256",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "clon limpio antes de crear el entorno",
+      "detalle": "status=''",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "todos los archivos necesarios estan en HEAD",
+      "detalle": "ausentes_en_HEAD=[]",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "sin dependencia de carpetas locales o copias no versionadas",
+      "detalle": "presentes=[]",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "sin __pycache__ en el clon",
+      "detalle": "encontrados=[]",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "sin rutas absolutas ni referencias a cache en el codigo versionado",
+      "detalle": "ocurrencias=[]",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "python del entorno aislado",
+      "detalle": "C:\\Users\\CRIST\\AppData\\Local\\Temp\\zf_s08_e18_venv_nxn5v2l3\\venv\\Scripts\\python.exe",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "version exacta de Python",
+      "detalle": "observada=3.14.3 esperada=3.14.3",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "todas las dependencias del lockfile instaladas",
+      "detalle": "paquetes=24 desajustes=[]",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque: /ready 200",
+      "detalle": "body={'status': 'ready', 'model_version': 's08_e18_lab/0.1.0', 'model_variant': 's08@e18', 'artifact_version': 's08_e18_lab/0.1.0', 'artifact_status': 'verified', 'feature_contract_version': 's08_e18_lab/0.1.0', 'policy_version': '3.1.1', 'calibrator_enabled': False, 'service_version': '1.2.0-controles-v1', 'checks': {'artifacts_available': True, 'auth_configured': True, 'timeout_guard_enabled': True, 'admission_enabled': True}}",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque: health sirve el candidato explicito",
+      "detalle": "status='healthy' variant='s08@e18' error=None",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque: contrato de 19 features y 4 entradas del meta",
+      "detalle": "{\"artifact_version\": \"s08_e18_lab/0.1.0\", \"base_feature_count\": 19, \"base_feature_order\": [\"amount_log\", \"hour_sin\", \"hour_cos\", \"day_of_week\", \"is_weekend\", \"is_night\", \"user_avg_amount_30d\", \"user_std_amount_30d\", \"amount_z_score\", \"amount_ratio_to_avg\", \"is_new_device\", \"is_new_country\", \"is_new_merchant\", \"user_tx_count_30d\", \"days_since_last_tx\", \"tx_count_24h\", \"unique_merchants_24h\", \"unique_countries_24h\", \"is_cold_start\"], \"calibrator_enabled\": false, \"meta_input_count\": 4, \"meta_input_order\": [\"logit(fraud_probability)\", \"anomaly_score\", \"behavioral_deviation\", \"is_cold_start\"], \"policy_active\": false, \"variant\": \"s08@e18\"}",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque: model-info y version servida",
+      "detalle": "model_version='s08_e18_lab/0.1.0' variant='s08@e18'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque/sintetica-1: POST /predict devuelve 200",
+      "detalle": "status=200 body={'transaction_id': 'repro-s08-e18-sintetica-001', 'fraud_probability': 0.0622, 'anomaly_score': 0.4774, 'behavioral_deviation': 0.0, 'risk_score': 0.1245, 'risk_level': 'MEDIUM', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque/sintetica-1: cuerpo con version del candidato",
+      "detalle": "model_version='s08_e18_lab/0.1.0' risk_level='MEDIUM'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque/sintetica-1: cabeceras de identidad y politica",
+      "detalle": "variant='s08@e18' meta='0.215815988123'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque/sintetica-2: POST /predict devuelve 200",
+      "detalle": "status=200 body={'transaction_id': 'repro-s08-e18-sintetica-002', 'fraud_probability': 0.9931, 'anomaly_score': 0.6684, 'behavioral_deviation': 0.0, 'risk_score': 0.9444, 'risk_level': 'CRITICAL', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque/sintetica-2: cuerpo con version del candidato",
+      "detalle": "model_version='s08_e18_lab/0.1.0' risk_level='CRITICAL'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque/sintetica-2: cabeceras de identidad y politica",
+      "detalle": "variant='s08@e18' meta='0.999999993198'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque/sintetica-3: POST /predict devuelve 200",
+      "detalle": "status=200 body={'transaction_id': 'repro-s08-e18-sintetica-003', 'fraud_probability': 0.0212, 'anomaly_score': 0.3945, 'behavioral_deviation': 0.0, 'risk_score': 0.0772, 'risk_level': 'MEDIUM', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque/sintetica-3: cuerpo con version del candidato",
+      "detalle": "model_version='s08_e18_lab/0.1.0' risk_level='MEDIUM'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "arranque/sintetica-3: cabeceras de identidad y politica",
+      "detalle": "variant='s08@e18' meta='0.012307632502'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio: /ready 200",
+      "detalle": "body={'status': 'ready', 'model_version': 's08_e18_lab/0.1.0', 'model_variant': 's08@e18', 'artifact_version': 's08_e18_lab/0.1.0', 'artifact_status': 'verified', 'feature_contract_version': 's08_e18_lab/0.1.0', 'policy_version': '3.1.1', 'calibrator_enabled': False, 'service_version': '1.2.0-controles-v1', 'checks': {'artifacts_available': True, 'auth_configured': True, 'timeout_guard_enabled': True, 'admission_enabled': True}}",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio: health sirve el candidato explicito",
+      "detalle": "status='healthy' variant='s08@e18' error=None",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio: contrato de 19 features y 4 entradas del meta",
+      "detalle": "{\"artifact_version\": \"s08_e18_lab/0.1.0\", \"base_feature_count\": 19, \"base_feature_order\": [\"amount_log\", \"hour_sin\", \"hour_cos\", \"day_of_week\", \"is_weekend\", \"is_night\", \"user_avg_amount_30d\", \"user_std_amount_30d\", \"amount_z_score\", \"amount_ratio_to_avg\", \"is_new_device\", \"is_new_country\", \"is_new_merchant\", \"user_tx_count_30d\", \"days_since_last_tx\", \"tx_count_24h\", \"unique_merchants_24h\", \"unique_countries_24h\", \"is_cold_start\"], \"calibrator_enabled\": false, \"meta_input_count\": 4, \"meta_input_order\": [\"logit(fraud_probability)\", \"anomaly_score\", \"behavioral_deviation\", \"is_cold_start\"], \"policy_active\": false, \"variant\": \"s08@e18\"}",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio: model-info y version servida",
+      "detalle": "model_version='s08_e18_lab/0.1.0' variant='s08@e18'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio/sintetica-1: POST /predict devuelve 200",
+      "detalle": "status=200 body={'transaction_id': 'repro-s08-e18-sintetica-001', 'fraud_probability': 0.0622, 'anomaly_score': 0.4774, 'behavioral_deviation': 0.0, 'risk_score': 0.1245, 'risk_level': 'MEDIUM', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio/sintetica-1: cuerpo con version del candidato",
+      "detalle": "model_version='s08_e18_lab/0.1.0' risk_level='MEDIUM'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio/sintetica-1: cabeceras de identidad y politica",
+      "detalle": "variant='s08@e18' meta='0.215815988123'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio/sintetica-2: POST /predict devuelve 200",
+      "detalle": "status=200 body={'transaction_id': 'repro-s08-e18-sintetica-002', 'fraud_probability': 0.9931, 'anomaly_score': 0.6684, 'behavioral_deviation': 0.0, 'risk_score': 0.9444, 'risk_level': 'CRITICAL', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio/sintetica-2: cuerpo con version del candidato",
+      "detalle": "model_version='s08_e18_lab/0.1.0' risk_level='CRITICAL'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio/sintetica-2: cabeceras de identidad y politica",
+      "detalle": "variant='s08@e18' meta='0.999999993198'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio/sintetica-3: POST /predict devuelve 200",
+      "detalle": "status=200 body={'transaction_id': 'repro-s08-e18-sintetica-003', 'fraud_probability': 0.0212, 'anomaly_score': 0.3945, 'behavioral_deviation': 0.0, 'risk_score': 0.0772, 'risk_level': 'MEDIUM', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio/sintetica-3: cuerpo con version del candidato",
+      "detalle": "model_version='s08_e18_lab/0.1.0' risk_level='MEDIUM'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "reinicio/sintetica-3: cabeceras de identidad y politica",
+      "detalle": "variant='s08@e18' meta='0.012307632502'",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "tras reiniciar: health y model-info siguen en el candidato",
+      "detalle": "variant=s08@e18 version=s08_e18_lab/0.1.0 ready=200",
+      "estado": "OK"
+    },
+    {
+      "comprobacion": "tras reiniciar: solicitudes sinteticas reproducen la misma señal",
+      "detalle": "primera={'transaction_id': 'repro-s08-e18-sintetica-001', 'fraud_probability': 0.0622, 'anomaly_score': 0.4774, 'risk_score': 0.1245, 'risk_level': 'MEDIUM', 'meta_score_header': '0.215815988123'} segunda={'transaction_id': 'repro-s08-e18-sintetica-001', 'fraud_probability': 0.0622, 'anomaly_score': 0.4774, 'risk_score': 0.1245, 'risk_level': 'MEDIUM', 'meta_score_header': '0.215815988123'}",
+      "estado": "OK"
+    }
+  ],
+  "dependencias": {
+    "PyYAML": "6.0.3",
+    "annotated-doc": "0.0.7",
+    "annotated-types": "0.8.0",
+    "anyio": "4.16.0",
+    "click": "8.5.1",
+    "fastapi": "0.141.1",
+    "h11": "0.16.0",
+    "idna": "3.20",
+    "joblib": "1.5.3",
+    "lightgbm": "4.7.0",
+    "narwhals": "2.29.0",
+    "numpy": "2.5.2",
+    "pandas": "3.0.5",
+    "pydantic": "2.13.4",
+    "pydantic_core": "2.46.4",
+    "python-dateutil": "4.0.0",
+    "scikit-learn": "1.9.0",
+    "scipy": "1.18.1",
+    "starlette": "1.10.0",
+    "threadpoolctl": "3.8.0",
+    "typing-inspection": "0.4.5",
+    "typing_extensions": "4.16.0",
+    "tzdata": "2026.6",
+    "uvicorn": "0.52.3"
+  },
+  "error": null,
+  "fecha_utc": "2026-11-30T01:28:35.782276+00:00",
+  "hashes_artefactos": 15,
+  "hashes_servicio": 80,
+  "head_clon": "0e1c44d007eb71d55affe229f3eefa9dd7d6670b",
+  "head_origen": "0e1c44d007eb71d55affe229f3eefa9dd7d6670b",
+  "id": "REPRO-S08-E18-LIMPIO-2026-11-29",
+  "log": "C:\\Users\\CRIST\\Desktop\\Pipeline 2\\evidence\\produccion\\reproducibilidad\\02_instalacion_limpia_20261130T012835Z.log",
+  "python": "3.14.3",
+  "reinicio": {
+    "health": {
+      "artifacts": {
+        "artifact_version": "s08_e18_lab/0.1.0",
+        "files": {
+          "anomaly_model.joblib": {
+            "declared_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c",
+            "matches": true,
+            "present": true,
+            "sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c"
+          },
+          "base_run.json": {
+            "declared_sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce",
+            "matches": true,
+            "present": true,
+            "sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce"
+          },
+          "behavior_profiles.pkl": {
+            "declared_sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14",
+            "matches": true,
+            "present": true,
+            "sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14"
+          },
+          "candidate_run.json": {
+            "declared_sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668",
+            "matches": true,
+            "present": true,
+            "sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668"
+          },
+          "encoder.joblib": {
+            "declared_sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294",
+            "matches": true,
+            "present": true,
+            "sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294"
+          },
+          "feature_config.json": {
+            "declared_sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7",
+            "matches": true,
+            "present": true,
+            "sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7"
+          },
+          "fraud_model.joblib": {
+            "declared_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47",
+            "matches": true,
+            "present": true,
+            "sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47"
+          },
+          "imputer.joblib": {
+            "declared_sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e",
+            "matches": true,
+            "present": true,
+            "sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e"
+          },
+          "meta_model.joblib": {
+            "declared_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915",
+            "matches": true,
+            "present": true,
+            "sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915"
+          },
+          "meta_model.json": {
+            "declared_sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563",
+            "matches": true,
+            "present": true,
+            "sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563"
+          },
+          "oof_predictions.csv": {
+            "declared_sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd",
+            "matches": true,
+            "present": true,
+            "sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd"
+          },
+          "platt_s08_e18.joblib": {
+            "declared_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+            "matches": true,
+            "present": true,
+            "sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb"
+          },
+          "policy.json": {
+            "declared_sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120",
+            "matches": true,
+            "present": true,
+            "sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120"
+          },
+          "signals_val.csv": {
+            "declared_sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8",
+            "matches": true,
+            "present": true,
+            "sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8"
+          },
+          "train_velocity_history.csv": {
+            "declared_sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e",
+            "matches": true,
+            "present": true,
+            "sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e"
+          }
+        },
+        "load_error": null,
+        "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+        "status": "verified"
+      },
+      "config_error": null,
+      "controls": {
+        "admission_wait_ms": 2000,
+        "allowed_origins": [],
+        "auth_mode": "token",
+        "inference_timeout_ms": 10000,
+        "log_retention_days_proposed": 7,
+        "max_body_bytes": 65536,
+        "max_concurrency": 5,
+        "token_configured": true
+      },
+      "feature_contract": {
+        "artifact_version": "s08_e18_lab/0.1.0",
+        "base_feature_count": 19,
+        "base_feature_order": [
+          "amount_log",
+          "hour_sin",
+          "hour_cos",
+          "day_of_week",
+          "is_weekend",
+          "is_night",
+          "user_avg_amount_30d",
+          "user_std_amount_30d",
+          "amount_z_score",
+          "amount_ratio_to_avg",
+          "is_new_device",
+          "is_new_country",
+          "is_new_merchant",
+          "user_tx_count_30d",
+          "days_since_last_tx",
+          "tx_count_24h",
+          "unique_merchants_24h",
+          "unique_countries_24h",
+          "is_cold_start"
+        ],
+        "calibrator_enabled": false,
+        "meta_input_count": 4,
+        "meta_input_order": [
+          "logit(fraud_probability)",
+          "anomaly_score",
+          "behavioral_deviation",
+          "is_cold_start"
+        ],
+        "policy_active": false,
+        "variant": "s08@e18"
+      },
+      "kill_switch": {
+        "available": true,
+        "endpoint": "POST /admin/kill-switch",
+        "target_variant": "current"
+      },
+      "load_error": null,
+      "model_loaded": true,
+      "model_variant": "s08@e18",
+      "model_version": "s08_e18_lab/0.1.0",
+      "service_version": "1.2.0-controles-v1",
+      "status": "healthy"
+    },
+    "model_info": {
+      "artifacts": {
+        "artifact_version": "s08_e18_lab/0.1.0",
+        "files": {
+          "anomaly_model.joblib": {
+            "declared_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c",
+            "matches": true,
+            "present": true,
+            "sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c"
+          },
+          "base_run.json": {
+            "declared_sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce",
+            "matches": true,
+            "present": true,
+            "sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce"
+          },
+          "behavior_profiles.pkl": {
+            "declared_sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14",
+            "matches": true,
+            "present": true,
+            "sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14"
+          },
+          "candidate_run.json": {
+            "declared_sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668",
+            "matches": true,
+            "present": true,
+            "sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668"
+          },
+          "encoder.joblib": {
+            "declared_sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294",
+            "matches": true,
+            "present": true,
+            "sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294"
+          },
+          "feature_config.json": {
+            "declared_sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7",
+            "matches": true,
+            "present": true,
+            "sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7"
+          },
+          "fraud_model.joblib": {
+            "declared_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47",
+            "matches": true,
+            "present": true,
+            "sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47"
+          },
+          "imputer.joblib": {
+            "declared_sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e",
+            "matches": true,
+            "present": true,
+            "sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e"
+          },
+          "meta_model.joblib": {
+            "declared_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915",
+            "matches": true,
+            "present": true,
+            "sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915"
+          },
+          "meta_model.json": {
+            "declared_sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563",
+            "matches": true,
+            "present": true,
+            "sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563"
+          },
+          "oof_predictions.csv": {
+            "declared_sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd",
+            "matches": true,
+            "present": true,
+            "sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd"
+          },
+          "platt_s08_e18.joblib": {
+            "declared_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb",
+            "matches": true,
+            "present": true,
+            "sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb"
+          },
+          "policy.json": {
+            "declared_sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120",
+            "matches": true,
+            "present": true,
+            "sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120"
+          },
+          "signals_val.csv": {
+            "declared_sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8",
+            "matches": true,
+            "present": true,
+            "sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8"
+          },
+          "train_velocity_history.csv": {
+            "declared_sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e",
+            "matches": true,
+            "present": true,
+            "sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e"
+          }
+        },
+        "load_error": null,
+        "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8",
+        "status": "verified"
+      },
+      "calibrator_enabled": false,
+      "feature_contract": {
+        "artifact_version": "s08_e18_lab/0.1.0",
+        "base_feature_count": 19,
+        "base_feature_order": [
+          "amount_log",
+          "hour_sin",
+          "hour_cos",
+          "day_of_week",
+          "is_weekend",
+          "is_night",
+          "user_avg_amount_30d",
+          "user_std_amount_30d",
+          "amount_z_score",
+          "amount_ratio_to_avg",
+          "is_new_device",
+          "is_new_country",
+          "is_new_merchant",
+          "user_tx_count_30d",
+          "days_since_last_tx",
+          "tx_count_24h",
+          "unique_merchants_24h",
+          "unique_countries_24h",
+          "is_cold_start"
+        ],
+        "calibrator_enabled": false,
+        "meta_input_count": 4,
+        "meta_input_order": [
+          "logit(fraud_probability)",
+          "anomaly_score",
+          "behavioral_deviation",
+          "is_cold_start"
+        ],
+        "policy_active": false,
+        "variant": "s08@e18"
+      },
+      "load_error": null,
+      "model_variant": "s08@e18",
+      "model_version": "s08_e18_lab/0.1.0",
+      "policy": {
+        "thresholds_version": "3.1.1",
+        "weights_source": "configs/risk_fusion.yaml"
+      },
+      "service_version": "1.2.0-controles-v1",
+      "status": "ready"
+    },
+    "ready": {
+      "artifact_status": "verified",
+      "artifact_version": "s08_e18_lab/0.1.0",
+      "calibrator_enabled": false,
+      "checks": {
+        "admission_enabled": true,
+        "artifacts_available": true,
+        "auth_configured": true,
+        "timeout_guard_enabled": true
+      },
+      "feature_contract_version": "s08_e18_lab/0.1.0",
+      "model_variant": "s08@e18",
+      "model_version": "s08_e18_lab/0.1.0",
+      "policy_version": "3.1.1",
+      "service_version": "1.2.0-controles-v1",
+      "status": "ready"
+    }
+  },
+  "resultado": "PASS",
+  "resumen": "C:\\Users\\CRIST\\Desktop\\Pipeline 2\\evidence\\produccion\\reproducibilidad\\03_instalacion_limpia_20261130T012835Z.json",
+  "solicitudes_sinteticas": {
+    "arranque": [
+      {
+        "anomaly_score": 0.4774,
+        "fraud_probability": 0.0622,
+        "meta_score_header": "0.215815988123",
+        "risk_level": "MEDIUM",
+        "risk_score": 0.1245,
+        "transaction_id": "repro-s08-e18-sintetica-001"
+      },
+      {
+        "anomaly_score": 0.6684,
+        "fraud_probability": 0.9931,
+        "meta_score_header": "0.999999993198",
+        "risk_level": "CRITICAL",
+        "risk_score": 0.9444,
+        "transaction_id": "repro-s08-e18-sintetica-002"
+      },
+      {
+        "anomaly_score": 0.3945,
+        "fraud_probability": 0.0212,
+        "meta_score_header": "0.012307632502",
+        "risk_level": "MEDIUM",
+        "risk_score": 0.0772,
+        "transaction_id": "repro-s08-e18-sintetica-003"
+      }
+    ],
+    "reinicio": [
+      {
+        "anomaly_score": 0.4774,
+        "fraud_probability": 0.0622,
+        "meta_score_header": "0.215815988123",
+        "risk_level": "MEDIUM",
+        "risk_score": 0.1245,
+        "transaction_id": "repro-s08-e18-sintetica-001"
+      },
+      {
+        "anomaly_score": 0.6684,
+        "fraud_probability": 0.9931,
+        "meta_score_header": "0.999999993198",
+        "risk_level": "CRITICAL",
+        "risk_score": 0.9444,
+        "transaction_id": "repro-s08-e18-sintetica-002"
+      },
+      {
+        "anomaly_score": 0.3945,
+        "fraud_probability": 0.0212,
+        "meta_score_header": "0.012307632502",
+        "risk_level": "MEDIUM",
+        "risk_score": 0.0772,
+        "transaction_id": "repro-s08-e18-sintetica-003"
+      }
+    ]
+  },
+  "workspace_aislado": "C:\\Users\\CRIST\\AppData\\Local\\Temp\\zf_s08_e18_repro_334pn8fw\\clone"
+}

@@ -1,0 +1,463 @@
+ID: REPRO-S08-E18-LIMPIO-2026-11-29
+fecha_utc: 2026-11-30T01:28:35.782260+00:00
+log: C:\Users\CRIST\Desktop\Pipeline 2\evidence\produccion\reproducibilidad\02_instalacion_limpia_20261130T012835Z.log
+
+=== 0. Preparacion del clon limpio ===
+[OK] repositorio de origen — C:\Users\CRIST\Desktop\Pipeline 2
+$ git -C 'C:\Users\CRIST\Desktop\Pipeline 2' rev-parse HEAD
+0e1c44d007eb71d55affe229f3eefa9dd7d6670b
+[exit=0]
+$ git clone --quiet --no-local 'C:\Users\CRIST\Desktop\Pipeline 2' 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone'
+[exit=0]
+[OK] clon creado — C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' config core.autocrlf false
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' checkout -- .
+[exit=0]
+[DATO] HEAD_origen: "0e1c44d007eb71d55affe229f3eefa9dd7d6670b"
+[OK] manifiesto de serving presente en el clon — evidence/produccion/reproducibilidad/manifiesto_servicio_s08_e18.json
+
+=== 1. Artefactos versionados, hashes e identidad congelada ===
+[OK] hash del manifiesto de artefactos — calculado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8 declarado=27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8
+[OK] todos los hashes de artefactos del manifiesto — archivos=15 desajustes=[]
+[OK] identidad candidato.name — observado='s08@e18' esperado='s08@e18'
+[OK] identidad candidato.run_id — observado='s08_meta_logistic_oof__63aa74ef74ed' esperado='s08_meta_logistic_oof__63aa74ef74ed'
+[OK] identidad candidato.config_hash — observado='bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066' esperado='bc3b7c0c97e3f61447465a2658021aacc306cfdc83bc493dc9856449b023f066'
+[OK] identidad candidato.base_run_id — observado='e18_conf_full_hygiene__96463c5d184b' esperado='e18_conf_full_hygiene__96463c5d184b'
+[OK] identidad candidato.base_config_hash — observado='96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c' esperado='96463c5d184b1f6fdf4754cde6fe461194d01de0e513ea77e73921f61e1c373c'
+[OK] version de artefactos congelada — observado='s08_e18_lab/0.1.0'
+[OK] politica de laboratorio inactiva — production_policy_active=false, thresholds_modified=false, calibrator.enabled=false
+[OK] manifiesto de serving versionado — id='REPRO-S08-E18-LIMPIO-2026-11-29'
+[OK] todos los hashes del manifiesto de serving — archivos=80 desajustes=[]
+[OK] umbrales servidos sin cambio — version=3.1.1 bandas=0.05/0.25/0.50 alerta=0.70
+[OK] hash del runtime congelado — manifest.json:code.runtime_module_sha256
+
+=== 2. Solo archivos versionados; sin cachés ni carpetas locales ===
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' rev-parse HEAD
+0e1c44d007eb71d55affe229f3eefa9dd7d6670b
+[exit=0]
+[DATO] HEAD_clon: "0e1c44d007eb71d55affe229f3eefa9dd7d6670b"
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' status --porcelain --untracked-files=all
+[exit=0]
+[OK] clon limpio antes de crear el entorno — status=''
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- .gitattributes
+.gitattributes
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/anomaly_model.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/anomaly_model.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/base_run.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/base_run.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/behavior_profiles.pkl
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/behavior_profiles.pkl
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/candidate_run.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/candidate_run.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/encoder.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/encoder.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/feature_config.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/feature_config.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/fraud_model.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/fraud_model.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/imputer.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/imputer.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/manifest.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/manifest.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/manifest.sha256
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/manifest.sha256
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/meta_model.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/meta_model.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/meta_model.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/meta_model.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/oof_predictions.csv
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/oof_predictions.csv
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/platt_s08_e18.joblib
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/platt_s08_e18.joblib
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/policy.json
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/policy.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/signals_val.csv
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/signals_val.csv
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/train_velocity_history.csv
+fraud_detection_ml/artifacts/s08_e18_lab_0.1.0/train_velocity_history.csv
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/configs/pipeline.yaml
+fraud_detection_ml/configs/pipeline.yaml
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/configs/risk_fusion.yaml
+fraud_detection_ml/configs/risk_fusion.yaml
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/configs/thresholds.json
+fraud_detection_ml/configs/thresholds.json
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/requirements.s08-e18.lock.txt
+fraud_detection_ml/requirements.s08-e18.lock.txt
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/scripts/verificar_instalacion_limpia.py
+fraud_detection_ml/scripts/verificar_instalacion_limpia.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/__init__.py
+fraud_detection_ml/src/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/anomaly/__init__.py
+fraud_detection_ml/src/anomaly/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/anomaly/isolation_forest.py
+fraud_detection_ml/src/anomaly/isolation_forest.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/behavioral/__init__.py
+fraud_detection_ml/src/behavioral/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/behavioral/deviation.py
+fraud_detection_ml/src/behavioral/deviation.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/behavioral/profile.py
+fraud_detection_ml/src/behavioral/profile.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/behavioral/profiler.py
+fraud_detection_ml/src/behavioral/profiler.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/config.py
+fraud_detection_ml/src/config.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/data_loader.py
+fraud_detection_ml/src/data_loader.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/evaluation/__init__.py
+fraud_detection_ml/src/evaluation/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/evaluation/metrics.py
+fraud_detection_ml/src/evaluation/metrics.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/evaluation/temporal_split.py
+fraud_detection_ml/src/evaluation/temporal_split.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/__init__.py
+fraud_detection_ml/src/experiment_lab/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/__main__.py
+fraud_detection_ml/src/experiment_lab/__main__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/ablation.py
+fraud_detection_ml/src/experiment_lab/ablation.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/config.py
+fraud_detection_ml/src/experiment_lab/config.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/cost_analysis.py
+fraud_detection_ml/src/experiment_lab/cost_analysis.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/errors.py
+fraud_detection_ml/src/experiment_lab/errors.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/features.py
+fraud_detection_ml/src/experiment_lab/features.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/fusion.py
+fraud_detection_ml/src/experiment_lab/fusion.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/guards.py
+fraud_detection_ml/src/experiment_lab/guards.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/metrics.py
+fraud_detection_ml/src/experiment_lab/metrics.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/oof.py
+fraud_detection_ml/src/experiment_lab/oof.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/plots.py
+fraud_detection_ml/src/experiment_lab/plots.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/program.py
+fraud_detection_ml/src/experiment_lab/program.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/registry.py
+fraud_detection_ml/src/experiment_lab/registry.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/report.py
+fraud_detection_ml/src/experiment_lab/report.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/reporting.py
+fraud_detection_ml/src/experiment_lab/reporting.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/runner.py
+fraud_detection_ml/src/experiment_lab/runner.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/splits.py
+fraud_detection_ml/src/experiment_lab/splits.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/experiment_lab/training.py
+fraud_detection_ml/src/experiment_lab/training.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/explainability/__init__.py
+fraud_detection_ml/src/explainability/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/explainability/shap_explainer.py
+fraud_detection_ml/src/explainability/shap_explainer.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/features/__init__.py
+fraud_detection_ml/src/features/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/features/feature_pipeline.py
+fraud_detection_ml/src/features/feature_pipeline.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/features/temporal_features.py
+fraud_detection_ml/src/features/temporal_features.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/features/transaction_features.py
+fraud_detection_ml/src/features/transaction_features.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/__init__.py
+fraud_detection_ml/src/inference/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/app.py
+fraud_detection_ml/src/inference/app.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/candidate_s08.py
+fraud_detection_ml/src/inference/candidate_s08.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/lab_s08_runtime.py
+fraud_detection_ml/src/inference/lab_s08_runtime.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/ops.py
+fraud_detection_ml/src/inference/ops.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/inference/service.py
+fraud_detection_ml/src/inference/service.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/models/__init__.py
+fraud_detection_ml/src/models/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/models/base_model.py
+fraud_detection_ml/src/models/base_model.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/models/lgbm_model.py
+fraud_detection_ml/src/models/lgbm_model.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/models/logistic_model.py
+fraud_detection_ml/src/models/logistic_model.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/preprocessing/__init__.py
+fraud_detection_ml/src/preprocessing/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/preprocessing/encoder.py
+fraud_detection_ml/src/preprocessing/encoder.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/preprocessing/imputer.py
+fraud_detection_ml/src/preprocessing/imputer.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/preprocessing/kaggle_ingestion.py
+fraud_detection_ml/src/preprocessing/kaggle_ingestion.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/preprocessing/scaler.py
+fraud_detection_ml/src/preprocessing/scaler.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/risk/__init__.py
+fraud_detection_ml/src/risk/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/risk/fusion.py
+fraud_detection_ml/src/risk/fusion.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/validation/__init__.py
+fraud_detection_ml/src/validation/__init__.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/src/validation/schemas.py
+fraud_detection_ml/src/validation/schemas.py
+[exit=0]
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' ls-files --error-unmatch -- fraud_detection_ml/train.py
+fraud_detection_ml/train.py
+[exit=0]
+[OK] todos los archivos necesarios estan en HEAD — ausentes_en_HEAD=[]
+[OK] sin dependencia de carpetas locales o copias no versionadas — presentes=[]
+[OK] sin __pycache__ en el clon — encontrados=[]
+[OK] sin rutas absolutas ni referencias a cache en el codigo versionado — ocurrencias=[]
+
+=== 3. Entorno aislado y dependencias documentadas ===
+$ 'C:\Users\CRIST\AppData\Local\Python\pythoncore-3.14-64\python.exe' -m venv 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_venv_nxn5v2l3\venv'
+[exit=0]
+[OK] python del entorno aislado — C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_venv_nxn5v2l3\venv\Scripts\python.exe
+$ 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_venv_nxn5v2l3\venv\Scripts\python.exe' -m pip --version
+pip 25.3 from C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_venv_nxn5v2l3\venv\Lib\site-packages\pip (python 3.14)
+[exit=0]
+$ 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_venv_nxn5v2l3\venv\Scripts\python.exe' -m pip install --disable-pip-version-check --no-input -r 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt'
+Collecting annotated-doc==0.0.7 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 10))
+  Using cached annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting annotated-types==0.8.0 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 11))
+  Using cached annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting anyio==4.16.0 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 12))
+  Using cached anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting click==8.5.1 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 13))
+  Using cached click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting fastapi==0.141.1 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 14))
+  Using cached fastapi-0.141.1-py3-none-any.whl.metadata (27 kB)
+Collecting h11==0.16.0 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 15))
+  Using cached h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting idna==3.20 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 16))
+  Using cached idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting joblib==1.5.3 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 17))
+  Using cached joblib-1.5.3-py3-none-any.whl.metadata (5.5 kB)
+Collecting lightgbm==4.7.0 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 18))
+  Using cached lightgbm-4.7.0-py3-none-win_amd64.whl.metadata (18 kB)
+Collecting narwhals==2.29.0 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 19))
+  Using cached narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting numpy==2.5.2 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 20))
+  Using cached numpy-2.5.2-cp314-cp314-win_amd64.whl.metadata (6.6 kB)
+Collecting pandas==3.0.5 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 21))
+  Using cached pandas-3.0.5-cp314-cp314-win_amd64.whl.metadata (19 kB)
+Collecting pydantic==2.13.4 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 22))
+  Using cached pydantic-2.13.4-py3-none-any.whl.metadata (109 kB)
+Collecting pydantic_core==2.46.4 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 23))
+  Using cached pydantic_core-2.46.4-cp314-cp314-win_amd64.whl.metadata (6.7 kB)
+Collecting python-dateutil==4.0.0 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 24))
+  Using cached python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting PyYAML==6.0.3 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 25))
+  Using cached pyyaml-6.0.3-cp314-cp314-win_amd64.whl.metadata (2.4 kB)
+Collecting scikit-learn==1.9.0 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 26))
+  Using cached scikit_learn-1.9.0-cp314-cp314-win_amd64.whl.metadata (11 kB)
+Collecting scipy==1.18.1 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 27))
+  Using cached scipy-1.18.1-cp314-cp314-win_amd64.whl.metadata (61 kB)
+Collecting starlette==1.10.0 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 28))
+  Using cached starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+Collecting threadpoolctl==3.8.0 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 29))
+  Using cached threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting typing-inspection==0.4.5 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 30))
+  Using cached typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting typing_extensions==4.16.0 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 31))
+  Using cached typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting tzdata==2026.6 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 32))
+  Using cached tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting uvicorn==0.52.3 (from -r C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\requirements.s08-e18.lock.txt (line 33))
+  Using cached uvicorn-0.52.3-py3-none-any.whl.metadata (6.6 kB)
+Using cached annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Using cached annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Using cached anyio-4.16.0-py3-none-any.whl (134 kB)
+Using cached click-8.5.1-py3-none-any.whl (126 kB)
+Using cached fastapi-0.141.1-py3-none-any.whl (131 kB)
+Using cached h11-0.16.0-py3-none-any.whl (37 kB)
+Using cached idna-3.20-py3-none-any.whl (69 kB)
+Using cached joblib-1.5.3-py3-none-any.whl (309 kB)
+Using cached lightgbm-4.7.0-py3-none-win_amd64.whl (1.4 MB)
+Using cached narwhals-2.29.0-py3-none-any.whl (501 kB)
+Using cached numpy-2.5.2-cp314-cp314-win_amd64.whl (12.6 MB)
+Using cached pandas-3.0.5-cp314-cp314-win_amd64.whl (10.0 MB)
+Using cached pydantic-2.13.4-py3-none-any.whl (472 kB)
+Using cached pydantic_core-2.46.4-cp314-cp314-win_amd64.whl (2.1 MB)
+Using cached python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+Using cached pyyaml-6.0.3-cp314-cp314-win_amd64.whl (156 kB)
+Using cached scikit_learn-1.9.0-cp314-cp314-win_amd64.whl (8.3 MB)
+Using cached scipy-1.18.1-cp314-cp314-win_amd64.whl (37.4 MB)
+Using cached starlette-1.10.0-py3-none-any.whl (80 kB)
+Using cached threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Using cached typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Using cached typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Using cached tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Using cached uvicorn-0.52.3-py3-none-any.whl (79 kB)
+Installing collected packages: tzdata, typing_extensions, threadpoolctl, PyYAML, numpy, narwhals, joblib, idna, h11, click, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, python-dateutil, pydantic_core, anyio, starlette, scikit-learn, pydantic, pandas, lightgbm, fastapi
+
+Successfully installed PyYAML-6.0.3 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 click-8.5.1 fastapi-0.141.1 h11-0.16.0 idna-3.20 joblib-1.5.3 lightgbm-4.7.0 narwhals-2.29.0 numpy-2.5.2 pandas-3.0.5 pydantic-2.13.4 pydantic_core-2.46.4 python-dateutil-4.0.0 scikit-learn-1.9.0 scipy-1.18.1 starlette-1.10.0 threadpoolctl-3.8.0 typing-inspection-0.4.5 typing_extensions-4.16.0 tzdata-2026.6 uvicorn-0.52.3
+[exit=0]
+$ 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_venv_nxn5v2l3\venv\Scripts\python.exe' -m pip check
+No broken requirements found.
+[exit=0]
+$ 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_venv_nxn5v2l3\venv\Scripts\python.exe' -c 'import json,sys,importlib.metadata as m;d={};[d.__setitem__((x.metadata.get('"'"'Name'"'"') or '"'"''"'"').lower(),x.version) for x in m.distributions()];print(json.dumps({'"'"'python'"'"':'"'"'.'"'"'.join(map(str,sys.version_info[:3])),'"'"'versions'"'"':d}))'
+{"python": "3.14.3", "versions": {"annotated-doc": "0.0.7", "annotated-types": "0.8.0", "anyio": "4.16.0", "click": "8.5.1", "fastapi": "0.141.1", "h11": "0.16.0", "idna": "3.20", "joblib": "1.5.3", "lightgbm": "4.7.0", "narwhals": "2.29.0", "numpy": "2.5.2", "pandas": "3.0.5", "pip": "25.3", "pydantic": "2.13.4", "pydantic_core": "2.46.4", "python-dateutil": "4.0.0", "pyyaml": "6.0.3", "scikit-learn": "1.9.0", "scipy": "1.18.1", "starlette": "1.10.0", "threadpoolctl": "3.8.0", "typing_extensions": "4.16.0", "typing-inspection": "0.4.5", "tzdata": "2026.6", "uvicorn": "0.52.3"}}
+[exit=0]
+[OK] version exacta de Python — observada=3.14.3 esperada=3.14.3
+[OK] todas las dependencias del lockfile instaladas — paquetes=24 desajustes=[]
+[DATO] versiones_instaladas: {"PyYAML": "6.0.3", "annotated-doc": "0.0.7", "annotated-types": "0.8.0", "anyio": "4.16.0", "click": "8.5.1", "fastapi": "0.141.1", "h11": "0.16.0", "idna": "3.20", "joblib": "1.5.3", "lightgbm": "4.7.0", "narwhals": "2.29.0", "numpy": "2.5.2", "pandas": "3.0.5", "pydantic": "2.13.4", "pydantic_core": "2.46.4", "python-dateutil": "4.0.0", "scikit-learn": "1.9.0", "scipy": "1.18.1", "starlette": "1.10.0", "threadpoolctl": "3.8.0", "typing-inspection": "0.4.5", "typing_extensions": "4.16.0", "tzdata": "2026.6", "uvicorn": "0.52.3"}
+
+=== 4. Arranque explicito con MODEL_VARIANT=s08@e18 ===
+[DATO] puerto_tcp_local: 60461
+$ 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_venv_nxn5v2l3\venv\Scripts\python.exe' -m uvicorn src.inference.app:app --host 127.0.0.1 --port 60461  # cwd=C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml  # log=C:\Users\CRIST\Desktop\Pipeline 2\evidence\produccion\reproducibilidad\servicio_arranque_20261130T012835Z.log
+[ENV] MODEL_VARIANT=s08@e18 MODEL_VERSION=s08_e18_lab_0.1.0 ML_AUTH_MODE=token ML_SERVICE_TOKEN=<token sintetico local>
+[HTTP] GET /health: {"body": {"artifacts": {"artifact_version": "s08_e18_lab/0.1.0", "files": {"anomaly_model.joblib": {"declared_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c", "matches": true, "present": true, "sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c"}, "base_run.json": {"declared_sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce", "matches": true, "present": true, "sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce"}, "behavior_profiles.pkl": {"declared_sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14", "matches": true, "present": true, "sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14"}, "candidate_run.json": {"declared_sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668", "matches": true, "present": true, "sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668"}, "encoder.joblib": {"declared_sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294", "matches": true, "present": true, "sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294"}, "feature_config.json": {"declared_sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7", "matches": true, "present": true, "sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7"}, "fraud_model.joblib": {"declared_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47", "matches": true, "present": true, "sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47"}, "imputer.joblib": {"declared_sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e", "matches": true, "present": true, "sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e"}, "meta_model.joblib": {"declared_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915", "matches": true, "present": true, "sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915"}, "meta_model.json": {"declared_sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563", "matches": true, "present": true, "sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563"}, "oof_predictions.csv": {"declared_sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd", "matches": true, "present": true, "sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd"}, "platt_s08_e18.joblib": {"declared_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb", "matches": true, "present": true, "sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb"}, "policy.json": {"declared_sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120", "matches": true, "present": true, "sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120"}, "signals_val.csv": {"declared_sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8", "matches": true, "present": true, "sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8"}, "train_velocity_history.csv": {"declared_sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e", "matches": true, "present": true, "sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e"}}, "load_error": null, "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8", "status": "verified"}, "config_error": null, "controls": {"admission_wait_ms": 2000, "allowed_origins": [], "auth_mode": "token", "inference_timeout_ms": 10000, "log_retention_days_proposed": 7, "max_body_bytes": 65536, "max_concurrency": 5, "token_configured": true}, "feature_contract": {"artifact_version": "s08_e18_lab/0.1.0", "base_feature_count": 19, "base_feature_order": ["amount_log", "hour_sin", "hour_cos", "day_of_week", "is_weekend", "is_night", "user_avg_amount_30d", "user_std_amount_30d", "amount_z_score", "amount_ratio_to_avg", "is_new_device", "is_new_country", "is_new_merchant", "user_tx_count_30d", "days_since_last_tx", "tx_count_24h", "unique_merchants_24h", "unique_countries_24h", "is_cold_start"], "calibrator_enabled": false, "meta_input_count": 4, "meta_input_order": ["logit(fraud_probability)", "anomaly_score", "behavioral_deviation", "is_cold_start"], "policy_active": false, "variant": "s08@e18"}, "kill_switch": {"available": true, "endpoint": "POST /admin/kill-switch", "target_variant": "current"}, "load_error": null, "model_loaded": true, "model_variant": "s08@e18", "model_version": "s08_e18_lab/0.1.0", "service_version": "1.2.0-controles-v1", "status": "healthy"}, "headers": {"Connection": "close", "content-length": "4494", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:31 GMT", "server": "uvicorn", "vary": "Origin", "x-request-id": "req-08cf1c21811e"}, "status": 200}
+[HTTP] GET /ready: {"body": {"artifact_status": "verified", "artifact_version": "s08_e18_lab/0.1.0", "calibrator_enabled": false, "checks": {"admission_enabled": true, "artifacts_available": true, "auth_configured": true, "timeout_guard_enabled": true}, "feature_contract_version": "s08_e18_lab/0.1.0", "model_variant": "s08@e18", "model_version": "s08_e18_lab/0.1.0", "policy_version": "3.1.1", "service_version": "1.2.0-controles-v1", "status": "ready"}, "headers": {"Connection": "close", "content-length": "401", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:31 GMT", "server": "uvicorn", "vary": "Origin", "x-request-id": "req-22d150d28b97"}, "status": 200}
+[OK] arranque: /ready 200 — body={'status': 'ready', 'model_version': 's08_e18_lab/0.1.0', 'model_variant': 's08@e18', 'artifact_version': 's08_e18_lab/0.1.0', 'artifact_status': 'verified', 'feature_contract_version': 's08_e18_lab/0.1.0', 'policy_version': '3.1.1', 'calibrator_enabled': False, 'service_version': '1.2.0-controles-v1', 'checks': {'artifacts_available': True, 'auth_configured': True, 'timeout_guard_enabled': True, 'admission_enabled': True}}
+[HTTP] GET /model-info: {"body": {"artifacts": {"artifact_version": "s08_e18_lab/0.1.0", "files": {"anomaly_model.joblib": {"declared_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c", "matches": true, "present": true, "sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c"}, "base_run.json": {"declared_sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce", "matches": true, "present": true, "sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce"}, "behavior_profiles.pkl": {"declared_sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14", "matches": true, "present": true, "sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14"}, "candidate_run.json": {"declared_sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668", "matches": true, "present": true, "sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668"}, "encoder.joblib": {"declared_sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294", "matches": true, "present": true, "sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294"}, "feature_config.json": {"declared_sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7", "matches": true, "present": true, "sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7"}, "fraud_model.joblib": {"declared_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47", "matches": true, "present": true, "sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47"}, "imputer.joblib": {"declared_sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e", "matches": true, "present": true, "sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e"}, "meta_model.joblib": {"declared_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915", "matches": true, "present": true, "sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915"}, "meta_model.json": {"declared_sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563", "matches": true, "present": true, "sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563"}, "oof_predictions.csv": {"declared_sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd", "matches": true, "present": true, "sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd"}, "platt_s08_e18.joblib": {"declared_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb", "matches": true, "present": true, "sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb"}, "policy.json": {"declared_sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120", "matches": true, "present": true, "sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120"}, "signals_val.csv": {"declared_sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8", "matches": true, "present": true, "sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8"}, "train_velocity_history.csv": {"declared_sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e", "matches": true, "present": true, "sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e"}}, "load_error": null, "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8", "status": "verified"}, "calibrator_enabled": false, "feature_contract": {"artifact_version": "s08_e18_lab/0.1.0", "base_feature_count": 19, "base_feature_order": ["amount_log", "hour_sin", "hour_cos", "day_of_week", "is_weekend", "is_night", "user_avg_amount_30d", "user_std_amount_30d", "amount_z_score", "amount_ratio_to_avg", "is_new_device", "is_new_country", "is_new_merchant", "user_tx_count_30d", "days_since_last_tx", "tx_count_24h", "unique_merchants_24h", "unique_countries_24h", "is_cold_start"], "calibrator_enabled": false, "meta_input_count": 4, "meta_input_order": ["logit(fraud_probability)", "anomaly_score", "behavioral_deviation", "is_cold_start"], "policy_active": false, "variant": "s08@e18"}, "load_error": null, "model_variant": "s08@e18", "model_version": "s08_e18_lab/0.1.0", "policy": {"thresholds_version": "3.1.1", "weights_source": "configs/risk_fusion.yaml"}, "service_version": "1.2.0-controles-v1", "status": "ready"}, "headers": {"Connection": "close", "content-length": "4259", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:31 GMT", "server": "uvicorn", "vary": "Origin", "x-request-id": "req-1df6b75a81ff"}, "status": 200}
+[OK] arranque: health sirve el candidato explicito — status='healthy' variant='s08@e18' error=None
+[OK] arranque: contrato de 19 features y 4 entradas del meta — {"artifact_version": "s08_e18_lab/0.1.0", "base_feature_count": 19, "base_feature_order": ["amount_log", "hour_sin", "hour_cos", "day_of_week", "is_weekend", "is_night", "user_avg_amount_30d", "user_std_amount_30d", "amount_z_score", "amount_ratio_to_avg", "is_new_device", "is_new_country", "is_new_merchant", "user_tx_count_30d", "days_since_last_tx", "tx_count_24h", "unique_merchants_24h", "unique_countries_24h", "is_cold_start"], "calibrator_enabled": false, "meta_input_count": 4, "meta_input_order": ["logit(fraud_probability)", "anomaly_score", "behavioral_deviation", "is_cold_start"], "policy_active": false, "variant": "s08@e18"}
+[OK] arranque: model-info y version servida — model_version='s08_e18_lab/0.1.0' variant='s08@e18'
+[HTTP] POST /predict: {"body": {"anomaly_alert": false, "anomaly_score": 0.4774, "behavioral_deviation": 0.0, "explanations": ["Candidate s08@e18 score computed; served policy and actions unchanged."], "fraud_probability": 0.0622, "is_cold_start": true, "model_version": "s08_e18_lab/0.1.0", "risk_level": "MEDIUM", "risk_score": 0.1245, "transaction_id": "repro-s08-e18-sintetica-001"}, "headers": {"Connection": "close", "content-length": "336", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:31 GMT", "server": "uvicorn", "vary": "Origin", "x-calibrator-enabled": "false", "x-feature-contract": "s08_e18_lab/0.1.0:19", "x-model-variant": "s08@e18", "x-model-version": "s08_e18_lab/0.1.0", "x-policy-version": "3.1.1", "x-request-id": "req-4a05af32cba7", "x-s08-meta-score": "0.215815988123"}, "status": 200}
+[OK] arranque/sintetica-1: POST /predict devuelve 200 — status=200 body={'transaction_id': 'repro-s08-e18-sintetica-001', 'fraud_probability': 0.0622, 'anomaly_score': 0.4774, 'behavioral_deviation': 0.0, 'risk_score': 0.1245, 'risk_level': 'MEDIUM', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}
+[OK] arranque/sintetica-1: cuerpo con version del candidato — model_version='s08_e18_lab/0.1.0' risk_level='MEDIUM'
+[OK] arranque/sintetica-1: cabeceras de identidad y politica — variant='s08@e18' meta='0.215815988123'
+[HTTP] POST /predict: {"body": {"anomaly_alert": false, "anomaly_score": 0.6684, "behavioral_deviation": 0.0, "explanations": ["Candidate s08@e18 score computed; served policy and actions unchanged."], "fraud_probability": 0.9931, "is_cold_start": true, "model_version": "s08_e18_lab/0.1.0", "risk_level": "CRITICAL", "risk_score": 0.9444, "transaction_id": "repro-s08-e18-sintetica-002"}, "headers": {"Connection": "close", "content-length": "338", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:36 GMT", "server": "uvicorn", "vary": "Origin", "x-calibrator-enabled": "false", "x-feature-contract": "s08_e18_lab/0.1.0:19", "x-model-variant": "s08@e18", "x-model-version": "s08_e18_lab/0.1.0", "x-policy-version": "3.1.1", "x-request-id": "req-aa32befcaa28", "x-s08-meta-score": "0.999999993198"}, "status": 200}
+[OK] arranque/sintetica-2: POST /predict devuelve 200 — status=200 body={'transaction_id': 'repro-s08-e18-sintetica-002', 'fraud_probability': 0.9931, 'anomaly_score': 0.6684, 'behavioral_deviation': 0.0, 'risk_score': 0.9444, 'risk_level': 'CRITICAL', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}
+[OK] arranque/sintetica-2: cuerpo con version del candidato — model_version='s08_e18_lab/0.1.0' risk_level='CRITICAL'
+[OK] arranque/sintetica-2: cabeceras de identidad y politica — variant='s08@e18' meta='0.999999993198'
+[HTTP] POST /predict: {"body": {"anomaly_alert": false, "anomaly_score": 0.3945, "behavioral_deviation": 0.0, "explanations": ["Candidate s08@e18 score computed; served policy and actions unchanged."], "fraud_probability": 0.0212, "is_cold_start": true, "model_version": "s08_e18_lab/0.1.0", "risk_level": "MEDIUM", "risk_score": 0.0772, "transaction_id": "repro-s08-e18-sintetica-003"}, "headers": {"Connection": "close", "content-length": "336", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:40 GMT", "server": "uvicorn", "vary": "Origin", "x-calibrator-enabled": "false", "x-feature-contract": "s08_e18_lab/0.1.0:19", "x-model-variant": "s08@e18", "x-model-version": "s08_e18_lab/0.1.0", "x-policy-version": "3.1.1", "x-request-id": "req-57f1ed93966b", "x-s08-meta-score": "0.012307632502"}, "status": 200}
+[OK] arranque/sintetica-3: POST /predict devuelve 200 — status=200 body={'transaction_id': 'repro-s08-e18-sintetica-003', 'fraud_probability': 0.0212, 'anomaly_score': 0.3945, 'behavioral_deviation': 0.0, 'risk_score': 0.0772, 'risk_level': 'MEDIUM', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}
+[OK] arranque/sintetica-3: cuerpo con version del candidato — model_version='s08_e18_lab/0.1.0' risk_level='MEDIUM'
+[OK] arranque/sintetica-3: cabeceras de identidad y politica — variant='s08@e18' meta='0.012307632502'
+$ STOP arranque: terminate(pid=34016)
+[DATO] arranque_exit=1
+--- Salida del servicio arranque (servicio_arranque_20261130T012835Z.log) ---
+INFO:     Started server process [40448]
+INFO:     Waiting for application startup.
+[Service] Candidate s08@e18 loaded from C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\artifacts\s08_e18_lab_0.1.0.
+[Service] Ready. Model version: s08_e18_lab/0.1.0
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:60461 (Press CTRL+C to quit)
+INFO:     127.0.0.1:53059 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53062 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53063 - "GET /model-info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53064 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55270 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55461 - "POST /predict HTTP/1.1" 200 OK
+
+=== 5. Reinicio del servicio con la misma configuracion ===
+[DATO] puerto_tcp_local_tras_reinicio: 58621
+$ 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_venv_nxn5v2l3\venv\Scripts\python.exe' -m uvicorn src.inference.app:app --host 127.0.0.1 --port 58621  # cwd=C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml  # log=C:\Users\CRIST\Desktop\Pipeline 2\evidence\produccion\reproducibilidad\servicio_reinicio_20261130T012835Z.log
+[ENV] MODEL_VARIANT=s08@e18 MODEL_VERSION=s08_e18_lab_0.1.0 ML_AUTH_MODE=token ML_SERVICE_TOKEN=<token sintetico local>
+[HTTP] GET /health: {"body": {"artifacts": {"artifact_version": "s08_e18_lab/0.1.0", "files": {"anomaly_model.joblib": {"declared_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c", "matches": true, "present": true, "sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c"}, "base_run.json": {"declared_sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce", "matches": true, "present": true, "sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce"}, "behavior_profiles.pkl": {"declared_sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14", "matches": true, "present": true, "sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14"}, "candidate_run.json": {"declared_sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668", "matches": true, "present": true, "sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668"}, "encoder.joblib": {"declared_sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294", "matches": true, "present": true, "sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294"}, "feature_config.json": {"declared_sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7", "matches": true, "present": true, "sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7"}, "fraud_model.joblib": {"declared_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47", "matches": true, "present": true, "sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47"}, "imputer.joblib": {"declared_sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e", "matches": true, "present": true, "sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e"}, "meta_model.joblib": {"declared_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915", "matches": true, "present": true, "sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915"}, "meta_model.json": {"declared_sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563", "matches": true, "present": true, "sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563"}, "oof_predictions.csv": {"declared_sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd", "matches": true, "present": true, "sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd"}, "platt_s08_e18.joblib": {"declared_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb", "matches": true, "present": true, "sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb"}, "policy.json": {"declared_sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120", "matches": true, "present": true, "sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120"}, "signals_val.csv": {"declared_sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8", "matches": true, "present": true, "sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8"}, "train_velocity_history.csv": {"declared_sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e", "matches": true, "present": true, "sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e"}}, "load_error": null, "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8", "status": "verified"}, "config_error": null, "controls": {"admission_wait_ms": 2000, "allowed_origins": [], "auth_mode": "token", "inference_timeout_ms": 10000, "log_retention_days_proposed": 7, "max_body_bytes": 65536, "max_concurrency": 5, "token_configured": true}, "feature_contract": {"artifact_version": "s08_e18_lab/0.1.0", "base_feature_count": 19, "base_feature_order": ["amount_log", "hour_sin", "hour_cos", "day_of_week", "is_weekend", "is_night", "user_avg_amount_30d", "user_std_amount_30d", "amount_z_score", "amount_ratio_to_avg", "is_new_device", "is_new_country", "is_new_merchant", "user_tx_count_30d", "days_since_last_tx", "tx_count_24h", "unique_merchants_24h", "unique_countries_24h", "is_cold_start"], "calibrator_enabled": false, "meta_input_count": 4, "meta_input_order": ["logit(fraud_probability)", "anomaly_score", "behavioral_deviation", "is_cold_start"], "policy_active": false, "variant": "s08@e18"}, "kill_switch": {"available": true, "endpoint": "POST /admin/kill-switch", "target_variant": "current"}, "load_error": null, "model_loaded": true, "model_variant": "s08@e18", "model_version": "s08_e18_lab/0.1.0", "service_version": "1.2.0-controles-v1", "status": "healthy"}, "headers": {"Connection": "close", "content-length": "4494", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:53 GMT", "server": "uvicorn", "vary": "Origin", "x-request-id": "req-17836eeb9dc1"}, "status": 200}
+[HTTP] GET /ready: {"body": {"artifact_status": "verified", "artifact_version": "s08_e18_lab/0.1.0", "calibrator_enabled": false, "checks": {"admission_enabled": true, "artifacts_available": true, "auth_configured": true, "timeout_guard_enabled": true}, "feature_contract_version": "s08_e18_lab/0.1.0", "model_variant": "s08@e18", "model_version": "s08_e18_lab/0.1.0", "policy_version": "3.1.1", "service_version": "1.2.0-controles-v1", "status": "ready"}, "headers": {"Connection": "close", "content-length": "401", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:53 GMT", "server": "uvicorn", "vary": "Origin", "x-request-id": "req-9c04d1ae6acc"}, "status": 200}
+[OK] reinicio: /ready 200 — body={'status': 'ready', 'model_version': 's08_e18_lab/0.1.0', 'model_variant': 's08@e18', 'artifact_version': 's08_e18_lab/0.1.0', 'artifact_status': 'verified', 'feature_contract_version': 's08_e18_lab/0.1.0', 'policy_version': '3.1.1', 'calibrator_enabled': False, 'service_version': '1.2.0-controles-v1', 'checks': {'artifacts_available': True, 'auth_configured': True, 'timeout_guard_enabled': True, 'admission_enabled': True}}
+[HTTP] GET /model-info: {"body": {"artifacts": {"artifact_version": "s08_e18_lab/0.1.0", "files": {"anomaly_model.joblib": {"declared_sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c", "matches": true, "present": true, "sha256": "7a8e147e1cb12b5cc6069857d16390c46142b85aa498d46d223a0d4823c7a56c"}, "base_run.json": {"declared_sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce", "matches": true, "present": true, "sha256": "1179c790db39e3b75385febc66eb7731b618ef61bef326b15e0bc9144738c9ce"}, "behavior_profiles.pkl": {"declared_sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14", "matches": true, "present": true, "sha256": "1ab558e35f9a71472204759241d2c82961558cc2cc93c322ed9a6cb3135c0c14"}, "candidate_run.json": {"declared_sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668", "matches": true, "present": true, "sha256": "3027467b082df5bb68c20b66afacd40cdd099ca69e7d8fe73c69a209abcb7668"}, "encoder.joblib": {"declared_sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294", "matches": true, "present": true, "sha256": "773cfa42b5f5589c746f0de3b98d5bf881668401ad05b9a88d23f11659a7d294"}, "feature_config.json": {"declared_sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7", "matches": true, "present": true, "sha256": "f885e03e5e24d0c2fe04b0590c770c11ac118b48292aabe6b2b98f87db6c1ac7"}, "fraud_model.joblib": {"declared_sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47", "matches": true, "present": true, "sha256": "a0de9bb0643cf6f2009226d10dc7949c78a43d54541257d0fa89d92155afbd47"}, "imputer.joblib": {"declared_sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e", "matches": true, "present": true, "sha256": "505e8bb84152fa331aa3ede2f0f011b70ffaf648adb94cb14aba77c8dd3c9a4e"}, "meta_model.joblib": {"declared_sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915", "matches": true, "present": true, "sha256": "cc4ddf44fdfaf88492b2d018e4aab6cc86ff56227a8af5f29282451bb9565915"}, "meta_model.json": {"declared_sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563", "matches": true, "present": true, "sha256": "9ef23cd4cd9c47d676783d267a0cd4e372fa624840cc33dd23d4f17e06550563"}, "oof_predictions.csv": {"declared_sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd", "matches": true, "present": true, "sha256": "bfe45a468e1512fdeb494514e8d8d8a0959754255846f596d740b63e2499e0dd"}, "platt_s08_e18.joblib": {"declared_sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb", "matches": true, "present": true, "sha256": "7952b11edac32a6f50b3d9da4d56fd810ed46c129f5c5fefae2bf205dafc79fb"}, "policy.json": {"declared_sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120", "matches": true, "present": true, "sha256": "68680c92f26d3ab2db08cc65f1ee6e4175fffb55dd48e3708c9e012381ead120"}, "signals_val.csv": {"declared_sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8", "matches": true, "present": true, "sha256": "4b3ab065b013b710ff0da5caf8444f4404ea9059993559dde462cf3b57c4c6e8"}, "train_velocity_history.csv": {"declared_sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e", "matches": true, "present": true, "sha256": "4959a213ceb5bf23d10601e3dd8ca3c760a67c5a06546b251683161bb359fb7e"}}, "load_error": null, "manifest_sha256": "27512071a15fbd88344ee2481dcbaa15bc9ec20db7c7e66f0802bd88ffc9e4b8", "status": "verified"}, "calibrator_enabled": false, "feature_contract": {"artifact_version": "s08_e18_lab/0.1.0", "base_feature_count": 19, "base_feature_order": ["amount_log", "hour_sin", "hour_cos", "day_of_week", "is_weekend", "is_night", "user_avg_amount_30d", "user_std_amount_30d", "amount_z_score", "amount_ratio_to_avg", "is_new_device", "is_new_country", "is_new_merchant", "user_tx_count_30d", "days_since_last_tx", "tx_count_24h", "unique_merchants_24h", "unique_countries_24h", "is_cold_start"], "calibrator_enabled": false, "meta_input_count": 4, "meta_input_order": ["logit(fraud_probability)", "anomaly_score", "behavioral_deviation", "is_cold_start"], "policy_active": false, "variant": "s08@e18"}, "load_error": null, "model_variant": "s08@e18", "model_version": "s08_e18_lab/0.1.0", "policy": {"thresholds_version": "3.1.1", "weights_source": "configs/risk_fusion.yaml"}, "service_version": "1.2.0-controles-v1", "status": "ready"}, "headers": {"Connection": "close", "content-length": "4259", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:53 GMT", "server": "uvicorn", "vary": "Origin", "x-request-id": "req-9b1c6ab14311"}, "status": 200}
+[OK] reinicio: health sirve el candidato explicito — status='healthy' variant='s08@e18' error=None
+[OK] reinicio: contrato de 19 features y 4 entradas del meta — {"artifact_version": "s08_e18_lab/0.1.0", "base_feature_count": 19, "base_feature_order": ["amount_log", "hour_sin", "hour_cos", "day_of_week", "is_weekend", "is_night", "user_avg_amount_30d", "user_std_amount_30d", "amount_z_score", "amount_ratio_to_avg", "is_new_device", "is_new_country", "is_new_merchant", "user_tx_count_30d", "days_since_last_tx", "tx_count_24h", "unique_merchants_24h", "unique_countries_24h", "is_cold_start"], "calibrator_enabled": false, "meta_input_count": 4, "meta_input_order": ["logit(fraud_probability)", "anomaly_score", "behavioral_deviation", "is_cold_start"], "policy_active": false, "variant": "s08@e18"}
+[OK] reinicio: model-info y version servida — model_version='s08_e18_lab/0.1.0' variant='s08@e18'
+[HTTP] POST /predict: {"body": {"anomaly_alert": false, "anomaly_score": 0.4774, "behavioral_deviation": 0.0, "explanations": ["Candidate s08@e18 score computed; served policy and actions unchanged."], "fraud_probability": 0.0622, "is_cold_start": true, "model_version": "s08_e18_lab/0.1.0", "risk_level": "MEDIUM", "risk_score": 0.1245, "transaction_id": "repro-s08-e18-sintetica-001"}, "headers": {"Connection": "close", "content-length": "336", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:53 GMT", "server": "uvicorn", "vary": "Origin", "x-calibrator-enabled": "false", "x-feature-contract": "s08_e18_lab/0.1.0:19", "x-model-variant": "s08@e18", "x-model-version": "s08_e18_lab/0.1.0", "x-policy-version": "3.1.1", "x-request-id": "req-1089f7f341bd", "x-s08-meta-score": "0.215815988123"}, "status": 200}
+[OK] reinicio/sintetica-1: POST /predict devuelve 200 — status=200 body={'transaction_id': 'repro-s08-e18-sintetica-001', 'fraud_probability': 0.0622, 'anomaly_score': 0.4774, 'behavioral_deviation': 0.0, 'risk_score': 0.1245, 'risk_level': 'MEDIUM', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}
+[OK] reinicio/sintetica-1: cuerpo con version del candidato — model_version='s08_e18_lab/0.1.0' risk_level='MEDIUM'
+[OK] reinicio/sintetica-1: cabeceras de identidad y politica — variant='s08@e18' meta='0.215815988123'
+[HTTP] POST /predict: {"body": {"anomaly_alert": false, "anomaly_score": 0.6684, "behavioral_deviation": 0.0, "explanations": ["Candidate s08@e18 score computed; served policy and actions unchanged."], "fraud_probability": 0.9931, "is_cold_start": true, "model_version": "s08_e18_lab/0.1.0", "risk_level": "CRITICAL", "risk_score": 0.9444, "transaction_id": "repro-s08-e18-sintetica-002"}, "headers": {"Connection": "close", "content-length": "338", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:33:58 GMT", "server": "uvicorn", "vary": "Origin", "x-calibrator-enabled": "false", "x-feature-contract": "s08_e18_lab/0.1.0:19", "x-model-variant": "s08@e18", "x-model-version": "s08_e18_lab/0.1.0", "x-policy-version": "3.1.1", "x-request-id": "req-4e31900aa5be", "x-s08-meta-score": "0.999999993198"}, "status": 200}
+[OK] reinicio/sintetica-2: POST /predict devuelve 200 — status=200 body={'transaction_id': 'repro-s08-e18-sintetica-002', 'fraud_probability': 0.9931, 'anomaly_score': 0.6684, 'behavioral_deviation': 0.0, 'risk_score': 0.9444, 'risk_level': 'CRITICAL', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}
+[OK] reinicio/sintetica-2: cuerpo con version del candidato — model_version='s08_e18_lab/0.1.0' risk_level='CRITICAL'
+[OK] reinicio/sintetica-2: cabeceras de identidad y politica — variant='s08@e18' meta='0.999999993198'
+[HTTP] POST /predict: {"body": {"anomaly_alert": false, "anomaly_score": 0.3945, "behavioral_deviation": 0.0, "explanations": ["Candidate s08@e18 score computed; served policy and actions unchanged."], "fraud_probability": 0.0212, "is_cold_start": true, "model_version": "s08_e18_lab/0.1.0", "risk_level": "MEDIUM", "risk_score": 0.0772, "transaction_id": "repro-s08-e18-sintetica-003"}, "headers": {"Connection": "close", "content-length": "336", "content-type": "application/json", "date": "Mon, 30 Nov 2026 01:34:02 GMT", "server": "uvicorn", "vary": "Origin", "x-calibrator-enabled": "false", "x-feature-contract": "s08_e18_lab/0.1.0:19", "x-model-variant": "s08@e18", "x-model-version": "s08_e18_lab/0.1.0", "x-policy-version": "3.1.1", "x-request-id": "req-bf3008e8f9f3", "x-s08-meta-score": "0.012307632502"}, "status": 200}
+[OK] reinicio/sintetica-3: POST /predict devuelve 200 — status=200 body={'transaction_id': 'repro-s08-e18-sintetica-003', 'fraud_probability': 0.0212, 'anomaly_score': 0.3945, 'behavioral_deviation': 0.0, 'risk_score': 0.0772, 'risk_level': 'MEDIUM', 'explanations': ['Candidate s08@e18 score computed; served policy and actions unchanged.'], 'model_version': 's08_e18_lab/0.1.0', 'is_cold_start': True, 'anomaly_alert': False}
+[OK] reinicio/sintetica-3: cuerpo con version del candidato — model_version='s08_e18_lab/0.1.0' risk_level='MEDIUM'
+[OK] reinicio/sintetica-3: cabeceras de identidad y politica — variant='s08@e18' meta='0.012307632502'
+$ STOP reinicio: terminate(pid=32376)
+[DATO] reinicio_exit=1
+--- Salida del servicio reinicio (servicio_reinicio_20261130T012835Z.log) ---
+INFO:     Started server process [27456]
+INFO:     Waiting for application startup.
+[Service] Candidate s08@e18 loaded from C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\artifacts\s08_e18_lab_0.1.0.
+[Service] Ready. Model version: s08_e18_lab/0.1.0
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:58621 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62541 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62542 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62543 - "GET /model-info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62544 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55070 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56109 - "POST /predict HTTP/1.1" 200 OK
+[OK] tras reiniciar: health y model-info siguen en el candidato — variant=s08@e18 version=s08_e18_lab/0.1.0 ready=200
+[OK] tras reiniciar: solicitudes sinteticas reproducen la misma señal — primera={'transaction_id': 'repro-s08-e18-sintetica-001', 'fraud_probability': 0.0622, 'anomaly_score': 0.4774, 'risk_score': 0.1245, 'risk_level': 'MEDIUM', 'meta_score_header': '0.215815988123'} segunda={'transaction_id': 'repro-s08-e18-sintetica-001', 'fraud_probability': 0.0622, 'anomaly_score': 0.4774, 'risk_score': 0.1245, 'risk_level': 'MEDIUM', 'meta_score_header': '0.215815988123'}
+$ git -C 'C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone' rev-parse HEAD
+0e1c44d007eb71d55affe229f3eefa9dd7d6670b
+[exit=0]

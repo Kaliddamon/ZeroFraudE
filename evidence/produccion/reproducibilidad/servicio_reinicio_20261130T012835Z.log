@@ -1,0 +1,12 @@
+INFO:     Started server process [27456]
+INFO:     Waiting for application startup.
+[Service] Candidate s08@e18 loaded from C:\Users\CRIST\AppData\Local\Temp\zf_s08_e18_repro_334pn8fw\clone\fraud_detection_ml\artifacts\s08_e18_lab_0.1.0.
+[Service] Ready. Model version: s08_e18_lab/0.1.0
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:58621 (Press CTRL+C to quit)
+INFO:     127.0.0.1:62541 - "GET /health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62542 - "GET /ready HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62543 - "GET /model-info HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62544 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55070 - "POST /predict HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56109 - "POST /predict HTTP/1.1" 200 OK
