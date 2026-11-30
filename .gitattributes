@@ -12,5 +12,9 @@
 *.csv text eol=lf
 *.sha256 text eol=lf
 
+# Los artefactos congelados llevan SHA-256 calculado sobre sus bytes exactos:
+# cualquier conversion de fin de linea invalidaria manifest.sha256.
+fraud_detection_ml/artifacts/** -text -eol
+
 *.joblib binary
 *.pkl binary

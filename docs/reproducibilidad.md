@@ -231,7 +231,9 @@ El verificador:
 4. comprueba que los archivos necesarios están en `HEAD` y que no se usan
    `venv`, `__pycache__`, copias de respaldo ni rutas absolutas;
 5. arranca `uvicorn src.inference.app:app` con
-   `MODEL_VARIANT=s08@e18` y `MODEL_VERSION=s08_e18_lab_0.1.0`;
+   `MODEL_VARIANT=s08@e18`, `MODEL_VERSION=s08_e18_lab_0.1.0` y un token
+   sintético de servicio (`ML_AUTH_MODE=token`), enviado como
+   `X-ML-Service-Token` solo en el bucle local;
 6. envía tres solicitudes sintéticas dirigidas a `/predict`;
 7. valida `/health`, `/ready`, `/model-info`, la versión servida y las
    cabeceras de identidad; y
@@ -249,6 +251,8 @@ Desde `fraud_detection_ml/`, con el entorno aislado activado:
 ```bash
 set MODEL_VARIANT=s08@e18
 set MODEL_VERSION=s08_e18_lab_0.1.0
+set ML_AUTH_MODE=token
+set ML_SERVICE_TOKEN=<token-local-de-al-menos-16-caracteres>
 python -m uvicorn src.inference.app:app --host 127.0.0.1 --port 8000
 ```
 

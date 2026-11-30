@@ -31,6 +31,8 @@ from typing import Any, Iterable
 
 REPRO_ID = "REPRO-S08-E18-LIMPIO-2026-11-29"
 CANDIDATE_VARIANT = "s08@e18"
+SERVICE_TOKEN = "repro-s08-e18-token-20261129"
+TOKEN_HEADER = "X-ML-Service-Token"
 ARTIFACT_VERSION = "s08_e18_lab/0.1.0"
 ARTIFACT_DIRNAME = "s08_e18_lab_0.1.0"
 EXPECTED_PYTHON = "3.14.3"
@@ -204,7 +206,7 @@ def http_request(
     payload: dict[str, Any] | None = None,
 ) -> tuple[int, dict[str, str], dict[str, Any]]:
     data = None
-    headers = {"Accept": "application/json"}
+    headers = {"Accept": "application/json", TOKEN_HEADER: SERVICE_TOKEN}
     if payload is not None:
         data = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"
@@ -254,6 +256,8 @@ def start_service(
     env = os.environ.copy()
     env["MODEL_VARIANT"] = CANDIDATE_VARIANT
     env["MODEL_VERSION"] = ARTIFACT_DIRNAME
+    env["ML_AUTH_MODE"] = "token"
+    env["ML_SERVICE_TOKEN"] = SERVICE_TOKEN
     env["PYTHONUNBUFFERED"] = "1"
     env.pop("PYTHONPATH", None)
     argv = [
@@ -267,7 +271,11 @@ def start_service(
         str(port),
     ]
     rec.note("$ " + shlex.join(argv) + f"  # cwd={clone / ML_REL}  # log={log_path}")
-    rec.note(f"[ENV] MODEL_VARIANT={CANDIDATE_VARIANT} MODEL_VERSION={ARTIFACT_DIRNAME}")
+    rec.note(
+        "[ENV] MODEL_VARIANT=" + CANDIDATE_VARIANT
+        + " MODEL_VERSION=" + ARTIFACT_DIRNAME
+        + " ML_AUTH_MODE=token ML_SERVICE_TOKEN=<token sintetico local>"
+    )
     handle = log_path.open("w", encoding="utf-8")
     proc = subprocess.Popen(
         argv,
@@ -402,6 +410,7 @@ def verify_tracked_layout(rec: Recorder, clone: Path, serving_manifest: dict[str
             f"{ML_REL}/src/inference/candidate_s08.py",
             f"{ML_REL}/src/inference/service.py",
             f"{ML_REL}/src/inference/app.py",
+            f"{ML_REL}/src/inference/ops.py",
             f"{ML_REL}/src/inference/lab_s08_runtime.py",
             f"{ML_REL}/src/experiment_lab/features.py",
             f"{ML_REL}/src/experiment_lab/errors.py",
@@ -429,7 +438,6 @@ def verify_tracked_layout(rec: Recorder, clone: Path, serving_manifest: dict[str
         f"{ML_REL}/venv",
         f"{ML_REL}/.venv",
         f"{ML_REL}/src/inference/app.py.with_run_in_executor",
-        f"{ML_REL}/src/inference/ops.py",
     )
     present = [rel for rel in forbidden_dirs if (clone / rel).exists()]
     rec.expect(
