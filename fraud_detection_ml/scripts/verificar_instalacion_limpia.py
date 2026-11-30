@@ -47,7 +47,9 @@ MANIFEST_REL = "evidence/produccion/reproducibilidad/manifiesto_servicio_s08_e18
 LOCK_REL = "fraud_detection_ml/requirements.s08-e18.lock.txt"
 ML_REL = "fraud_detection_ml"
 FORBIDDEN_PATTERNS = (
-    r"[A-Za-z]:\\",
+    # Ruta absoluta de Windows: requiere un segmento real tras la barra, para
+    # no confundir el escape "\\n" de los literales de Python con una unidad.
+    r"\b[A-Za-z]:\\(?:[^\\\n\r\"']+[\\/])+",
     r"file:///",
     r"/home/user/",
     r"backup_pre_deploy",
