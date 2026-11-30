@@ -2,14 +2,17 @@
 % Trazabilidad: IDs documentales junto a cada afirmación.
 \section{Alcance y trabajo futuro}
 
-Las métricas de modelo son de laboratorio sintético, no generalizables a
-tráfico real. C-038 y C-044 son mediciones controladas sobre el dataset
-sintético con coste supuesto FP=USD~5/FN=USD~150; C-040 y C-041 son diagnósticos
-de \texttt{s08@e18} no servido, con decisión de política pendiente. C-042 quedó
-medido con el candidato cargado en un \emph{runtime} aislado, sin SLO aprobado
-ni integración en \texttt{app.py}; C-043 se cierra solo para el release
-\texttt{3.0.0} y el alcance C-082 (un nodo, 240 solicitudes por nivel). C-039 y
-la línea base de C-045 siguen bloqueados por datos externos; la instrumentación
-agregada no constituye una línea base. La reconstrucción de perfiles y el shift
-OOF$\leftrightarrow$serving permanecen como trabajo futuro separado.
+Las etapas se distinguen: laboratorio, integración, ensayo local, piloto y
+operación general. C-038/C-044 miden sobre el sintético con coste supuesto
+FP=USD~5/FN=USD~150; C-042 en \emph{runtime} aislado sin SLO; C-043 solo para
+\texttt{3.0.0}/C-082 (un nodo, 240 solicitudes por nivel). La integración
+verificó paridad sin piloto y el ensayo local se cerró sin tráfico real ni
+efectos externos. No hay evidencia de piloto ejecutado ni de operación general
+demostrada: ``piloto no ejecutado / operación general aún no demostrada'', no un
+fracaso técnico ni una declaración de disponibilidad; la consolidación no queda
+supeditada a la autorización externa. C-040/C-041 son diagnósticos no servidos
+con decisión pendiente; C-039/C-045 siguen bloqueados por datos externos y la
+instrumentación agregada no constituye línea base. Reconstrucción de perfiles y
+shift OOF$\leftrightarrow$serving quedan como trabajo futuro.
 % [C-038] [C-039] [C-040] [C-041] [C-042] [C-043] [C-044] [C-045] [C-061] [C-076] [C-077] [C-082]
+% [EO-01] [EO-02] [EO-03] [EO-04] [EO-05] [EO-06]

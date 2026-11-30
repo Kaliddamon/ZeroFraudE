@@ -24,3 +24,5 @@ Las fuentes de origen están en `fuentes/` y son de solo lectura.
   arquitectura final (`s08@e18`), con clases A/B/C y `[[FALTA: re-medir RM-xx]]`.
 - `22_registro_afirmaciones.md`: registro de afirmaciones `C-001`–`C-073` por
   estado (respaldadas, diseño adoptado, pendientes de re-medición, no usar).
+- `31_estado_operativo_piloto.md`: consolidación por etapas y resultado
+  `PILOTO NO EJECUTADO / OPERACIÓN GENERAL AÚN NO DEMOSTRADA` (`EO-01`–`EO-06`).
