@@ -19,8 +19,8 @@ sin condicionarla a que llegue la autorización externa. % [EO-04] [EO-06]
 |---|---|---|---|
 | Laboratorio | MEDIDO | 51.058 transacciones, 2.808 fraudulentas, semilla 42 y coste supuesto FP=USD~5/FN=USD~150. % [PR-37] [C-061] [EO-01] | Etiqueta determinista; no generalizable a tráfico real. % [FE-001] |
 | Integración | `INTEGRADO EN SERVICIO (NO PILOTO)` | Paridad 240/240 fixtures sin etiquetas, `current` por defecto, candidato explícito `s08@e18` y hashes vigentes. % [EO-02] | Sin tráfico real ni aprobación operativa `D-PROM-01`. |
-| Ensayo | `ENSAYO LOCAL APROBADO` | 19/19 pasos, 52/52 comprobaciones en instalación limpia, 8/8 controles y 12/12 verificaciones de reversión en copias temporales. % [EO-03] | Loopback, H2 en memoria y funciones sintéticas; sin SLO aprobado ni efectos externos. |
-| Piloto | NO EJECUTADO | Sin periodo, volumen, cobertura de decisiones, etiquetas maduras ni bitácora operativa. % [EO-04] | No se imputa fracaso técnico: no hay corrida que evaluar. |
+| Ensayo | `ENSAYO LOCAL APROBADO` (v2) | 13/13 escenarios, 52/52 comprobaciones de instalación limpia, kill switch bajo carga verificado (32,3 s), 0 incidencias de arnés, hashes invariantes. % [EO-03] | Loopback, H2 de archivo y funciones sintéticas; sin SLO aprobado ni efectos externos. |
+| Piloto | NO EJECUTADO; paquete sombra preparado | Paquete `SHADOW-PKG-S08-2026-11-30` en `evidence/produccion/cierre_modelo_s08/shadow/`: alcance, periodo, hashes, capacidad, métricas, recolección de etiquetas, detención, confirmación de no efecto y datos permitidos. Autorización pendiente. % [EO-04] | No se ejecuta tráfico real sin autorización explícita; no hay bitácora de piloto. |
 | Operación general | NO DEMOSTRADA | Puertas abiertas `D-SLO-01`, `D-ENV-01`, `D-POL-01`, `D-PROM-01`, `D-REL-01`, `D-DAT-01`, `D-BASE-01`, `RM-31` y `RM-32`. % [EO-05] | No se declara disponibilidad operativa. |
 
 ## 2. Comprobación específica del piloto

@@ -181,7 +181,18 @@ en el texto hasta que exista la medición.
 
 ---
 
-**IDs de trazabilidad emitidos en esta nota:** `[C-001]`…`[C-084]` y las cinco
+## 7. Consolidación del 30-11-2026 (C-085…C-088)
+
+| ID | Texto sugerido para el artículo | Fuente | Estado |
+|---|---|---|---|
+| C-085 | "El ensayo local v2 del candidato `s08@e18` aprobó 13/13 escenarios, incluyendo kill switch bajo carga representativa, con hashes invariantes y sin incidencias de arnés." | `evidence/produccion/ensayo_local_v2_20261130/resultado_ensayo_v2.json`; `informe_ensayo_local_v2.md` | RESPALDADA (local, sin tráfico real) |
+| C-086 | "Se preparó un paquete de shadow run (`SHADOW-PKG-S08-2026-11-30`) con alcance, periodo, hashes, capacidad, métricas y criterios de detención; la autorización para tráfico real está pendiente." | `evidence/produccion/cierre_modelo_s08/shadow/README.md` | DISEÑO ADOPTADO (no ejecutado) |
+| C-087 | "La validación predictiva con datos reales maduros permanece bloqueada por ausencia de paquete confirmatorio (`BLOQUEADO_INPUT_EXTERNO`)." | `evidence/produccion/cierre_modelo_s08/validacion_real/resultado_busqueda_y_bloqueo.json` | BLOQUEADO (externo) |
+| C-088 | "La decisión de política C-040 (A/B) permanece bloqueada por decisión de producto (`BLOQUEADO_DECISION_PRODUCTO`)." | `ficha_decision_C040.md` | BLOQUEADO (externo) |
+
+---
+
+**IDs de trazabilidad emitidos en esta nota:** `[C-001]`…`[C-088]` y las cinco
 agrupadas de la sección 4. [INFERIDO] la agrupación por estado y los textos
 sugeridos; las cifras son [DOCUMENTADO] en las notas de origen con el ID
 indicado.

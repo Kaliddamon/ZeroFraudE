@@ -120,4 +120,13 @@ inicial de 12 transacciones y la mixta de 24, con sus capturas de tablero.
 
 ---
 
+## 3. Consolidación del 30-11-2026 (ensayo v2 y shadow)
+
+| ID | Qué falta | Estado | Evidencia | Paso siguiente |
+|----|-----------|--------|-----------|----------------|
+| C-085 | Ensayo local v2 completo bajo carga | **CERRADO** | `evidence/produccion/ensayo_local_v2_20261130/resultado_ensayo_v2.json`: 13/13 pasos, 0 incidencias, hashes invariantes, kill switch bajo carga documentado (`HAL-KS-01`). | No repetir. Conservar evidencia. |
+| C-086 | Paquete de shadow run | **PREPARADO; AUTORIZACIÓN PENDIENTE** | `evidence/produccion/cierre_modelo_s08/shadow/` (alcance, periodo, hashes, capacidad, métricas, etiquetas, detención, no efecto, datos permitidos). | Autorización explícita del responsable nominal + `D-POL-01` + `C-040` + gobernanza. |
+| C-087 | Validación predictiva con datos reales maduros | **`BLOQUEADO_INPUT_EXTERNO`** | `validacion_real/resultado_busqueda_y_bloqueo.json`; sin paquete confirmatorio. | Recepción de `RM-03-DATOS-01` o autorización de recolección prospectiva. |
+| C-088 | Decisión de política C-040 (A/B) | **`BLOQUEADO_DECISION_PRODUCTO`** | `ficha_decision_C040.md`; umbral 0,06146311185902115 en `val_select`. | Producto/Riesgo, con Finanzas, responde A o B. |
+
 **Nota:** Este documento no modifica `zerofraude-informes/fuentes/` (solo lectura). No se inventan cifras, resultados, causas ni referencias. Cuando una causa no consta documentada, se declara como "no documentada".
